@@ -95,7 +95,6 @@
     <ID>LoopWithTooManyJumpStatements:SftpTransfer.kt:SftpTransfer$while</ID>
     <ID>MagicNumber:AgentRunner.kt:200</ID>
     <ID>MagicNumber:AgentRunner.kt:AgentRunner$160</ID>
-    <ID>MagicNumber:AgentRunner.kt:AgentRunner$4</ID>
     <ID>MagicNumber:AgentService.kt:AgentService$34</ID>
     <ID>MagicNumber:AgentService.kt:AgentService$37</ID>
     <ID>MagicNumber:AgentService.kt:AgentService$40</ID>
@@ -299,7 +298,6 @@
     <ID>MagicNumber:TriggerRules.kt:TriggerRules$60</ID>
     <ID>MagicNumber:TriggerRules.kt:TriggerRules$60_000L</ID>
     <ID>MagicNumber:WidgetFeed.kt:WidgetText$12</ID>
-    <ID>MagicNumber:WorkspaceRepository.kt:WorkspaceRepository$1024</ID>
     <ID>MagicNumber:WorkspaceRepository.kt:WorkspaceRepository$4</ID>
     <ID>MayBeConstant:AgentRunner.kt:AgentRunner.Companion$val costNeedsCatalog = "Cost needs model prices: turn on model details (models.dev) in Settings → Models. Until then the cost limit is off."</ID>
     <ID>NestedBlockDepth:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
@@ -314,11 +312,8 @@
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun &lt;T&gt; holdSlot: kotlinx.coroutines.Deferred&lt;T&gt;?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun boundaryMessages: List&lt;Message&gt;</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun compact</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun needsCompaction: Boolean</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun newBudget: RunBudget?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun notifyIfResearch</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun planRunProblem: String?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
     <ID>ReturnCount:AndroidCalendar.kt:AndroidCalendar.Companion$fun parseDuration: Long?</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun calendar: UserPick&lt;List&lt;CalendarItem&gt;&gt;</ID>
@@ -419,7 +414,6 @@
     <ID>ReturnCount:Versions.kt:Versions$private fun compare: Int</ID>
     <ID>ReturnCount:Versions.kt:Versions$private fun parse: Parsed?</ID>
     <ID>ReturnCount:WidgetFeed.kt:WidgetText$fun clean: String</ID>
-    <ID>ReturnCount:WidgetFeed.kt:fun widgetStatus: WidgetStatus</ID>
     <ID>ReturnCount:WorkflowRepository.kt:WorkflowRepository$suspend fun lacksTools: Boolean</ID>
     <ID>ReturnCount:WorkspaceDocuments.kt:WorkspaceDocuments$fun isChild: Boolean</ID>
     <ID>SwallowedException:ConnectedFolderRepository.kt:AndroidFolderGrants$e: SecurityException</ID>
@@ -454,7 +448,6 @@
     <ID>SwallowedException:Updates.kt:Updates$e: IOException</ID>
     <ID>SwallowedException:Updates.kt:Updates$e: SecurityException</ID>
     <ID>SwallowedException:WorkspaceRepository.kt:WorkspaceRepository$e: Exception</ID>
-    <ID>ThrowsCount:AgentRunner.kt:AgentRunner$private suspend fun draftSummary</ID>
     <ID>ThrowsCount:BackupArchive.kt:BackupArchive$fun checkVersions</ID>
     <ID>ThrowsCount:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
     <ID>ThrowsCount:BackupCrypto.kt:BackupCrypto$fun open: Opened</ID>
@@ -464,7 +457,6 @@
     <ID>ThrowsCount:CalendarWriteTools.kt:internal fun parseTimes: EventTimes</ID>
     <ID>ThrowsCount:EmailSetup.kt:EmailSetup$suspend fun lookUp: EmailAutoconfig.Found?</ID>
     <ID>ThrowsCount:ExportReader.kt:ExportReader$@OptIn(ExperimentalSerializationApi::class) private suspend fun readJson: Boolean</ID>
-    <ID>ThrowsCount:ExportReader.kt:ExportReader$private suspend fun readZip: FileResult</ID>
     <ID>ThrowsCount:ExportReader.kt:ExportReader$suspend fun read: ReadSummary</ID>
     <ID>ThrowsCount:LocalMcp.kt:LocalMcpServers$private suspend fun startOnce: Live</ID>
     <ID>ThrowsCount:LocalMcp.kt:LocalMcpServers$suspend fun &lt;T&gt; use: T</ID>
@@ -485,7 +477,6 @@
     <ID>ThrowsCount:SubagentRunner.kt:SubagentRunner$private suspend fun savedProvider: dev.locus.core.model.ProviderConfig</ID>
     <ID>ThrowsCount:WorkspaceDocuments.kt:WorkspaceDocuments$fun create: File</ID>
     <ID>ThrowsCount:WorkspaceDocuments.kt:WorkspaceDocuments$fun rename: File</ID>
-    <ID>TooGenericExceptionCaught:AgentRunner.kt:AgentRunner$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AgentRunner.kt:AgentRunner$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:AndroidUpdatePlatform.kt:AndroidUpdatePlatform$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AutomationBridge.kt:AutomationBridge$e: Exception</ID>

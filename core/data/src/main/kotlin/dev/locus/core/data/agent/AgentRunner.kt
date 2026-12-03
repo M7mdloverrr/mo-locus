@@ -8,8 +8,6 @@ import dev.locus.core.data.R
 import dev.locus.core.linux.EngineText
 import dev.locus.core.agent.AgentEvent
 import dev.locus.core.agent.TranscriptStore
-import kotlinx.coroutines.flow.filterIsInstance
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import dev.locus.core.model.AuditEntry
@@ -353,41 +351,8 @@ class AgentRunner @Inject constructor(
     private val budgets = ConcurrentHashMap<String, RunBudget>()
     private val budgetAnswers = ConcurrentHashMap<String, CompletableDeferred<Boolean>>()
 
-    /**
-     * Paths the user undid from a chat's changes card that its agent hasn't been told about yet. They
-     * reach it as a note: at the next step boundary while it works, or on the user's next message.
-     * Kept in memory: after a restart the agent reads every file again before changing it anyway.
-     */
-    private val undoNotes = ConcurrentHashMap<String, List<String>>()
-
     /** The user undid changes to [paths] in [conversationId]: the agent is told before its next request. */
-    fun noteUndo(conversationId: String, paths: List<String>) {
-        if (paths.isEmpty()) return
-        undoNotes.merge(conversationId, paths) { old, new -> (old + new).distinct() }
-    }
-
-    /** A rewind the chat's agent hasn't been told about yet: files put back, files left, actions that stay. */
-    private data class RewindNote(val restored: List<String>, val notRestored: List<String>, val effects: List<String>) {
-        operator fun plus(other: RewindNote) = RewindNote(
-            (restored + other.restored).distinct(), (notRestored + other.notRestored).distinct(), (effects + other.effects).distinct(),
-        )
-    }
-
-    /** Rewinds ([rewind]) the agent hasn't been told about, by chat; delivered like [undoNotes]. */
-    private val rewindNotes = ConcurrentHashMap<String, RewindNote>()
-
-    /**
-     * The notes for the agent's next request: a rewind first (what it no longer sees), then files undone from a
-     * changes card. One string, so it rides on the next message or step boundary as the undo note always did.
-     */
-    private fun takeUndoNote(conversationId: String): String? {
-        // Undo records paths from the workspace root; a project chat's agent knows them from its folder.
-        val prefix = folders[conversationId]?.let { "$it/" }
-        fun shown(paths: List<String>) = if (prefix == null) paths else paths.map { it.removePrefix(prefix) }
-        val rewound = rewindNotes.remove(conversationId)?.let { ModeNote.rewound(shown(it.restored), shown(it.notRestored), it.effects) }
-        val undone = undoNotes.remove(conversationId)?.let { ModeNote.userUndid(shown(it)) }
-        return listOfNotNull(rewound, undone).joinToString(" ").ifEmpty { null }
-    }
+    fun noteUndo(conversationId: String, paths: List<String>) = rewinds.noteUndo(conversationId, paths)
 
     /** "Run anyway" on calls the safety reviewer blocked: run now, or queued for the running turn's next step boundary. */
     private val overrides = ReviewerOverrides(conversations, settings, tools, projects, this::update)
@@ -395,11 +360,19 @@ class AgentRunner @Inject constructor(
     /** Approve in Needs you (docs/design/needs-you.md). */
     private val proposalApprover = ProposalApprover(proposals, conversations, settings, tools, projects, library)
 
-    /** A chat's slot and run state, for [proposalApprover]. */
+    /** A chat's slot and run state, for [proposalApprover], [compaction] and [rewinds]. */
     private val chatSlot = object : ChatSlot {
         override fun <T> hold(conversationId: String, block: suspend () -> T) = holdSlot(conversationId, block)
         override fun update(conversationId: String, transform: (RunState) -> RunState) = this@AgentRunner.update(conversationId, transform)
     }
+
+    /** Summaries: before a turn, Compact now, and Summarise from here (docs/design/compaction.md, docs/design/rewind.md). */
+    private val compaction = ChatCompaction(
+        conversations, settings, tools, CompactionModels(access, onDevice, directory, usage), chatSlot,
+    ) { _states.value[it]?.summaryDraft }
+
+    /** Rewind here and the notes it and Undo leave for the agent (docs/design/rewind.md). */
+    private val rewinds = ChatRewind(conversations, tools, changes, chatSlot) { folders[it] }
 
     /** What the user sent while a chat's agent worked (steer and queue); saved per chat, see [MessageQueue]. */
     private val queue = MessageQueue(
@@ -550,13 +523,13 @@ class AgentRunner @Inject constructor(
         update(conversationId) { it.copy(reviewerBlocks = emptyList()) }
         val started = start(conversationId) {
             // Before the context overflows, fold older turns into a summary (where the provider doesn't do it itself).
-            if (needsCompaction(conversationId)) compactBeforeTurn(conversationId)
+            if (compaction.needsCompaction(conversationId)) compaction.compactBeforeTurn(conversationId)
             appendQueued(conversationId)
             val planMode = conversations.get(conversationId)?.planMode == true
             conversations.appendUserMessage(
                 conversationId, text.trim(), attachments,
                 modeNote = ModeNote.PLAN_MODE.takeIf { planMode },
-                extraNotes = listOfNotNull(takeUndoNote(conversationId)),
+                extraNotes = listOfNotNull(rewinds.takeUndoNote(conversationId)),
                 results = listOfNotNull(picked),
             )
             run(conversationId)
@@ -591,13 +564,13 @@ class AgentRunner @Inject constructor(
         if (jobs.containsKey(conversationId)) return false
         update(conversationId) { it.copy(reviewerBlocks = emptyList()) }
         return start(conversationId) {
-            if (needsCompaction(conversationId)) compactBeforeTurn(conversationId)
+            if (compaction.needsCompaction(conversationId)) compaction.compactBeforeTurn(conversationId)
             appendQueued(conversationId)
             val planMode = conversations.get(conversationId)?.planMode == true
             val user = conversations.appendUserMessage(
                 conversationId, text.trim(), attachments,
                 modeNote = ModeNote.PLAN_MODE.takeIf { planMode },
-                extraNotes = listOfNotNull(takeUndoNote(conversationId)),
+                extraNotes = listOfNotNull(rewinds.takeUndoNote(conversationId)),
                 results = listOfNotNull(picked),
             )
             onSent(user.id)
@@ -635,13 +608,13 @@ class AgentRunner @Inject constructor(
         if (jobs.containsKey(conversationId)) return null
         update(conversationId) { it.copy(reviewerBlocks = emptyList()) }
         return startRun(conversationId) {
-            if (needsCompaction(conversationId)) compactBeforeTurn(conversationId)
+            if (compaction.needsCompaction(conversationId)) compaction.compactBeforeTurn(conversationId)
             appendQueued(conversationId)
             val planMode = conversations.get(conversationId)?.planMode == true
             conversations.appendUserMessage(
                 conversationId, rendered.text,
                 modeNote = ModeNote.PLAN_MODE.takeIf { planMode },
-                extraNotes = listOfNotNull(takeUndoNote(conversationId), rendered.note) + extraNotes,
+                extraNotes = listOfNotNull(rewinds.takeUndoNote(conversationId), rendered.note) + extraNotes,
             )
             // A workflow that carries its own budget (the research workflow) runs with it instead of the chat's.
             rendered.plan.budget?.let { own ->
@@ -727,7 +700,7 @@ class AgentRunner @Inject constructor(
     private suspend fun boundaryMessages(conversationId: String): List<Message> {
         val ran = overrides.runQueued(conversationId)
         val taken = queue.take(conversationId)
-        val undone = takeUndoNote(conversationId)
+        val undone = rewinds.takeUndoNote(conversationId)
         if (taken.isEmpty() && undone == null) return ran
         val planMode = conversations.get(conversationId)?.planMode == true
         // Marked as mid-task: the agent reads it now and carries on, rather than taking it as a new task.
@@ -778,7 +751,7 @@ class AgentRunner @Inject constructor(
             val planMode = conversations.get(conversationId)?.planMode == true
             conversations.appendUserMessage(
                 conversationId, text.trim(), (original.attachments + attachments).distinct(),
-                modeNote = ModeNote.PLAN_MODE.takeIf { planMode }, extraNotes = listOfNotNull(takeUndoNote(conversationId)), replacing = messageId,
+                modeNote = ModeNote.PLAN_MODE.takeIf { planMode }, extraNotes = listOfNotNull(rewinds.takeUndoNote(conversationId)), replacing = messageId,
             )
             run(conversationId)
         }
@@ -843,12 +816,12 @@ class AgentRunner @Inject constructor(
             val running = PlanRunning(target, label, FallbackChain.label(chat, chat.model))
             val started = start(conversationId) {
                 conversations.setPlanMode(conversationId, false)
-                if (needsCompaction(conversationId)) compactBeforeTurn(conversationId)
+                if (compaction.needsCompaction(conversationId)) compaction.compactBeforeTurn(conversationId)
                 appendQueued(conversationId)
                 // The same approval message as a normal Approve: the run model reads the plan and this, nothing rewritten.
                 conversations.appendUserMessage(
                     conversationId, dev.locus.core.model.AgentControlTools.PLAN_APPROVED,
-                    extraNotes = listOfNotNull(takeUndoNote(conversationId)),
+                    extraNotes = listOfNotNull(rewinds.takeUndoNote(conversationId)),
                 )
                 planRuns[conversationId] = running
                 // The budget's cost limit applies when the run model's prices are known.
@@ -886,61 +859,7 @@ class AgentRunner @Inject constructor(
 
     /** Summarises the chat so far into a checkpoint now (the user asked to). */
     fun compactNow(conversationId: String) {
-        start(conversationId, task = false) {
-            runCatching { compact(conversationId) }.onFailure { e ->
-                if (e is kotlinx.coroutines.CancellationException) throw e
-                update(conversationId) { it.withProgress(null).withError(RunNote.CompactNowFailed(e.message)) }
-            }
-        }
-    }
-
-    /**
-     * The summary written before a turn when the chat is near its model's window. A failure doesn't stop
-     * the turn (it may still fit), but the user is told: otherwise the next request could overflow with
-     * a provider error that doesn't say why.
-     */
-    private suspend fun compactBeforeTurn(conversationId: String) {
-        try {
-            compact(conversationId)
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            update(conversationId) { it.withProgress(null).withNotice(RunNote.CompactionFailed(e.message)) }
-        }
-    }
-
-    private suspend fun needsCompaction(conversationId: String): Boolean {
-        val conversation = conversations.get(conversationId) ?: return false
-        val provider = settings.current().provider(conversation.providerId)?.let { chatProvider(it, conversation) } ?: return false
-        val setup = compactionSetup(provider, settings.current(), directory.price(provider)) ?: return false
-        val used = conversations.history(conversationId).lastOrNull { it.usage != null }?.usage ?: return false
-        return dev.locus.core.agent.Compaction.due(used, setup)
-    }
-
-    /**
-     * Writes a checkpoint: the chat's own model summarises everything so far, asked with the same
-     * system prompt, tools and history as a normal turn so the request is a prompt-cache hit.
-     */
-    private suspend fun compact(conversationId: String) {
-        val conversation = conversations.get(conversationId) ?: return
-        val current = settings.current()
-        val provider = current.provider(conversation.providerId)?.let { chatProvider(it, conversation) } ?: return
-        val history = modelContext(conversations.history(conversationId))
-        if (history.size < 4) return
-        update(conversationId) { it.withProgress(RunNote.Summarising) }
-        val model = if (provider.format == ApiFormat.ON_DEVICE) onDevice.chatModel(provider.model) else access.chatModel(provider)
-        val startedAt = System.currentTimeMillis()
-        val chatTools = tools.forChat(conversation)
-        val clearing = dev.locus.core.agent.ColdClearing.policyFor(model.format, current.clearColdToolResults)
-        val turn = model.stream(compactionRequest(conversation, history, chatTools.specs, current, clearing = clearing).copy(deferredTools = chatTools.requestDeferred()))
-            .filterIsInstance<dev.locus.core.llm.ChatEvent.Completed>().first().turn
-        usage.record(dev.locus.core.model.UsageSource.COMPACTION, conversationId, provider.id, provider.model, turn.usage, System.currentTimeMillis() - startedAt)
-        val summary = turn.text.trim()
-        if (summary.length < dev.locus.core.agent.Compaction.MIN_SUMMARY_CHARS) throw IllegalStateException("the model returned no summary")
-        conversations.append(
-            Message(UUID.randomUUID().toString(), conversationId, Role.USER, listOf(dev.locus.core.agent.Compaction.checkpoint(summary, history, provider.contextWindow)), System.currentTimeMillis()),
-        )
-        update(conversationId) { it.withProgress(null).withNotice(RunNote.Compacted(history.size)) }
+        start(conversationId, task = false) { compaction.compactNow(conversationId) }
     }
 
     // ---- Summarise from here and Rewind here (docs/design/rewind.md) --------------------------------
@@ -952,102 +871,30 @@ class AgentRunner @Inject constructor(
      * it reads the prompt cache, and nothing is stored until the user uses the summary. Not while a run is going.
      */
     fun summariseFrom(conversationId: String, messageId: String, instructions: String?) {
-        start(conversationId, task = false) {
-            try {
-                draftSummary(conversationId, messageId, instructions)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                update(conversationId) { it.withProgress(null).withError(RunNote.SummariseFailed(e.message)) }
-            }
-        }
-    }
-
-    private suspend fun draftSummary(conversationId: String, messageId: String, instructions: String?) {
-        val conversation = conversations.get(conversationId) ?: return
-        val current = settings.current()
-        val base = current.provider(conversation.providerId) ?: throw IllegalStateException(RunNote.NoProvider.english)
-        val provider = chatProvider(base, conversation)
-        access.missing(provider)?.let { throw IllegalStateException(it) }
-        val context = modelContext(conversations.history(conversationId))
-        val from = dev.locus.core.agent.Compaction.from(context, messageId)
-        from.unavailable?.let { throw IllegalStateException("there's nothing to summarise from that message ($it)") }
-        if (dev.locus.core.agent.Compaction.serverCompactedIn(context.drop(from.start))) {
-            throw IllegalStateException("the provider already compacted that part of the chat on its server")
-        }
-        update(conversationId) { it.withProgress(RunNote.SummarisingFrom) }
-        val model = if (provider.format == ApiFormat.ON_DEVICE) onDevice.chatModel(provider.model) else access.chatModel(provider)
-        val startedAt = System.currentTimeMillis()
-        val chatTools = tools.forChat(conversation)
-        val clearing = dev.locus.core.agent.ColdClearing.policyFor(model.format, current.clearColdToolResults)
-        val prompt = dev.locus.core.agent.Compaction.fromPrompt(dev.locus.core.model.HelperPrompts.compaction(current), context, from.start, instructions)
-        val request = compactionRequest(conversation, context, chatTools.specs, current, clearing = clearing, prompt = prompt).copy(deferredTools = chatTools.requestDeferred())
-        val turn = model.stream(request).filterIsInstance<dev.locus.core.llm.ChatEvent.Completed>().first().turn
-        usage.record(dev.locus.core.model.UsageSource.COMPACTION, conversationId, provider.id, provider.model, turn.usage, System.currentTimeMillis() - startedAt)
-        val summary = turn.text.trim()
-        if (summary.length < dev.locus.core.agent.Compaction.MIN_SUMMARY_CHARS) throw IllegalStateException("the model returned no summary")
-        val checkpoint = dev.locus.core.agent.Compaction.checkpointFrom(summary, context, from.start, provider.contextWindow, clearing = clearing)
-        val leaf = conversations.activeLeaf(conversationId)
-        update(conversationId) { it.withProgress(null).copy(summaryDraft = SummaryDraft(messageId, leaf, checkpoint)) }
+        start(conversationId, task = false) { compaction.summariseFrom(conversationId, messageId, instructions) }
     }
 
     /**
      * Stores the draft summary with [text] as the user left it: a checkpoint appended at the end of the chat
      * (history stays append-only). Not used when the chat moved on since it was written, or while a run goes.
      */
-    fun useSummary(conversationId: String, text: String) {
-        val draft = _states.value[conversationId]?.summaryDraft ?: return
-        if (text.isBlank()) return
-        holdSlot(conversationId) {
-            if (conversations.activeLeaf(conversationId) != draft.leaf) {
-                update(conversationId) { it.copy(summaryDraft = null).withError(RunNote.SummaryStale) }
-                return@holdSlot
-            }
-            conversations.append(Message(UUID.randomUUID().toString(), conversationId, Role.USER, listOf(draft.checkpoint.copy(summary = text.trim())), System.currentTimeMillis()))
-            update(conversationId) { it.copy(summaryDraft = null, error = null, errorNote = null).withNotice(RunNote.SummarySaved) }
-        }
-    }
+    fun useSummary(conversationId: String, text: String) = compaction.useSummary(conversationId, text)
 
     /** Throws the draft summary away (its tokens are spent; nothing was stored). */
-    fun discardSummary(conversationId: String) = update(conversationId) { it.copy(summaryDraft = null) }
+    fun discardSummary(conversationId: String) = compaction.discardSummary(conversationId)
 
     /**
      * Saves [text] as the summary of the checkpoint [checkpointId], which must be the chat's last message (the
      * model hasn't read it yet): a new checkpoint that supersedes it is appended; the old one stays stored.
      * False when it isn't the last message any more, or a run holds the chat.
      */
-    suspend fun editSummary(conversationId: String, checkpointId: String, text: String): Boolean {
-        if (text.isBlank()) return false
-        return holdSlot(conversationId) {
-            val path = conversations.history(conversationId)
-            val last = path.lastOrNull()?.takeIf { it.id == checkpointId && it.parts.any { p -> p is Part.Checkpoint } } ?: return@holdSlot false
-            val edited = dev.locus.core.agent.Compaction.edited(last, text)
-            conversations.append(Message(UUID.randomUUID().toString(), conversationId, Role.USER, listOf(edited), System.currentTimeMillis()))
-            update(conversationId) { it.withNotice(RunNote.SummarySaved) }
-            true
-        }?.await() == true
-    }
+    suspend fun editSummary(conversationId: String, checkpointId: String, text: String): Boolean = compaction.editSummary(conversationId, checkpointId, text)
 
     /**
      * What Rewind here from [messageId] would do (nothing is changed): null when it isn't offered there
      * ([dev.locus.core.agent.Rewind.plan]).
      */
-    suspend fun previewRewind(conversationId: String, messageId: String): RewindPreview? {
-        val path = conversations.history(conversationId)
-        val cut = dev.locus.core.agent.Rewind.plan(path, messageId).cut ?: return null
-        return RewindPreview(
-            messageId = messageId,
-            userMessage = path.first { it.id == messageId }.role == Role.USER,
-            files = changes.rewindPlan(conversationId, cut.laterTurns),
-            effects = effectsAfter(conversationId, cut.later),
-            draft = cut.draft,
-        )
-    }
-
-    private suspend fun effectsAfter(conversationId: String, later: List<Message>): List<dev.locus.core.agent.Rewind.Effect> {
-        val registry = tools.forChat(conversations.get(conversationId))
-        return dev.locus.core.agent.Rewind.effects(later) { name -> registry[name]?.risk }
-    }
+    suspend fun previewRewind(conversationId: String, messageId: String): RewindPreview? = rewinds.preview(conversationId, messageId)
 
     /**
      * Rewinds the chat to [messageId]: the workspace files the later turns changed go back (newest first, a file
@@ -1055,27 +902,7 @@ class AgentRunner @Inject constructor(
      * in the tree), and the agent is told before its next request. Holds the chat's slot meanwhile. Null when it
      * isn't offered there or a run holds the chat.
      */
-    suspend fun rewind(conversationId: String, messageId: String): RewindResult? = holdSlot(conversationId) {
-        val path = conversations.history(conversationId)
-        val cut = dev.locus.core.agent.Rewind.plan(path, messageId).cut ?: return@holdSlot null
-        val outcome = changes.rewind(conversationId, cut.laterTurns)
-        val effects = effectsAfter(conversationId, cut.later)
-        conversations.setActiveLeaf(conversationId, cut.leaf)
-        // Back to a point mid-call (a turn cut off there): its calls get their "not run" results, as a branch switch does.
-        val recovery = recoverTranscript(conversations.history(conversationId))
-        if (recovery.missingResults.isNotEmpty()) {
-            conversations.append(Message(UUID.randomUUID().toString(), conversationId, Role.TOOL, recovery.missingResults, System.currentTimeMillis()))
-        }
-        val note = RewindNote(outcome.restored.sorted(), outcome.skipped.map { it.path }, effects.map { it.note })
-        rewindNotes.merge(conversationId, note) { old, new -> old + new }
-        update(conversationId) {
-            it.copy(
-                error = null, errorNote = null, failure = null, suggestions = emptyList(), reviewerBlocks = emptyList(),
-                interrupted = recovery.unfinished, summaryDraft = null,
-            ).withNotice(RunNote.Rewound(outcome.restored.size, outcome.skipped.size))
-        }
-        RewindResult(outcome, cut.draft)
-    }?.await()
+    suspend fun rewind(conversationId: String, messageId: String): RewindResult? = rewinds.rewind(conversationId, messageId)
 
     /**
      * Runs [block] holding the chat's slot without showing a run (like a branch switch), so no turn starts on the
