@@ -23,6 +23,7 @@ import dev.locus.core.llm.AssistantTurn
 import dev.locus.core.llm.ChatEvent
 import dev.locus.core.llm.ChatModel
 import dev.locus.core.llm.ChatRequest
+import dev.locus.core.llm.LlmException
 import dev.locus.core.llm.StopReason
 import dev.locus.core.model.ApiFormat
 import dev.locus.core.model.ApprovalDecision
@@ -41,13 +42,16 @@ import dev.locus.core.model.TokenUsage
 import dev.locus.core.model.ToolPolicy
 import dev.locus.core.model.ToolRisk
 import dev.locus.core.model.ToolSpec
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
@@ -311,20 +315,26 @@ class SubagentsTest {
         val approvalDelayMs: Long = 0,
         /** The helper's store fails every write after its task (a full disk). */
         var storeFails: Boolean = false,
+        /** Reading the user's helper time limit throws (its settings can't be read). */
+        val timeoutFails: Boolean = false,
+        /** The parent's tools include the agent browser's browser_open. */
+        val browserTool: Boolean = false,
     ) : SubagentBackend {
         override suspend fun requestReply(parentConversationId: String, request: ApprovalRequest): ApprovalReply {
             val reason = denyReason ?: return super.requestReply(parentConversationId, request)
             approvals += request
             return ApprovalReply(ApprovalAnswer.DENY, reason)
         }
-        override suspend fun timeoutMs(): Long? = timeout
+        override suspend fun timeoutMs(): Long? = if (timeoutFails) throw IllegalStateException("settings unreadable") else timeout
         val compactions = mutableListOf<AgentEvent.Compacted>()
         override fun compacted(state: SubagentState, event: AgentEvent.Compacted) { compactions += event }
         lateinit var engine: SubagentEngine
         val webSearch = Fake(ToolRisk.NETWORK, "web_search")
         val writeFile = Fake(ToolRisk.WRITE, "write_file")
+        val browserOpen = Fake(ToolRisk.NETWORK, "browser_open")
         val registry: ToolRegistry by lazy {
-            val base = ToolRegistry(listOf(webSearch, writeFile) + subagentTools(AgentHome(tmp), { engine }))
+            val own = if (browserTool) listOf(webSearch, writeFile, browserOpen) else listOf(webSearch, writeFile)
+            val base = ToolRegistry(own + subagentTools(AgentHome(tmp), { engine }))
             if (discovery) base.deferring(base.all.map { it.spec.name }.toSet() - "write_file", null) else base
         }
         val approvals = mutableListOf<ApprovalRequest>()
@@ -1306,5 +1316,254 @@ class SubagentsTest {
         val found = store.messages.flatMap { it.toolResults }.single()
         assertEquals(ApprovalDecision.AUTO_ALLOWED, found.decision)
         assertTrue("write_file" in found.content, found.content)
+    }
+
+    // ---- How a run ends (characterization of SubagentEngine.execute) ------------------------------
+
+    /** Answers its first [ok] requests from [turns], then fails every later one as a provider error would. */
+    private class FailsAfter(private val ok: Int, private val turns: List<Turn>, private val message: String) : ChatModel {
+        var requests = 0
+        override val format = ApiFormat.OPENAI_CHAT
+        override fun stream(request: ChatRequest): Flow<ChatEvent> = flow {
+            val i = requests++
+            if (i >= ok) throw LlmException(message, httpStatus = 400)
+            val t = turns[minOf(i, turns.lastIndex)]
+            val stop = if (t.calls.isEmpty()) StopReason.END_TURN else StopReason.TOOL_USE
+            emit(ChatEvent.Completed(AssistantTurn(t.text, t.calls, stop, ApiFormat.OPENAI_CHAT, null, usage = t.usage)))
+        }
+    }
+
+    /** Declines every request, with [detail] as the provider's reason. */
+    private class Declines(private val detail: String?) : ChatModel {
+        override val format = ApiFormat.OPENAI_CHAT
+        override fun stream(request: ChatRequest): Flow<ChatEvent> = flow {
+            emit(ChatEvent.Completed(AssistantTurn("", emptyList(), StopReason.REFUSAL, ApiFormat.OPENAI_CHAT, null, refusalDetail = detail)))
+        }
+    }
+
+    @Test
+    fun `a completed helper's row shows its steps and tokens, no current tool, and no stop reason`() = runTest {
+        val usage = TokenUsage(input = 1_000, output = 200)
+        val backend = Backend({ Scripted(listOf(Turn("Looking.", listOf(call("web_search")), usage), Turn("## Result\nThree flights.", usage = usage))) })
+        val engine = engine(work(), backend)
+        val result = engine.spawn(ctx, "researcher", task)
+        assertFalse(result.isError)
+        val state = engine.states.value.getValue("agent-1")
+        assertEquals(2, state.steps)
+        assertEquals(2_400L, state.tokens)
+        assertNull(state.currentTool)
+        assertFalse(state.waitingApproval)
+        assertNull(state.stop)
+        assertFalse(state.partial)
+        assertEquals("## Result\nThree flights.", backend.finished.single().second)
+        assertEquals(1, backend.webSearch.runs)
+    }
+
+    @Test
+    fun `a working helper's row shows the step it is on and the tokens so far`() = runTest {
+        val backend = Backend({ Hangs(Turn("Checked A.", listOf(call("web_search")), TokenUsage(input = 3_000, output = 500)), "Airline B") })
+        val engine = engine(work(), backend)
+        engine.spawn(ctx, "researcher", task, background = true)
+        runCurrent()
+        val working = engine.states.value.getValue("agent-1")
+        assertEquals(SubagentStatus.RUNNING, working.status)
+        assertEquals(2, working.steps)
+        assertEquals(3_500L, working.tokens)
+        assertNull(working.currentTool)
+        val still = engine.wait(ctx, listOf("agent-1"), 1_000).content
+        assertTrue("is still working: step 2, 3500 tokens" in still, still)
+        engine.stop("agent-1")
+        advanceUntilIdle()
+    }
+
+    @Test
+    fun `a provider error fails the helper with the error as its reason, keeping what it had`() = runTest {
+        val backend = Backend({ FailsAfter(1, listOf(Turn("Checked A.", listOf(call("web_search")))), "model not found") })
+        val engine = engine(work(), backend)
+        val result = engine.spawn(ctx, "researcher", task)
+        assertTrue(result.isError, result.content)
+        assertTrue("status=\"failed\"" in result.content && "stopped=" !in result.content, result.content)
+        assertTrue("FAILED before finishing: error: model not found." in result.content, result.content)
+        assertTrue("Checked A." in result.content, result.content)
+        val state = engine.states.value.getValue("agent-1")
+        assertEquals(SubagentStatus.FAILED, state.status)
+        assertNull(state.stop)
+        assertFalse(state.partial)
+        assertEquals(0, engine.activeCount)
+    }
+
+    @Test
+    fun `a declined request fails the helper, with the provider's reason when it gave one`() = runTest {
+        val withDetail = engine(work(), Backend({ Declines("cyber policy") })).spawn(ctx, "researcher", task)
+        assertTrue(withDetail.isError && "status=\"failed\"" in withDetail.content, withDetail.content)
+        assertTrue("FAILED before finishing: the model declined (cyber policy). It hadn't done anything yet." in withDetail.content, withDetail.content)
+        val plain = engine(work(), Backend({ Declines(null) })).spawn(ctx, "researcher", task)
+        assertTrue("FAILED before finishing: the model declined. It hadn't done anything yet." in plain.content, plain.content)
+    }
+
+    @Test
+    fun `a helper that keeps calling tools it can't use stops as partial without a stop reason`() = runTest {
+        val model = Scripted(listOf(Turn("Trying to save.", listOf(call("write_file")))))
+        val backend = Backend({ model })
+        val engine = engine(work(), backend)
+        val result = engine.spawn(ctx, "researcher", task)
+        assertFalse(result.isError)
+        assertEquals(3, model.requests)
+        assertTrue("status=\"partial\">" in result.content, result.content)
+        assertTrue("Stopped before finishing: it kept calling tools it couldn't use (3 times in a row)." in result.content, result.content)
+        val state = engine.states.value.getValue("agent-1")
+        assertEquals(SubagentStatus.PARTIAL, state.status)
+        assertNull(state.stop)
+        assertFalse(state.partial, "only a run stopped for a reason it names counts as partial work")
+    }
+
+    @Test
+    fun `the engine's time limit applies when the user's can't be read or isn't set`() = runTest {
+        val limits = SubagentLimits(timeoutMs = 120_000)
+        val unreadable = Backend({ Hangs(Turn("Checked A.", listOf(call("web_search"))), "Airline B") }, timeoutFails = true)
+        val first = engine(work(), unreadable, limits).spawn(ctx, "researcher", task)
+        assertTrue("stopped=\"timeout\"" in first.content && "ran out of time (2 minutes)" in first.content, first.content)
+        assertEquals(120_000L, currentTime)
+
+        val unset = Backend({ Hangs(Turn("Checked A.", listOf(call("web_search"))), "Airline B") }, timeout = 0)
+        val second = engine(work(), unset, limits).spawn(ctx, "researcher", task)
+        assertTrue("ran out of time (2 minutes)" in second.content, second.content)
+        assertEquals(240_000L, currentTime)
+    }
+
+    @Test
+    fun `a helper stopped before it starts never sends a request and reports the reason`() = runTest {
+        val model = Scripted(listOf(Turn("never")))
+        val backend = Backend({ model })
+        val engine = engine(work(), backend)
+        engine.spawn(ctx, "researcher", task, background = true)
+        engine.stop("agent-1", "the main agent stopped it")
+        advanceUntilIdle()
+        assertEquals(0, model.requests)
+        val state = engine.states.value.getValue("agent-1")
+        assertEquals(SubagentStatus.CANCELLED, state.status)
+        assertEquals(HelperStop.CANCELLED, state.stop)
+        assertFalse(state.partial)
+        val report = engine.wait(ctx, listOf("agent-1"), null).content
+        assertTrue("status=\"cancelled\" stopped=\"cancelled\"" in report, report)
+        assertTrue("PARTIAL RESULT. Stopped before finishing: the main agent stopped it. It hadn't done anything yet." in report, report)
+    }
+
+    @Test
+    fun `a foreground helper whose parent turn is cancelled ends as cancelled and the cancellation goes on`() = runTest {
+        val gate = CompletableDeferred<Unit>()
+        val backend = Backend({ Scripted(listOf(Turn("never")), gate) })
+        val engine = engine(work(), backend)
+        var thrown: Throwable? = null
+        var returned = false
+        val parent = work().launch {
+            try {
+                engine.spawn(ctx, "researcher", task)
+                returned = true
+            } catch (e: CancellationException) {
+                thrown = e
+                throw e
+            }
+        }
+        runCurrent()
+        assertEquals(SubagentStatus.RUNNING, engine.states.value.getValue("agent-1").status)
+        parent.cancel()
+        runCurrent()
+        assertFalse(returned)
+        assertTrue(thrown is CancellationException)
+        val state = engine.states.value.getValue("agent-1")
+        assertEquals(SubagentStatus.CANCELLED, state.status)
+        assertEquals(HelperStop.CANCELLED, state.stop)
+        assertEquals(0, engine.activeCount)
+        val (finished, body) = backend.finished.single()
+        assertEquals(SubagentStatus.CANCELLED, finished.status)
+        assertEquals("PARTIAL RESULT. Stopped before finishing: the main task was stopped. It hadn't done anything yet.", body)
+        assertTrue(backend.late.isEmpty(), "a foreground helper never arrives as a late report")
+    }
+
+    @Test
+    fun `helpers of one turn share its token allowance`() = runTest {
+        val backend = Backend({ Scripted(listOf(Turn("## Result\nDone.", usage = TokenUsage(input = 5_000, output = 1_000)))) })
+        val engine = engine(work(), backend, SubagentLimits(turnSpendCap = 10_000))
+        assertFalse(engine.spawn(ctx, "researcher", task).isError)
+        assertFalse(engine.spawn(ctx, "explorer", task).isError)
+        val refused = engine.spawn(ctx, "researcher", task)
+        assertTrue(refused.isError, refused.content)
+        assertEquals("Helpers in this turn have used their token allowance (12000 tokens). Do the rest yourself.", refused.content)
+        engine.beginTurn("parent")
+        assertFalse(engine.spawn(ctx, "researcher", task).isError, "a new turn starts over")
+    }
+
+    @Test
+    fun `parallel helpers report in the order asked for, and late reports in the order they finished`() = runTest {
+        val clock = { testScheduler.currentTime }
+        fun setup(): Triple<SubagentEngine, Backend, Pair<CompletableDeferred<Unit>, CompletableDeferred<Unit>>> {
+            val a = CompletableDeferred<Unit>()
+            val b = CompletableDeferred<Unit>()
+            var made = 0
+            val backend = Backend({ if (made++ == 0) Scripted(listOf(Turn("Report A")), a) else Scripted(listOf(Turn("Report B")), b) })
+            return Triple(engine(work(), backend, clock = clock), backend, a to b)
+        }
+
+        val (engine, backend, gates) = setup()
+        engine.spawn(ctx, "researcher", task, background = true)
+        engine.spawn(ctx, "researcher", task, background = true)
+        runCurrent()
+        gates.second.complete(Unit)
+        runCurrent()
+        advanceTimeBy(1_000)
+        gates.first.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("Researcher #2", "Researcher #1"), backend.finished.map { it.first.label }, "B finished first")
+        val both = engine.wait(ctx, listOf("agent-1", "agent-2"), 1_000).content
+        assertTrue(both.indexOf("Report A") in 0 until both.indexOf("Report B"), both)
+        val reversed = engine.wait(ctx, listOf("agent-2", "agent-1"), 1_000).content
+        assertTrue(reversed.indexOf("Report B") in 0 until reversed.indexOf("Report A"), reversed)
+
+        val (late, lateBackend, lateGates) = setup()
+        late.spawn(ctx, "researcher", task, background = true)
+        late.spawn(ctx, "researcher", task, background = true)
+        runCurrent()
+        lateGates.second.complete(Unit)
+        runCurrent()
+        advanceTimeBy(1_000)
+        lateGates.first.complete(Unit)
+        runCurrent()
+        val reports = late.takeUncollected("parent")
+        assertEquals(2, reports.size)
+        assertTrue("Report B" in reports[0] && "Report A" in reports[1], reports.toString())
+        assertEquals(listOf("parent", "parent"), lateBackend.late)
+    }
+
+    @Test
+    fun `the browser is leased to one helper until it finishes, however it ends`() = runTest {
+        var made = 0
+        val backend = Backend(
+            {
+                if (made++ == 0) {
+                    Hangs(Turn("Opened the site.", listOf(call("browser_open"))), "Reading")
+                } else {
+                    Scripted(listOf(Turn(calls = listOf(call("browser_open"))), Turn("done")))
+                }
+            },
+            browserTool = true,
+        )
+        val engine = engine(work(), backend)
+        engine.spawn(ctx, "browser", task, background = true)
+        runCurrent()
+        assertEquals(1, backend.browserOpen.runs)
+
+        engine.spawn(ctx, "browser", task)
+        val busy = backend.stores.getValue("agent-2").messages.flatMap { it.toolResults }.single()
+        assertTrue(busy.isError, busy.content)
+        assertTrue("The browser is busy: Browser #1 is using it." in busy.content, busy.content)
+        assertEquals(1, backend.browserOpen.runs)
+
+        engine.stop("agent-1")
+        advanceUntilIdle()
+        engine.spawn(ctx, "browser", task)
+        val free = backend.stores.getValue("agent-3").messages.flatMap { it.toolResults }.single()
+        assertFalse(free.isError, free.content)
+        assertEquals(2, backend.browserOpen.runs)
     }
 }

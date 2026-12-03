@@ -616,41 +616,55 @@ class SubagentEngine(
             "report first (or agent_cancel to stop it), then send the follow-up."
 
     private suspend fun execute(run: ChildRun, ctx: ToolCallContext): ChildResult {
+        val turn = turns.getOrPut(run.parentId) { TurnBudget() }
+        val timeoutMs = helperTimeoutMs()
+        val events = RunEvents(run, turn)
+        val loop = childLoop(run, ctx, events)
+        var stop = try {
+            coroutineScope {
+                val job = launch { loop.run(run.prepared.conversation, run.prepared.history).collect(events::on) }
+                run.loopJob = job
+                if (run.stopReason != null) job.cancel()
+                awaitWithinTime(run, job, timeoutMs)
+            }
+        } catch (e: CancellationException) {
+            // The parent's turn (or the app) stopped: the helper stops with it.
+            withContext(NonCancellable) { finish(run, SubagentStatus.CANCELLED, run.stopReason ?: "the main task was stopped", HelperStop.CANCELLED) }
+            throw e
+        } catch (e: Exception) {
+            // Anything else (its store, a backend call) fails the helper: it reports, frees its slot and its
+            // writer turn, and agent_wait returns. The error goes to the app's log (Diagnostics).
+            scope.coroutineContext[CoroutineExceptionHandler]?.let { handler -> runCatching { handler.handleException(scope.coroutineContext, e) } }
+            return withContext(NonCancellable) { finish(run, SubagentStatus.FAILED, "error: ${e.message ?: e::class.simpleName}") }
+        } finally {
+            browser.release(run.agentId)
+        }
+        if (stop == null && run.stopReason != null) stop = Stop.CANCELLED
+        // The loop ended itself after the step that used up the token budget.
+        if (stop == null && events.overBudget && events.outcome == Outcome.Interrupted) stop = Stop.BUDGET
+        val (status, reason, why) = stop?.let { stopEnding(run, it, timeoutMs) } ?: outcomeEnding(run, ctx, events.outcome)
+        return finish(run, status, reason, why)
+    }
+
+    /** The user's helper time limit, or [SubagentLimits.timeoutMs] when it isn't set or can't be read. */
+    private suspend fun helperTimeoutMs(): Long = try {
+        backend.timeoutMs()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
+    }?.takeIf { it > 0 } ?: limits.timeoutMs
+
+    /** [run]'s loop: the parent's tools under its profile, approvals in the parent chat, and the parent's limits. */
+    private fun childLoop(run: ChildRun, ctx: ToolCallContext, events: RunEvents): AgentLoop {
         val profile = run.profile
         val prepared = run.prepared
-        val turn = turns.getOrPut(run.parentId) { TurnBudget() }
-        val timeoutMs = try {
-            backend.timeoutMs()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            null
-        }?.takeIf { it > 0 } ?: limits.timeoutMs
-        var outcome: Outcome? = null
-        var stop: Stop? = null
-        // Set when this run's requests reach the token budget; the run then ends after its current step.
-        var overBudget = false
-        val loop = AgentLoop(
+        return AgentLoop(
             model = prepared.model,
             // Same tools in the same order: the declared tools block is byte-identical to the parent's.
             tools = ToolRegistry(prepared.tools.all.map { ChildTool(it, run) }),
             policyFor = { tool -> SubagentPolicy.effective(tool.spec.name, prepared.userPolicy(tool), profile) },
-            gate = object : ApprovalGate {
-                override suspend fun request(request: ApprovalRequest): Boolean = reply(request).answer.allowed
-
-                // A helper's card is answered in the parent chat; a reason given there reaches the helper's model.
-                // Any allowing answer is a plain Allow for a helper, as before: nothing is remembered from its card.
-                override suspend fun reply(request: ApprovalRequest): dev.locus.core.agent.ApprovalReply {
-                    run.update { it.copy(waitingApproval = true) }
-                    return try {
-                        // Time the user takes to answer doesn't count against the helper's time limit.
-                        val reply = run.waitingForUser { backend.requestReply(run.parentId, request.copy(origin = ApprovalOrigin(run.agentId, run.label))) }
-                        if (reply.answer.allowed) dev.locus.core.agent.ApprovalReply(dev.locus.core.agent.ApprovalAnswer.ALLOW) else reply
-                    } finally {
-                        run.update { it.copy(waitingApproval = false) }
-                    }
-                }
-            },
+            gate = ParentChatGate(run),
             store = prepared.store,
             config = AgentConfig(
                 maxSteps = profile.maxSteps.coerceIn(1, limits.maxSteps),
@@ -664,7 +678,7 @@ class SubagentEngine(
                 atStepBoundary = run::takeNotes,
                 // Over its own token budget: the step that crossed it runs all its calls, then the helper stops
                 // there, never mid-step (a cancel would answer its calls as cancelled by the user).
-                endAfterStep = { overBudget },
+                endAfterStep = { events.overBudget },
                 // The parent's task budget: the helper's requests count toward it, and once it's reached the
                 // helper stops at its next step boundary (after its current step) and reports what it had.
                 // Only the parent's run pauses to ask the user.
@@ -682,121 +696,133 @@ class SubagentEngine(
             ids = ids,
             clock = clock,
         )
-        try {
-            coroutineScope {
-                val job = launch {
-                    loop.run(prepared.conversation, prepared.history).collect { event ->
-                        when (event) {
-                            is AgentEvent.StepStarted -> {
-                                run.progress.discardReply()
-                                run.update { it.copy(steps = run.baseSteps + event.step) }
-                            }
-                            // A retry, a fallback or a summary starts the reply over: what streamed so far is gone.
-                            is AgentEvent.Retrying, is AgentEvent.FellBack, is AgentEvent.Compacting -> run.progress.discardReply()
-                            is AgentEvent.TextDelta -> run.progress.streamed(event.text)
-                            is AgentEvent.ToolCallStarted -> run.update { it.copy(currentTool = event.name) }
-                            is AgentEvent.ToolFinished -> {
-                                run.progress.finished(event.callId, event.result)
-                                run.update { it.copy(currentTool = null) }
-                            }
-                            is AgentEvent.MessageAppended -> {
-                                val m = event.message
-                                if (m.role == Role.ASSISTANT) {
-                                    run.progress.discardReply()
-                                    m.text.trim().takeIf { it.isNotEmpty() }?.let { synchronized(run.texts) { run.texts += it } }
-                                    m.toolCalls.forEach { c ->
-                                        synchronized(run.steps) { run.steps += toolLabel(c.name, c.argumentsJson) }
-                                        run.progress.called(c)
-                                    }
-                                }
-                                m.usage?.let { u ->
-                                    val used = TaskBudget.budgetTokens(u)
-                                    val total = run.tokens.addAndGet(used)
-                                    turn.tokens.addAndGet(used)
-                                    run.spent(u, m.reply?.model)
-                                    // Shown as the helper's running total; the budget is per run (a continuation gets a fresh one).
-                                    run.update { it.copy(tokens = run.baseTokens + total, spend = run.baseSpend + run.spend) }
-                                    if (total >= limits.tokenBudget) overBudget = true
-                                }
-                            }
-                            is AgentEvent.Compacted -> {
-                                // The summary request counts toward the helper's tokens like any other.
-                                event.usage?.let { u ->
-                                    val used = TaskBudget.budgetTokens(u)
-                                    val total = run.tokens.addAndGet(used)
-                                    turn.tokens.addAndGet(used)
-                                    run.spent(u, model = null)
-                                    run.update { it.copy(tokens = run.baseTokens + total, spend = run.baseSpend + run.spend) }
-                                }
-                                backend.compacted(run.state, event)
-                            }
-                            is AgentEvent.SummaryUnused -> {
-                                // Billed though not used: it counts toward the helper's tokens all the same.
-                                event.usage?.let { u ->
-                                    val used = TaskBudget.budgetTokens(u)
-                                    val total = run.tokens.addAndGet(used)
-                                    turn.tokens.addAndGet(used)
-                                    run.spent(u, model = null)
-                                    run.update { it.copy(tokens = run.baseTokens + total, spend = run.baseSpend + run.spend) }
-                                }
-                                backend.summaryUnused(run.state, event)
-                            }
-                            is AgentEvent.Finished -> outcome = event.outcome
-                            else -> Unit
-                        }
-                    }
-                }
-                run.loopJob = job
-                if (run.stopReason != null) job.cancel()
-                // The time limit counts working time only: what approval cards took is added to it as they close.
-                var slice = timeoutMs
-                var counted = 0L
-                while (withTimeoutOrNull(slice) { job.join() } == null) {
-                    // Out of time, unless some of it went to waiting for the user: a card still open is waited out first.
-                    run.openWaits.first { it == 0 }
-                    val waited = run.waitedMs()
-                    slice = waited - counted
-                    counted = waited
-                    if (job.isCompleted) break
-                    if (slice <= 0) {
-                        stop = Stop.TIMEOUT
-                        job.cancelAndJoin()
-                        break
-                    }
-                }
-            }
-        } catch (e: CancellationException) {
-            // The parent's turn (or the app) stopped: the helper stops with it.
-            withContext(NonCancellable) { finish(run, SubagentStatus.CANCELLED, run.stopReason ?: "the main task was stopped", HelperStop.CANCELLED) }
-            throw e
-        } catch (e: Exception) {
-            // Anything else (its store, a backend call) fails the helper: it reports, frees its slot and its
-            // writer turn, and agent_wait returns. The error goes to the app's log (Diagnostics).
-            scope.coroutineContext[CoroutineExceptionHandler]?.let { handler -> runCatching { handler.handleException(scope.coroutineContext, e) } }
-            return withContext(NonCancellable) { finish(run, SubagentStatus.FAILED, "error: ${e.message ?: e::class.simpleName}") }
-        } finally {
-            browser.release(run.agentId)
-        }
-        if (stop == null && run.stopReason != null) stop = Stop.CANCELLED
-        // The loop ended itself after the step that used up the token budget.
-        if (stop == null && overBudget && outcome == Outcome.Interrupted) stop = Stop.BUDGET
-        val (status, reason, why) = when (stop) {
-            Stop.BUDGET -> Triple(SubagentStatus.PARTIAL, "it used its token budget (${run.tokens.get()} of ${limits.tokenBudget} tokens)", HelperStop.TOKEN_BUDGET)
-            Stop.TIMEOUT -> Triple(SubagentStatus.PARTIAL, "it ran out of time (${describeMinutes(timeoutMs)})", HelperStop.TIMEOUT)
-            Stop.CANCELLED -> Triple(SubagentStatus.CANCELLED, run.stopReason ?: "it was stopped", HelperStop.CANCELLED)
-            null -> when (val o = outcome) {
-                Outcome.Completed -> Triple(SubagentStatus.COMPLETED, "", null)
-                is Outcome.StepLimitReached -> Triple(SubagentStatus.PARTIAL, "it reached its step limit (${o.steps} steps)", HelperStop.STEP_LIMIT)
-                is Outcome.BudgetStopped ->
-                    Triple(SubagentStatus.PARTIAL, "the task it works for reached its budget (${ctx.budget?.describe(o.limit) ?: "limit"})", HelperStop.TASK_BUDGET)
-                is Outcome.Failed -> Triple(SubagentStatus.FAILED, "error: ${o.message}", null)
-                is Outcome.Refused -> Triple(SubagentStatus.FAILED, "the model declined${o.detail?.let { " ($it)" }.orEmpty()}", null)
-                is Outcome.ToolLoopStopped -> Triple(SubagentStatus.PARTIAL, "it kept calling tools it couldn't use (${o.loop.count} times in a row)", null)
-                Outcome.Interrupted -> Triple(SubagentStatus.CANCELLED, "it was stopped", HelperStop.CANCELLED)
-                null -> Triple(SubagentStatus.CANCELLED, run.stopReason ?: "it was stopped", HelperStop.CANCELLED)
+    }
+
+    /** A helper's approval cards, answered in the parent chat. */
+    private inner class ParentChatGate(private val run: ChildRun) : ApprovalGate {
+        override suspend fun request(request: ApprovalRequest): Boolean = reply(request).answer.allowed
+
+        // A helper's card is answered in the parent chat; a reason given there reaches the helper's model.
+        // Any allowing answer is a plain Allow for a helper, as before: nothing is remembered from its card.
+        override suspend fun reply(request: ApprovalRequest): dev.locus.core.agent.ApprovalReply {
+            run.update { it.copy(waitingApproval = true) }
+            return try {
+                // Time the user takes to answer doesn't count against the helper's time limit.
+                val reply = run.waitingForUser { backend.requestReply(run.parentId, request.copy(origin = ApprovalOrigin(run.agentId, run.label))) }
+                if (reply.answer.allowed) dev.locus.core.agent.ApprovalReply(dev.locus.core.agent.ApprovalAnswer.ALLOW) else reply
+            } finally {
+                run.update { it.copy(waitingApproval = false) }
             }
         }
-        return finish(run, status, reason, why)
+    }
+
+    /** What [run]'s loop reports as it works: its progress and row, its tokens and spend, and how it ended. */
+    private inner class RunEvents(private val run: ChildRun, private val turn: TurnBudget) {
+        var outcome: Outcome? = null
+            private set
+
+        /** Set when this run's requests reach the token budget; the run then ends after its current step. */
+        var overBudget = false
+            private set
+
+        fun on(event: AgentEvent) {
+            when (event) {
+                is AgentEvent.StepStarted -> {
+                    run.progress.discardReply()
+                    run.update { it.copy(steps = run.baseSteps + event.step) }
+                }
+                // A retry, a fallback or a summary starts the reply over: what streamed so far is gone.
+                is AgentEvent.Retrying, is AgentEvent.FellBack, is AgentEvent.Compacting -> run.progress.discardReply()
+                is AgentEvent.TextDelta -> run.progress.streamed(event.text)
+                is AgentEvent.ToolCallStarted -> run.update { it.copy(currentTool = event.name) }
+                is AgentEvent.ToolFinished -> {
+                    run.progress.finished(event.callId, event.result)
+                    run.update { it.copy(currentTool = null) }
+                }
+                is AgentEvent.MessageAppended -> appended(event.message)
+                is AgentEvent.Compacted -> {
+                    // The summary request counts toward the helper's tokens like any other.
+                    event.usage?.let { count(it, model = null) }
+                    backend.compacted(run.state, event)
+                }
+                is AgentEvent.SummaryUnused -> {
+                    // Billed though not used: it counts toward the helper's tokens all the same.
+                    event.usage?.let { count(it, model = null) }
+                    backend.summaryUnused(run.state, event)
+                }
+                is AgentEvent.Finished -> outcome = event.outcome
+                else -> Unit
+            }
+        }
+
+        private fun appended(m: Message) {
+            if (m.role == Role.ASSISTANT) {
+                run.progress.discardReply()
+                m.text.trim().takeIf { it.isNotEmpty() }?.let { synchronized(run.texts) { run.texts += it } }
+                m.toolCalls.forEach { c ->
+                    synchronized(run.steps) { run.steps += toolLabel(c.name, c.argumentsJson) }
+                    run.progress.called(c)
+                }
+            }
+            m.usage?.let { u ->
+                val total = count(u, m.reply?.model)
+                if (total >= limits.tokenBudget) overBudget = true
+            }
+        }
+
+        /** Adds a request's [usage] to the run's and the turn's tokens and to its cost; returns the run's total. */
+        private fun count(usage: dev.locus.core.model.TokenUsage, model: String?): Long {
+            val used = TaskBudget.budgetTokens(usage)
+            val total = run.tokens.addAndGet(used)
+            turn.tokens.addAndGet(used)
+            run.spent(usage, model)
+            // Shown as the helper's running total; the budget is per run (a continuation gets a fresh one).
+            run.update { it.copy(tokens = run.baseTokens + total, spend = run.baseSpend + run.spend) }
+            return total
+        }
+    }
+
+    /**
+     * Waits for [run]'s loop [job] under its time limit, which counts working time only: what approval cards
+     * took is added to it as they close. Returns [Stop.TIMEOUT] when it ran out (the loop is cancelled), else null.
+     */
+    private suspend fun awaitWithinTime(run: ChildRun, job: Job, timeoutMs: Long): Stop? {
+        var slice = timeoutMs
+        var counted = 0L
+        var stop: Stop? = null
+        while (stop == null && withTimeoutOrNull(slice) { job.join() } == null) {
+            // Out of time, unless some of it went to waiting for the user: a card still open is waited out first.
+            run.openWaits.first { it == 0 }
+            val waited = run.waitedMs()
+            slice = waited - counted
+            counted = waited
+            if (job.isCompleted) break
+            if (slice <= 0) {
+                stop = Stop.TIMEOUT
+                job.cancelAndJoin()
+            }
+        }
+        return stop
+    }
+
+    /** How a run the engine stopped ends: its status, the reason its report gives, and the stop its row shows. */
+    private fun stopEnding(run: ChildRun, stop: Stop, timeoutMs: Long): Triple<SubagentStatus, String, HelperStop?> = when (stop) {
+        Stop.BUDGET -> Triple(SubagentStatus.PARTIAL, "it used its token budget (${run.tokens.get()} of ${limits.tokenBudget} tokens)", HelperStop.TOKEN_BUDGET)
+        Stop.TIMEOUT -> Triple(SubagentStatus.PARTIAL, "it ran out of time (${describeMinutes(timeoutMs)})", HelperStop.TIMEOUT)
+        Stop.CANCELLED -> Triple(SubagentStatus.CANCELLED, run.stopReason ?: "it was stopped", HelperStop.CANCELLED)
+    }
+
+    /** How a run whose loop ended on its own ends, from the loop's [outcome] (null: it never finished). */
+    private fun outcomeEnding(run: ChildRun, ctx: ToolCallContext, outcome: Outcome?): Triple<SubagentStatus, String, HelperStop?> = when (outcome) {
+        Outcome.Completed -> Triple(SubagentStatus.COMPLETED, "", null)
+        is Outcome.StepLimitReached -> Triple(SubagentStatus.PARTIAL, "it reached its step limit (${outcome.steps} steps)", HelperStop.STEP_LIMIT)
+        is Outcome.BudgetStopped ->
+            Triple(SubagentStatus.PARTIAL, "the task it works for reached its budget (${ctx.budget?.describe(outcome.limit) ?: "limit"})", HelperStop.TASK_BUDGET)
+        is Outcome.Failed -> Triple(SubagentStatus.FAILED, "error: ${outcome.message}", null)
+        is Outcome.Refused -> Triple(SubagentStatus.FAILED, "the model declined${outcome.detail?.let { " ($it)" }.orEmpty()}", null)
+        is Outcome.ToolLoopStopped -> Triple(SubagentStatus.PARTIAL, "it kept calling tools it couldn't use (${outcome.loop.count} times in a row)", null)
+        Outcome.Interrupted -> Triple(SubagentStatus.CANCELLED, "it was stopped", HelperStop.CANCELLED)
+        null -> Triple(SubagentStatus.CANCELLED, run.stopReason ?: "it was stopped", HelperStop.CANCELLED)
     }
 
     private suspend fun finish(run: ChildRun, status: SubagentStatus, reason: String, why: HelperStop? = null): ChildResult {

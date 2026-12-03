@@ -81,7 +81,6 @@
     <ID>CyclomaticComplexMethod:SkillManifestInference.kt:SkillManifestInference$fun infer: SkillManifest</ID>
     <ID>CyclomaticComplexMethod:SkillScope.kt:SkillScope$fun missing: String?</ID>
     <ID>CyclomaticComplexMethod:SqlCheck.kt:SqlCheck$fun strip: String?</ID>
-    <ID>CyclomaticComplexMethod:SubagentEngine.kt:SubagentEngine$private suspend fun execute: ChildResult</ID>
     <ID>CyclomaticComplexMethod:SubagentEngine.kt:SubagentEngine$suspend fun send: ToolResult</ID>
     <ID>CyclomaticComplexMethod:SubagentEngine.kt:SubagentEngine$suspend fun spawn: ToolResult</ID>
     <ID>CyclomaticComplexMethod:Supabase.kt:SupabaseApi$suspend fun call: JsonElement</ID>
@@ -110,7 +109,6 @@
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.streamWithRetry: Streamed</ID>
     <ID>LongMethod:PromptTemplate.kt:PromptTemplate.Companion$fun parse: PromptTemplate</ID>
     <ID>LongMethod:SqlCheck.kt:SqlCheck$fun strip: String?</ID>
-    <ID>LongMethod:SubagentEngine.kt:SubagentEngine$private suspend fun execute: ChildResult</ID>
     <ID>LongMethod:SubagentEngine.kt:SubagentEngine$suspend fun send: ToolResult</ID>
     <ID>LongMethod:TaskReceipts.kt:TaskReceipts$private fun receipt: TaskReceipt?</ID>
     <ID>LoopWithTooManyJumpStatements:AgentLoop.kt:AgentLoop$for</ID>
@@ -123,7 +121,6 @@
     <ID>LoopWithTooManyJumpStatements:SkillFrontmatter.kt:SkillFrontmatter$while</ID>
     <ID>LoopWithTooManyJumpStatements:SkillImport.kt:SkillImport$while</ID>
     <ID>LoopWithTooManyJumpStatements:SqlCheck.kt:SqlCheck$while</ID>
-    <ID>LoopWithTooManyJumpStatements:SubagentEngine.kt:SubagentEngine$while</ID>
     <ID>LoopWithTooManyJumpStatements:Telegram.kt:Telegram$for</ID>
     <ID>LoopWithTooManyJumpStatements:ToolDiscovery.kt:ToolIndex$for</ID>
     <ID>LoopWithTooManyJumpStatements:WorkflowPlan.kt:WorkflowRender$for</ID>
