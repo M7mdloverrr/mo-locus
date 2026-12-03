@@ -635,7 +635,7 @@
     <string name="chat_modelsheet_search">搜索所有模型</string>
     <string name="chat_modelsheet_favourites">收藏</string>
     <string name="chat_modelsheet_recent">最近</string>
-    <string name="chat_modelsheet_all">所有模型</string>
+    <string name="chat_modelsheet_all">按提供商</string>
     <string name="chat_modelsheet_no_match">没有与“%1$s”匹配的模型。</string>
     <string name="chat_modelsheet_get_on_device">获取设备端模型</string>
     <string name="chat_modelsheet_cache_note">切换模型会为此对话重新开始提示词缓存，因此下一次回复会重新读取整个对话。</string>
@@ -664,6 +664,18 @@
     <plurals name="chat_modelsheet_status_models">
         <item quantity="other">%1$s · %2$d 个模型</item>
     </plurals>
+    <plurals name="chat_modelsheet_status_chosen">
+        <item quantity="other">%1$s · %2$d / %3$d 个模型</item>
+    </plurals>
+    <string name="chat_modelsheet_others">其他模型</string>
+    <string name="chat_modelsheet_others_note">不在你的模型中。可为此聊天选择一个，或将其添加以便始终列出。</string>
+    <string name="chat_modelsheet_add_to_yours">将 %1$s 添加到你的模型</string>
+    <string name="chat_modelsheet_add_models">添加模型</string>
+    <string name="chat_modelsheet_choose_models">选择要列出的模型</string>
+    <string name="chat_modelsheet_only_default">只列出了默认模型。添加你常用的模型，或通过搜索找到任何模型。</string>
+    <string name="chat_modelsheet_unlisted">不在提供商的列表中</string>
+    <string name="chat_modelsheet_load_failed_yours">无法加载模型列表：%1$s。你的模型仍会列出。</string>
+    <string name="chat_modelsheet_manage">选择每个提供商列出的模型</string>
     <string name="chat_projecteditor_new">新建项目</string>
     <string name="chat_projecteditor_edit">编辑项目</string>
     <string name="chat_projecteditor_save">保存</string>

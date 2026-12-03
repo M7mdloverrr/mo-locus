@@ -58,6 +58,9 @@ class ModelDirectory @Inject constructor(
     private val deferred: dev.locus.core.data.agent.DeferredWork,
     private val onDeviceModels: dev.locus.core.ondevice.OnDeviceModels,
     private val ggufModels: dev.locus.core.ondevice.gguf.GgufModels,
+    /** Chats' and projects' models: a long list's first "your models" keeps every model in use (docs/design/model-picker.md). */
+    private val conversationDao: dev.locus.core.database.ConversationDao,
+    private val projectDao: dev.locus.core.database.ProjectDao,
 ) {
     private val source = ModelCatalog(http, File(context.cacheDir, "models-dev-catalog.json"))
 
@@ -144,6 +147,34 @@ class ModelDirectory @Inject constructor(
         return if (listed.any { it.id == provider.model } || provider.model.isBlank()) listed else listOf(RemoteModel(provider.model)) + listed
     }
 
+    /**
+     * Fetches [providerId]'s list again now, whatever its age: the model sheet's and the model browser's Retry
+     * after a failed load. A list already shown stays up meanwhile.
+     */
+    fun reload(providerId: String) {
+        scope.launch {
+            val p = settings.current().providers.firstOrNull { it.id == providerId } ?: return@launch
+            synchronized(fetched) { fetched -= p.id }
+            load(p)
+        }
+    }
+
+    /**
+     * Stores [p]'s first "your models" once its [listed] ids are known and long ([dev.locus.core.model.PickerModels.seed]):
+     * its default, favourites, recents, backups, helper, Compare's models and every model a chat or project of it uses.
+     * The database is read only when the list is long and nothing is stored yet.
+     */
+    private suspend fun seedPicker(p: ProviderConfig, listed: List<String>) {
+        val s = settings.current()
+        if (p.id in s.pickerModels || listed.size <= dev.locus.core.model.PickerModels.SMALL_LIST) return
+        val extra = dev.locus.core.model.runCatchingCancellable {
+            conversationDao.modelOverrides(p.id) + projectDao.all().flatMap { project ->
+                listOfNotNull(project.model.takeIf { project.providerId == p.id }, project.helperModel.takeIf { project.helperProviderId == p.id })
+            }
+        }.getOrDefault(emptyList())
+        settings.seedPickerModels(p, listed, extra)
+    }
+
     /** Turns the catalogue on (from the sheet) and fetches it. */
     fun enableCatalog() {
         scope.launch {
@@ -168,7 +199,9 @@ class ModelDirectory @Inject constructor(
     private fun load(p: ProviderConfig) {
         if (p.format == ApiFormat.ON_DEVICE) {
             // Local and cheap: rebuilt every time, so a model imported or deleted a minute ago shows.
-            _lists.update { it + (p.id to ModelList.Loaded(onDeviceList(p))) }
+            val listed = onDeviceList(p)
+            _lists.update { it + (p.id to ModelList.Loaded(listed)) }
+            scope.launch { seedPicker(p, listed.map { it.id }) }
             return
         }
         val now = System.currentTimeMillis()
@@ -190,6 +223,7 @@ class ModelDirectory @Inject constructor(
             }
             // A failed refresh keeps the list it already had.
             _lists.update { m -> if (result is ModelList.Failed && m[p.id] is ModelList.Loaded) m else m + (p.id to result) }
+            if (result is ModelList.Loaded) dev.locus.core.model.runCatchingCancellable { seedPicker(p, result.ids) }
         }
     }
 

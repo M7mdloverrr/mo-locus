@@ -686,7 +686,7 @@
     <string name="chat_modelsheet_search">Search all models</string>
     <string name="chat_modelsheet_favourites">Favourites</string>
     <string name="chat_modelsheet_recent">Recent</string>
-    <string name="chat_modelsheet_all">All models</string>
+    <string name="chat_modelsheet_all">By provider</string>
     <string name="chat_modelsheet_no_match">No model matches “%1$s”.</string>
     <string name="chat_modelsheet_get_on_device">Get an on-device model</string>
     <string name="chat_modelsheet_cache_note">Switching model starts a fresh prompt cache for this chat, so the next reply reads the whole conversation again.</string>
@@ -717,6 +717,19 @@
         <item quantity="one">%1$s · %2$d model</item>
         <item quantity="other">%1$s · %2$d models</item>
     </plurals>
+    <plurals name="chat_modelsheet_status_chosen">
+        <item quantity="one">%1$s · %2$d of %3$d model</item>
+        <item quantity="other">%1$s · %2$d of %3$d models</item>
+    </plurals>
+    <string name="chat_modelsheet_others">Other models</string>
+    <string name="chat_modelsheet_others_note">Not in your models. Pick one for this chat, or add it so it\'s always listed.</string>
+    <string name="chat_modelsheet_add_to_yours">Add %1$s to your models</string>
+    <string name="chat_modelsheet_add_models">Add models</string>
+    <string name="chat_modelsheet_choose_models">Choose which models are listed</string>
+    <string name="chat_modelsheet_only_default">Only the default is listed. Add the models you use, or search to find any model.</string>
+    <string name="chat_modelsheet_unlisted">Not in the provider\'s list</string>
+    <string name="chat_modelsheet_load_failed_yours">Couldn\'t load the model list: %1$s. Your models are still listed.</string>
+    <string name="chat_modelsheet_manage">Choose the models each provider lists</string>
     <!-- ProjectEditorScreen -->
     <string name="chat_projecteditor_new">New project</string>
     <string name="chat_projecteditor_edit">Edit project</string>

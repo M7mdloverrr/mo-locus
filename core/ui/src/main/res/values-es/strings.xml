@@ -605,4 +605,34 @@
     <string name="ui_connector_local_description">Servidor MCP local: %1$s</string>
     <string name="ui_connector_home_assistant_full">Tu Home Assistant, con acceso completo (todos los conjuntos de herramientas que activaste).</string>
     <string name="ui_connector_home_assistant_assist">Tu Home Assistant: los dispositivos que expusiste a Assist.</string>
+    <string name="ui_models_browser_title">Modelos en el selector</string>
+    <string name="ui_models_browser_done">Listo</string>
+    <string name="ui_models_browser_all_title">Mostrar todos los modelos</string>
+    <string name="ui_models_browser_all_subtitle">Desactivado: el selector de modelos muestra solo los que marques, más el predeterminado. Su búsqueda sigue encontrando todos los modelos.</string>
+    <plurals name="ui_models_browser_count">
+        <item quantity="one">%1$d de %2$d modelo en el selector</item>
+        <item quantity="many">%1$d de %2$d modelos en el selector</item>
+        <item quantity="other">%1$d de %2$d modelos en el selector</item>
+    </plurals>
+    <plurals name="ui_models_browser_chosen">
+        <item quantity="one">%1$d modelo elegido</item>
+        <item quantity="many">%1$d modelos elegidos</item>
+        <item quantity="other">%1$d modelos elegidos</item>
+    </plurals>
+    <string name="ui_models_browser_all_count">Todos los modelos que ofrece el proveedor</string>
+    <string name="ui_models_browser_search">Buscar modelos</string>
+    <string name="ui_models_browser_filter_yours">Tus modelos</string>
+    <string name="ui_models_browser_filter_tools">Herramientas</string>
+    <string name="ui_models_browser_filter_vision">Visión</string>
+    <string name="ui_models_browser_filter_long">Contexto largo</string>
+    <string name="ui_models_browser_filter_free">Gratis</string>
+    <string name="ui_models_browser_loading">Cargando los modelos del proveedor…</string>
+    <string name="ui_models_browser_failed">No se pudo cargar la lista de modelos: %1$s</string>
+    <string name="ui_models_browser_failed_note">Los modelos que elegiste siguen en el selector. Vuelve a intentarlo cuando tengas conexión.</string>
+    <string name="ui_models_browser_empty_list">Este proveedor no ofrece ningún modelo. Los chats pueden seguir usando su modelo predeterminado.</string>
+    <string name="ui_models_browser_no_match">Ningún modelo coincide.</string>
+    <string name="ui_models_browser_default">Predeterminado, siempre en la lista</string>
+    <string name="ui_models_browser_unlisted">No está en la lista del proveedor</string>
+    <string name="ui_models_browser_in_picker">En el selector</string>
+    <string name="ui_models_browser_not_in_picker">Fuera del selector</string>
 </resources>

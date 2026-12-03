@@ -709,7 +709,7 @@
     <string name="chat_modelsheet_search">Pesquisar todos os modelos</string>
     <string name="chat_modelsheet_favourites">Favoritos</string>
     <string name="chat_modelsheet_recent">Recentes</string>
-    <string name="chat_modelsheet_all">Todos os modelos</string>
+    <string name="chat_modelsheet_all">Por provedor</string>
     <string name="chat_modelsheet_no_match">Nenhum modelo corresponde a “%1$s”.</string>
     <string name="chat_modelsheet_get_on_device">Obter um modelo no dispositivo</string>
     <string name="chat_modelsheet_cache_note">Trocar de modelo inicia um cache de prompt novo para este chat, então a próxima resposta lê toda a conversa de novo.</string>
@@ -742,6 +742,20 @@
         <item quantity="many">%1$s · %2$d modelos</item>
         <item quantity="other">%1$s · %2$d modelos</item>
     </plurals>
+    <plurals name="chat_modelsheet_status_chosen">
+        <item quantity="one">%1$s · %2$d de %3$d modelo</item>
+        <item quantity="many">%1$s · %2$d de %3$d modelos</item>
+        <item quantity="other">%1$s · %2$d de %3$d modelos</item>
+    </plurals>
+    <string name="chat_modelsheet_others">Outros modelos</string>
+    <string name="chat_modelsheet_others_note">Não estão nos seus modelos. Escolha um para este chat ou adicione-o para que apareça sempre.</string>
+    <string name="chat_modelsheet_add_to_yours">Adicionar %1$s aos seus modelos</string>
+    <string name="chat_modelsheet_add_models">Adicionar modelos</string>
+    <string name="chat_modelsheet_choose_models">Escolher quais modelos aparecem</string>
+    <string name="chat_modelsheet_only_default">Só o padrão aparece. Adicione os modelos que você usa ou pesquise para encontrar qualquer modelo.</string>
+    <string name="chat_modelsheet_unlisted">Não está na lista do provedor</string>
+    <string name="chat_modelsheet_load_failed_yours">Não foi possível carregar a lista de modelos: %1$s. Seus modelos continuam aparecendo.</string>
+    <string name="chat_modelsheet_manage">Escolher os modelos que cada provedor mostra</string>
     <string name="chat_projecteditor_new">Novo projeto</string>
     <string name="chat_projecteditor_edit">Editar projeto</string>
     <string name="chat_projecteditor_save">Salvar</string>

@@ -122,6 +122,8 @@ class FakeDatabase {
         override suspend fun touch(id: String, updatedAt: Long) = updateConversation(id) { it.copy(updatedAt = updatedAt) }
         override suspend fun setProvider(id: String, providerId: String) = updateConversation(id) { it.copy(providerId = providerId) }
         override suspend fun setModelOverride(id: String, model: String?) = updateConversation(id) { it.copy(modelOverride = model) }
+        override suspend fun modelOverrides(providerId: String) =
+            tables.value.conversations.values.filter { it.providerId == providerId }.mapNotNull { it.modelOverride?.takeIf(String::isNotEmpty) }.distinct()
         override suspend fun setEffort(id: String, effort: String?) = updateConversation(id) { it.copy(effort = effort) }
         override suspend fun keepEffort(providerId: String, orphans: Boolean, known: List<String>, effort: String): Int {
             var changed = 0

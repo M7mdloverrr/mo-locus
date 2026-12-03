@@ -74,6 +74,13 @@ data class AppSettings(
     /** Models picked lately in the model sheet, newest first, at most [ModelRefs.MAX_RECENT]. */
     val recentModels: List<ModelRef> = emptyList(),
     /**
+     * "Your models" (docs/design/model-picker.md): by provider id, which models the model sheet lists. A provider
+     * with no entry lists every model while its list is short ([PickerModels.SMALL_LIST]) and the models in use
+     * otherwise; settings saved before this field read as empty. On the phone only, never in a request; not
+     * sealed, since it only decides what the sheet shows.
+     */
+    val pickerModels: Map<String, PickerChoice> = emptyMap(),
+    /**
      * Fill in context sizes and capabilities from the public models.dev catalogue, fetched at most
      * once a day. Off until the user turns it on: it's the one request to a host they didn't add.
      */

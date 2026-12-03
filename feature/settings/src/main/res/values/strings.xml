@@ -1419,4 +1419,14 @@
     <string name="settings_permissions_remembered_files_in">files in %1$s</string>
     <string name="settings_permissions_remembered_files_top">files in the top folder</string>
     <string name="settings_permissions_remembered_with_method">%1$s (%2$s)</string>
+    <string name="settings_models_picker_title">Models in the picker</string>
+    <string name="settings_models_picker_all">Every model the provider lists</string>
+    <plurals name="settings_models_picker_count">
+        <item quantity="one">%1$d of %2$d model</item>
+        <item quantity="other">%1$d of %2$d models</item>
+    </plurals>
+    <plurals name="settings_models_picker_chosen">
+        <item quantity="one">%1$d model chosen</item>
+        <item quantity="other">%1$d models chosen</item>
+    </plurals>
 </resources>

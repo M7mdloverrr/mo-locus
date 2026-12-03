@@ -346,7 +346,7 @@ class ConversationsViewModel @Inject constructor(
                 ),
                 temporaryExplained = s.temporaryChatExplained,
                 connectors = lib.connectors.filterNot { it.draft }.map { ChatConnector(it.connector.id, it.connector.name, it.connector.kind == "mcp") },
-                picker = ModelPickerData(m, s.favoriteModels, s.recentModels, s.modelCatalog, catalog.takeIf { s.modelCatalog }),
+                picker = ModelPickerData(m, s.favoriteModels, s.recentModels, s.modelCatalog, catalog.takeIf { s.modelCatalog }, yours = pickerChoices(s, m)),
             ),
             attachments = d.attachments,
         )
@@ -411,6 +411,14 @@ class ConversationsViewModel @Inject constructor(
     fun prepareModels() = directory.prepare()
 
     fun toggleFavorite(ref: ModelRef) = viewModelScope.launch { settings.toggleFavoriteModel(ref) }
+
+    /** Adds or removes one of [providerId]'s models in "your models", or lists them all (docs/design/model-picker.md). */
+    fun changePickerModels(providerId: String, change: dev.locus.core.model.PickerChange) = viewModelScope.launch {
+        settings.changePickerModels(providerId, (directory.lists.value[providerId] as? dev.locus.core.data.repository.ModelList.Loaded)?.ids, change)
+    }
+
+    /** Retry after [providerId]'s list failed to load. */
+    fun reloadModels(providerId: String) = directory.reload(providerId)
 
     fun enableCatalog() = directory.enableCatalog()
 

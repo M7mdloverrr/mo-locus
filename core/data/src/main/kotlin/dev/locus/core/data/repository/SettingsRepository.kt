@@ -90,6 +90,7 @@ class SettingsRepository @Inject constructor(
                 defaultProviderId = s.defaultProviderId.takeUnless { it == id } ?: remaining.firstOrNull()?.id,
                 fallbackModels = s.fallbackModels.filterNot { it.providerId == id },
                 effortChosen = s.effortChosen - id,
+                pickerModels = s.pickerModels - id,
             )
         }
         secrets.put(SecretStore.providerKey(id), null)
@@ -284,6 +285,20 @@ class SettingsRepository @Inject constructor(
 
     /** Remembers a model picked in the model sheet as recently used. */
     suspend fun recordRecentModel(ref: ModelRef) = store.updateData { it.copy(recentModels = ModelRefs.pushRecent(it.recentModels, ref.normalized())) }
+
+    /**
+     * Changes which of [providerId]'s models the model sheet lists ("your models", docs/design/model-picker.md),
+     * from what it lists now with the provider's list [listed] (null while not loaded).
+     */
+    suspend fun changePickerModels(providerId: String, listed: List<String>?, change: dev.locus.core.model.PickerChange) =
+        store.updateData { dev.locus.core.model.PickerModels.apply(it, providerId, listed, change) }
+
+    /**
+     * Stores [provider]'s first "your models" when its list ([listed]) is long and nothing is stored yet; [extra]
+     * are the models chats and projects use. Nothing is written otherwise.
+     */
+    suspend fun seedPickerModels(provider: ProviderConfig, listed: List<String>, extra: Collection<String>) =
+        store.updateData { s -> s.providers.firstOrNull { it.id == provider.id }?.let { dev.locus.core.model.PickerModels.seed(s, it, listed, extra) } ?: s }
 
     /** The default task budget (see [AppSettings.taskBudget]). */
     suspend fun setTaskBudget(budget: dev.locus.core.model.TaskBudget) = store.updateData { it.copy(taskBudget = budget) }

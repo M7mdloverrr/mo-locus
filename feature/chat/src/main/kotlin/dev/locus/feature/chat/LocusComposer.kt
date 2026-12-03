@@ -117,6 +117,10 @@ internal class ComposerActions(
     /** The model sheet opened: fetch what it lists. */
     val prepareModels: () -> Unit = {},
     val toggleFavorite: (dev.locus.core.model.ModelRef) -> Unit = {},
+    /** "Your models" (docs/design/model-picker.md): add or remove a provider's model, or list them all. */
+    val changeModels: (providerId: String, dev.locus.core.model.PickerChange) -> Unit = { _, _ -> },
+    /** Load a provider's model list again after it failed. */
+    val reloadModels: (providerId: String) -> Unit = {},
     val enableCatalog: () -> Unit = {},
     val setEffort: (Effort?) -> Unit = {},
     val setPlanMode: (Boolean) -> Unit = {},
@@ -500,6 +504,32 @@ internal fun composerPlaceholder(resources: Resources, asking: Boolean, answerin
     else -> idle
 }
 
+/** The model sheet for the chat's model, Compare's second model or the plan's: a pick closes it, then [onPick]. */
+@Composable
+private fun ComposerModelSheet(
+    settings: ComposerSettings,
+    actions: ComposerActions,
+    close: () -> Unit,
+    onPick: (providerId: String, model: String?) -> Unit,
+    compare: Boolean = false,
+    onClearCompare: (() -> Unit)? = null,
+    planRun: Boolean = false,
+) {
+    ModelSheet(
+        settings,
+        onPick = { id, model -> close(); onPick(id, model) },
+        onOpen = actions.prepareModels,
+        onToggleFavorite = actions.toggleFavorite,
+        onChangeModels = actions.changeModels,
+        onRetryModels = actions.reloadModels,
+        onEnableCatalog = actions.enableCatalog,
+        onDismiss = close,
+        compare = compare,
+        onClearCompare = onClearCompare,
+        planRun = planRun,
+    )
+}
+
 /** The composer's sheets: model, thinking, tools, and the + sheet. */
 @Composable
 private fun ComposerSheets(
@@ -515,31 +545,16 @@ private fun ComposerSheets(
 ) {
     val close = { onSheet(null) }
     when (sheet) {
-        ControlSheet.Model -> ModelSheet(
-            settings,
-            onPick = { id, model -> close(); actions.setModel(id, model) },
-            onOpen = actions.prepareModels,
-            onToggleFavorite = actions.toggleFavorite,
-            onEnableCatalog = actions.enableCatalog,
-            onDismiss = close,
-        )
-        ControlSheet.Compare -> ModelSheet(
-            settings,
-            onPick = { id, model -> close(); actions.setCompare?.invoke(dev.locus.core.model.ModelRef(id, model.orEmpty())) },
-            onOpen = actions.prepareModels,
-            onToggleFavorite = actions.toggleFavorite,
-            onEnableCatalog = actions.enableCatalog,
-            onDismiss = close,
+        ControlSheet.Model -> ComposerModelSheet(settings, actions, close, onPick = { id, model -> actions.setModel(id, model) })
+        ControlSheet.Compare -> ComposerModelSheet(
+            settings, actions, close,
+            onPick = { id, model -> actions.setCompare?.invoke(dev.locus.core.model.ModelRef(id, model.orEmpty())) },
             compare = true,
             onClearCompare = settings.controls.compare?.let { { close(); actions.setCompare?.invoke(null) } },
         )
-        ControlSheet.PlanRun -> ModelSheet(
-            settings,
-            onPick = { id, model -> close(); actions.setPlanRun?.invoke(dev.locus.core.model.ModelRef(id, model.orEmpty())) },
-            onOpen = actions.prepareModels,
-            onToggleFavorite = actions.toggleFavorite,
-            onEnableCatalog = actions.enableCatalog,
-            onDismiss = close,
+        ControlSheet.PlanRun -> ComposerModelSheet(
+            settings, actions, close,
+            onPick = { id, model -> actions.setPlanRun?.invoke(dev.locus.core.model.ModelRef(id, model.orEmpty())) },
             planRun = true,
         )
         ControlSheet.Effort -> EffortSheet(settings.provider, settings.controls, onPick = { close(); actions.setEffort(it) }, onDismiss = close)

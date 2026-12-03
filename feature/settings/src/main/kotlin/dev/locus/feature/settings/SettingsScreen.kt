@@ -51,8 +51,11 @@ fun SettingsRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val requestedDraft by viewModel.requestedDraft.collectAsStateWithLifecycle()
+    val pickerModels by viewModel.pickerModels.collectAsStateWithLifecycle()
     SettingsScreen(
         state = state,
+        pickerModels = pickerModels,
+        pickerActions = viewModel.pickerActions,
         openDraft = requestedDraft,
         onDraftOpened = viewModel::draftOpened,
         onApproveDraft = { viewModel.approveDraft(it) },
@@ -193,6 +196,8 @@ internal fun SettingsScreen(
     onDraftOpened: () -> Unit = {},
     onApproveDraft: (DraftApproval) -> Unit = {},
     onDiscardDraft: (String) -> Unit = {},
+    pickerModels: PickerModelsState = PickerModelsState(),
+    pickerActions: PickerModelsActions = PickerModelsActions.None,
 ) {
     val start = settingsPageFor(initialPage)
     var pageName by rememberSaveable { mutableStateOf(start.name) }
@@ -224,6 +229,8 @@ internal fun SettingsScreen(
                 onDiscardDraft = onDiscardDraft,
                 openDraft = openDraft,
                 onDraftOpened = onDraftOpened,
+                pickerModels = pickerModels,
+                pickerActions = pickerActions,
             )
             SettingsPage.Extras -> ExtrasSettings(
                 state, onBack = back,

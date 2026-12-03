@@ -663,4 +663,33 @@
     <string name="ui_connector_local_description">Local MCP server: %1$s</string>
     <string name="ui_connector_home_assistant_full">Your Home Assistant, with full access (every tool set you enabled).</string>
     <string name="ui_connector_home_assistant_assist">Your Home Assistant: the devices you exposed to Assist.</string>
+    <!-- ModelBrowser: "Models in the picker" (docs/design/model-picker.md) -->
+    <string name="ui_models_browser_title">Models in the picker</string>
+    <string name="ui_models_browser_done">Done</string>
+    <string name="ui_models_browser_all_title">List every model</string>
+    <string name="ui_models_browser_all_subtitle">Off: the model picker lists only the models you tick, plus the default. Its search still finds every model.</string>
+    <plurals name="ui_models_browser_count">
+        <item quantity="one">%1$d of %2$d model in the picker</item>
+        <item quantity="other">%1$d of %2$d models in the picker</item>
+    </plurals>
+    <plurals name="ui_models_browser_chosen">
+        <item quantity="one">%1$d model chosen</item>
+        <item quantity="other">%1$d models chosen</item>
+    </plurals>
+    <string name="ui_models_browser_all_count">Every model the provider lists</string>
+    <string name="ui_models_browser_search">Search models</string>
+    <string name="ui_models_browser_filter_yours">Your models</string>
+    <string name="ui_models_browser_filter_tools">Tools</string>
+    <string name="ui_models_browser_filter_vision">Vision</string>
+    <string name="ui_models_browser_filter_long">Long context</string>
+    <string name="ui_models_browser_filter_free">Free</string>
+    <string name="ui_models_browser_loading">Loading the provider\'s models…</string>
+    <string name="ui_models_browser_failed">Couldn\'t load the model list: %1$s</string>
+    <string name="ui_models_browser_failed_note">The models you chose stay in the picker. Try again when you\'re online.</string>
+    <string name="ui_models_browser_empty_list">This provider lists no models. Chats can still use its default.</string>
+    <string name="ui_models_browser_no_match">No model matches.</string>
+    <string name="ui_models_browser_default">Default, always listed</string>
+    <string name="ui_models_browser_unlisted">Not in the provider\'s list</string>
+    <string name="ui_models_browser_in_picker">In the picker</string>
+    <string name="ui_models_browser_not_in_picker">Not in the picker</string>
 </resources>

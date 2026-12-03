@@ -183,6 +183,18 @@ class SettingsScreenshots : ScreenshotTest() {
         SettingsScreenHost(effortOffer, SettingsDestination.Models)
     }
 
+    /** The provider editor's "Models in the picker" row (docs/design/model-picker.md): 8 of an aggregator's 300 models. */
+    @Test fun modelsPickerRow() = snapAfter("settings-models-provider-picker-row", listOf(Step.Tap("OpenRouter")), heightDp = 2200) {
+        val ids = (1..300).map { "vendor/model-$it" } + "deepseek/deepseek-chat-v3.1"
+        SettingsScreenHost(
+            populated, SettingsDestination.Models,
+            PickerModelsState(
+                lists = mapOf("openrouter" to dev.locus.core.data.repository.ModelList.Loaded(ids.drop(1).map { dev.locus.core.llm.RemoteModel(it) })),
+                choices = mapOf("openrouter" to dev.locus.core.model.PickerChoice(chosen = ids.drop(1).take(7))),
+            ),
+        )
+    }
+
     @Test fun extras() = snap("settings-extras", heightDp = 1000) { SettingsScreenHost(populated, SettingsDestination.Extras) }
     @Test fun extrasDefaults() = snap("settings-extras-defaults", heightDp = 1000) { SettingsScreenHost(fresh, SettingsDestination.Extras) }
 
@@ -863,8 +875,9 @@ class SettingsScreenshots : ScreenshotTest() {
 
 /** SettingsScreen opened on [page] with no-op callbacks. */
 @androidx.compose.runtime.Composable
-private fun SettingsScreenHost(state: SettingsUiState, page: SettingsDestination?) = SettingsScreen(
+private fun SettingsScreenHost(state: SettingsUiState, page: SettingsDestination?, pickerModels: PickerModelsState = PickerModelsState()) = SettingsScreen(
     state = state,
+    pickerModels = pickerModels,
     onBack = {},
     initialPage = page,
     onOpenConnectors = {},

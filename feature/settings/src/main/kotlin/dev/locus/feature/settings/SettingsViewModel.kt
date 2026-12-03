@@ -67,6 +67,27 @@ data class ProviderRow(
     val modelEffort: dev.locus.core.model.Effort? = null,
 )
 
+/**
+ * Settings → Models → a provider → "Models in the picker" (docs/design/model-picker.md): each provider's list as
+ * last loaded, the choice the model sheet uses for it, and the catalogue when it's on.
+ */
+data class PickerModelsState(
+    val lists: Map<String, dev.locus.core.data.repository.ModelList> = emptyMap(),
+    val choices: Map<String, dev.locus.core.model.PickerChoice> = emptyMap(),
+    val catalog: dev.locus.core.llm.ModelCatalogIndex? = null,
+)
+
+/** What "Models in the picker" can do: load the lists, change a provider's choice, retry a failed list. */
+class PickerModelsActions(
+    val prepare: () -> Unit = {},
+    val change: (providerId: String, dev.locus.core.model.PickerChange) -> Unit = { _, _ -> },
+    val retry: (providerId: String) -> Unit = {},
+) {
+    companion object {
+        val None = PickerModelsActions()
+    }
+}
+
 data class ToolRow(val name: String, val description: String, val risk: ToolRisk, val policy: ToolPolicy, val isDefault: Boolean, val defaultPolicy: ToolPolicy)
 
 data class SettingsUiState(
@@ -160,6 +181,27 @@ class SettingsViewModel @Inject constructor(
     fun discardDraft(id: String) = viewModelScope.launch { settings.discardProviderDraft(id) }
 
     private val catalogHosts = directory.catalog.map { it?.apiHosts().orEmpty() }
+
+    /** Every provider's list and "your models", for "Models in the picker" (docs/design/model-picker.md). */
+    val pickerModels: StateFlow<PickerModelsState> = combine(settings.settings, directory.lists, directory.catalog) { s, lists, catalog ->
+        PickerModelsState(
+            lists = lists,
+            choices = s.providers.associate { p ->
+                p.id to dev.locus.core.model.PickerModels.view(s, p, (lists[p.id] as? dev.locus.core.data.repository.ModelList.Loaded)?.ids)
+            },
+            catalog = catalog.takeIf { s.modelCatalog },
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PickerModelsState())
+
+    val pickerActions = PickerModelsActions(
+        prepare = { directory.prepare() },
+        change = { id, change ->
+            viewModelScope.launch {
+                settings.changePickerModels(id, (directory.lists.value[id] as? dev.locus.core.data.repository.ModelList.Loaded)?.ids, change)
+            }
+        },
+        retry = { directory.reload(it) },
+    )
 
     /** Whether new chats reach integration [id] through its MCP server; chats that exist keep their tools. */
     fun setUseMcp(id: String, useMcp: Boolean) = viewModelScope.launch { settings.setUseMcpFor(id, useMcp) }

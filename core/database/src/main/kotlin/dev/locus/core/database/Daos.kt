@@ -68,6 +68,10 @@ interface ConversationDao {
     @Query("UPDATE conversations SET modelOverride = :model WHERE id = :id")
     suspend fun setModelOverride(id: String, model: String?)
 
+    /** The models chats of [providerId] chose over its default, each once: "your models" starts with them. Read-only. */
+    @Query("SELECT DISTINCT modelOverride FROM conversations WHERE providerId = :providerId AND modelOverride IS NOT NULL AND modelOverride != ''")
+    suspend fun modelOverrides(providerId: String): List<String>
+
     @Query("UPDATE conversations SET effort = :effort WHERE id = :id")
     suspend fun setEffort(id: String, effort: String?)
 

@@ -62,7 +62,7 @@ Locus 让一个能力强的模型在你的手机上动手做事：Linux shell、
 
 ### 模型
 
-- Anthropic 和 OpenAI 的 API 密钥，通过 OpenAI 官方登录使用你的 **ChatGPT Plus 或 Pro 订阅**，任何兼容 OpenAI 的服务器，通过 LiteRT-LM 在手机上运行的 **Gemma 4**，以及通过 llama.cpp 运行的 GGUF 模型（[设备上的 GGUF](docs/design/llamacpp.md)）。每个对话都可以换模型。
+- Anthropic 和 OpenAI 的 API 密钥，通过 OpenAI 官方登录使用你的 **ChatGPT Plus 或 Pro 订阅**，任何兼容 OpenAI 的服务器，通过 LiteRT-LM 在手机上运行的 **Gemma 4**，以及通过 llama.cpp 运行的 GGUF 模型（[设备上的 GGUF](docs/design/llamacpp.md)）。每个对话都可以换模型；一个密钥背后有数百个模型时（OpenRouter、本地服务器），选择器只列出你选的那些，搜索仍能找到其余模型（[模型选择器](docs/design/model-picker.md)）。
 - 当某个模型额度用完、被限流或过载时，备用模型和备用密钥会接替（[备用](docs/design/fallbacks.md)）。Locus 在把工作交给某个模型之前，会检查它的工具调用、视觉能力和上下文窗口，并说明为什么跳过了某个模型（[能力](docs/design/model-capabilities.md)）。
 - 成本统计：任务回执、预算和统计页面会计入缓存读写和服务器端摘要，长对话会在模型的价格档位之前完成摘要。思考强度默认跟随每个模型自己的默认值（[成本](docs/design/cost.md)）；**（即将推出）** 在当前的 Claude 和 GPT 模型上，对话中途更改思考强度也能保留提示词缓存（[对话中途的更改](docs/design/midchat-config.md)）。
 - **对比模型（即将推出）：** 把一条消息同时发给第二个模型，保留你更喜欢的回答；第二个模型只能读取（[对比模型](docs/design/compare-models.md)）。在计划模式下**用一个模型做计划，用另一个模型执行（即将推出）**（[计划与执行](docs/design/plan-run.md)）。

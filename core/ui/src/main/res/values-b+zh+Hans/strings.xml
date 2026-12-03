@@ -591,4 +591,30 @@
     <string name="ui_connector_local_description">本地 MCP 服务器：%1$s</string>
     <string name="ui_connector_home_assistant_full">你的 Home Assistant，拥有完全访问权限（你启用的所有工具集）。</string>
     <string name="ui_connector_home_assistant_assist">你的 Home Assistant：你向 Assist 公开的设备。</string>
+    <string name="ui_models_browser_title">选择器中的模型</string>
+    <string name="ui_models_browser_done">完成</string>
+    <string name="ui_models_browser_all_title">列出所有模型</string>
+    <string name="ui_models_browser_all_subtitle">关闭时，模型选择器只列出你勾选的模型和默认模型。在选择器中搜索仍能找到所有模型。</string>
+    <plurals name="ui_models_browser_count">
+        <item quantity="other">选择器中有 %1$d 个模型，共 %2$d 个</item>
+    </plurals>
+    <plurals name="ui_models_browser_chosen">
+        <item quantity="other">已选择 %1$d 个模型</item>
+    </plurals>
+    <string name="ui_models_browser_all_count">提供商列出的所有模型</string>
+    <string name="ui_models_browser_search">搜索模型</string>
+    <string name="ui_models_browser_filter_yours">你的模型</string>
+    <string name="ui_models_browser_filter_tools">工具</string>
+    <string name="ui_models_browser_filter_vision">视觉</string>
+    <string name="ui_models_browser_filter_long">长上下文</string>
+    <string name="ui_models_browser_filter_free">免费</string>
+    <string name="ui_models_browser_loading">正在加载提供商的模型…</string>
+    <string name="ui_models_browser_failed">无法加载模型列表：%1$s</string>
+    <string name="ui_models_browser_failed_note">你选择的模型仍在选择器中。联网后再试一次。</string>
+    <string name="ui_models_browser_empty_list">此提供商没有列出任何模型。聊天仍可使用其默认模型。</string>
+    <string name="ui_models_browser_no_match">没有匹配的模型。</string>
+    <string name="ui_models_browser_default">默认模型，始终列出</string>
+    <string name="ui_models_browser_unlisted">不在提供商的列表中</string>
+    <string name="ui_models_browser_in_picker">在选择器中</string>
+    <string name="ui_models_browser_not_in_picker">不在选择器中</string>
 </resources>

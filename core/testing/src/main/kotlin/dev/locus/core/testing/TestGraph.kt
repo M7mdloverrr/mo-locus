@@ -188,7 +188,7 @@ class TestGraph(
     val reachMe = dev.locus.core.data.integrations.ReachMeSetup(httpClient, secrets)
     val email = dev.locus.core.data.integrations.EmailSetup(httpClient, secrets)
     val deferred = dev.locus.core.data.agent.DeferredWork(scope, conditions, settingsRepository)
-    val directory = ModelDirectory(settingsRepository, httpClient, context, scope, deferred, onDeviceModels, ggufModels)
+    val directory = ModelDirectory(settingsRepository, httpClient, context, scope, deferred, onDeviceModels, ggufModels, database.conversationDao, database.projectDao)
 
     /** Remote execution for projects linked to an SSH machine (docs/design/remote-execution.md). */
     val remote = dev.locus.core.data.remote.RemoteExecution(settingsRepository, ssh, workspace, changes, secrets, context)

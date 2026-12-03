@@ -1349,4 +1349,12 @@
     <string name="settings_permissions_remembered_files_in">%1$s 中的文件</string>
     <string name="settings_permissions_remembered_files_top">顶层文件夹中的文件</string>
     <string name="settings_permissions_remembered_with_method">%1$s（%2$s）</string>
+    <string name="settings_models_picker_title">选择器中的模型</string>
+    <string name="settings_models_picker_all">提供商列出的所有模型</string>
+    <plurals name="settings_models_picker_count">
+        <item quantity="other">%1$d / %2$d 个模型</item>
+    </plurals>
+    <plurals name="settings_models_picker_chosen">
+        <item quantity="other">已选择 %1$d 个模型</item>
+    </plurals>
 </resources>

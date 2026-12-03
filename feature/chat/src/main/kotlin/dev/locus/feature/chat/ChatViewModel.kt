@@ -325,7 +325,13 @@ data class ModelPickerData(
     val needs: dev.locus.core.llm.ModelRequirements? = null,
     /** Settings → Models → Backup models, offered (after favourites and recents) when the chat's model can't take a message. */
     val backups: List<ModelRef> = emptyList(),
+    /** Each provider's "your models" as the sheet uses it ([dev.locus.core.model.PickerModels.view]; docs/design/model-picker.md). */
+    val yours: Map<String, dev.locus.core.model.PickerChoice> = emptyMap(),
 )
+
+/** Each provider's "your models" for the sheet, from the settings and the lists loaded so far. */
+internal fun pickerChoices(s: dev.locus.core.model.AppSettings, lists: Map<String, ModelList>): Map<String, dev.locus.core.model.PickerChoice> =
+    s.providers.associate { p -> p.id to dev.locus.core.model.PickerModels.view(s, p, (lists[p.id] as? ModelList.Loaded)?.ids) }
 
 /** Token accounting for one chat: how full the context is now, and what all its requests used. */
 data class ChatTokens(
@@ -819,6 +825,7 @@ class ChatViewModel @AssistedInject constructor(
                 // A chat-only chat declares no tools, so any model can take it as far as tools go.
                 needs = savedNeeds.withComposer(attachments, conversation?.effort).let { if (conversation?.chatOnly == true) it.copy(tools = false) else it },
                 backups = s.fallbackModels,
+                yours = pickerChoices(s, extras.models),
             ),
             items = items.markWaitingPlan(waiting = !run.running).markCompare(conversationId, s.compareTurns),
             rows = rows.markWaitingPlanRows(waiting = !run.running).markCompareRows(conversationId, s.compareTurns),
@@ -1066,6 +1073,14 @@ class ChatViewModel @AssistedInject constructor(
     fun prepareModels() = directory.prepare()
 
     fun toggleFavorite(ref: ModelRef) = viewModelScope.launch { settings.toggleFavoriteModel(ref) }
+
+    /** Adds or removes one of [providerId]'s models in "your models", or lists them all (docs/design/model-picker.md). */
+    fun changePickerModels(providerId: String, change: dev.locus.core.model.PickerChange) = viewModelScope.launch {
+        settings.changePickerModels(providerId, (directory.lists.value[providerId] as? ModelList.Loaded)?.ids, change)
+    }
+
+    /** Retry after [providerId]'s list failed to load. */
+    fun reloadModels(providerId: String) = directory.reload(providerId)
 
     fun enableCatalog() = directory.enableCatalog()
 

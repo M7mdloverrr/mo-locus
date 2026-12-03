@@ -1451,4 +1451,16 @@
     <string name="settings_permissions_remembered_files_in">archivos de %1$s</string>
     <string name="settings_permissions_remembered_files_top">archivos de la carpeta principal</string>
     <string name="settings_permissions_remembered_with_method">%1$s (%2$s)</string>
+    <string name="settings_models_picker_title">Modelos en el selector</string>
+    <string name="settings_models_picker_all">Todos los modelos que ofrece el proveedor</string>
+    <plurals name="settings_models_picker_count">
+        <item quantity="one">%1$d de %2$d modelo</item>
+        <item quantity="many">%1$d de %2$d modelos</item>
+        <item quantity="other">%1$d de %2$d modelos</item>
+    </plurals>
+    <plurals name="settings_models_picker_chosen">
+        <item quantity="one">%1$d modelo elegido</item>
+        <item quantity="many">%1$d modelos elegidos</item>
+        <item quantity="other">%1$d modelos elegidos</item>
+    </plurals>
 </resources>

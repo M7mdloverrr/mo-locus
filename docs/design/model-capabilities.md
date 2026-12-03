@@ -122,7 +122,8 @@ then backups, then each provider's default. The choices are:
 Reasoning when they're known yes, and "Chat only" when tool calling is known no. A model that can't
 serve this chat stays listed, with a caution chip "Can't use here: no vision". Hard needs nobody could
 confirm show in the subtitle ("Vision not confirmed"). An empty chat doesn't need tools yet: it
-starts chat only on a model without them ([Small models and tools](#small-models-and-tools)).
+starts chat only on a model without them ([Small models and tools](#small-models-and-tools)). Which models a
+provider's group lists ("your models", for lists of hundreds) is in [the model picker](model-picker.md).
 
 **Helpers.** A helper (sub-agent) always calls tools. If the helper model, or a profile's own
 model, is known not to, the helper runs on the chat's model instead (`servesHelper`). A fork
