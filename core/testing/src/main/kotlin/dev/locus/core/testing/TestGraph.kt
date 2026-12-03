@@ -86,8 +86,11 @@ class TestGraph(
     /** Answers every HTTP request; replace it to script a provider. Unscripted requests get a 404. */
     var http: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData = { respond("", HttpStatusCode.NotFound) }
 
-    /** Requests made so far, oldest first. */
-    val requests = mutableListOf<HttpRequestData>()
+    /**
+     * Requests made so far, oldest first. Thread-safe: the engine runs [http] outside its own lock, so
+     * requests made together (every provider's model list at once) are recorded from several threads.
+     */
+    val requests: MutableList<HttpRequestData> = java.util.concurrent.CopyOnWriteArrayList()
 
     /**
      * The scripted engine answers on [dispatcher] when one is given, like everything else here. On its
