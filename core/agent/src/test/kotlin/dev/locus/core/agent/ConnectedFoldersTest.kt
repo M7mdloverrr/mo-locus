@@ -1,10 +1,13 @@
 package dev.locus.core.agent
 
+import dev.locus.core.agent.tools.ChangeOwner
+import dev.locus.core.agent.tools.ChangeRecorder
 import dev.locus.core.agent.tools.ConnectedFolderSource
 import dev.locus.core.agent.tools.DocEntry
 import dev.locus.core.agent.tools.DocTree
 import dev.locus.core.agent.tools.DocTreeException
 import dev.locus.core.agent.tools.DocTreeException.Problem
+import dev.locus.core.agent.tools.FileChange
 import dev.locus.core.agent.tools.FileReads
 import dev.locus.core.agent.tools.TrashEntry
 import dev.locus.core.agent.tools.Workspace
@@ -375,6 +378,192 @@ class ConnectedFoldersTest {
         assertTrue(gate.asked.isEmpty())
         assertEquals(ApprovalDecision.INVALID_INPUT, store.audit.single().decision)
         assertFalse(vault("a.md").exists())
+    }
+
+    // ---- move_path and copy_path with a connected folder at either end: the whole result, the changes recorded and the trash
+
+    private val recorded = mutableListOf<FileChange>()
+    private val tracked = ToolRegistry(workspaceTools(ws, reads = reads, changes = ChangeRecorder { recorded += it }))
+
+    /** One call's result, then each change it recorded and each new trash entry, as one comparable text. */
+    private suspend fun moveOrCopy(name: String, from: String, to: String, overwrite: Boolean? = null): String {
+        recorded.clear()
+        val before = ws.trashEntries().map { it.id }.toSet()
+        val args = buildJsonObject {
+            put("from", from)
+            put("to", to)
+            overwrite?.let { put("overwrite", it) }
+        }
+        val ctx = ToolCallContext("chat", "call", 0, null, changeOwner = ChangeOwner("chat", "turn"))
+        val result = try {
+            withContext(ctx) { tracked[name]!!.execute(args) }
+        } catch (e: ToolException) {
+            ToolResult.error(e.message.orEmpty())
+        }
+        val trashed = ws.trashEntries().filter { it.id !in before }
+        fun trashOf(id: String?) = id?.let { i -> trashed.firstOrNull { it.id == i }?.let { "trash ${it.reason} ${it.originalPath}" } ?: "old trash" } ?: "no trash"
+        return buildString {
+            append(if (result.isError) "error: " else "ok: ").append(result.content)
+            recorded.forEach { append("\nchange ${it.toolName} ${it.path} existed=${it.existedBefore} dir=${it.isDirectory} before=${trashOf(it.beforeTrashId)}") }
+            trashed.sortedBy { it.originalPath }.forEach { append("\ntrashed ${it.reason} ${it.originalPath} dir=${it.isDirectory} folder=${it.folderId}") }
+        }
+    }
+
+    private fun workspaceFile(path: String, text: String = "w") = File(ws.base, path).apply { parentFile.mkdirs(); writeText(text) }
+
+    @Test
+    fun `move_path into, out of and within a connected folder`() = runTest {
+        vault("inbox/a.md").apply { parentFile.mkdirs(); writeText("a") }
+        vault("inbox/b.md").writeText("b")
+        vault("inbox/c.md").writeText("c")
+        vault("archive").mkdirs()
+        vault("box/x.md").apply { parentFile.mkdirs(); writeText("x") }
+        workspaceFile("notes/w.md")
+        workspaceFile("notes/dir/one.md")
+        assertEquals(
+            "ok: Moved folders/vault/inbox/a.md → folders/vault/inbox/a2.md.\n" +
+                "change move_path folders/vault/inbox/a.md existed=true dir=false before=trash MOVED_AWAY folders/vault/inbox/a.md\n" +
+                "change move_path folders/vault/inbox/a2.md existed=false dir=false before=no trash\n" +
+                "trashed MOVED_AWAY folders/vault/inbox/a.md dir=false folder=v1",
+            moveOrCopy("move_path", "folders/vault/inbox/a.md", "folders/vault/inbox/a2.md"),
+        )
+        assertEquals("ok: Moved folders/vault/box → folders/vault/box2.", moveOrCopy("move_path", "folders/vault/box", "folders/vault/box2"))
+        assertEquals(
+            "ok: Moved folders/vault/inbox/b.md → folders/vault/archive/b.md.\n" +
+                "change move_path folders/vault/inbox/b.md existed=true dir=false before=trash MOVED_AWAY folders/vault/inbox/b.md\n" +
+                "change move_path folders/vault/archive/b.md existed=false dir=false before=no trash\n" +
+                "trashed MOVED_AWAY folders/vault/inbox/b.md dir=false folder=v1",
+            moveOrCopy("move_path", "folders/vault/inbox/b.md", "folders/vault/archive/b.md"),
+        )
+        assertEquals(
+            "ok: Moved folders/vault/inbox/c.md → notes/c.md.\n" +
+                "change move_path folders/vault/inbox/c.md existed=true dir=false before=trash MOVED_AWAY folders/vault/inbox/c.md\n" +
+                "change move_path notes/c.md existed=false dir=false before=no trash\n" +
+                "trashed MOVED_AWAY folders/vault/inbox/c.md dir=false folder=v1",
+            moveOrCopy("move_path", "folders/vault/inbox/c.md", "notes/c.md"),
+        )
+        assertEquals(
+            "ok: Moved folders/vault/box2 → notes/box.\n" +
+                "trashed MOVED_AWAY folders/vault/box2 dir=true folder=v1",
+            moveOrCopy("move_path", "folders/vault/box2", "notes/box"),
+        )
+        assertEquals(
+            "ok: Moved notes/w.md → folders/vault/w.md.\n" +
+                "change move_path notes/w.md existed=true dir=false before=trash MOVED_AWAY notes/w.md\n" +
+                "change move_path folders/vault/w.md existed=false dir=false before=no trash\n" +
+                "trashed MOVED_AWAY notes/w.md dir=false folder=null",
+            moveOrCopy("move_path", "notes/w.md", "folders/vault/w.md"),
+        )
+        assertEquals(
+            "ok: Moved notes/dir → folders/vault/dir.\n" +
+                "trashed MOVED_AWAY notes/dir dir=true folder=null",
+            moveOrCopy("move_path", "notes/dir", "folders/vault/dir"),
+        )
+        assertEquals("error: 'folders/vault/inbox/a2.md' already exists. Set overwrite to true to replace it.", moveOrCopy("move_path", "folders/vault/w.md", "folders/vault/inbox/a2.md"))
+        assertEquals(
+            "ok: Moved folders/vault/w.md → folders/vault/inbox/a2.md.\n" +
+                "change move_path folders/vault/w.md existed=true dir=false before=trash MOVED_AWAY folders/vault/w.md\n" +
+                "change move_path folders/vault/inbox/a2.md existed=true dir=false before=trash MOVED_OVER folders/vault/inbox/a2.md\n" +
+                "trashed MOVED_OVER folders/vault/inbox/a2.md dir=false folder=v1\n" +
+                "trashed MOVED_AWAY folders/vault/w.md dir=false folder=v1",
+            moveOrCopy("move_path", "folders/vault/w.md", "folders/vault/inbox/a2.md", overwrite = true),
+        )
+        workspaceFile("notes/taken.md")
+        assertEquals("error: 'notes/taken.md' already exists. Set overwrite to true to replace it.", moveOrCopy("move_path", "folders/vault/archive/b.md", "notes/taken.md"))
+        assertEquals(
+            "ok: Moved folders/vault/archive/b.md → notes/taken.md.\n" +
+                "change move_path folders/vault/archive/b.md existed=true dir=false before=trash MOVED_AWAY folders/vault/archive/b.md\n" +
+                "change move_path notes/taken.md existed=true dir=false before=trash MOVED_OVER notes/taken.md\n" +
+                "trashed MOVED_AWAY folders/vault/archive/b.md dir=false folder=v1\n" +
+                "trashed MOVED_OVER notes/taken.md dir=false folder=null",
+            moveOrCopy("move_path", "folders/vault/archive/b.md", "notes/taken.md", overwrite = true),
+        )
+        assertEquals("error: A connected folder itself can't be moved.", moveOrCopy("move_path", "folders/vault", "notes/vault"))
+        assertEquals("error: 'folders/vault' is the connected folder itself.", moveOrCopy("move_path", "notes/taken.md", "folders/vault"))
+        assertEquals("error: Cannot move a folder into itself.", moveOrCopy("move_path", "folders/vault/archive", "folders/vault/archive/deeper"))
+        assertEquals("error: The workspace root cannot be moved.", moveOrCopy("move_path", ".", "folders/vault/all"))
+        assertEquals("error: 'folders/vault/none.md' does not exist.", moveOrCopy("move_path", "folders/vault/none.md", "notes/none.md"))
+        assertEquals("dir/one.md=w, inbox/a2.md=w", vaultDir.walkTopDown().filter { it.isFile }.map { it.relativeTo(vaultDir).path + "=" + it.readText() }.sorted().joinToString())
+    }
+
+    @Test
+    fun `copy_path into, out of and within a connected folder`() = runTest {
+        vault("inbox/a.md").apply { parentFile.mkdirs(); writeText("a") }
+        vault("box/x.md").apply { parentFile.mkdirs(); writeText("x") }
+        workspaceFile("notes/w.md")
+        workspaceFile("notes/dir/one.md")
+        assertEquals(
+            "ok: Copied to folders/vault/a-copy.md.\n" +
+                "change copy_path folders/vault/a-copy.md existed=false dir=false before=no trash",
+            moveOrCopy("copy_path", "folders/vault/inbox/a.md", "folders/vault/a-copy.md"),
+        )
+        assertEquals(
+            "ok: Copied to notes/a.md. Linux sees it at /workspace/notes/a.md.\n" +
+                "change copy_path notes/a.md existed=false dir=false before=no trash",
+            moveOrCopy("copy_path", "folders/vault/inbox/a.md", "notes/a.md"),
+        )
+        assertEquals(
+            "ok: Copied to notes/box. Linux sees it at /workspace/notes/box.\n" +
+                "change copy_path notes/box existed=false dir=true before=no trash",
+            moveOrCopy("copy_path", "folders/vault/box", "notes/box"),
+        )
+        assertEquals(
+            "ok: Copied to folders/vault/w.md.\n" +
+                "change copy_path folders/vault/w.md existed=false dir=false before=no trash",
+            moveOrCopy("copy_path", "notes/w.md", "folders/vault/w.md"),
+        )
+        assertEquals(
+            "ok: Copied to folders/vault/dir.\n" +
+                "change copy_path folders/vault/dir existed=false dir=true before=no trash",
+            moveOrCopy("copy_path", "notes/dir", "folders/vault/dir"),
+        )
+        assertEquals("error: 'folders/vault/w.md' already exists.", moveOrCopy("copy_path", "notes/w.md", "folders/vault/w.md"))
+        assertEquals("error: 'notes/w.md' already exists.", moveOrCopy("copy_path", "folders/vault/w.md", "notes/w.md"))
+        assertEquals("error: Cannot copy a folder into itself.", moveOrCopy("copy_path", "folders/vault/box", "folders/vault/box/inner"))
+        assertEquals("error: 'folders/vault' is the connected folder itself.", moveOrCopy("copy_path", "notes/w.md", "folders/vault"))
+        assertEquals("error: 'folders/vault/none.md' does not exist.", moveOrCopy("copy_path", "folders/vault/none.md", "notes/none.md"))
+        assertEquals("a-copy.md=a, box/x.md=x, dir/one.md=w, inbox/a.md=a, w.md=w", vaultDir.walkTopDown().filter { it.isFile }.map { it.relativeTo(vaultDir).path + "=" + it.readText() }.sorted().joinToString())
+    }
+
+    @Test
+    fun `search_files in a connected folder by mode, glob and file`() = runTest {
+        vault("daily/mon.md").apply { parentFile.mkdirs(); writeText("garden\nweeds\ngarden again\n"); setLastModified(1_700_000_000_000L) }
+        vault("daily/tue.txt").apply { writeText("garden tools\n"); setLastModified(1_700_000_060_000L) }
+        vault("ideas.md").apply { writeText("garden beds\nnothing\n"); setLastModified(1_700_000_120_000L) }
+        vault("photo.png").writeBytes("garden".toByteArray() + byteArrayOf(0, 1))
+        suspend fun search(vararg args: Pair<String, Any>) = run("search_files", "pattern" to "garden", *args).content
+        assertEquals(
+            "folders/vault/daily/mon.md:1: garden\n" +
+                "folders/vault/daily/mon.md-2- weeds\n" +
+                "folders/vault/daily/mon.md:3: garden again\n" +
+                "--\n" +
+                "folders/vault/daily/tue.txt:1: garden tools\n" +
+                "--\n" +
+                "folders/vault/ideas.md:1: garden beds\n" +
+                "folders/vault/ideas.md-2- nothing",
+            search("path" to "folders/vault", "context" to 1),
+        )
+        assertEquals(
+            "folders/vault/daily/mon.md:1: garden\n" +
+                "folders/vault/daily/mon.md:3: garden again",
+            search("path" to "folders/vault", "glob" to "daily/*.md"),
+        )
+        assertEquals("folders/vault/ideas.md:1: garden beds", search("path" to "folders/vault/ideas.md", "glob" to "ideas.md"))
+        assertEquals("folders/vault/daily/tue.txt:1: garden tools", search("path" to "folders/vault", "file_suffix" to ".txt"))
+        assertEquals(
+            "folders/vault/ideas.md\n" +
+                "folders/vault/daily/tue.txt\n" +
+                "folders/vault/daily/mon.md",
+            search("path" to "folders/vault", "output" to "files"),
+        )
+        assertEquals(
+            "folders/vault/daily/mon.md: 2\n" +
+                "folders/vault/daily/tue.txt: 1\n" +
+                "3 matching lines in 2 files.\n" +
+                "…stopped at 2 files; narrow the search.",
+            search("path" to "folders/vault", "output" to "count", "max_results" to 2),
+        )
+        assertEquals("No matches.", search("path" to "folders/vault", "glob" to "*.none"))
     }
 
     @Test

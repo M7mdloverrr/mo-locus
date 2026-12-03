@@ -10,8 +10,6 @@
     <ID>ComplexCondition:CacheSimulator.kt:CacheSimulator.Engine$mode == CacheMode.EXPLICIT &amp;&amp; !policy.firstParty &amp;&amp; (policy.conversationTtl == CacheTtl.ONE_HOUR || policy.prefixTtl == CacheTtl.ONE_HOUR)</ID>
     <ID>ComplexCondition:ChatPolicy.kt:(end == '.' || end == '!' || end == '?' || end == ':') &amp;&amp; start.isUpperCase()</ID>
     <ID>ComplexCondition:CodeFiles.kt:GitIgnore$(rule.regex.matches(path) &amp;&amp; (isDir || !rule.dirOnly)) || parentsMatch(rule, path)</ID>
-    <ID>ComplexCondition:CodeTools.kt:Projects$has("build.gradle.kts") || has("build.gradle") || has("settings.gradle.kts") || has("settings.gradle")</ID>
-    <ID>ComplexCondition:CodeTools.kt:Projects$has("pyproject.toml") || has("requirements.txt") || has("setup.py") || has("Pipfile")</ID>
     <ID>ComplexCondition:CommandSafety.kt:CommandSafety$name in NEVER || name.startsWith("mkfs") || name.startsWith("python") &amp;&amp; name.endsWith("-config")</ID>
     <ID>ComplexCondition:CommandSafety.kt:CommandSafety$name in TAR_NAMES &amp;&amp; args.firstOrNull()?.let { old -&gt; !old.startsWith("-") &amp;&amp; old.all(Char::isLetter) &amp;&amp; old.any { it in TAR_OLD_STYLE } } == true</ID>
     <ID>ComplexCondition:JsonSchemas.kt:JsonSchemas$a is JsonPrimitive &amp;&amp; b is JsonPrimitive &amp;&amp; !a.isString &amp;&amp; !b.isString</ID>
@@ -28,10 +26,6 @@
     <ID>ComplexCondition:Telegram.kt:Telegram$status == 429 &amp;&amp; retryAfter != null &amp;&amp; retryAfter &lt;= MAX_RETRY_WAIT_S &amp;&amp; retries &lt; 2</ID>
     <ID>ComplexCondition:UntrustedContent.kt:UntrustedContent$text.all { it in ' '..'\u007E' || it == '\n' || it == '\t' || it == '\r' }</ID>
     <ID>ComplexCondition:WebTools.kt:FetchGuard$address.isLoopbackAddress || address.isLinkLocalAddress || address.isSiteLocalAddress || address.isAnyLocalAddress || address.isMulticastAddress</ID>
-    <ID>ComplexCondition:WorkspaceTools.kt:CopyPath$fromT != null &amp;&amp; toT != null &amp;&amp; fromT.folder.id == toT.folder.id &amp;&amp; toT.segments.take(fromT.segments.size) == fromT.segments</ID>
-    <ID>ComplexCondition:WorkspaceTools.kt:MovePath$fromT != null &amp;&amp; toT != null &amp;&amp; fromT.folder.id == toT.folder.id &amp;&amp; fromT.parent == toT.parent</ID>
-    <ID>ComplexCondition:WorkspaceTools.kt:MovePath$fromT != null &amp;&amp; toT != null &amp;&amp; fromT.folder.id == toT.folder.id &amp;&amp; toT.segments.take(fromT.segments.size) == fromT.segments</ID>
-    <ID>ComplexCondition:WorkspaceTools.kt:SearchFiles$context &gt; 0 &amp;&amp; out.isNotEmpty() &amp;&amp; (printedTo &lt; 0 || from &gt; printedTo + 1)</ID>
     <ID>CyclomaticComplexMethod:AgentHome.kt:AgentHome$fun snapshot: String</ID>
     <ID>CyclomaticComplexMethod:AgentHome.kt:Connector$fun validate</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private fun steps: Flow&lt;AgentEvent&gt;</ID>
@@ -49,7 +43,6 @@
     <ID>CyclomaticComplexMethod:Cloudflare.kt:CloudflarePages$override suspend fun execute: ToolResult</ID>
     <ID>CyclomaticComplexMethod:CloudflareStatic.kt:CloudflareDeployStatic.Companion$internal fun contentTypeFor: String</ID>
     <ID>CyclomaticComplexMethod:CodeFiles.kt:CodeFiles$fun globRegex: Regex</ID>
-    <ID>CyclomaticComplexMethod:CodeTools.kt:Projects$fun describe: String</ID>
     <ID>CyclomaticComplexMethod:CommandSafety.kt:CommandSafety$fun dangerReason: String?</ID>
     <ID>CyclomaticComplexMethod:CompletionCheck.kt:CompletionCheck$fun open: Open</ID>
     <ID>CyclomaticComplexMethod:Email.kt:EmailConfig$private fun server: Parsed</ID>
@@ -106,10 +99,7 @@
     <ID>CyclomaticComplexMethod:WorkflowChecks.kt:WorkflowChecks$fun evaluate: List&lt;WorkflowCheckResult&gt;</ID>
     <ID>CyclomaticComplexMethod:WorkflowPlan.kt:WorkflowRender$fun inputs: Map&lt;String, String&gt;</ID>
     <ID>CyclomaticComplexMethod:WorkspaceTools.kt:ChangingTool$protected fun applyEdits: String</ID>
-    <ID>CyclomaticComplexMethod:WorkspaceTools.kt:CopyPath$private fun copyConnected: ToolResult</ID>
     <ID>CyclomaticComplexMethod:WorkspaceTools.kt:ListFiles$override fun run: ToolResult</ID>
-    <ID>CyclomaticComplexMethod:WorkspaceTools.kt:MovePath$private fun moveConnected: ToolResult</ID>
-    <ID>CyclomaticComplexMethod:WorkspaceTools.kt:SearchFiles$override fun run: ToolResult</ID>
     <ID>EmptyElseBlock:SubagentEngine.kt:SubagentEngine.ChildRun$if (openWaits.value == 0) waitStartedAt = clock()</ID>
     <ID>EmptyElseBlock:WorkflowDraft.kt:WorkflowDraft$if (acc.lastOrNull() != s) acc += s</ID>
     <ID>EmptyFunctionBlock:LongOutputTest.kt:LongOutputTest.Store${}</ID>
@@ -118,13 +108,11 @@
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private fun steps: Flow&lt;AgentEvent&gt;</ID>
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.authorizeAndRun: Authorized</ID>
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.streamWithRetry: Streamed</ID>
-    <ID>LongMethod:CodeTools.kt:Projects$fun describe: String</ID>
     <ID>LongMethod:PromptTemplate.kt:PromptTemplate.Companion$fun parse: PromptTemplate</ID>
     <ID>LongMethod:SqlCheck.kt:SqlCheck$fun strip: String?</ID>
     <ID>LongMethod:SubagentEngine.kt:SubagentEngine$private suspend fun execute: ChildResult</ID>
     <ID>LongMethod:SubagentEngine.kt:SubagentEngine$suspend fun send: ToolResult</ID>
     <ID>LongMethod:TaskReceipts.kt:TaskReceipts$private fun receipt: TaskReceipt?</ID>
-    <ID>LongMethod:WorkspaceTools.kt:SearchFiles$override fun run: ToolResult</ID>
     <ID>LoopWithTooManyJumpStatements:AgentLoop.kt:AgentLoop$for</ID>
     <ID>LoopWithTooManyJumpStatements:AgentLoop.kt:AgentLoop$while</ID>
     <ID>LoopWithTooManyJumpStatements:AgentLoop.kt:AgentLoop.Serving$while</ID>
@@ -188,8 +176,6 @@
     <ID>MagicNumber:CloudflareStatic.kt:CloudflareDeployStatic.Companion$1024</ID>
     <ID>MagicNumber:CloudflareStatic.kt:CloudflareDeployStatic.Companion$32</ID>
     <ID>MagicNumber:CodeFiles.kt:CodeFiles$4096</ID>
-    <ID>MagicNumber:CodeTools.kt:Projects$20</ID>
-    <ID>MagicNumber:CodeTools.kt:Projects$30</ID>
     <ID>MagicNumber:ColdClearing.kt:ColdClearing$3</ID>
     <ID>MagicNumber:Compaction.kt:Compaction$0x10000</ID>
     <ID>MagicNumber:Compaction.kt:Compaction$0x1100</ID>
@@ -575,7 +561,6 @@
     <ID>MagicNumber:WorkflowStore.kt:WorkflowStore.Companion$64</ID>
     <ID>MagicNumber:WorkspaceTools.kt:1024</ID>
     <ID>MagicNumber:WorkspaceTools.kt:ReadFile$4096</ID>
-    <ID>MagicNumber:WorkspaceTools.kt:SearchFiles$300</ID>
     <ID>MagicNumber:WorkspaceTools.kt:WriteFile$1024</ID>
     <ID>MatchingDeclarationName:CloudflareStatic.kt:CloudflareDeployStatic : Tool</ID>
     <ID>MatchingDeclarationName:Schema.kt:ObjectSchema</ID>
@@ -816,9 +801,7 @@
     <ID>ThrowsCount:WorkspaceTools.kt:CopyPath$private fun copyConnected: ToolResult</ID>
     <ID>ThrowsCount:WorkspaceTools.kt:FindFiles$override fun run: ToolResult</ID>
     <ID>ThrowsCount:WorkspaceTools.kt:MovePath$override fun run: ToolResult</ID>
-    <ID>ThrowsCount:WorkspaceTools.kt:MovePath$private fun moveConnected: ToolResult</ID>
     <ID>ThrowsCount:WorkspaceTools.kt:MultiEdit$override fun run: ToolResult</ID>
-    <ID>ThrowsCount:WorkspaceTools.kt:SearchFiles$override fun run: ToolResult</ID>
     <ID>ThrowsCount:WorkspaceTools.kt:WriteFile$private fun writeConnected: ToolResult</ID>
     <ID>ThrowsCount:WorkspaceTools.kt:private fun editable: EditTarget</ID>
     <ID>ThrowsCount:WorkspaceTools.kt:private fun editableFile: File</ID>
