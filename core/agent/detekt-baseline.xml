@@ -29,7 +29,6 @@
     <ID>CyclomaticComplexMethod:AgentHome.kt:AgentHome$fun snapshot: String</ID>
     <ID>CyclomaticComplexMethod:AgentHome.kt:Connector$fun validate</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private fun steps: Flow&lt;AgentEvent&gt;</ID>
-    <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.authorizeAndRun: Authorized</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.compact: Boolean</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.streamWithRetry: Streamed</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.useEarly: Boolean</ID>
@@ -105,7 +104,6 @@
     <ID>EmptyFunctionBlock:WorkflowsTest.kt:WorkflowsTest.Store${}</ID>
     <ID>LargeClass:AgentLoop.kt:AgentLoop</ID>
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private fun steps: Flow&lt;AgentEvent&gt;</ID>
-    <ID>LongMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.authorizeAndRun: Authorized</ID>
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.streamWithRetry: Streamed</ID>
     <ID>LongMethod:PromptTemplate.kt:PromptTemplate.Companion$fun parse: PromptTemplate</ID>
     <ID>LongMethod:SqlCheck.kt:SqlCheck$fun strip: String?</ID>
@@ -578,7 +576,6 @@
     <ID>ReturnCount:AgentHome.kt:AgentHome$private fun indexFor: MemorySearchIndex?</ID>
     <ID>ReturnCount:AgentHome.kt:AgentHome$private fun namedDir: File?</ID>
     <ID>ReturnCount:AgentHome.kt:AgentHome.Companion$fun splitFrontmatter: Pair&lt;Map&lt;String, String&gt;, String&gt;</ID>
-    <ID>ReturnCount:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.authorizeAndRun: Authorized</ID>
     <ID>ReturnCount:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.compact: Boolean</ID>
     <ID>ReturnCount:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.runAfterEdits</ID>
     <ID>ReturnCount:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.runBeforeFinish: Boolean</ID>

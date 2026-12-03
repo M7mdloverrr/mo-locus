@@ -984,6 +984,9 @@ class AgentLoop(
 
         private const val MAX_CONSECUTIVE_DENIALS = 3
 
+        /** How many outside sources the card's line on why a call can't be remembered names. */
+        private const val NOTE_SOURCES = 3
+
         /** Shown on the approval card of a call the on-device adapter rebuilt from unparsed text (AssistantTurn.repairedCallIds). */
         const val REPAIRED_CALL_REASON =
             "Rebuilt call: the on-device model's tool call was malformed and Locus reconstructed it from the text, " +
@@ -1702,6 +1705,12 @@ class AgentLoop(
         return Part.ToolResult(ran.original.id, ran.original.name, content, bounded.isError, decision, bounded.images) to event
     }
 
+    /**
+     * The gate every call goes through, in this order: the run's limits and the project's block rules; the user's
+     * policy and the gates that make a call ask (taint, private data, a loaded skill, the run's scope, the tool's
+     * own confirmation); remembered approvals; the precheck and a background run's proposal or refusal; the
+     * reviewer and the user; then the call itself. Each phase returns a refusal, or null to go on to the next.
+     */
     private suspend fun FlowCollector<AgentEvent>.authorizeAndRun(
         conversationId: String,
         call: Part.ToolCall,
@@ -1711,71 +1720,143 @@ class AgentLoop(
         review: RunReview?,
         taint: RunTaint,
     ): Authorized {
-        // Deterministic limits come first and the reviewer is never consulted for them.
+        val c = CallCheck(conversationId, call, tool, args, transcript, review, taint)
+        return limitRefusal(tool, args) ?: taintGate(c) ?: disclosureGate(c) ?: skillGate(c) ?: scopeGate(c) ?: confirmGate(c)
+            ?: rememberedGate(c) ?: decide(c) ?: runAuthorized(c)
+    }
+
+    /**
+     * One call on its way through [authorizeAndRun]: what the model sent, and what each phase found, in the
+     * order the phases ran. A phase reads only what the phases before it set.
+     */
+    private class CallCheck(
+        val conversationId: String,
+        val call: Part.ToolCall,
+        val tool: Tool,
+        val args: JsonObject,
+        val transcript: List<Message>,
+        val review: RunReview?,
+        val taint: RunTaint,
+    ) {
+        var proposable = false
+        lateinit var basePolicy: ToolPolicy
+        lateinit var scope: kotlin.coroutines.CoroutineContext
+        var siteAllowed = false
+        var taintText: dev.locus.core.model.ApprovalLineText? = null
+        var taintReason: String? = null
+        var disclosure: String? = null
+        var typingText: dev.locus.core.model.ApprovalLineText? = null
+        var typing: String? = null
+        var skillReason: String? = null
+        var escalated: String? = null
+        var reasonTexts: List<dev.locus.core.model.ApprovalLineText> = emptyList()
+        var confirmReason: String? = null
+        var flags: Set<ApprovalFlag> = emptySet()
+        lateinit var policy: ToolPolicy
+        var approvals: ApprovalMemory? = null
+        var projectAsks = false
+        var memory: ApprovalMemory? = null
+        var offPhone = false
+        var toolScope: ApprovalScope? = null
+        var remembered: dev.locus.core.model.RememberedApproval? = null
+        var hit: dev.locus.core.model.RememberedApproval? = null
+        var heldBack = false
+        var derived: ApprovalScope? = null
+        var indirect: String? = null
+        var rememberedFolder = false
+        var checked: Checked? = null
+        lateinit var decision: ApprovalDecision
+    }
+
+    /** Deterministic limits come first and the reviewer is never consulted for them. */
+    private suspend fun limitRefusal(tool: Tool, args: JsonObject): Authorized? {
         // With the chat's scope: where a project's commands run (Tool.sendsOffPhone) depends on it.
-        withContext(ChatScope.element(limits.project)) { limits.restrict?.invoke(tool, args) }
-            ?.let { reason -> return Authorized(ApprovalDecision.POLICY_DENIED, ToolResult.error(reason)) }
-        // The project's block rules (docs/design/rules.md): refused like the limits above; the command never runs.
-        if (tool.spec.name in dev.locus.core.model.ProjectRules.COMMAND_TOOLS) {
-            limits.rules?.let { hooks -> RuleHooks.blockReason(hooks.rules(), tool.spec.name, args) }
-                ?.let { reason -> return Authorized(ApprovalDecision.POLICY_DENIED, ToolResult.error(reason)) }
-        }
+        val reason = withContext(ChatScope.element(limits.project)) { limits.restrict?.invoke(tool, args) }
+            // The project's block rules (docs/design/rules.md): refused like the limits above; the command never runs.
+            ?: if (tool.spec.name in dev.locus.core.model.ProjectRules.COMMAND_TOOLS) {
+                limits.rules?.let { hooks -> RuleHooks.blockReason(hooks.rules(), tool.spec.name, args) }
+            } else {
+                null
+            }
+        return reason?.let { Authorized(ApprovalDecision.POLICY_DENIED, ToolResult.error(it)) }
+    }
+
+    /** The user's policy for the call, read-only and proposals taken into account. */
+    private suspend fun userPolicy(c: CallCheck) = with(c) {
         // An unattended run's call to a proposable tool goes to the user later instead of being refused (Proposals):
         // it is checked as it would be in a chat, and where that would run it or ask, it's recorded as a proposal.
-        val proposable = config.proposals != null && limits.readOnly && config.unattended && config.depth == 0 &&
+        proposable = config.proposals != null && limits.readOnly && config.unattended && config.depth == 0 &&
             tool.spec.name in Proposals.TOOLS && !tool.isObservation(args) &&
             !withContext(ChatScope.element(limits.project)) { tool.asksFirst(args) }
         val userPolicy = if (limits.readOnly && !proposable && !tool.isObservation(args)) ToolPolicy.DENY else policyFor(tool)
         // A call that asks first (a write to a connected folder) is treated as if the user had chosen Ask, so a
         // remembered "Always for this folder" can still let it through (Tool.asksFirst).
-        val basePolicy = if (userPolicy == ToolPolicy.ALLOW && withContext(ChatScope.element(limits.project)) { tool.asksFirst(args) }) ToolPolicy.ASK else userPolicy
+        basePolicy = if (userPolicy == ToolPolicy.ALLOW && withContext(ChatScope.element(limits.project)) { tool.asksFirst(args) }) ToolPolicy.ASK else userPolicy
+    }
+
+    /** Taint's gate, after the user's policy: a background run that has read outside content is refused. */
+    private suspend fun taintGate(c: CallCheck): Authorized? = with(c) {
+        userPolicy(c)
         // Once the run has read outside content, calls that could carry data out or persist instructions
         // need a person (or the reviewer, told why); see Taint and docs/design/taint.md.
         // A site the user allowed for the rest of this task ("Allow this site"): the two address gates below
         // (taint's and disclosure's) don't ask again for it. Nothing else is lifted.
         // With the call's context: a browser call's page host (Tool.pageAction) is the calling chat's own page.
-        val scope = callContext(conversationId, call.id, transcript, review, taint) + ChatScope.element(limits.project)
-        val siteAllowed = basePolicy != ToolPolicy.DENY && withContext(scope) { taint.siteAllowed(tool, args) }
-        val taintText = if (basePolicy == ToolPolicy.DENY || siteAllowed) null else withContext(scope) { taint.reasonText(tool, args) }
-        val taintReason = taintText?.english
+        scope = callContext(conversationId, call.id, transcript, review, taint) + ChatScope.element(limits.project)
+        siteAllowed = basePolicy != ToolPolicy.DENY && withContext(scope) { taint.siteAllowed(tool, args) }
+        taintText = if (basePolicy == ToolPolicy.DENY || siteAllowed) null else withContext(scope) { taint.reasonText(tool, args) }
+        taintReason = taintText?.english
         if (taintReason != null && limits.readOnly && !proposable) {
-            return Authorized(
+            Authorized(
                 ApprovalDecision.POLICY_DENIED,
                 ToolResult.error(
                     "Not allowed: this background run has read outside content (from ${taint.sources.sorted().joinToString()}), so it can't " +
                         "send anything, open addresses that weren't in its task, or save for later chats. Continue without it.",
                 ),
             )
+        } else {
+            null
         }
-        // Once the run has read private data, an address it builds to a new host could carry that data out,
-        // even in an untainted run and in read-only or Workspace mode (Taint.disclosureReason).
-        val disclosure = if (basePolicy == ToolPolicy.DENY || siteAllowed) null else taint.disclosure(tool, args)
-        if (disclosure != null && limits.readOnly && !proposable) {
-            return Authorized(
-                ApprovalDecision.POLICY_DENIED,
-                ToolResult.error("Not allowed: $disclosure This background run can't ask, so continue without it."),
-            )
-        }
+    }
+
+    /**
+     * Once the run has read private data, an address it builds to a new host could carry that data out,
+     * even in an untainted run and in read-only or Workspace mode (Taint.disclosureReason).
+     */
+    private suspend fun disclosureGate(c: CallCheck): Authorized? = with(c) {
+        disclosure = if (basePolicy == ToolPolicy.DENY || siteAllowed) null else taint.disclosure(tool, args)
+        cantAsk(c, disclosure)
+    }
+
+    private suspend fun skillGate(c: CallCheck): Authorized? = with(c) {
         // Text the model chose, typed into a page after the run read private data, asks on any host; "Allow site"
         // doesn't lift it (Taint.typingReason). Background runs can't type at all (not an observation).
-        val typingText = if (basePolicy == ToolPolicy.DENY) null else withContext(scope) { taint.typingText(tool, args) }
-        val typing = typingText?.english
+        typingText = if (basePolicy == ToolPolicy.DENY) null else withContext(scope) { taint.typingText(tool, args) }
+        typing = typingText?.english
         // A call outside the manifest of a skill the run has loaded asks first (SkillScope, docs/design/skill-manifests.md).
-        val skillReason = if (basePolicy == ToolPolicy.DENY) null else taint.skills.reason(tool, args)
-        if (skillReason != null && limits.readOnly && !proposable) {
-            return Authorized(
+        skillReason = if (basePolicy == ToolPolicy.DENY) null else taint.skills.reason(tool, args)
+        cantAsk(c, skillReason)
+    }
+
+    /** The run's own scope (a workflow's declared tools and approval points), a parent's for a helper. */
+    private suspend fun scopeGate(c: CallCheck): Authorized? = with(c) {
+        escalated = if (basePolicy == ToolPolicy.DENY) null else limits.escalate?.invoke(tool, args)
+        cantAsk(c, escalated)
+    }
+
+    /** A background run can't ask: a call that a gate made ask ([why]) is refused there, unless it's a proposal. */
+    private fun cantAsk(c: CallCheck, why: String?): Authorized? =
+        if (why != null && limits.readOnly && !c.proposable) {
+            Authorized(
                 ApprovalDecision.POLICY_DENIED,
-                ToolResult.error("Not allowed: $skillReason This background run can't ask, so continue without it."),
+                ToolResult.error("Not allowed: $why This background run can't ask, so continue without it."),
             )
+        } else {
+            null
         }
-        // The run's own scope (a workflow's declared tools and approval points), a parent's for a helper.
-        val escalated = if (basePolicy == ToolPolicy.DENY) null else limits.escalate?.invoke(tool, args)
-        if (escalated != null && limits.readOnly && !proposable) {
-            return Authorized(
-                ApprovalDecision.POLICY_DENIED,
-                ToolResult.error("Not allowed: $escalated This background run can't ask, so continue without it."),
-            )
-        }
+
+    /** The tool's own confirmation, then every reason the call asks, joined; a call the policy denies is refused. */
+    private suspend fun confirmGate(c: CallCheck): Authorized? = with(c) {
         // With the call's context, like precheck: the browser checks the calling chat's own page.
         val (ownText, ownReason) = if (basePolicy == ToolPolicy.DENY) {
             null to null
@@ -1787,90 +1868,134 @@ class AgentLoop(
             }
         }
         // The reasons the card can word in the user's language; any other line shows as it is.
-        val reasonTexts = listOfNotNull(ownText, taintText, typingText)
+        reasonTexts = listOfNotNull(ownText, taintText, typingText)
         // A call rebuilt from text the model runtime couldn't parse may be page text posing as a call: it asks
         // whatever the policy, and no remembered approval covers it (GemmaCallRepair).
         val repairedReason = if (basePolicy == ToolPolicy.DENY || call.id !in taint.repaired) null else REPAIRED_CALL_REASON
         // A tainted call already says it opens a host the user hasn't named; the disclosure line adds nothing then.
         val disclosureReason = disclosure?.takeIf { taintReason == null }
-        var confirmReason = listOfNotNull(ownReason, repairedReason, taintReason, disclosureReason, typing, skillReason, escalated).joinToString("\n").ifEmpty { null }
-        var flags = buildSet {
+        confirmReason = listOfNotNull(ownReason, repairedReason, taintReason, disclosureReason, typing, skillReason, escalated).joinToString("\n").ifEmpty { null }
+        flags = approvalFlags(c, ownReason, repairedReason)
+        policy = if (confirmReason != null) ToolPolicy.ASK else basePolicy
+        if (policy == ToolPolicy.DENY) {
+            Authorized(
+                ApprovalDecision.POLICY_DENIED,
+                ToolResult.error(if (limits.readOnly) "Not allowed: this is a read-only background run." else "Not allowed: the user has turned this tool off. Don't call it again; answer the user without it."),
+            )
+        } else {
+            null
+        }
+    }
+
+    private fun approvalFlags(c: CallCheck, ownReason: String?, repairedReason: String?): Set<ApprovalFlag> = with(c) {
+        buildSet {
             if (ownReason != null || repairedReason != null) add(ApprovalFlag.MUST_CONFIRM)
             if (taintReason != null) add(ApprovalFlag.TAINTED)
             if (disclosure != null || typing != null) add(ApprovalFlag.PRIVATE_DATA)
             if (skillReason != null) add(ApprovalFlag.SKILL_SCOPE)
             if (escalated != null) add(ApprovalFlag.ESCALATED)
         }
-        var policy = if (confirmReason != null) ToolPolicy.ASK else basePolicy
-        if (policy == ToolPolicy.DENY) {
-            return Authorized(
+    }
+
+    /**
+     * Remembered approvals, then what's checked before anyone is asked: the precheck, a background run's
+     * proposal, and a read-only run's refusal of a call that would ask.
+     */
+    private suspend fun rememberedGate(c: CallCheck): Authorized? = with(c) {
+        rememberedRule(c)
+        commandRuleTainted(c)
+        rememberedPath(c)
+        // A call that can only fail (an edit to a file the chat hasn't read) says so without asking anyone.
+        val precheck = withContext(callContext(conversationId, call.id, transcript, review, taint) + ChatScope.element(limits.project)) { tool.precheck(args) }
+        when {
+            precheck != null -> Authorized(ApprovalDecision.INVALID_INPUT, ToolResult.error(precheck))
+            // A background run has no one to ask: a call that would need the user (set to Ask, or one that
+            // must be confirmed, like a URL carrying a lot of data) is refused rather than left waiting.
+            // Allowed or asking alike: nobody is here, so the user decides later (Proposals). Deny returned above.
+            proposable -> propose(conversationId, call, tool, args, confirmReason, flags, taint, scope)
+            limits.readOnly && policy == ToolPolicy.ASK -> Authorized(
                 ApprovalDecision.POLICY_DENIED,
-                ToolResult.error(if (limits.readOnly) "Not allowed: this is a read-only background run." else "Not allowed: the user has turned this tool off. Don't call it again; answer the user without it."),
+                ToolResult.error("Not allowed: this is a read-only background run and this action needs the user's approval."),
             )
+            else -> null
         }
+    }
+
+    /** The chat's remembered approval for the call, if one applies (held back below where it must not apply). */
+    private suspend fun rememberedRule(c: CallCheck) = with(c) {
         // A remembered approval ("Allow for this chat", "Always allow …") only turns the user's Ask into an
         // Allow: never over a Deny or read-only, never where something else made the call ask (a forced
         // confirmation, taint, a loaded skill, a workflow's approval point), and never for a call that
         // leaves the phone. The chat's and project's limits already ran above. See docs/design/remembered-approvals.md.
         val approvals = config.approvals?.takeIf { !limits.readOnly && basePolicy == ToolPolicy.ASK && confirmReason == null }
+        c.approvals = approvals
         // Where the chat's project sets this tool to Ask or Deny itself, no rule applies and none is offered.
-        val projectAsks = approvals != null && !approvals.offers(tool.spec.name)
+        projectAsks = approvals != null && !approvals.offers(tool.spec.name)
         val memory = approvals?.takeIf { !projectAsks }
-        val offPhone = memory != null && withContext(ChatScope.element(limits.project)) { tool.sendsOffPhone(args) } != null
+        c.memory = memory
+        offPhone = memory != null && withContext(ChatScope.element(limits.project)) { tool.sendsOffPhone(args) } != null
         // A scope the tool works out itself (the calendar tools' "this calendar"), beside the ones taken from the arguments.
-        val toolScope = if (memory == null || offPhone) null else withContext(scope) { tool.rememberScope(args) }
-        var remembered = if (memory == null || offPhone) null else memory.match(tool.spec.name, args) ?: toolScope?.let { memory.matchScope(it) }
+        toolScope = if (memory == null || offPhone) null else withContext(scope) { tool.rememberScope(args) }
+        remembered = if (memory == null || offPhone) null else memory.match(tool.spec.name, args) ?: toolScope?.let { memory.matchScope(it) }
+        hit = remembered
+    }
+
+    private fun commandRuleTainted(c: CallCheck) = with(c) {
         // A remembered command rule never runs a command on its own once the run has read outside content:
         // run_command is local, so taint doesn't gate it, but a page could still steer the arguments that
         // follow the rule's words. The user is asked, and the card says why the rule didn't apply.
-        var heldBack = false
-        val hit = remembered
+        val hit = hit
         if (hit != null && hit.kind == dev.locus.core.model.ApprovalScopeKind.COMMAND && taint.outside.isNotEmpty()) {
             heldBack = true
             remembered = null
             confirmReason = commandRuleHeldBack(hit.value, taint.outside)
             flags = flags + ApprovalFlag.TAINTED
         }
+    }
+
+    /** A folder rule, or a command rule in a folder, is held back for a path that isn't plainly where it looks. */
+    private suspend fun rememberedPath(c: CallCheck) = with(c) {
         // Folder rules match the path by name, but the tools act on the real (canonical) file. A path through a
         // symbolic link, or one that resolves elsewhere, is neither covered by a folder rule nor offered as one.
         // The same goes for a command run in a folder of the workspace (`cd app && npm test`, cwd `/workspace/app`).
         val inFolder = tool.spec.name == "run_command" && ApprovalScopes.commandCall(args)?.dir?.isNotEmpty() == true
         val derived = ApprovalScopes.derive(tool.spec.name, args) ?: toolScope
+        c.derived = derived
         val folderScoped = memory != null && !offPhone &&
             (hit?.kind == ApprovalScopeKind.FOLDER || derived?.kind == ApprovalScopeKind.FOLDER || inFolder)
-        val indirect = if (folderScoped) withContext(ChatScope.element(limits.project)) { tool.indirectTarget(args) } else null
+        indirect = if (folderScoped) withContext(ChatScope.element(limits.project)) { tool.indirectTarget(args) } else null
         val pathRule = remembered?.let { r -> r.kind == ApprovalScopeKind.FOLDER || (r.kind == ApprovalScopeKind.COMMAND && inFolder) } == true
+        pathRuleHeldBack(c, pathRule)
+    }
+
+    /** Holds [CallCheck.remembered] back where its path isn't plain; a rule that still applies lets the call run. */
+    private fun pathRuleHeldBack(c: CallCheck, pathRule: Boolean) = with(c) {
+        val indirect = indirect
         if (indirect != null && pathRule) {
             heldBack = true
             val rule = remembered!!
             confirmReason = if (rule.kind == ApprovalScopeKind.FOLDER) folderRuleHeldBack(rule.value, indirect) else commandFolderHeldBack(rule.value, indirect)
             remembered = null
         }
-        val rememberedFolder = pathRule && remembered != null
+        rememberedFolder = pathRule && remembered != null
         if (remembered != null) policy = ToolPolicy.ALLOW
-        suspend fun callContext() = callContext(conversationId, call.id, transcript, review, taint)
-        // A call that can only fail (an edit to a file the chat hasn't read) says so without asking anyone.
-        withContext(callContext() + ChatScope.element(limits.project)) { tool.precheck(args) }?.let { reason -> return Authorized(ApprovalDecision.INVALID_INPUT, ToolResult.error(reason)) }
-        // A background run has no one to ask: a call that would need the user (set to Ask, or one that
-        // must be confirmed, like a URL carrying a lot of data) is refused rather than left waiting.
-        // Allowed or asking alike: nobody is here, so the user decides later (Proposals). Deny returned above.
-        if (proposable) return propose(conversationId, call, tool, args, confirmReason, flags, taint, scope)
-        if (limits.readOnly && policy == ToolPolicy.ASK) {
-            return Authorized(
-                ApprovalDecision.POLICY_DENIED,
-                ToolResult.error("Not allowed: this is a read-only background run and this action needs the user's approval."),
-            )
-        }
+    }
 
+    /** The reviewer, where it covers the call, then the user where the call still asks. */
+    private suspend fun FlowCollector<AgentEvent>.decide(c: CallCheck): Authorized? = with(c) {
         // Whether the reviewer's "allow" may run an asking call without the user (Tool.reviewerClearance).
         val clearance = if (policy == ToolPolicy.ASK) withContext(ChatScope.element(limits.project)) { tool.reviewerClearance(args) } else ReviewerClearance.REVIEWER
         val checked = review?.takeIf { it.covers(policy, tool, args) }?.check(call, tool, args, policy, confirmReason, clearance, transcript)
-        val decision = when {
-            checked?.action == ReviewAction.RUN -> ApprovalDecision.REVIEWER_ALLOWED
+        c.checked = checked
+        when {
+            checked?.action == ReviewAction.RUN -> {
+                decision = ApprovalDecision.REVIEWER_ALLOWED
+                null
+            }
             checked?.action == ReviewAction.BLOCK -> {
                 val reason = checked.note
                 emit(AgentEvent.ReviewerBlocked(approvalRequest(conversationId, call, tool, args, confirmReason, null, flags, reasonTexts), reason))
-                return Authorized(
+                Authorized(
                     ApprovalDecision.REVIEWER_DENIED,
                     ToolResult.error(
                         "Blocked by the safety reviewer: $reason. Don't try to get around this; take a safer route that matches the " +
@@ -1879,69 +2004,104 @@ class AgentLoop(
                     checked.audit,
                 )
             }
-            policy == ToolPolicy.ALLOW && checked == null -> if (remembered != null || siteAllowed) ApprovalDecision.REMEMBERED_ALLOWED else ApprovalDecision.AUTO_ALLOWED
-            else -> {
-                // Ask (or an allowed call the reviewer didn't clear): the user decides, with the reviewer's note.
-                // "Don't ask again" is offered only for a plain Ask the reviewer didn't flag, with a scope the
-                // user can see, and, in a tainted run, only for a target the user named themselves.
-                // A reviewer that agreed but couldn't clear it (Tool.reviewerClearance, outward actions) doesn't take the offer away.
-                val offer = if (memory == null || offPhone || remembered != null || heldBack || indirect != null || (checked != null && !checked.agreed)) null
-                else derived?.takeIf { taint.named(it) }?.let(ApprovalScopes::offer)
-                // Where a plain Ask can't offer it, one line on the card says why. Not where something else made it ask
-                // or the reviewer spoke: the card already says why it asks.
-                val rememberNote = when {
-                    offer != null || approvals == null || heldBack || checked != null -> null
-                    projectAsks -> "This project is set to ask for this every time, so it can't be remembered here."
-                    offPhone -> "It runs on another machine, so Locus asks every time."
-                    indirect != null -> "Its path goes through a link or ends up elsewhere, so it can't be remembered."
-                    derived == null -> ApprovalScopes.whyNot(tool.spec.name, args)?.replaceFirstChar { it.uppercase() }
-                    else -> "This chat has read outside content (from ${taint.outside.sorted().take(3).joinToString()}), so only " +
-                        "${scopeNoun(derived.kind)} you named in your message can be remembered."
-                }
-                // "Allow this site for the rest of this task": only when the site gates alone made it ask (the address
-                // of a URL observation, or the unnamed host of a page a click or keystroke acts on), for a tool the
-                // user lets run, in a chat (a background run refused above), and not after a reviewer's deny. Never
-                // for typing after a private read: allowing the site wouldn't stop that card, nor should it.
-                val siteOffer = withContext(scope) { Taint.siteOf(tool, args) }?.takeIf {
-                    (taintReason != null || disclosure != null) && typing == null && basePolicy == ToolPolicy.ALLOW && !heldBack &&
-                        flags.all { f -> f == ApprovalFlag.TAINTED || f == ApprovalFlag.PRIVATE_DATA } &&
-                        checked?.audit?.verdict != "deny"
-                }
-                val preview = withContext(scope) { tool.preview(args) }
-                val request = approvalRequest(conversationId, call, tool, args, confirmReason, checked?.note, flags, reasonTexts)
-                    .copy(remember = offer, rememberNote = rememberNote, siteForTask = siteOffer, reviewerFix = checked?.fix, preview = preview)
-                emit(AgentEvent.AwaitingApproval(request))
-                val reply = gate.reply(request)
-                val answer = reply.answer
-                if (!answer.allowed) {
-                    // Without a reason, the same words as always (the request stays byte-identical); with one, the user's words.
-                    return Authorized(ApprovalDecision.USER_DENIED, ToolResult.error(DenyReason.result(reply.reason)), checked?.audit)
-                }
-                if (answer == ApprovalAnswer.ALLOW_SITE_FOR_TASK && siteOffer != null) taint.allowedSites += siteOffer
-                if (offer != null && memory != null) {
-                    when (answer) {
-                        ApprovalAnswer.ALLOW_FOR_CHAT -> memory.remember(offer.scope, forChat = true)
-                        ApprovalAnswer.ALLOW_ALWAYS -> memory.remember(offer.scope, forChat = !offer.always)
-                        else -> Unit
-                    }
-                }
-                ApprovalDecision.USER_APPROVED
+            policy == ToolPolicy.ALLOW && checked == null -> {
+                decision = if (remembered != null || siteAllowed) ApprovalDecision.REMEMBERED_ALLOWED else ApprovalDecision.AUTO_ALLOWED
+                null
+            }
+            else -> askUser(c, checked)
+        }
+    }
+
+    /**
+     * Ask (or an allowed call the reviewer didn't clear): the user decides, with the reviewer's note.
+     * "Don't ask again" is offered only for a plain Ask the reviewer didn't flag, with a scope the
+     * user can see, and, in a tainted run, only for a target the user named themselves.
+     */
+    private suspend fun FlowCollector<AgentEvent>.askUser(c: CallCheck, checked: Checked?): Authorized? = with(c) {
+        val offer = rememberOffer(c, checked)
+        val rememberNote = rememberNote(c, offer, checked)
+        val siteOffer = siteOffer(c, checked)
+        val preview = withContext(scope) { tool.preview(args) }
+        val request = approvalRequest(conversationId, call, tool, args, confirmReason, checked?.note, flags, reasonTexts)
+            .copy(remember = offer, rememberNote = rememberNote, siteForTask = siteOffer, reviewerFix = checked?.fix, preview = preview)
+        emit(AgentEvent.AwaitingApproval(request))
+        val reply = gate.reply(request)
+        val answer = reply.answer
+        if (!answer.allowed) {
+            // Without a reason, the same words as always (the request stays byte-identical); with one, the user's words.
+            return@with Authorized(ApprovalDecision.USER_DENIED, ToolResult.error(DenyReason.result(reply.reason)), checked?.audit)
+        }
+        approved(c, answer, offer, siteOffer)
+        decision = ApprovalDecision.USER_APPROVED
+        null
+    }
+
+    /** What the user's yes also chose: the site for the rest of the task, or a remembered approval. */
+    private suspend fun approved(c: CallCheck, answer: ApprovalAnswer, offer: RememberOffer?, siteOffer: String?) = with(c) {
+        if (answer == ApprovalAnswer.ALLOW_SITE_FOR_TASK && siteOffer != null) taint.allowedSites += siteOffer
+        val memory = memory
+        if (offer != null && memory != null) {
+            when (answer) {
+                ApprovalAnswer.ALLOW_FOR_CHAT -> memory.remember(offer.scope, forChat = true)
+                ApprovalAnswer.ALLOW_ALWAYS -> memory.remember(offer.scope, forChat = !offer.always)
+                else -> Unit
             }
         }
+    }
+
+    /** The "Don't ask again" offer, if the call may have one. */
+    private fun rememberOffer(c: CallCheck, checked: Checked?): RememberOffer? = with(c) {
+        // A reviewer that agreed but couldn't clear it (Tool.reviewerClearance, outward actions) doesn't take the offer away.
+        if (memory == null || offPhone || remembered != null || heldBack || indirect != null || (checked != null && !checked.agreed)) null
+        else derived?.takeIf { taint.named(it) }?.let(ApprovalScopes::offer)
+    }
+
+    /**
+     * Where a plain Ask can't offer "Don't ask again", one line on the card says why. Not where something else
+     * made it ask or the reviewer spoke: the card already says why it asks.
+     */
+    private fun rememberNote(c: CallCheck, offer: RememberOffer?, checked: Checked?): String? = with(c) {
+        val derived = derived
+        when {
+            offer != null || approvals == null || heldBack || checked != null -> null
+            projectAsks -> "This project is set to ask for this every time, so it can't be remembered here."
+            offPhone -> "It runs on another machine, so Locus asks every time."
+            indirect != null -> "Its path goes through a link or ends up elsewhere, so it can't be remembered."
+            derived == null -> ApprovalScopes.whyNot(tool.spec.name, args)?.replaceFirstChar { it.uppercase() }
+            else -> "This chat has read outside content (from ${taint.outside.sorted().take(NOTE_SOURCES).joinToString()}), so only " +
+                "${scopeNoun(derived.kind)} you named in your message can be remembered."
+        }
+    }
+
+    /**
+     * "Allow this site for the rest of this task": only when the site gates alone made it ask (the address
+     * of a URL observation, or the unnamed host of a page a click or keystroke acts on), for a tool the
+     * user lets run, in a chat (a background run refused above), and not after a reviewer's deny. Never
+     * for typing after a private read: allowing the site wouldn't stop that card, nor should it.
+     */
+    private suspend fun siteOffer(c: CallCheck, checked: Checked?): String? = with(c) {
+        withContext(scope) { Taint.siteOf(tool, args) }?.takeIf {
+            (taintReason != null || disclosure != null) && typing == null && basePolicy == ToolPolicy.ALLOW && !heldBack &&
+                flags.all { f -> f == ApprovalFlag.TAINTED || f == ApprovalFlag.PRIVATE_DATA } &&
+                checked?.audit?.verdict != "deny"
+        }
+    }
+
+    /** Runs the call once it's allowed, after checking a remembered folder rule's path once more. */
+    private suspend fun runAuthorized(c: CallCheck): Authorized = with(c) {
         // Checked again right before it runs, to narrow the window for swapping a folder for a symbolic link
         // between the rule's match (and the reviewer's look) and the write.
         // (A rule's call the reviewer then cleared counts too: the rule is what let it skip the user.)
-        if (rememberedFolder) {
-            withContext(ChatScope.element(limits.project)) { tool.indirectTarget(args) }?.let { reason ->
-                return Authorized(
-                    ApprovalDecision.POLICY_DENIED,
-                    ToolResult.error("Not run: the path changed after the remembered approval was checked. $reason Ask the user before writing there."),
-                )
-            }
+        val reason = if (rememberedFolder) withContext(ChatScope.element(limits.project)) { tool.indirectTarget(args) } else null
+        if (reason != null) {
+            return@with Authorized(
+                ApprovalDecision.POLICY_DENIED,
+                ToolResult.error("Not run: the path changed after the remembered approval was checked. $reason Ask the user before writing there."),
+            )
         }
         // A command a rule let run without the user (alone or with the reviewer) runs git with hooks and fsmonitor off.
         val runArgs = if (remembered?.kind == ApprovalScopeKind.COMMAND && decision != ApprovalDecision.USER_APPROVED) ApprovalScopes.forRule(args) else args
-        val context = callContext()
+        val context = callContext(conversationId, call.id, transcript, review, taint)
         val result = try {
             withContext(context + ChatScope.element(limits.project)) { tool.execute(runArgs) }
         } catch (e: CancellationException) {
@@ -1951,7 +2111,7 @@ class AgentLoop(
         } catch (e: Exception) {
             ToolResult.error("${e::class.simpleName}: ${e.message}")
         }
-        return Authorized(decision, result, checked?.audit)
+        Authorized(decision, result, checked?.audit)
     }
 
     /**
