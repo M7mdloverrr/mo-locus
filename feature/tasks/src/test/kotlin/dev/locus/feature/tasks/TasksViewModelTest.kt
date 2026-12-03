@@ -290,6 +290,37 @@ class TasksViewModelTest {
     }
 
     @Test
+    fun `editing a daily task on a plain period sets its time of day, and the row shows it`() = runTest {
+        try {
+            val g = graph()
+            g.tasks.create("Morning digest", "Digest", 1_440)
+            g.tasks.create("Feeds", "Anything new?", 360)
+            val vm = host.add(TasksViewModel(g.tasks, g.settingsRepository, g.secretResolver, FakeCalendarReader(), g.reminders, g.io))
+            vm.uiState.launchIn(backgroundScope)
+            val digest = ready(vm).tasks.single { it.task.title == "Morning digest" }
+            assertNull(digest.timeOfDay)
+            val draft = vm.draftOf(digest.task)
+            assertNull(draft.firstRunAt)
+
+            vm.update(digest.task.id, draft.copy(firstRunAt = 7 * 60)).join()
+            assertEquals(7 * 60, g.taskWork.timesOfDay[digest.task.id])
+            assertEquals(7 * 60, ready(vm).tasks.single { it.task.title == "Morning digest" }.timeOfDay)
+            // The editor opens on that time now, and moves it.
+            val again = vm.draftOf(ready(vm).tasks.single { it.task.title == "Morning digest" }.task)
+            assertEquals(7 * 60, again.firstRunAt)
+            vm.update(digest.task.id, again.copy(firstRunAt = 6 * 60 + 30)).join()
+            assertEquals(6 * 60 + 30, ready(vm).tasks.single { it.task.title == "Morning digest" }.timeOfDay)
+
+            // Every 6 hours has no time of day.
+            val feeds = ready(vm).tasks.single { it.task.title == "Feeds" }
+            assertNull(feeds.timeOfDay)
+            assertNull(vm.draftOf(feeds.task).firstRunAt)
+        } finally {
+            host.clear()
+        }
+    }
+
+    @Test
     fun `a template's first run waits for its time of day`() {
         assertEquals(9 * 3_600_000L, delayUntil(7 * 60, java.time.ZonedDateTime.of(2026, 11, 5, 22, 0, 0, 0, java.time.ZoneOffset.UTC)))
     }

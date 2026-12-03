@@ -311,10 +311,13 @@ internal fun runFinishedMessage(event: TaskEvent.RunFinished): Pair<UiText, Tone
     else -> UiText.Res(R.string.tasks_run_finished_failed, event.title) to Tone.Critical
 }
 
-/** The line under a scheduled task's name: its schedule and how its last run went, or that it's paused. */
-internal fun taskStatusLine(task: ScheduledTask, now: (Long) -> String): UiText {
+/**
+ * The line under a scheduled task's name: its schedule ("Daily at 7:00 AM" when it runs at a time of day,
+ * [at] formatted) and how its last run went, or that it's paused.
+ */
+internal fun taskStatusLine(task: ScheduledTask, at: String? = null, now: (Long) -> String): UiText {
     if (task.trigger != null) return triggerStatusLine(task, now)
-    val schedule = scheduleText(task.intervalMinutes)
+    val schedule = scheduleText(task.intervalMinutes).let { if (at != null) UiText.Res(R.string.tasks_schedule_at, it, at) else it }
     val at = task.lastRunAt?.let { now(it).lowercase() }
     return when {
         !task.enabled -> UiText.Res(R.string.tasks_status_paused, schedule)
@@ -363,6 +366,8 @@ private fun TaskRow(
     }
     val problem = lastRunProblem(task)
     val red = if (trigger != null) triggerHasProblem(task) else task.enabled && problem != null
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val at = item.timeOfDay?.let { clockText(context, it) }
     Column(Modifier.fillMaxWidth()) {
         ListRow(
             title = task.title,
@@ -380,7 +385,7 @@ private fun TaskRow(
                     }
                 } else {
                     Text(
-                        taskStatusLine(task) { relativeTime(resources, it) }.asString(),
+                        taskStatusLine(task, at) { relativeTime(resources, it) }.asString(),
                         style = LocusType.rowSupporting,
                         color = if (red) Tone.Critical.color() else MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -405,6 +410,9 @@ private fun TaskRow(
                 if (trigger != null) {
                     SupportingText(triggerDetails(trigger))
                     if (task.enabled) SourceProblem(task, calendar.denied, calendar.request)
+                } else if (item.timeOfDay == null && runsOnDays(task.intervalMinutes)) {
+                    // A daily task saved before tasks ran at a time of day: it drifts with each run until it's given one.
+                    SupportingText(stringResource(R.string.tasks_row_no_time))
                 }
                 SupportingText(task.conditions.summary)
                 task.lastSummary?.takeIf { it.isNotBlank() }?.let { summary ->
@@ -507,9 +515,13 @@ internal fun TaskSheet(initial: TaskDraft, editing: String?, viewModel: TasksVie
             if (ScheduleIntervals.indexOf(draft.intervalMinutes) < 0) {
                 SupportingText(stringResource(R.string.tasks_sheet_custom_interval, scheduleLabel(draft.intervalMinutes).lowercase()))
             }
-            // When a new task starts: a time of day ("every day at 07:30") or right after saving. An edit keeps
-            // its timing, so only a new task asks.
-            if (editing == null) StartingAt(draft, viewModel.zone(), viewModel.clock(), onPick = { pickingStart = true })
+            // When a new task starts: a time of day ("every day at 07:30") or right after saving. An edit asks for a
+            // time of day only on whole days (daily, weekly); other periods keep their timing.
+            if (editing == null) {
+                StartingAt(draft, viewModel.zone(), viewModel.clock(), onPick = { pickingStart = true })
+            } else if (runsOnDays(draft.intervalMinutes)) {
+                TimeOfDay(draft, changed = draft.firstRunAt != initial.firstRunAt, viewModel.zone(), viewModel.clock(), onPick = { pickingStart = true })
+            }
             if (digest) {
                 if (initial.readsCalendar && !setup.calendarAllowed) CalendarAccessBanner(stringResource(R.string.tasks_sheet_digest_calendar), calendar.denied, calendar.request)
                 if (setup.ntfyResults) {
@@ -526,16 +538,60 @@ internal fun TaskSheet(initial: TaskDraft, editing: String?, viewModel: TasksVie
     }
     if (pickingStart) {
         TimeSheet(
-            title = stringResource(R.string.tasks_sheet_start_title),
+            title = stringResource(if (editing == null) R.string.tasks_sheet_start_title else R.string.tasks_sheet_time_title),
             subtitle = stringResource(R.string.tasks_sheet_start_zone, zoneName(viewModel.zone())),
             minuteOfDay = draft.firstRunAt ?: nextWholeHour(viewModel.clock(), viewModel.zone()),
             onPick = { draft = draft.copy(firstRunAt = it); pickingStart = false },
             onDismiss = { pickingStart = false },
-            clearLabel = stringResource(R.string.tasks_sheet_start_now),
-            onClear = { draft = draft.copy(firstRunAt = null); pickingStart = false },
+            // A task being edited has no "right after saving": it would run straight away and drift again.
+            clearLabel = if (editing == null) stringResource(R.string.tasks_sheet_start_now) else null,
+            onClear = if (editing == null) ({ draft = draft.copy(firstRunAt = null); pickingStart = false }) else null,
         )
     }
 }
+
+/**
+ * "Time of day" for a task being edited on whole days: the time it runs at, or, for one that runs a period after
+ * its last run, that and an offer to set one. Once another time is picked, the next three runs under it.
+ */
+@Composable
+private fun TimeOfDay(draft: TaskDraft, changed: Boolean, zone: java.time.ZoneId, now: Long, onPick: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val at = draft.firstRunAt
+    CardGroup {
+        ListRow(
+            stringResource(R.string.tasks_sheet_time_title),
+            subtitle = if (at != null) clockText(context, at) else stringResource(R.string.tasks_sheet_time_set),
+            leading = { IconTile(LocusIcons.Clock) },
+            trailing = { dev.locus.core.designsystem.RowChevron() },
+            onClick = onPick,
+        )
+    }
+    if (at == null) {
+        // What it does now: one period after each run, so the hour drifts.
+        SupportingText(
+            if (draft.intervalMinutes == ScheduleIntervals.DAILY.minutes) stringResource(R.string.tasks_sheet_time_unset_daily)
+            else stringResource(R.string.tasks_sheet_time_unset, scheduleLabel(draft.intervalMinutes).lowercase()),
+        )
+    }
+    if (at != null && changed) {
+        val runs = nextRuns(at, draft.intervalMinutes, java.time.Instant.ofEpochMilli(now).atZone(zone))
+        val flags = android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY or android.text.format.DateUtils.FORMAT_ABBREV_WEEKDAY
+        val times = runs.joinToString(", ") { android.text.format.DateUtils.formatDateTime(context, it.toInstant().toEpochMilli(), flags) }
+        SupportingText(stringResource(R.string.tasks_sheet_next_runs, times, zoneName(zone)))
+    }
+}
+
+/**
+ * [minuteOfDay] as a time in the phone's 12- or 24-hour format ("7:00 AM", "07:00"): the wall-clock time
+ * itself, read in UTC, so a day the clocks change can't shift it.
+ */
+internal fun clockText(context: android.content.Context, minuteOfDay: Int): String =
+    android.text.format.DateUtils.formatDateTime(
+        context,
+        minuteOfDay * MINUTE_MS,
+        android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_UTC,
+    )
 
 /**
  * "Starting at 07:30" for a new scheduled task, as a row that opens the time picker, and the next three
@@ -568,6 +624,8 @@ private fun zoneName(zone: java.time.ZoneId): String {
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     return java.util.TimeZone.getTimeZone(zone).getDisplayName(false, java.util.TimeZone.LONG, locale)
 }
+
+private const val MINUTE_MS = 60_000L
 
 /** Where the picker starts for a task with no start time yet: the next whole hour. */
 internal fun nextWholeHour(now: Long, zone: java.time.ZoneId): Int = (java.time.Instant.ofEpochMilli(now).atZone(zone).hour + 1) % 24 * 60

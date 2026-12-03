@@ -20,6 +20,11 @@ internal class TaskTimes(context: Context) {
         prefs.edit().putInt("at:$taskId", minuteOfDay).putLong("due:$taskId", due).apply()
     }
 
+    /** [minuteOfDay] with no run planned yet (a paused task given a time): the next is worked out when it is scheduled. */
+    fun keepTime(taskId: String, minuteOfDay: Int) {
+        prefs.edit().putInt("at:$taskId", minuteOfDay).remove("due:$taskId").apply()
+    }
+
     fun forgetDaily(taskId: String) {
         prefs.edit().remove("at:$taskId").remove("due:$taskId").apply()
     }

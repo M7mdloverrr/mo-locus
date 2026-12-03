@@ -25,6 +25,7 @@
     <string name="tasks_row_switch_event">事件到达时运行“%1$s”</string>
     <string name="tasks_row_switch_schedule">按计划运行“%1$s”</string>
     <string name="tasks_row_last_result">上次结果</string>
+    <string name="tasks_row_no_time">未设固定时间：每次运行都从上一次算起，所以时间会漂移。在“编辑”中选择每天的时间。</string>
     <string name="tasks_row_action_open_last_run">打开上次运行</string>
     <string name="tasks_row_action_history">历史记录</string>
     <string name="tasks_row_action_test_event">测试事件</string>
@@ -48,6 +49,10 @@
     <string name="tasks_sheet_start_now">保存后立即开始</string>
     <string name="tasks_sheet_start_zone">时间以%1$s为准。</string>
     <string name="tasks_sheet_next_runs">接下来的运行时间：%1$s（%2$s）。手机空闲时，Android 可能会稍晚运行。</string>
+    <string name="tasks_sheet_time_title">每天的时间</string>
+    <string name="tasks_sheet_time_set">设置时间</string>
+    <string name="tasks_sheet_time_unset_daily">从上次运行起每 24 小时运行一次，所以时间会漂移。</string>
+    <string name="tasks_sheet_time_unset">从上次运行起%1$s运行一次，所以时间会漂移。</string>
     <string name="tasks_sheet_digest_calendar">摘要会读取今天的日历事件。</string>
     <string name="tasks_sheet_digest_ntfy">摘要也会发送到你的 ntfy 主题，因此会同步到你的其他设备。</string>
     <string name="tasks_sheet_digest_ntfy_hint">若要在其他设备上也收到摘要，请在以下位置设置 ntfy：</string>
@@ -185,6 +190,7 @@
     <string name="tasks_status_last_stopped_at">%1$s · 上次运行已停止 %2$s</string>
     <string name="tasks_status_ran">%1$s · %2$s运行过</string>
     <string name="tasks_status_not_run">%1$s · 尚未运行</string>
+    <string name="tasks_schedule_at">%1$s %2$s</string>
     <string name="tasks_status_waiting">%1$s · 等待事件</string>
     <string name="tasks_status_checked">%1$s · %2$s已检查</string>
     <string name="tasks_status_not_checked">%1$s · 尚未检查</string>

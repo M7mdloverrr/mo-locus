@@ -36,12 +36,25 @@ class FakeTaskWork : TaskWork {
     override fun schedule(taskId: String, intervalMinutes: Long, conditions: TaskConditions, initialDelayMillis: Long, timeOfDay: Int?) {
         scheduled[taskId] = Scheduled(intervalMinutes, conditions)
         initialDelays[taskId] = initialDelayMillis
-        // A schedule set again without a time keeps the one it had, as the real one does.
-        if (timeOfDay != null) timesOfDay[taskId] = timeOfDay
+        // A schedule set again without a time keeps the one it had, as the real one does; a period that isn't
+        // whole days drops it.
+        when {
+            intervalMinutes % DAY_MINUTES != 0L -> timesOfDay.remove(taskId)
+            timeOfDay != null -> timesOfDay[taskId] = timeOfDay
+        }
+        scheduleCalls += taskId
+        onSchedule(timeOfDay)
     }
 
-    override fun cancel(taskId: String) {
+    /** Called with the time of day each [schedule] call asked for (null: none, keep the one it has). */
+    var onSchedule: (Int?) -> Unit = {}
+
+    /** Every [schedule] call, by task id, in order: one per reschedule. */
+    val scheduleCalls = mutableListOf<String>()
+
+    override fun cancel(taskId: String, timeOfDay: Int?) {
         scheduled.remove(taskId)
+        timeOfDay?.let { timesOfDay[taskId] = it }
     }
 
     override fun cancelAll() {
@@ -98,3 +111,5 @@ class FakeTaskWork : TaskWork {
 
     override fun eventRuns(taskId: String): Flow<RunNowStatus?> = eventRuns.map { it[taskId] }.distinctUntilChanged()
 }
+
+private const val DAY_MINUTES = 1_440L

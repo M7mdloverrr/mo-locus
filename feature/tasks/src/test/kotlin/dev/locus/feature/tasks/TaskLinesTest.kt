@@ -25,7 +25,8 @@ import kotlin.test.assertTrue
 class TaskLinesTest {
     private val res: Resources get() = ApplicationProvider.getApplicationContext<Context>().resources
 
-    private fun taskStatusLine(task: ScheduledTask, now: (Long) -> String) = dev.locus.feature.tasks.taskStatusLine(task, now).asString(res)
+    private fun taskStatusLine(task: ScheduledTask, now: (Long) -> String) = dev.locus.feature.tasks.taskStatusLine(task, now = now).asString(res)
+    private fun taskStatusLineAt(task: ScheduledTask, at: String, now: (Long) -> String) = dev.locus.feature.tasks.taskStatusLine(task, at, now).asString(res)
     private fun runNowLine(status: RunNowStatus, fromEvent: Boolean = false) = dev.locus.feature.tasks.runNowLine(status, fromEvent).asString(res)
     private fun runFinishedMessage(event: TaskEvent.RunFinished) = dev.locus.feature.tasks.runFinishedMessage(event).let { (text, tone) -> text.asString(res) to tone }
     private fun testSentMessage(event: TaskEvent.TestSent) = dev.locus.feature.tasks.testSentMessage(event).let { (text, tone) -> text.asString(res) to tone }
@@ -78,6 +79,17 @@ class TaskLinesTest {
         assertEquals(Tone.Critical, testSentMessage(TaskEvent.TestSent("Standup prep", TriggerDecision.FAILED, null)).second)
         assertEquals("The test was recorded: didn't match." to Tone.Caution, testSentMessage(TaskEvent.TestSent("Standup prep", TriggerDecision.NO_MATCH, null)))
         assertEquals("The test was recorded: quiet hours." to Tone.Caution, testSentMessage(TaskEvent.TestSent("Standup prep", TriggerDecision.QUIET_HOURS, null)))
+    }
+
+    @Test
+    fun `a task at a time of day says the time with its schedule`() {
+        val task = ScheduledTask("t", "Morning digest", "p", 1_440, enabled = true, lastRunAt = 1, lastSummary = null)
+        val seven = clockText(ApplicationProvider.getApplicationContext(), 7 * 60).replace('\u202F', ' ')
+        assertEquals("7:00 AM", seven)
+        assertEquals("Daily at 7:00 AM · ran today", taskStatusLineAt(task, "7:00 AM") { "Today" })
+        assertEquals("Weekly at 7:00 AM · paused", taskStatusLineAt(task.copy(intervalMinutes = 10_080, enabled = false), "7:00 AM") { "Today" })
+        // The time is the wall-clock time itself, not shifted by the device's zone.
+        assertEquals("11:30 PM", clockText(ApplicationProvider.getApplicationContext(), 23 * 60 + 30).replace('\u202F', ' '))
     }
 
     @Test

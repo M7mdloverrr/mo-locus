@@ -69,8 +69,11 @@ interface TaskWork {
      */
     fun schedule(taskId: String, intervalMinutes: Long, conditions: TaskConditions, initialDelayMillis: Long = 0, timeOfDay: Int? = null)
 
-    /** Stops [taskId]'s schedule. */
-    fun cancel(taskId: String)
+    /**
+     * Stops [taskId]'s schedule. With a [timeOfDay], records it as the task's time of day without scheduling it
+     * (one picked while the task is off), used when it is scheduled again ([schedule] without a time keeps it).
+     */
+    fun cancel(taskId: String, timeOfDay: Int? = null)
 
     /** Stops every scheduled run. */
     fun cancelAll()
@@ -133,14 +136,14 @@ internal class WorkManagerTaskWork(private val context: Context) : TaskWork {
     internal var zone: () -> ZoneId = ZoneId::systemDefault
 
     override fun schedule(taskId: String, intervalMinutes: Long, conditions: TaskConditions, initialDelayMillis: Long, timeOfDay: Int?) {
-        val daily = intervalMinutes % TaskTiming.DAY_MINUTES == 0L
-        val at = timeOfDay?.takeIf { daily } ?: times.timeOfDay(taskId)?.takeIf { daily }
-        if (at != null) {
+        val now = Instant.ofEpochMilli(clock())
+        val daily = TaskTiming.dailyRun(intervalMinutes, timeOfDay, times.timeOfDay(taskId), times.planned(taskId)?.let(Instant::ofEpochMilli), now, zone())
+        if (daily != null) {
             // One run at a time, enqueued for the next wall-clock time (a periodic request would keep its 24 hours
-            // across a clock change). Each run enqueues the next when it ends (TaskWorker).
-            val now = Instant.ofEpochMilli(clock())
-            val planned = if (timeOfDay == null) times.planned(taskId)?.let(Instant::ofEpochMilli) else null
-            val due = TaskTiming.resume(at, planned, now, zone())
+            // across a clock change). Each run enqueues the next when it ends (TaskWorker). REPLACE under the same
+            // unique name: a periodic request (a task given a time of day in the editor) or the run waiting for the
+            // old time is cancelled, so there is only ever one.
+            val (at, due) = daily
             times.setDaily(taskId, at, due.toEpochMilli())
             enqueueDailyRun(work, taskId, at, due, now, conditions, ExistingWorkPolicy.REPLACE)
             return
@@ -162,8 +165,9 @@ internal class WorkManagerTaskWork(private val context: Context) : TaskWork {
     }
 
     // A paused task keeps its time of day (in [times]) for when it is turned on again.
-    override fun cancel(taskId: String) {
+    override fun cancel(taskId: String, timeOfDay: Int?) {
         work.cancelUniqueWork(workName(taskId))
+        timeOfDay?.let { times.keepTime(taskId, it) }
     }
 
     // WorkManager tags each request with its worker's class name.

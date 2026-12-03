@@ -38,6 +38,19 @@ class TaskSheetStateTest {
     }
 
     @Test
+    fun `editing a task fills in its time of day, which only a period of whole days offers`() {
+        val task = dev.locus.core.model.ScheduledTask("t", "Morning digest", "Digest", 1_440, enabled = true, lastRunAt = null, lastSummary = null)
+        assertEquals(7 * 60, TaskDraft.of(task, timeOfDay = 7 * 60).firstRunAt)
+        // A task on a plain period has none yet: the sheet offers to set one.
+        assertEquals(null, TaskDraft.of(task).firstRunAt)
+        // Picking another time is a change to save.
+        val initial = TaskDraft.of(task, timeOfDay = 7 * 60)
+        kotlin.test.assertNotEquals(initial, initial.copy(firstRunAt = 6 * 60 + 30))
+        kotlin.test.assertTrue(runsOnDays(1_440) && runsOnDays(10_080) && runsOnDays(2_880))
+        kotlin.test.assertFalse(runsOnDays(360) || runsOnDays(60) || runsOnDays(90) || runsOnDays(0))
+    }
+
+    @Test
     fun `starting at lists the next runs from the chosen time, or from now`() {
         val zone = ZoneId.of("Asia/Kathmandu")
         val now = ZonedDateTime.of(2026, 11, 26, 9, 15, 0, 0, zone)

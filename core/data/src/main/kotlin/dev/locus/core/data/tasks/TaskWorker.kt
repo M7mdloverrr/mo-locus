@@ -79,8 +79,13 @@ class TaskWorker @AssistedInject constructor(
         if (isStopped) return
         val days = (task.intervalMinutes / TaskTiming.DAY_MINUTES).toInt()
         val now = Instant.ofEpochMilli(System.currentTimeMillis())
-        val due = TaskTiming.next(minute, days, Instant.ofEpochMilli(inputData.getLong(KEY_DUE, now.toEpochMilli())), now, ZoneId.systemDefault())
-        TaskTimes(applicationContext).setDaily(taskId, minute, due.toEpochMilli())
+        val dueNow = inputData.getLong(KEY_DUE, now.toEpochMilli())
+        val times = TaskTimes(applicationContext)
+        // Scheduled again while it ran (another time picked in the editor, a plain period, a restore): that schedule
+        // stands, and this run, whose cancel may not have reached it yet, doesn't replace it with its old time.
+        if (!TaskTiming.stillScheduled(minute, dueNow, times.timeOfDay(taskId), times.planned(taskId))) return
+        val due = TaskTiming.next(minute, days, Instant.ofEpochMilli(dueNow), now, ZoneId.systemDefault())
+        times.setDaily(taskId, minute, due.toEpochMilli())
         // REPLACE under this run's own name: it has finished its work, and nothing else is waiting under the name.
         enqueueDailyRun(WorkManager.getInstance(applicationContext), taskId, minute, due, now, task.conditions, ExistingWorkPolicy.REPLACE)
     }

@@ -103,6 +103,35 @@ class TaskTimingTest {
     }
 
     @Test
+    fun `a time picked in the editor replaces the plain period or the old time, from its next occurrence`() {
+        val now = at(newYork, 2026, 3, 7, 14, 46)
+        // Plain period to 07:00: tomorrow at 7, through the spring change that night.
+        assertEquals(seven to at(newYork, 2026, 3, 8, 7), TaskTiming.dailyRun(1_440, seven, null, null, now, newYork))
+        // 07:00 to 18:00 with tomorrow's 7:00 planned: today's 18:00, not the old plan.
+        val planned = at(newYork, 2026, 3, 8, 7)
+        assertEquals(18 * 60 to at(newYork, 2026, 3, 7, 18), TaskTiming.dailyRun(1_440, 18 * 60, seven, planned, now, newYork))
+        // No new time: the stored one keeps its planned run (a weekly task keeps its day).
+        val nextWeek = at(newYork, 2026, 3, 12, 7)
+        assertEquals(seven to nextWeek, TaskTiming.dailyRun(10_080, null, seven, nextWeek, now, newYork))
+        // A plain period without a time, or a period that isn't whole days, is a periodic request.
+        assertEquals(null, TaskTiming.dailyRun(1_440, null, null, null, now, newYork))
+        assertEquals(null, TaskTiming.dailyRun(360, seven, seven, planned, now, newYork))
+    }
+
+    @Test
+    fun `a run doesn't enqueue its next one over a schedule set while it ran`() {
+        val due = at(newYork, 2026, 3, 7, 7).toEpochMilli()
+        assertTrue(TaskTiming.stillScheduled(seven, due, seven, due))
+        // Moved to 06:30 in the editor while it ran.
+        assertFalse(TaskTiming.stillScheduled(seven, due, 6 * 60 + 30, at(newYork, 2026, 3, 8, 6, 30).toEpochMilli()))
+        // Set up again at the same time (its next run worked out afresh), back on a plain period, or a restore.
+        assertFalse(TaskTiming.stillScheduled(seven, due, seven, at(newYork, 2026, 3, 8, 7).toEpochMilli()))
+        assertFalse(TaskTiming.stillScheduled(seven, due, null, null))
+        // Given a time while paused: no run planned yet.
+        assertFalse(TaskTiming.stillScheduled(seven, due, seven, null))
+    }
+
+    @Test
     fun `a check due sooner is kept when a later one is asked for`() {
         val now = 1_000L
         assertTrue(TaskTiming.replacesCheck(pendingDue = null, newDue = now + 60 * 60_000, now = now))

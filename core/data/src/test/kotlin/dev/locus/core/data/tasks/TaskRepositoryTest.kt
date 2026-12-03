@@ -8,6 +8,7 @@ import dev.locus.core.model.TaskRunOutcome
 import dev.locus.core.testing.FakeTaskWork
 import dev.locus.core.testing.TestGraph
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import kotlin.test.assertEquals
@@ -81,6 +82,74 @@ class TaskRepositoryTest {
         g.tasks.setEnabled(id, false)
         g.tasks.setEnabled(id, true)
         assertEquals(7 * 60, g.taskWork.timesOfDay[id])
+    }
+
+    @Test
+    fun `an edit gives a daily task on a plain period a time of day, and moves one to another time`() = runTest {
+        val g = TestGraph(backgroundScope)
+        // A daily task from before tasks ran at a time of day: 24 hours from its last run.
+        val id = g.tasks.create("Morning digest", "Digest", 1_440)
+        assertNull(g.taskWork.timesOfDay[id])
+        assertNull(g.tasks.dailySlot(id))
+
+        // Plain to 07:00: rescheduled once, at that time.
+        val before = g.taskWork.scheduleCalls.size
+        assertTrue(g.tasks.update(id, "Morning digest", "Digest", 1_440, TaskConditions(), timeOfDay = 7 * 60))
+        assertEquals(7 * 60, g.taskWork.timesOfDay[id])
+        assertEquals(7 * 60, g.tasks.dailySlot(id)?.minuteOfDay)
+        assertEquals(before + 1, g.taskWork.scheduleCalls.size)
+
+        // 07:00 to 06:30.
+        assertTrue(g.tasks.update(id, "Morning digest", "Digest", 1_440, TaskConditions(), timeOfDay = 6 * 60 + 30))
+        assertEquals(6 * 60 + 30, g.taskWork.timesOfDay[id])
+
+        // The same time again isn't a new time: the schedule keeps its planned run (no time passed on).
+        val asked = mutableListOf<Int?>()
+        val g2 = TestGraph(backgroundScope)
+        val keep = g2.tasks.create("Plants", "Water?", 1_440, firstRunMinuteOfDay = 8 * 60)
+        g2.taskWork.onSchedule = { asked += it }
+        assertTrue(g2.tasks.update(keep, "Plants", "Water?", 1_440, TaskConditions(), timeOfDay = 8 * 60))
+        assertEquals(listOf<Int?>(null), asked)
+        assertEquals(8 * 60, g2.taskWork.timesOfDay[keep])
+    }
+
+    @Test
+    fun `a time of day is ignored off whole days and for an event trigger, and waits while a task is off`() = runTest {
+        val g = TestGraph(backgroundScope)
+        val sixHourly = g.tasks.create("Feeds", "Anything new?", 360)
+        assertTrue(g.tasks.update(sixHourly, "Feeds", "Anything new?", 360, TaskConditions(), timeOfDay = 7 * 60))
+        assertNull(g.taskWork.timesOfDay[sixHourly])
+        assertEquals(FakeTaskWork.Scheduled(360, TaskConditions()), g.taskWork.scheduled[sixHourly])
+
+        // A daily task with a time put on every 6 hours drops it.
+        val daily = g.tasks.create("Digest", "Digest", 1_440, firstRunMinuteOfDay = 7 * 60)
+        assertTrue(g.tasks.update(daily, "Digest", "Digest", 360, TaskConditions(), timeOfDay = 7 * 60))
+        assertNull(g.taskWork.timesOfDay[daily])
+
+        // Paused: not scheduled, but the time is kept for when it's turned on.
+        val paused = g.tasks.create("Weekly review", "Review", 10_080)
+        g.tasks.setEnabled(paused, false)
+        assertTrue(g.tasks.update(paused, "Weekly review", "Review", 10_080, TaskConditions(), timeOfDay = 18 * 60))
+        assertFalse(paused in g.taskWork.scheduled)
+        assertEquals(18 * 60, g.taskWork.timesOfDay[paused])
+        g.tasks.setEnabled(paused, true)
+        assertEquals(FakeTaskWork.Scheduled(10_080, TaskConditions()), g.taskWork.scheduled[paused])
+        assertEquals(18 * 60, g.taskWork.timesOfDay[paused])
+    }
+
+    @Test
+    fun `the task list emits again when only a task's time of day changed`() = runTest {
+        val g = TestGraph(backgroundScope)
+        val id = g.tasks.create("Morning digest", "Digest", 1_440)
+        val seen = mutableListOf<Int?>()
+        val job = launch(kotlinx.coroutines.test.UnconfinedTestDispatcher(testScheduler)) {
+            g.tasks.tasks.collect { seen += g.tasks.dailySlot(id)?.minuteOfDay }
+        }
+        g.tasks.update(id, "Morning digest", "Digest", 1_440, TaskConditions(), timeOfDay = 7 * 60)
+        testScheduler.advanceUntilIdle()
+        // What the widget and the list read from the last emission is the new time.
+        assertEquals(7 * 60, seen.last())
+        job.cancel()
     }
 
     @Test

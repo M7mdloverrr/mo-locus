@@ -27,6 +27,7 @@
     <string name="tasks_row_switch_event">Ejecutar “%1$s” cuando lleguen sus eventos</string>
     <string name="tasks_row_switch_schedule">Ejecutar “%1$s” según su horario</string>
     <string name="tasks_row_last_result">Último resultado</string>
+    <string name="tasks_row_no_time">Sin hora fija: cada ejecución se cuenta desde la anterior, así que la hora se desplaza. Elige una hora del día en Editar.</string>
     <string name="tasks_row_action_open_last_run">Abrir última ejecución</string>
     <string name="tasks_row_action_history">Historial</string>
     <string name="tasks_row_action_test_event">Evento de prueba</string>
@@ -50,6 +51,10 @@
     <string name="tasks_sheet_start_now">Justo después de guardar</string>
     <string name="tasks_sheet_start_zone">Las horas están en %1$s.</string>
     <string name="tasks_sheet_next_runs">Próximas ejecuciones: %1$s (%2$s). Android puede ejecutarla un poco más tarde mientras el teléfono está inactivo.</string>
+    <string name="tasks_sheet_time_title">Hora del día</string>
+    <string name="tasks_sheet_time_set">Elegir una hora</string>
+    <string name="tasks_sheet_time_unset_daily">Se ejecuta cada 24 horas desde su última ejecución, así que la hora se desplaza.</string>
+    <string name="tasks_sheet_time_unset">Se ejecuta %1$s desde su última ejecución, así que la hora se desplaza.</string>
     <string name="tasks_sheet_digest_calendar">El resumen lee los eventos del calendario de hoy.</string>
     <string name="tasks_sheet_digest_ntfy">El resumen también se envía a tu tema de ntfy, así llega a tus otros dispositivos.</string>
     <string name="tasks_sheet_digest_ntfy_hint">Para recibir el resumen también en tus otros dispositivos, configura ntfy en</string>
@@ -189,6 +194,7 @@
     <string name="tasks_status_last_stopped_at">%1$s · última ejecución detenida %2$s</string>
     <string name="tasks_status_ran">%1$s · ejecutada %2$s</string>
     <string name="tasks_status_not_run">%1$s · aún no se ha ejecutado</string>
+    <string name="tasks_schedule_at">%1$s a las %2$s</string>
     <string name="tasks_status_waiting">%1$s · esperando un evento</string>
     <string name="tasks_status_checked">%1$s · comprobado %2$s</string>
     <string name="tasks_status_not_checked">%1$s · aún sin comprobar</string>

@@ -89,6 +89,36 @@ class TriggerScreenshots : ScreenshotTest() {
         snapAfter("task-sheet-starting-at-picker", listOf(Step.Tap("Starting at")), heightDp = 1600) { TaskSheet(draft, null, vm, onDismiss = {}, onSave = {}) }
     }
 
+    /**
+     * Editing a daily task: one on a plain period (what it does now, and the offer to set a time), one at 07:00,
+     * and the picker, which has no "Right after saving" for a task that exists.
+     */
+    @Test
+    fun editTimeOfDay() {
+        val g = TestGraph(scope)
+        val now = java.time.ZonedDateTime.of(2026, 11, 26, 14, 46, 0, 0, java.time.ZoneId.of("Asia/Kathmandu"))
+        val vm = vm(g).also { it.clock = { now.toInstant().toEpochMilli() }; it.zone = { now.zone } }
+        val plain = TaskDraft(title = "Morning digest", prompt = "Give me a short morning digest for today.", intervalMinutes = 1_440)
+        snap("task-sheet-edit-time-unset", heightDp = 1400) { TaskSheet(plain, "Morning digest", vm, onDismiss = {}, onSave = {}) }
+        snap("task-sheet-edit-time-set", heightDp = 1400) { TaskSheet(plain.copy(firstRunAt = 7 * 60), "Morning digest", vm, onDismiss = {}, onSave = {}) }
+        snapAfter("task-sheet-edit-time-picker", listOf(Step.Tap("Time of day")), heightDp = 1400) {
+            TaskSheet(plain.copy(firstRunAt = 7 * 60), "Morning digest", vm, onDismiss = {}, onSave = {})
+        }
+    }
+
+    /** The list: a task at a time of day says it, and an opened daily task on a plain period says how to give it one. */
+    @Test
+    fun timeOfDayRows() {
+        val g = TestGraph(scope)
+        runBlocking {
+            g.inOrder(g.tasks.create("News digest", "Summarise my unread feeds.", 1_440, firstRunMinuteOfDay = 7 * 60))
+            g.inOrder(g.tasks.create("Morning digest", "Give me a short morning digest for today.", 1_440))
+        }
+        val vm = vm(g)
+        vm.ready { it is TasksUiState.Ready && it.tasks.size == 2 && it.tasks.any { t -> t.timeOfDay != null } }
+        snapAfter("tasks-time-of-day", steps = listOf(Step.Tap("Morning digest")), heightDp = 1000) { TasksRoute(onBack = {}, onOpenChat = {}, viewModel = vm) }
+    }
+
     private fun sheet(name: String, draft: TaskDraft, calendar: FakeCalendarReader = FakeCalendarReader(), heightDp: Int = 1800, editing: String? = null) {
         val g = TestGraph(scope)
         val vm = vm(g, calendar)

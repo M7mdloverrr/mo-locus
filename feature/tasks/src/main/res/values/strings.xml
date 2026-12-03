@@ -29,6 +29,7 @@
     <string name="tasks_row_switch_event">Run “%1$s” when its events arrive</string>
     <string name="tasks_row_switch_schedule">Run “%1$s” on its schedule</string>
     <string name="tasks_row_last_result">Last result</string>
+    <string name="tasks_row_no_time">No set time: each run is counted from the last one, so the hour drifts. Pick a time of day in Edit.</string>
     <string name="tasks_row_action_open_last_run">Open last run</string>
     <string name="tasks_row_action_history">History</string>
     <string name="tasks_row_action_test_event">Test event</string>
@@ -54,6 +55,10 @@
     <string name="tasks_sheet_start_now">Right after saving</string>
     <string name="tasks_sheet_start_zone">Times are in %1$s.</string>
     <string name="tasks_sheet_next_runs">Next runs: %1$s (%2$s). Android may run it a little later while the phone is idle.</string>
+    <string name="tasks_sheet_time_title">Time of day</string>
+    <string name="tasks_sheet_time_set">Set a time</string>
+    <string name="tasks_sheet_time_unset_daily">Runs every 24 hours from its last run, so the hour drifts.</string>
+    <string name="tasks_sheet_time_unset">Runs %1$s from its last run, so the hour drifts.</string>
     <string name="tasks_sheet_digest_calendar">The digest reads today\'s calendar entries.</string>
     <string name="tasks_sheet_digest_ntfy">The digest also goes to your ntfy topic, so it reaches your other devices.</string>
     <string name="tasks_sheet_digest_ntfy_hint">To get the digest on your other devices too, set up ntfy in</string>
@@ -209,6 +214,7 @@
     <string name="tasks_status_last_stopped_at">%1$s · last run stopped %2$s</string>
     <string name="tasks_status_ran">%1$s · ran %2$s</string>
     <string name="tasks_status_not_run">%1$s · not run yet</string>
+    <string name="tasks_schedule_at">%1$s at %2$s</string>
     <string name="tasks_status_waiting">%1$s · waiting for an event</string>
     <string name="tasks_status_checked">%1$s · checked %2$s</string>
     <string name="tasks_status_not_checked">%1$s · not checked yet</string>

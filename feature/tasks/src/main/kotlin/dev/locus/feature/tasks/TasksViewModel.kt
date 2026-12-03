@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -51,10 +52,11 @@ import java.time.ZonedDateTime
 import javax.inject.Inject
 
 /**
- * A task as its row shows it: the task, its Run now while that is waiting or running, and a run an
- * event started while that is waiting or running.
+ * A task as its row shows it: the task, its Run now while that is waiting or running, a run an event
+ * started while that is waiting or running, and the time of day it runs at (minutes after local midnight;
+ * null for a task on a plain period or one events start).
  */
-data class TaskItem(val task: ScheduledTask, val run: RunNowStatus? = null, val eventRun: RunNowStatus? = null) {
+data class TaskItem(val task: ScheduledTask, val run: RunNowStatus? = null, val eventRun: RunNowStatus? = null, val timeOfDay: Int? = null) {
     val running: Boolean get() = run?.active == true
 
     /** Whatever run is under way, Run now first. */
@@ -104,7 +106,11 @@ data class TaskDraft(
     val hasToken: Boolean = false,
     /** Remove the saved access token. */
     val clearToken: Boolean = false,
-    /** A template's first run: minutes after midnight (07:00 for the morning digest); null runs one period after saving. */
+    /**
+     * A new task's first run: minutes after midnight (07:00 for the morning digest); null runs one period after
+     * saving. Editing a task on whole days, the time of day it runs at; null while it runs one period after
+     * its last run.
+     */
     val firstRunAt: Int? = null,
     /** A template that reads today's calendar (the morning digest), so the sheet asks for calendar access. */
     val readsCalendar: Boolean = false,
@@ -137,8 +143,11 @@ data class TaskDraft(
         }
 
     companion object {
-        /** [task]'s fields to edit; a scheduled workflow's plan stays hidden (and is kept on save). */
-        fun of(task: ScheduledTask, hasToken: Boolean = false): TaskDraft {
+        /**
+         * [task]'s fields to edit, with the [timeOfDay] it runs at, if any; a scheduled workflow's plan stays
+         * hidden (and is kept on save).
+         */
+        fun of(task: ScheduledTask, hasToken: Boolean = false, timeOfDay: Int? = null): TaskDraft {
             val trigger = task.trigger
             return TaskDraft(
                 title = task.title,
@@ -152,6 +161,7 @@ data class TaskDraft(
                 quietFrom = trigger?.quietHours?.let { QuietHours.clock(it.startMinute) } ?: "22:00",
                 quietTo = trigger?.quietHours?.let { QuietHours.clock(it.endMinute) } ?: "07:00",
                 hasToken = hasToken,
+                firstRunAt = timeOfDay,
             )
         }
 
@@ -238,6 +248,11 @@ internal fun nextRuns(firstRunAt: Int?, intervalMinutes: Long, now: ZonedDateTim
     return List(count) { first.plusMinutes(intervalMinutes * it) }
 }
 
+/** Whether a period of [intervalMinutes] is whole days: what can run at a time of day. */
+internal fun runsOnDays(intervalMinutes: Long): Boolean = intervalMinutes > 0 && intervalMinutes % DAY_MINUTES == 0L
+
+private const val DAY_MINUTES = 1_440L
+
 /** How long until the next [minuteOfDay] after [now] (tomorrow's when today's has passed). */
 internal fun delayUntil(minuteOfDay: Int, now: ZonedDateTime): Long {
     var next = now.with(LocalTime.of(minuteOfDay / 60, minuteOfDay % 60)).withSecond(0).withNano(0)
@@ -292,6 +307,9 @@ class TasksViewModel @Inject constructor(
     val uiState: StateFlow<TasksUiState> = attempt
         .flatMapLatest {
             repository.tasks
+                // Each task's time of day, read off the main thread (a preferences file beside the database).
+                .map { list -> list.map { it to timeOfDay(it) } }
+                .flowOn(io)
                 .flatMapLatest(::withRunStatus)
                 .catch { e -> emit(TasksUiState.Error(e.message?.let(UiText::Plain) ?: UiText.Res(R.string.tasks_failure_list))) }
         }
@@ -334,8 +352,16 @@ class TasksViewModel @Inject constructor(
     /** Reads the task list again after it failed. */
     fun retry() = attempt.update { it + 1 }
 
-    /** [id]'s draft to edit, knowing whether an access token is saved. */
-    suspend fun draftOf(task: ScheduledTask): TaskDraft = TaskDraft.of(task, hasToken = task.trigger?.source == TriggerSource.NTFY && repository.hasToken(task.id))
+    /** [id]'s draft to edit, knowing whether an access token is saved and the time of day it runs at. */
+    suspend fun draftOf(task: ScheduledTask): TaskDraft = TaskDraft.of(
+        task,
+        hasToken = task.trigger?.source == TriggerSource.NTFY && repository.hasToken(task.id),
+        timeOfDay = withContext(io) { timeOfDay(task) },
+    )
+
+    /** The time of day [task] runs at: only a scheduled task on whole days has one. */
+    private fun timeOfDay(task: ScheduledTask): Int? =
+        if (task.trigger == null && runsOnDays(task.intervalMinutes)) repository.dailySlot(task.id)?.minuteOfDay else null
 
     fun create(draft: TaskDraft) = mutate(UiText.Res(R.string.tasks_failure_create)) {
         val trigger = draft.toTrigger
@@ -344,7 +370,8 @@ class TasksViewModel @Inject constructor(
     }
 
     fun update(id: String, draft: TaskDraft) = mutate(UiText.Res(R.string.tasks_failure_save)) {
-        check(repository.update(id, draft.title, draft.prompt, draft.intervalMinutes, draft.conditions, draft.toTrigger, draft.tokenToSave)) { "gone" }
+        // The time of day as the sheet has it: the repository moves the task only when it differs from the one it runs at.
+        check(repository.update(id, draft.title, draft.prompt, draft.intervalMinutes, draft.conditions, draft.toTrigger, draft.tokenToSave, draft.firstRunAt)) { "gone" }
     }
 
     fun setEnabled(id: String, enabled: Boolean) = mutate(UiText.Res(if (enabled) R.string.tasks_failure_turn_on else R.string.tasks_failure_pause)) {
@@ -390,14 +417,14 @@ class TasksViewModel @Inject constructor(
         }
     }
 
-    private fun withRunStatus(tasks: List<ScheduledTask>): Flow<TasksUiState> =
+    private fun withRunStatus(tasks: List<Pair<ScheduledTask, Int?>>): Flow<TasksUiState> =
         if (tasks.isEmpty()) {
             flowOf(TasksUiState.Ready(emptyList()))
         } else {
             combine(
-                tasks.map { task ->
+                tasks.map { (task, at) ->
                     val eventRuns = if (task.eventTriggered) repository.eventRuns(task.id) else flowOf(null)
-                    combine(repository.runNowStatus(task.id), eventRuns) { run, event -> TaskItem(task, run?.takeIf(RunNowStatus::active), event) }
+                    combine(repository.runNowStatus(task.id), eventRuns) { run, event -> TaskItem(task, run?.takeIf(RunNowStatus::active), event, at) }
                 },
             ) { TasksUiState.Ready(it.toList()) }
         }

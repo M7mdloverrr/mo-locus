@@ -29,6 +29,8 @@ import dev.locus.core.data.repository.UsageLog
 import dev.locus.core.data.repository.WorkspaceRepository
 import dev.locus.core.data.script.SandboxScriptEngine
 import dev.locus.core.data.ssh.SshService
+import dev.locus.core.data.tasks.DailySlot
+import dev.locus.core.data.tasks.DailySlots
 import dev.locus.core.data.tasks.TaskRepository
 import dev.locus.core.datastore.SecretStore
 import dev.locus.core.linux.LinuxEnvironment
@@ -175,7 +177,11 @@ class TestGraph(
     val memorySuggest by lazy { dev.locus.core.data.repository.MemorySuggestRepository(home, helper, settingsRepository, conversations, memoryTidy, io) }
     /** WorkManager for tasks, in memory. */
     val taskWork = FakeTaskWork()
-    val tasks = TaskRepository(database.scheduledTaskDao, database.triggerEventDao, taskWork, secrets)
+    val tasks = TaskRepository(
+        database.scheduledTaskDao, database.triggerEventDao, taskWork, secrets,
+        // The time of day the fake was asked for, as the real one records it.
+        DailySlots { id -> taskWork.timesOfDay[id]?.let { DailySlot(it, null) } },
+    )
 
     /** remind_me's alarms and notifications, recorded instead of set (docs/design/phone-integrations.md). */
     val reminderAlarms = FakeReminderAlarms()
