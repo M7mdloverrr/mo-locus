@@ -179,7 +179,7 @@ class SearchFilesOutputTest {
         )
         assertEquals(
             ".hidden/conf.txt:1: TODO hidden\n" +
-                "…stopped at 1 matches; narrow the search.",
+                "…stopped at 1 match; narrow the search.",
             search("pattern" to "TODO", "max_results" to 0),
         )
         assertEquals("No matches.", search("pattern" to "NOTHING_HERE"))
@@ -242,18 +242,25 @@ class SearchFilesOutputTest {
         )
         assertEquals(
             ".hidden/conf.txt: 1\n" +
-                "1 matching lines in 1 files.\n" +
-                "…stopped at 1 files; narrow the search.",
+                "1 matching line in 1 file.\n" +
+                "…stopped at 1 file; narrow the search.",
             search("pattern" to "TODO", "output" to "count", "max_results" to 1),
         )
         assertEquals("No matches.", search("pattern" to "NOTHING_HERE", "output" to "count"))
+        assertEquals("src/test_util.py: 1\n1 matching line in 1 file.", search("pattern" to "TODO", "output" to "count", "glob" to "*.py"))
+        assertEquals(
+            ".hidden/conf.txt\n" +
+                "…stopped at 1 file; narrow the search.",
+            search("pattern" to "TODO", "output" to "files", "max_results" to 1),
+        )
     }
 
     @Test
     fun `bad arguments`() = runTest {
         fixture()
         assertEquals("error: output must be content, files or count.", search("pattern" to "x", "output" to "lines"))
-        assertEquals("No matches.", search("pattern" to "x", "glob" to "{a,b"))
+        assertEquals("error: Invalid glob '{a,b'.", search("pattern" to "x", "glob" to "{a,b"))
+        assertEquals("error: Invalid glob 'src/{main,util.kt'.", search("pattern" to "TODO", "glob" to "src/{main,util.kt"))
         assertEquals("error: 'nope' does not exist.", search("pattern" to "x", "path" to "nope"))
         assertEquals("error: Missing 'pattern'.", search("path" to "src"))
         val bad = search("pattern" to "foo(")
@@ -265,6 +272,12 @@ class SearchFilesOutputTest {
         write("many/rows.txt", (1..250).joinToString("") { "ROW $it " + "y".repeat(300) + "\n" })
         // Each shown line is cut to 300 characters; the output stops once it passes 60,000, before max_results.
         val shown = (1..188).joinToString("\n") { n -> "many/rows.txt:$n: " + ("ROW $n " + "y".repeat(300)).take(300) }
-        assertEquals("$shown\n…stopped at 1000 matches; narrow the search.", search("pattern" to "ROW", "path" to "many", "max_results" to 1000))
+        assertEquals(
+            "$shown\n…stopped at the output limit after 188 matches; narrow the search.",
+            search("pattern" to "ROW", "path" to "many", "max_results" to 1000),
+        )
+        // max_results reached first still names max_results.
+        val first = (1..3).joinToString("\n") { n -> "many/rows.txt:$n: " + ("ROW $n " + "y".repeat(300)).take(300) }
+        assertEquals("$first\n…stopped at 3 matches; narrow the search.", search("pattern" to "ROW", "path" to "many", "max_results" to 3))
     }
 }

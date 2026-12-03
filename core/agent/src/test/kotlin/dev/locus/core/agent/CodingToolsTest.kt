@@ -13,6 +13,7 @@ import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -183,6 +184,7 @@ class CodingToolsTest {
         assertEquals("src/test/AppTest.kt", run("find_files", "pattern" to "test/*Test.kt", "path" to "src").content)
         assertTrue("build/gen/Gen.kt" in run("find_files", "pattern" to "*.kt", "include_ignored" to true).content)
         assertTrue("No files" in run("find_files", "pattern" to "*.rs").content)
+        assertTrue("Invalid glob '*.{ts,tsx': unclosed '{'" in run("find_files", "pattern" to "*.{ts,tsx").content)
         assertTrue(run("find_files", "pattern" to "*", "path" to "..").content.contains("outside the workspace"))
     }
 
@@ -292,5 +294,9 @@ class CodingToolsTest {
         assertTrue(g("[ab].txt").matches("a.txt"))
         assertFalse(g("[!ab].txt").matches("a.txt"))
         assertTrue(g("file+name(1).txt").matches("file+name(1).txt"))
+        assertTrue(g("*.{kt,kts}").matches("a/build.gradle.kts"))
+        assertTrue(g("a}b").matches("a}b"))
+        assertFailsWith<IllegalArgumentException> { g("{a,b") }
+        assertFailsWith<IllegalArgumentException> { g("*.{kt,{ts,js}") }
     }
 }

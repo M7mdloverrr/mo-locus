@@ -559,7 +559,12 @@ private class SearchFiles(ws: Workspace) : WorkspaceTool(ws) {
             content.add(file.display, text, matched)
         }
         val out = content.out
-        val more = (if (content.stopped) "\n…stopped at ${query.max} matches; narrow the search." else "") + capped
+        val stop = when {
+            !content.stopped -> ""
+            content.atOutputLimit -> "\n…stopped at the output limit after ${counted(content.hits, "match", "matches")}; narrow the search."
+            else -> "\n…stopped at ${counted(query.max, "match", "matches")}; narrow the search."
+        }
+        val more = stop + capped
         return if (out.isEmpty()) ToolResult("No matches.$capped") else ToolResult(out.toString().trimEnd('\n') + more)
     }
 
@@ -568,7 +573,14 @@ private class SearchFiles(ws: Workspace) : WorkspaceTool(ws) {
         val out = StringBuilder()
         var stopped = false
             private set
-        private var hits = 0
+
+        /** True when [MAX_CHARS], not max_results, stopped the output. */
+        var atOutputLimit = false
+            private set
+
+        /** Matches counted so far, including those shown only as another match's context. */
+        var hits = 0
+            private set
 
         /** Adds one file's [matched] lines (indexes into [lines]), stopping at [max] matches or [MAX_CHARS]. */
         fun add(path: String, lines: List<String>, matched: List<Int>) {
@@ -577,6 +589,7 @@ private class SearchFiles(ws: Workspace) : WorkspaceTool(ws) {
             for (m in matched) {
                 if (hits >= max || out.length > MAX_CHARS) {
                     stopped = true
+                    atOutputLimit = hits < max
                     break
                 }
                 // A match already shown as context of the one before counts, but isn't shown again.
@@ -616,11 +629,11 @@ private class SearchFiles(ws: Workspace) : WorkspaceTool(ws) {
             if (counts.size >= query.max) stopped = true
         }
         if (counts.isEmpty()) return ToolResult("No matches.$capped")
-        val more = (if (stopped) "\n…stopped at ${query.max} files; narrow the search." else "") + capped
+        val more = (if (stopped) "\n…stopped at ${counted(query.max, "file", "files")}; narrow the search." else "") + capped
         return if (query.mode == "files") {
             ToolResult(counts.sortedWith(compareByDescending<Pair<Item, Int>> { it.first.modified }.thenBy { it.first.display }).joinToString("\n") { it.first.display } + more)
         } else {
-            ToolResult(counts.joinToString("\n") { "${it.first.display}: ${it.second}" } + "\n${counts.sumOf { it.second }} matching lines in ${counts.size} files." + more)
+            ToolResult(counts.joinToString("\n") { "${it.first.display}: ${it.second}" } + "\n${counted(counts.sumOf { it.second }, "matching line", "matching lines")} in ${counted(counts.size, "file", "files")}." + more)
         }
     }
 
@@ -635,6 +648,9 @@ private class SearchFiles(ws: Workspace) : WorkspaceTool(ws) {
 
         /** A connected file with a NUL in this many first bytes is binary, as in [CodeFiles.isText]. */
         const val TEXT_SNIFF_BYTES = 4096
+
+        /** "1 file", "2 files": tool results are English. */
+        fun counted(n: Int, one: String, many: String) = "$n ${if (n == 1) one else many}"
     }
 }
 

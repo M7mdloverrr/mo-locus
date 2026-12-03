@@ -42,7 +42,7 @@ internal object CodeFiles {
      * A glob as a regex over a `/`-separated relative path: `*` and `?` stay within one folder, `**`
      * crosses folders (`**` followed by `/` also matches no folder at all), `{a,b}` is either, and
      * `[abc]` a class. A pattern without a `/` matches the file name at any depth, as in ripgrep and
-     * .gitignore.
+     * .gitignore. An unclosed `{` is an error (IllegalArgumentException), as in ripgrep.
      */
     fun globRegex(glob: String, matchName: Boolean = true): Regex {
         val pattern = glob.trim().removePrefix("./").let { if (!matchName || '/' in it.trimEnd('/')) it.removePrefix("/") else "**/$it" }
@@ -77,7 +77,7 @@ internal object CodeFiles {
             }
             i++
         }
-        repeat(braces) { sb.append(")") }
+        require(braces == 0) { "unclosed '{'" }
         sb.append("$")
         return Regex(sb.toString())
     }

@@ -1,0 +1,2 @@
+### Fixed
+- **`search_files` says why it stopped and counts in the singular.** When the 60,000-character output limit cut a content search short, the result still said it "stopped at" the `max_results` number (e.g. 1000 matches when 188 were shown); it now says the output limit stopped it after 188 matches. Counts read "1 matching line in 1 file." and "stopped at 1 file" instead of "1 matching lines in 1 files.", and a glob with an unclosed brace such as `{a,b` is refused as an invalid glob (in `find_files` too) instead of being quietly closed. (#429)
