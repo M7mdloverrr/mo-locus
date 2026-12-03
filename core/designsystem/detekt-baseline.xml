@@ -24,13 +24,9 @@
     <ID>CyclomaticComplexMethod:ProviderLogos.kt:fun modelLogo: BrandLogo?</ID>
     <ID>CyclomaticComplexMethod:ProviderLogos.kt:fun providerLogo: BrandLogo?</ID>
     <ID>CyclomaticComplexMethod:ToolLabels.kt:internal fun ToolActivity.res: Int</ID>
-    <ID>CyclomaticComplexMethod:ToolLabels.kt:internal fun ToolPhrase.pastRes: Int</ID>
-    <ID>CyclomaticComplexMethod:ToolLabels.kt:internal fun ToolPhrase.presentRes: Int</ID>
     <ID>LambdaParameterInRestartableEffect:Links.kt:now: () -&gt; Long = System::currentTimeMillis</ID>
     <ID>LongMethod:Controls.kt:@Composable fun KeyValueRow</ID>
     <ID>LongMethod:Fields.kt:@Composable fun AddressField</ID>
-    <ID>LongMethod:ToolLabels.kt:internal fun ToolPhrase.pastRes: Int</ID>
-    <ID>LongMethod:ToolLabels.kt:internal fun ToolPhrase.presentRes: Int</ID>
     <ID>MagicNumber:Accents.kt:0.6f</ID>
     <ID>MagicNumber:Accents.kt:0xFF10A37F</ID>
     <ID>MagicNumber:Accents.kt:0xFF2E6B5E</ID>

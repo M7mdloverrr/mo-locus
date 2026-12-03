@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
  * before the labels became data ([toolLabelText]): the model and exports must read the same words.
  */
 class ToolLabelGoldenTest {
-    private val corpus = listOf(
+    internal val corpus = listOf(
         "list_files" to "{}",
         "list_files" to "{\"path\": \"src\"}",
         "read_file" to "{}",

@@ -16,9 +16,7 @@
     <ID>CyclomaticComplexMethod:ProviderDraft.kt:ProviderDrafts$fun describeSources: String</ID>
     <ID>CyclomaticComplexMethod:ServiceAddress.kt:ServiceAddress$fun check: Checked</ID>
     <ID>CyclomaticComplexMethod:ToolLabels.kt:fun toolActivityOf: ToolActivity</ID>
-    <ID>CyclomaticComplexMethod:ToolLabels.kt:fun toolLabelText: ToolLabelText</ID>
     <ID>CyclomaticComplexMethod:Verification.kt:Verification$private fun detectStep: Command?</ID>
-    <ID>LongMethod:ToolLabels.kt:fun toolLabelText: ToolLabelText</ID>
     <ID>LongMethod:Verification.kt:Verification$private fun detectStep: Command?</ID>
     <ID>LoopWithTooManyJumpStatements:ProjectRule.kt:ProjectRules$while</ID>
     <ID>MagicNumber:AppLock.kt:DeviceAuthPath.Companion$29</ID>
@@ -163,10 +161,6 @@
     <ID>MagicNumber:TaskTrigger.kt:QuietHours.Companion$24</ID>
     <ID>MagicNumber:TaskTrigger.kt:QuietHours.Companion$59</ID>
     <ID>MagicNumber:TaskTrigger.kt:QuietHours.Companion$60</ID>
-    <ID>MagicNumber:ToolLabels.kt:40</ID>
-    <ID>MagicNumber:ToolLabels.kt:50</ID>
-    <ID>MagicNumber:ToolLabels.kt:60</ID>
-    <ID>MagicNumber:ToolLabels.kt:80</ID>
     <ID>MatchingDeclarationName:ToolDiscovery.kt:DiscoveryTools</ID>
     <ID>ReturnCount:DeviceState.kt:PowerPolicy$fun localWarning: LocalWarning?</ID>
     <ID>ReturnCount:EffortDefaults.kt:EffortDefaults$fun offersModelDefault: Boolean</ID>
@@ -195,7 +189,6 @@
     <ID>ReturnCount:TaskBudget.kt:TaskBudget.Companion$fun withOverride: Set&lt;String&gt;</ID>
     <ID>ReturnCount:ToolDiscovery.kt:DiscoveryTools$fun parseMcpName: Pair&lt;String, String&gt;?</ID>
     <ID>ReturnCount:ToolDiscovery.kt:DiscoveryTools$fun unwrap: Pair&lt;String, String&gt;</ID>
-    <ID>ReturnCount:ToolLabels.kt:fun toolLabelText: ToolLabelText</ID>
     <ID>ReturnCount:Tools.kt:ReviewAudit.Companion$fun split: Pair&lt;ReviewAudit?, String&gt;</ID>
     <ID>ReturnCount:Verification.kt:Verification$fun covers: Boolean</ID>
     <ID>ReturnCount:Verification.kt:Verification$fun ofRunCommand: Outcome?</ID>
