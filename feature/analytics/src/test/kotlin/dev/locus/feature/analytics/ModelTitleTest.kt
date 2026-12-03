@@ -29,4 +29,13 @@ class ModelTitleTest {
     fun `a row without a model shows the provider`() {
         assertEquals("My proxy", modelTitle(usage(""), null, emptyMap()))
     }
+
+    @Test
+    fun `the provider's name is the one the app hands over`() {
+        // The app passes core/ui's providerName: a preset's English name ("Custom") in the app's language.
+        val spanish = { name: String -> if (name == "My proxy") "Mi proxy" else name }
+        assertEquals("Mi proxy", modelTitle(usage(""), null, emptyMap(), spanish))
+        // A row with a model still shows the model, whatever the provider is called.
+        assertEquals("raw-model", modelTitle(usage("raw-model"), null, emptyMap(), spanish))
+    }
 }

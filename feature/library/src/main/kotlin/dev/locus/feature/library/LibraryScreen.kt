@@ -1,5 +1,6 @@
 package dev.locus.feature.library
 
+import dev.locus.core.model.SettingsDestination
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalResources
 import dev.locus.core.designsystem.SecretContent
@@ -170,10 +171,10 @@ private fun ActionErrorBanner(error: LibraryError, onDismiss: () -> Unit) {
         Tone.Critical,
         Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         title = error.title.asString(),
-        actionsBelow = dev.locus.core.designsystem.hasSettingsAction(message),
+        actionsBelow = dev.locus.core.designsystem.hasSettingsAction(message, error.settings ?: SettingsDestination.inText(message)),
     ) {
-        // "… a GitHub token in Settings → Integrations → GitHub": a button that opens it.
-        dev.locus.core.designsystem.SettingsActionFor(message)
+        // "… a GitHub token in Settings → Integrations → GitHub": a button that opens it, whatever language the message is in.
+        dev.locus.core.designsystem.SettingsActionFor(message, error.settings ?: SettingsDestination.inText(message))
         TextButton(onClick = onDismiss) { Text(stringResource(R.string.library_action_dismiss)) }
         error.retry?.let { retry -> TextButton(onClick = retry) { Text(stringResource(R.string.library_action_try_again)) } }
     }

@@ -251,13 +251,13 @@ fun gb(bytes: Long, locale: Locale = Locale.getDefault()): String {
  * then speed and time left ("5.0 MB/s · 4 min left") or what it's waiting for.
  */
 fun statusLines(res: Resources, ui: DownloadUi): String = when (ui) {
-    // The amount and rate are core's (GgufDownloadText).
-    is DownloadUi.Running -> listOfNotNull(GgufDownloadText.amount(ui.bytes, ui.total), GgufDownloadText.rate(ui.bytesPerSecond, ui.etaSeconds)).joinToString("\n")
+    // The amount and rate are core's (GgufDownloadText), in the app's language as the notification says them.
+    is DownloadUi.Running -> listOfNotNull(GgufDownloadText.amount(res, ui.bytes, ui.total), GgufDownloadText.rate(res, ui.bytesPerSecond, ui.etaSeconds)).joinToString("\n")
     // Nothing downloaded yet: the size alone, not "0.0 / 2.6 GB".
-    is DownloadUi.Waiting -> (if (ui.bytes > 0) GgufDownloadText.amount(ui.bytes, ui.total) else ui.total?.let { gb(it, res.configuration.locales[0]) } ?: "") +
+    is DownloadUi.Waiting -> (if (ui.bytes > 0) GgufDownloadText.amount(res, ui.bytes, ui.total) else ui.total?.let { gb(it, res.configuration.locales[0]) } ?: "") +
         (if (ui.bytes > 0 || ui.total != null) "\n" else "") +
         res.getString(if (ui.wifiOnly) R.string.settings_ondevice_status_waiting_wifi else R.string.settings_ondevice_status_waiting)
-    is DownloadUi.Paused -> GgufDownloadText.amount(ui.bytes, ui.total) + "\n" + res.getString(R.string.settings_ondevice_status_paused)
+    is DownloadUi.Paused -> GgufDownloadText.amount(res, ui.bytes, ui.total) + "\n" + res.getString(R.string.settings_ondevice_status_paused)
     else -> ""
 }
 

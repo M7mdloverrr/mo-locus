@@ -1,5 +1,8 @@
 package dev.locus.core.agent.mcp
 
+import dev.locus.core.agent.AgentErrorPhrase
+import dev.locus.core.agent.AgentErrorText
+import dev.locus.core.agent.AgentTextError
 import io.ktor.client.HttpClient
 import io.ktor.client.request.forms.submitForm
 import io.ktor.client.request.get
@@ -28,7 +31,16 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
 
-class McpAuthException(message: String) : Exception(message)
+/**
+ * A sign-in that didn't work, with a message for the user: [text] as data for the screen when it is Locus's own
+ * words, the message its English (a refresh failing during a tool call reaches the model in English).
+ */
+class McpAuthException private constructor(message: String, override val text: AgentErrorText?) : Exception(message), AgentTextError {
+    /** Words that aren't Locus's own (the loopback listener's), shown as they are. */
+    constructor(message: String) : this(message, null)
+    constructor(text: AgentErrorText) : this(text.english, text)
+    constructor(phrase: AgentErrorPhrase, vararg values: Any) : this(AgentErrorText(phrase, *values))
+}
 
 /** What a signed-in MCP connector keeps in the vault. Tokens never reach the model. */
 @Serializable
@@ -86,15 +98,15 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
         val challenge = parseChallenge(probe.headers["WWW-Authenticate"].orEmpty())
         val prm = (listOfNotNull(challenge["resource_metadata"]?.takeIf(::isSecure)) + protectedResourceMetadataUrls(serverUrl))
             .firstNotNullOfOrNull { url -> fetchJson(url) }
-            ?: throw McpAuthException("This server asks for sign-in but doesn't publish how (no protected resource metadata).")
+            ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_METADATA)
         // RFC 9728 §3.3: the metadata must describe this very server.
         val described = (prm["resource"] as? JsonPrimitive)?.contentOrNull
         if (described != null && runCatching { canonicalResource(described) }.getOrNull() != resource) {
-            throw McpAuthException("The server's sign-in metadata is for a different address ($described).")
+            throw McpAuthException(AgentErrorPhrase.MCP_METADATA_OTHER_ADDRESS, described)
         }
         val issuer = (prm["authorization_servers"] as? JsonArray)?.firstNotNullOfOrNull { (it as? JsonPrimitive)?.contentOrNull }
-            ?: throw McpAuthException("The server's metadata names no authorization server.")
-        if (!isSecure(issuer)) throw McpAuthException("The authorization server isn't on HTTPS, so signing in isn't safe.")
+            ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_AUTH_SERVER)
+        if (!isSecure(issuer)) throw McpAuthException(AgentErrorPhrase.MCP_AUTH_SERVER_NOT_HTTPS)
         val server = authServer(issuer)
         val scope = challenge["scope"] ?: (prm["scopes_supported"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }?.joinToString(" ")?.ifBlank { null }
         return Discovery(resource, scope, server)
@@ -104,16 +116,16 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
         val meta = authServerMetadataUrls(issuer).firstNotNullOfOrNull { url ->
             // The document must be for exactly this issuer, or it can't be trusted.
             fetchJson(url)?.takeIf { (it["issuer"] as? JsonPrimitive)?.contentOrNull == issuer }
-        } ?: throw McpAuthException("Couldn't read the authorization server's metadata at $issuer.")
+        } ?: throw McpAuthException(AgentErrorPhrase.MCP_AUTH_METADATA_UNREADABLE, issuer)
         fun s(k: String) = (meta[k] as? JsonPrimitive)?.contentOrNull
         val methods = (meta["code_challenge_methods_supported"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
-        if (methods == null || "S256" !in methods) throw McpAuthException("The authorization server doesn't support PKCE S256, so signing in isn't safe.")
+        if (methods == null || "S256" !in methods) throw McpAuthException(AgentErrorPhrase.MCP_NO_PKCE)
         // Codes, verifiers and tokens travel to these, and the first one is opened in the browser.
-        fun secure(k: String) = s(k)?.also { if (!isSecure(it)) throw McpAuthException("The authorization server's $k isn't HTTPS, so signing in isn't safe.") }
+        fun secure(k: String) = s(k)?.also { if (!isSecure(it)) throw McpAuthException(AgentErrorPhrase.MCP_ENDPOINT_NOT_HTTPS, k) }
         return AuthServer(
             issuer = issuer,
-            authorizationEndpoint = secure("authorization_endpoint") ?: throw McpAuthException("No authorization endpoint."),
-            tokenEndpoint = secure("token_endpoint") ?: throw McpAuthException("No token endpoint."),
+            authorizationEndpoint = secure("authorization_endpoint") ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_AUTHORIZATION_ENDPOINT),
+            tokenEndpoint = secure("token_endpoint") ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_TOKEN_ENDPOINT),
             registrationEndpoint = secure("registration_endpoint"),
             issParameterSupported = s("authorization_response_iss_parameter_supported") == "true",
             scopesSupported = (meta["scopes_supported"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.orEmpty(),
@@ -123,7 +135,7 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
     /** Registers Locus as a native public client (RFC 7591) and returns its client id. */
     suspend fun register(server: AuthServer, redirectUri: String): String {
         val endpoint = server.registrationEndpoint
-            ?: throw McpAuthException("This authorization server needs a pre-registered client, which Locus doesn't have yet.")
+            ?: throw McpAuthException(AgentErrorPhrase.MCP_NEEDS_PREREGISTERED_CLIENT)
         val body = buildJsonObject {
             put("client_name", "Locus")
             putJsonArray("redirect_uris") { add(redirectUri) }
@@ -136,8 +148,8 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
             contentType(ContentType.Application.Json)
             setBody(body.toString())
         }
-        val obj = parse(response, "Client registration")
-        return (obj["client_id"] as? JsonPrimitive)?.contentOrNull ?: throw McpAuthException("Registration returned no client id.")
+        val obj = parse(response, AgentErrorPhrase.MCP_REGISTRATION_FAILED)
+        return (obj["client_id"] as? JsonPrimitive)?.contentOrNull ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_CLIENT_ID)
     }
 
     fun authorizationRequest(discovery: Discovery, clientId: String, redirectUri: String): PendingAuthorization {
@@ -159,13 +171,13 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
 
     /** Checks the redirect ([params] is its query) and exchanges the code for tokens. */
     suspend fun complete(discovery: Discovery, clientId: String, pending: PendingAuthorization, params: Map<String, String>): OAuthSession {
-        if (params["state"] != pending.state) throw McpAuthException("Sign-in response didn't match this request; ignored it.")
+        if (params["state"] != pending.state) throw McpAuthException(AgentErrorPhrase.MCP_RESPONSE_MISMATCH)
         // RFC 9207: the response must come from the server we sent the user to.
         val iss = params["iss"]
-        if (iss != null && iss != discovery.server.issuer) throw McpAuthException("Sign-in response came from an unexpected server; ignored it.")
-        if (iss == null && discovery.server.issParameterSupported) throw McpAuthException("Sign-in response is missing its issuer; ignored it.")
-        params["error"]?.let { throw McpAuthException("Sign-in was not completed: ${params["error_description"] ?: it}.") }
-        val code = params["code"] ?: throw McpAuthException("Sign-in returned no authorization code.")
+        if (iss != null && iss != discovery.server.issuer) throw McpAuthException(AgentErrorPhrase.MCP_RESPONSE_UNEXPECTED_SERVER)
+        if (iss == null && discovery.server.issParameterSupported) throw McpAuthException(AgentErrorPhrase.MCP_RESPONSE_NO_ISSUER)
+        params["error"]?.let { throw McpAuthException(AgentErrorPhrase.MCP_NOT_COMPLETED, params["error_description"] ?: it) }
+        val code = params["code"] ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_CODE)
         val response = http.submitForm(
             discovery.server.tokenEndpoint,
             parameters {
@@ -177,13 +189,13 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
                 append("resource", discovery.resource)
             },
         )
-        return session(parse(response, "Token request"), discovery.server.issuer, clientId, discovery.server.tokenEndpoint, discovery.resource, discovery.scope, previousRefresh = null)
+        return session(parse(response, AgentErrorPhrase.MCP_TOKEN_REQUEST_FAILED), discovery.server.issuer, clientId, discovery.server.tokenEndpoint, discovery.resource, discovery.scope, previousRefresh = null)
     }
 
     fun needsRefresh(session: OAuthSession) = session.expiresAt != null && session.expiresAt - now() < 60_000
 
     suspend fun refresh(session: OAuthSession): OAuthSession {
-        val refreshToken = session.refreshToken ?: throw McpAuthException("Sign-in expired. Sign in again in Library → Connectors.")
+        val refreshToken = session.refreshToken ?: throw McpAuthException(AgentErrorPhrase.MCP_EXPIRED)
         val response = http.submitForm(
             session.tokenEndpoint,
             parameters {
@@ -193,13 +205,13 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
                 append("resource", session.resource)
             },
         )
-        if (response.status.value in 400..499) throw McpAuthException("Sign-in expired. Sign in again in Library → Connectors.")
-        return session(parse(response, "Token refresh"), session.issuer, session.clientId, session.tokenEndpoint, session.resource, session.scope, previousRefresh = refreshToken)
+        if (response.status.value in 400..499) throw McpAuthException(AgentErrorPhrase.MCP_EXPIRED)
+        return session(parse(response, AgentErrorPhrase.MCP_TOKEN_REFRESH_FAILED), session.issuer, session.clientId, session.tokenEndpoint, session.resource, session.scope, previousRefresh = refreshToken)
     }
 
     private fun session(obj: JsonObject, issuer: String, clientId: String, tokenEndpoint: String, resource: String, scope: String?, previousRefresh: String?): OAuthSession {
         fun s(k: String) = (obj[k] as? JsonPrimitive)?.contentOrNull
-        val access = s("access_token") ?: throw McpAuthException("The server returned no access token.")
+        val access = s("access_token") ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_ACCESS_TOKEN)
         val expiresIn = (obj["expires_in"] as? JsonPrimitive)?.longOrNull
         return OAuthSession(
             issuer = issuer,
@@ -219,12 +231,13 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
         if (response.status.value != 200) null else json.parseToJsonElement(response.bodyAsText()) as? JsonObject
     }.getOrNull()
 
-    private suspend fun parse(response: HttpResponse, what: String): JsonObject {
+    /** [failed]: the phrase for what failed ("Token request failed (400): …"), with the status and the server's reason. */
+    private suspend fun parse(response: HttpResponse, failed: AgentErrorPhrase): JsonObject {
         val text = response.bodyAsText()
         val obj = runCatching { json.parseToJsonElement(text) as? JsonObject }.getOrNull()
         if (response.status.value in 200..299 && obj != null) return obj
         val reason = (obj?.get("error_description") as? JsonPrimitive)?.contentOrNull ?: (obj?.get("error") as? JsonPrimitive)?.contentOrNull ?: text.take(200)
-        throw McpAuthException("$what failed (${response.status.value}): $reason")
+        throw McpAuthException(failed, response.status.value.toString(), reason)
     }
 
     companion object {

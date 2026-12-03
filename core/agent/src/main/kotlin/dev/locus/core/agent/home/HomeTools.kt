@@ -396,13 +396,14 @@ private class ConnectorCall(
 
     override suspend fun isObservation(args: JsonObject) = operation(args)?.sideEffect == "read"
 
-    override suspend fun mustConfirm(args: JsonObject): String? {
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? {
         val op = operation(args) ?: return null
+        val connector = "${args.str("connector")}"
         return when (op.sideEffect) {
             "read" -> null
-            "destructive" -> "This deletes or irreversibly changes data in ${args.str("connector")}."
-            "outward" -> "This publishes or sends something from your ${args.str("connector")} account that other people can see."
-            else -> "This changes data in ${args.str("connector")}."
+            "destructive" -> ApprovalLineText(ApprovalPhrase.REASON_CONNECTOR_DESTRUCTIVE, connector)
+            "outward" -> ApprovalLineText(ApprovalPhrase.REASON_CONNECTOR_OUTWARD, connector)
+            else -> ApprovalLineText(ApprovalPhrase.REASON_CONNECTOR_WRITE, connector)
         }
     }
 

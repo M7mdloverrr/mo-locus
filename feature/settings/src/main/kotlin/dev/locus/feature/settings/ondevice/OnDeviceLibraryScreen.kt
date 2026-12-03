@@ -318,7 +318,7 @@ private fun ImportProgress(import: GgufImport, actions: LibraryActions) {
             ListRow(title = stringResource(R.string.settings_ondevice_library_copying, import.fileName), titleMaxLines = 2, leading = { IconTile(LocusIcons.Import) })
             TransferProgress(
                 fraction = import.total?.let { meterFraction(import.bytes, it) },
-                status = dev.locus.core.ondevice.gguf.GgufDownloadText.amount(import.bytes, import.total),
+                status = dev.locus.core.ondevice.gguf.GgufDownloadText.amount(LocalResources.current, import.bytes, import.total),
                 announcement = announceStep(import.total?.let { meterFraction(import.bytes, it) })
                     ?.let { stringResource(R.string.settings_ondevice_library_copying_at, import.fileName, it) }
                     ?: stringResource(R.string.settings_ondevice_library_copying, import.fileName),

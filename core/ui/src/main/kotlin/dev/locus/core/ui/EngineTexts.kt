@@ -3,6 +3,7 @@ package dev.locus.core.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalResources
+import dev.locus.core.agent.AgentTextError
 import dev.locus.core.designsystem.UiText
 import dev.locus.core.linux.EngineText
 import dev.locus.core.linux.EngineTextError
@@ -23,10 +24,14 @@ private fun uiArg(arg: Any): Any = if (arg is EngineText) arg.toUiText() else ar
 
 /**
  * What a screen shows for this error: the engine's words in the app's language when it has them
- * ([EngineTextError]), else its message as it is (a server's or a library's words), else [fallback].
+ * ([EngineTextError], core/agent's [AgentTextError]), else its message as it is (a server's or a library's
+ * words), else [fallback].
  */
 fun Throwable.userText(fallback: UiText): UiText =
-    (this as? EngineTextError)?.text?.toUiText() ?: message?.takeIf { it.isNotBlank() }?.let(UiText::Plain) ?: fallback
+    (this as? EngineTextError)?.text?.toUiText()
+        ?: (this as? AgentTextError)?.text?.toUiText()
+        ?: message?.takeIf { it.isNotBlank() }?.let(UiText::Plain)
+        ?: fallback
 
 /** [providerName] (a saved provider's name as screens show it) in the current composition's resources. */
 @Composable

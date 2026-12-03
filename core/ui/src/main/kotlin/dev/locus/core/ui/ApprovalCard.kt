@@ -1,5 +1,7 @@
 package dev.locus.core.ui
 
+import dev.locus.core.designsystem.asString
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -132,7 +134,7 @@ fun ApprovalCard(
                 Text(title ?: request.origin?.let { stringResource(R.string.ui_approval_origin_wants, it.label) } ?: stringResource(R.string.ui_approval_title), style = LocusType.cardTitle)
                 byline?.let { SupportingText(it, style = LocusType.rowSupporting, maxLines = 2) }
                 // Whole at a large font: the address or command is what's being decided on.
-                SupportingText(localizedApprovalSummary(request.summary, request.summaryText), style = LocusType.rowSupporting, maxLines = if (large) Int.MAX_VALUE else 3)
+                SupportingText(localizedApprovalSummary(request.summary, request.summaryText, request.reasonTexts), style = LocusType.rowSupporting, maxLines = if (large) Int.MAX_VALUE else 3)
                 // What the safety reviewer made of it, when it was asked: read whole, in the readable caution shade.
                 request.reviewerNote?.let { note ->
                     Text(note, style = LocusType.supporting, color = Locus.colors.onCautionContainer, modifier = Modifier.padding(top = Spacing.xxs))
@@ -226,7 +228,7 @@ fun ApprovalCard(
  */
 @Composable
 fun ApprovalDetailsSheet(request: ApprovalRequest, onDismiss: () -> Unit) {
-    LocusSheet(title = stringResource(R.string.ui_approval_details), subtitle = localizedApprovalSummary(request.summary, request.summaryText), onDismiss = onDismiss) {
+    LocusSheet(title = stringResource(R.string.ui_approval_details), subtitle = localizedApprovalSummary(request.summary, request.summaryText, request.reasonTexts), onDismiss = onDismiss) {
         // The sheet gives its content the title's left edge already.
         Column(Modifier.fillMaxWidth().padding(bottom = Spacing.xl)) {
             request.origin?.let { SupportingText(stringResource(R.string.ui_approval_asked_by, it.label), modifier = Modifier.padding(bottom = Spacing.sm)) }
@@ -291,7 +293,7 @@ fun DenyReasonSheet(request: ApprovalRequest, onDeny: (String) -> Unit, onDismis
         onDismiss = onDismiss,
     ) {
         // What is being denied, as the card says it.
-        KeyValueRow(stringResource(R.string.ui_approval_reason_denying), localizedApprovalSummary(request.summary, request.summaryText), dense = true, valueMaxLines = 3)
+        KeyValueRow(stringResource(R.string.ui_approval_reason_denying), localizedApprovalSummary(request.summary, request.summaryText, request.reasonTexts), dense = true, valueMaxLines = 3)
         OutlinedTextField(
             value = reason,
             onValueChange = { reason = it.take(DenyReason.MAX_CHARS) },
@@ -323,11 +325,13 @@ private fun ApprovalPreviewRows(preview: ApprovalPreview) {
         MemoryChangeRows(change)
         return
     }
+    val resources = LocalResources.current
     Column(Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
         preview.rows.forEach { row ->
+            // The tool's words (a label, "(no title)") in the app's language; the call's own values as they are.
             KeyValueRow(
-                row.label,
-                row.value,
+                row.labelText?.asString(resources) ?: row.label,
+                row.valueText?.asString(resources) ?: row.value,
                 dense = true,
                 tone = if (row.outward) Tone.Caution else null,
                 valueMaxLines = 8,

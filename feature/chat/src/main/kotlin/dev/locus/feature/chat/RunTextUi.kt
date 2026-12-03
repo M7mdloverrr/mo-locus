@@ -1,5 +1,6 @@
 package dev.locus.feature.chat
 
+import dev.locus.core.ui.providerName
 import android.content.res.Resources
 import dev.locus.core.agent.AgentLoop
 import dev.locus.core.agent.BudgetLimit
@@ -43,7 +44,8 @@ import dev.locus.core.designsystem.usdText
  * names; the banner leaves it to Details.
  */
 internal fun llmErrorInWords(resources: Resources, text: LlmErrorText, withIds: Boolean = true): String {
-    val v = text.values
+    // The provider each non-ChatGPT message names first is its saved name: a preset's ("Custom") is translated.
+    val v = if (text.kind.name.startsWith("CHATGPT_") || text.values.isEmpty()) text.values else listOf(resources.providerName(text.values[0])) + text.values.drop(1)
     fun s(id: Int, vararg args: Any) = resources.getString(id, *args)
     return when (text.kind) {
         LlmErrorText.Kind.PROVIDER_WORDS -> s(R.string.chat_error_provider_words, v[0], v[1], v[2])
@@ -215,7 +217,11 @@ internal fun runNoteInWords(resources: Resources, note: RunNote): String = when 
     is RunNote.CompareFailed -> resources.getString(R.string.chat_run_compare_failed, note.model, note.shownReason ?: resources.getString(R.string.chat_run_unknown_error))
     is RunNote.LessonsSaved ->resources.getQuantityString(R.plurals.chat_run_lessons_saved, note.count, note.count)
     is RunNote.PlanRunDone -> resources.getString(R.string.chat_run_plan_run_done, note.model, note.chat)
-    is RunNote.PlanRunUnavailable -> resources.getString(R.string.chat_run_plan_run_unavailable, note.model, note.shownReason ?: resources.getString(R.string.chat_run_unknown_error))
+    is RunNote.PlanRunUnavailable -> resources.getString(
+        R.string.chat_run_plan_run_unavailable,
+        note.model,
+        note.reasonText?.asString(resources)?.lineSequence()?.firstOrNull() ?: note.shownReason ?: resources.getString(R.string.chat_run_unknown_error),
+    )
     RunNote.SummarisingFrom -> resources.getString(R.string.chat_run_summarising_from)
     is RunNote.SummariseFailed -> resources.getString(R.string.chat_run_summarise_failed, note.shownReason ?: resources.getString(R.string.chat_run_unknown_error))
     RunNote.SummaryStale -> resources.getString(R.string.chat_run_summary_stale)

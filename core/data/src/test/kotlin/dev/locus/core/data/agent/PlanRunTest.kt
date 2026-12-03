@@ -116,6 +116,8 @@ class PlanRunTest {
         g.runner.approvePlan(chat, ModelRef("gone", "some-model"))
         val note = g.runner.states.first { it[chat]?.noticeNote is RunNote.PlanRunUnavailable }.getValue(chat).noticeNote
         assertTrue("no longer set up" in assertNotNull(note).english, note.english)
+        // The chat says the same reason in the user's language.
+        assertEquals(dev.locus.core.linux.EngineText.Res(dev.locus.core.data.R.string.data_plan_run_provider_gone), (note as RunNote.PlanRunUnavailable).reasonText)
         assertEquals(sent, g.bodies().size)
         assertTrue(assertNotNull(g.conversations.get(chat)).planMode, "the plan still waits for Approve")
         assertEquals(Role.TOOL, g.conversations.history(chat).last().role, "no approval message was added")

@@ -102,7 +102,7 @@ class EmailSheetState(form: EmailForm = EmailForm(), serversOpen: Boolean = fals
     var note by mutableStateOf<UiText?>(null)
     var error by mutableStateOf<UiText?>(null)
     /** Why the saved value couldn't be read, when it couldn't. */
-    var loadProblem by mutableStateOf<String?>(null)
+    var loadProblem by mutableStateOf<UiText?>(null)
     var loaded by mutableStateOf(false)
 
     /** Any edit makes an earlier test result stale. */
@@ -136,7 +136,7 @@ fun EmailSheet(
                 state.loaded = true
                 state.running = null
                 saved?.form?.let { if (state.form == EmailForm()) state.form = it }
-                state.loadProblem = saved?.problem
+                state.loadProblem = saved?.let { s -> s.problemText?.toUiText() ?: s.problem?.let(UiText::Plain) }
             }
         }
     }
@@ -167,7 +167,7 @@ fun EmailSheet(
     ) {
         SupportingText(stringResource(R.string.ui_email_intro))
         state.loadProblem?.let {
-            Banner(stringResource(R.string.ui_email_load_problem, it), Tone.Caution)
+            Banner(stringResource(R.string.ui_email_load_problem, it.asString()), Tone.Caution)
         }
 
         OutlinedTextField(

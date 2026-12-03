@@ -1,12 +1,18 @@
 package dev.locus.core.agent.home
 
+import dev.locus.core.agent.AgentErrorPhrase
+import dev.locus.core.agent.AgentErrorText
+import dev.locus.core.agent.AgentTextError
 import kotlinx.serialization.Serializable
 import java.io.InputStream
 import java.util.zip.ZipException
 import java.util.zip.ZipInputStream
 
-/** Stops a skill import, with a message for the user. */
-class SkillImportException(message: String) : Exception(message)
+/** Stops a skill import, with a message for the user: [text] as data for the screen, the message its English. */
+class SkillImportException private constructor(message: String, override val text: AgentErrorText?) : Exception(message), AgentTextError {
+    constructor(text: AgentErrorText) : this(text.english, text)
+    constructor(phrase: AgentErrorPhrase, vararg values: Any) : this(AgentErrorText(phrase, *values))
+}
 
 /**
  * How much an imported skill may hold. The Agent Skills spec sets no size limit; Anthropic's Skills
@@ -95,11 +101,11 @@ object SkillImport {
     fun safePath(raw: String, limits: SkillImportLimits = SkillImportLimits()): String {
         val name = raw.replace('\\', '/')
         if ('\u0000' in name || name.startsWith("/") || DRIVE.containsMatchIn(name)) {
-            throw SkillImportException("The import has a file with an unsafe path (${raw.take(80)}), so nothing was imported.")
+            throw SkillImportException(AgentErrorPhrase.SKILL_UNSAFE_PATH, raw.take(80))
         }
         val parts = name.split('/').filter { it.isNotEmpty() && it != "." }
-        if (parts.any { it == ".." }) throw SkillImportException("The import has a file with an unsafe path (${raw.take(80)}), so nothing was imported.")
-        if (parts.size - 1 > limits.maxDepth) throw SkillImportException("The import has folders nested more than ${limits.maxDepth} levels deep.")
+        if (parts.any { it == ".." }) throw SkillImportException(AgentErrorPhrase.SKILL_UNSAFE_PATH, raw.take(80))
+        if (parts.size - 1 > limits.maxDepth) throw SkillImportException(AgentErrorPhrase.SKILL_TOO_DEEP, limits.maxDepth)
         return parts.joinToString("/")
     }
 
@@ -119,19 +125,19 @@ object SkillImport {
             ZipInputStream(input).use { zip ->
                 while (true) {
                     val entry = zip.nextEntry ?: break
-                    if (++entries > limits.maxZipEntries) throw SkillImportException("The zip has more than ${limits.maxZipEntries} entries. Zip just the skill's folder.")
+                    if (++entries > limits.maxZipEntries) throw SkillImportException(AgentErrorPhrase.SKILL_ZIP_TOO_MANY_ENTRIES, limits.maxZipEntries)
                     val path = safePath(entry.name, limits)
                     if (entry.isDirectory || path.isEmpty() || isJunk(path)) continue
-                    if (path in all) throw SkillImportException("The zip lists $path twice.")
+                    if (path in all) throw SkillImportException(AgentErrorPhrase.SKILL_ZIP_DUPLICATE, path)
                     val bytes = readCapped(zip, minOf(limits.maxFileBytes, limits.maxTotalBytes - total), path, limits)
                     total += bytes.size
                     all[path] = bytes
                 }
             }
         } catch (e: ZipException) {
-            throw SkillImportException("That file isn't a readable zip (${e.message ?: "corrupt archive"}).")
+            throw SkillImportException(AgentErrorPhrase.SKILL_ZIP_UNREADABLE, e.message ?: AgentErrorText(AgentErrorPhrase.SKILL_ZIP_CORRUPT))
         }
-        if (entries == 0) throw SkillImportException("That file isn't a zip, or it's empty.")
+        if (entries == 0) throw SkillImportException(AgentErrorPhrase.SKILL_NOT_A_ZIP)
         val root = skillRoot(all.keys)
         val files = all.filterKeys { it.startsWith(root) }.mapKeys { it.key.removePrefix(root) }
         return bundle(files, SkillSource(kind = "zip", url = fileName, importedAt = now), limits)
@@ -147,8 +153,8 @@ object SkillImport {
             read += n
             if (read > cap) {
                 throw SkillImportException(
-                    if (cap < limits.maxFileBytes) "The import is larger than ${mb(limits.maxTotalBytes)} unpacked, the limit for one skill."
-                    else "$path is larger than ${mb(limits.maxFileBytes)}, the limit for one file in a skill.",
+                    if (cap < limits.maxFileBytes) AgentErrorText(AgentErrorPhrase.SKILL_IMPORT_TOO_LARGE_UNPACKED, mb(limits.maxTotalBytes))
+                    else AgentErrorText(AgentErrorPhrase.SKILL_FILE_TOO_LARGE, path, mb(limits.maxFileBytes)),
                 )
             }
             out.write(buf, 0, n)
@@ -165,10 +171,12 @@ object SkillImport {
         return when {
             found.size == 1 -> found.single().removeSuffix("SKILL.md")
             found.isEmpty() && paths.any { it.equals("SKILL.md", true) || it.endsWith("/skill.md", true) } ->
-                throw SkillImportException("The skill file must be named SKILL.md in capitals.")
-            found.isEmpty() -> throw SkillImportException("There is no SKILL.md in the import, so it isn't an Agent Skill.")
+                throw SkillImportException(AgentErrorPhrase.SKILL_MD_CAPITALS)
+            found.isEmpty() -> throw SkillImportException(AgentErrorPhrase.SKILL_NO_SKILL_MD)
             else -> throw SkillImportException(
-                "The import holds ${found.size} skills (${found.take(4).joinToString { it.removeSuffix("/SKILL.md").substringAfterLast('/') }}${if (found.size > 4) ", …" else ""}). Import one skill folder at a time.",
+                AgentErrorPhrase.SKILL_SEVERAL,
+                found.size,
+                found.take(4).joinToString { it.removeSuffix("/SKILL.md").substringAfterLast('/') } + if (found.size > 4) ", …" else "",
             )
         }
     }
@@ -178,16 +186,16 @@ object SkillImport {
      * builds the bundle. [SOURCE_FILE] is Locus's own and is dropped if the import carries one.
      */
     fun bundle(files: Map<String, ByteArray>, source: SkillSource, limits: SkillImportLimits = SkillImportLimits()): SkillBundle {
-        val md = files["SKILL.md"] ?: throw SkillImportException("There is no SKILL.md in the skill's folder, so it isn't an Agent Skill.")
-        if (md.size > limits.maxSkillMdBytes) throw SkillImportException("SKILL.md is larger than ${limits.maxSkillMdBytes / 1024} KB.")
+        val md = files["SKILL.md"] ?: throw SkillImportException(AgentErrorPhrase.SKILL_NO_SKILL_MD_IN_FOLDER)
+        if (md.size > limits.maxSkillMdBytes) throw SkillImportException(AgentErrorPhrase.SKILL_MD_TOO_LARGE, limits.maxSkillMdBytes / 1024)
         // Locus's own files (the pin, the inferred-manifest marker) are never taken from an import.
         val others = files.filterKeys { it != "SKILL.md" && !it.startsWith(".locus-") && !isJunk(it) }
-        if (others.size + 1 > limits.maxFiles) throw SkillImportException("The skill has ${others.size + 1} files; the limit is ${limits.maxFiles}.")
+        if (others.size + 1 > limits.maxFiles) throw SkillImportException(AgentErrorPhrase.SKILL_TOO_MANY_FILES_COUNT, others.size + 1, limits.maxFiles)
         val total = files.values.sumOf { it.size.toLong() }
-        if (total > limits.maxTotalBytes) throw SkillImportException("The skill is ${mb(total)}; the limit is ${mb(limits.maxTotalBytes)}.")
+        if (total > limits.maxTotalBytes) throw SkillImportException(AgentErrorPhrase.SKILL_TOO_LARGE_SIZE, mb(total), mb(limits.maxTotalBytes))
         others.forEach { (path, bytes) ->
             safePath(path, limits)
-            if (bytes.size > limits.maxFileBytes) throw SkillImportException("$path is larger than ${mb(limits.maxFileBytes)}, the limit for one file in a skill.")
+            if (bytes.size > limits.maxFileBytes) throw SkillImportException(AgentErrorPhrase.SKILL_FILE_TOO_LARGE, path, mb(limits.maxFileBytes))
         }
         // SKILL.md is what the model follows: hidden characters (Unicode tags, bidi controls, zero-width
         // text) come out before anything reads it, so the review shows exactly what the model will get.
@@ -198,10 +206,7 @@ object SkillImport {
         manifest.hash?.let { declared ->
             val actual = SkillManifest.filesHash(others)
             if (actual != declared) {
-                throw SkillImportException(
-                    "The skill's files don't match the hash in its SKILL.md (it says ${declared.take(19)}…, the files give ${actual.take(19)}…). " +
-                        "They changed after the author pinned them, so nothing was imported.",
-                )
+                throw SkillImportException(AgentErrorPhrase.SKILL_HASH_MISMATCH, declared.take(19), actual.take(19))
             }
         }
         val pinned = source.copy(version = manifest.version, contentHash = SkillManifest.contentHash(text, others))

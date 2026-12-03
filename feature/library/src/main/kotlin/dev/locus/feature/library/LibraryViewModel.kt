@@ -1,5 +1,6 @@
 package dev.locus.feature.library
 
+import dev.locus.core.model.SettingsDestination
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -90,7 +91,11 @@ internal fun Flow<Library>.asUiStates(reloading: Boolean): Flow<LibraryUiState> 
  * A Library action that failed (approve, remove, save, forget…): shown as a banner. [retry] runs the
  * same action again.
  */
-data class LibraryError(val title: UiText, val message: UiText, val retry: (() -> Unit)? = null)
+/**
+ * [settings]: the Settings page the error names, read from its English message ("… a GitHub token in Settings →
+ * Integrations → GitHub"), so the button still opens it when [message] is in another language.
+ */
+data class LibraryError(val title: UiText, val message: UiText, val retry: (() -> Unit)? = null, val settings: SettingsDestination? = null)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -344,7 +349,7 @@ class LibraryViewModel @Inject constructor(private val repository: LibraryReposi
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                SkillImportStatus.Failed(e.message?.let(UiText::Plain) ?: UiText.Res(R.string.library_skills_import_failed_body))
+                SkillImportStatus.Failed(e.userText(UiText.Res(R.string.library_skills_import_failed_body)))
             }
         }
     }
@@ -360,7 +365,7 @@ class LibraryViewModel @Inject constructor(private val repository: LibraryReposi
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            SkillImportStatus.Failed(e.message?.let(UiText::Plain) ?: UiText.Res(R.string.library_skills_save_failed_body))
+            SkillImportStatus.Failed(e.userText(UiText.Res(R.string.library_skills_save_failed_body)))
         }
     }
 
@@ -392,6 +397,7 @@ class LibraryViewModel @Inject constructor(private val repository: LibraryReposi
                 title = title,
                 message = (e as? Failure)?.text ?: e.userText(UiText.Res(dev.locus.core.designsystem.R.string.common_error_generic)),
                 retry = { _error.value = null; act(title, block) },
+                settings = SettingsDestination.inText(e.message),
             )
         }
     }

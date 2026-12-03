@@ -293,4 +293,8 @@
     <string name="data_workspace_write_failed">无法写入所选位置。</string>
     <string name="data_workspace_too_big">%1$s 超过 %2$d MB；请从“文件”应用中用其他应用打开它。</string>
     <string name="data_folder_already_connected">该文件夹已作为 %1$s 连接。</string>
+    <!-- Why an approved plan can't start on the model picked for it, inside chat_run_plan_run_unavailable (RunNote.PlanRunUnavailable). -->
+    <string name="data_plan_run_provider_gone">它的提供商已不再配置</string>
+    <string name="data_plan_run_no_tools">它无法调用工具，而此对话需要用到工具</string>
+    <string name="data_plan_run_another_task">此对话中已开始另一个任务</string>
 </resources>

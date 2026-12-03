@@ -1,5 +1,6 @@
 package dev.locus.core.data.integrations
 
+import dev.locus.core.agent.AgentErrorText
 import dev.locus.core.agent.integrations.EmailAccount
 import dev.locus.core.agent.integrations.EmailAutoconfig
 import dev.locus.core.agent.integrations.EmailCheck
@@ -22,8 +23,11 @@ import kotlinx.coroutines.withTimeout
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** What is saved now: the fields (no password), or why the saved value can't be read. */
-data class SavedEmail(val form: EmailForm?, val problem: String?)
+/**
+ * What is saved now: the fields (no password), or why the saved value can't be read ([problem] in English,
+ * [problemText] as data for the screen to word in the app's language).
+ */
+data class SavedEmail(val form: EmailForm?, val problem: String?, val problemText: AgentErrorText? = null)
 
 /**
  * Settings → Integrations → Email (docs/design/email-setup.md). The account is one vault value in the
@@ -45,7 +49,7 @@ class EmailSetup @Inject constructor(
         return try {
             SavedEmail(EmailForm.of(EmailConfig.parse(value)), null)
         } catch (e: EmailConfigException) {
-            SavedEmail(null, e.message)
+            SavedEmail(null, e.message, e.text)
         }
     }
 

@@ -325,4 +325,8 @@
     <string name="data_workspace_write_failed">No se pudo escribir en la ubicación elegida.</string>
     <string name="data_workspace_too_big">%1$s ocupa más de %2$d MB; ábrelo en otra app desde tu app de archivos.</string>
     <string name="data_folder_already_connected">Esa carpeta ya está conectada como %1$s.</string>
+    <!-- Why an approved plan can't start on the model picked for it, inside chat_run_plan_run_unavailable (RunNote.PlanRunUnavailable). -->
+    <string name="data_plan_run_provider_gone">su proveedor ya no está configurado</string>
+    <string name="data_plan_run_no_tools">no puede llamar a herramientas y este chat las usa</string>
+    <string name="data_plan_run_another_task">empezó otra tarea en este chat</string>
 </resources>

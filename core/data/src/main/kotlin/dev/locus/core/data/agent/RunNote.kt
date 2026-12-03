@@ -173,10 +173,11 @@ sealed interface RunNote {
     }
 
     /**
-     * The plan couldn't start on [model]: its provider is gone, it has no key, or it can't call tools ([reason]).
-     * Nothing was sent and the plan still waits; pick another model or this chat's own.
+     * The plan couldn't start on [model]: its provider is gone, it has no key, or it can't call tools ([reason], and
+     * [reasonText], the same words for the chat to say in the user's language). Nothing was sent and the plan still
+     * waits; pick another model or this chat's own.
      */
-    data class PlanRunUnavailable(val model: String, val reason: String?) : RunNote {
+    data class PlanRunUnavailable(val model: String, val reason: String?, val reasonText: dev.locus.core.linux.EngineText? = null) : RunNote {
         override val english get() = "Couldn't run the plan on $model: ${shownReason ?: "unknown error"}. Pick another model, or run it on this chat's."
 
         /** The reason's first line, as the error shows it. */

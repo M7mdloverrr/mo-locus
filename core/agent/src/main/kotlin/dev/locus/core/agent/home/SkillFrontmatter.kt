@@ -1,5 +1,6 @@
 package dev.locus.core.agent.home
 
+import dev.locus.core.agent.AgentErrorPhrase
 /**
  * The `---` frontmatter of SKILL.md and AGENT.md files.
  *
@@ -87,17 +88,17 @@ object SkillFrontmatter {
      */
     fun validate(md: String): Map<String, String> {
         val (front, _) = parse(md)
-            ?: throw SkillImportException("SKILL.md must start with a frontmatter block: a line with ---, then name: and description:, then another ---.")
+            ?: throw SkillImportException(AgentErrorPhrase.SKILL_NO_FRONTMATTER)
         val name = front["name"]?.trim().orEmpty()
-        if (name.isEmpty()) throw SkillImportException("SKILL.md has no name in its frontmatter.")
+        if (name.isEmpty()) throw SkillImportException(AgentErrorPhrase.SKILL_NO_NAME)
         if (!AgentHome.SKILL_NAME.matches(name)) {
-            throw SkillImportException("The skill name “${name.take(80)}” isn't valid. Names use 1–64 lowercase letters, digits and single hyphens, like “pdf-tools”.")
+            throw SkillImportException(AgentErrorPhrase.SKILL_BAD_NAME, name.take(80))
         }
         val description = front["description"]?.trim().orEmpty()
-        if (description.isEmpty()) throw SkillImportException("SKILL.md has no description in its frontmatter.")
-        if (description.length > 1024) throw SkillImportException("The description is ${description.length} characters; the limit is 1024.")
-        if (XML_TAG.containsMatchIn(description)) throw SkillImportException("The description contains XML tags, which skills may not use.")
-        front["compatibility"]?.let { if (it.length > 500) throw SkillImportException("The compatibility field is ${it.length} characters; the limit is 500.") }
+        if (description.isEmpty()) throw SkillImportException(AgentErrorPhrase.SKILL_NO_DESCRIPTION)
+        if (description.length > 1024) throw SkillImportException(AgentErrorPhrase.SKILL_DESCRIPTION_TOO_LONG, description.length)
+        if (XML_TAG.containsMatchIn(description)) throw SkillImportException(AgentErrorPhrase.SKILL_DESCRIPTION_XML)
+        front["compatibility"]?.let { if (it.length > 500) throw SkillImportException(AgentErrorPhrase.SKILL_COMPATIBILITY_TOO_LONG, it.length) }
         return front
     }
 

@@ -97,14 +97,28 @@ import dev.locus.core.designsystem.usdEstimate
 import dev.locus.core.designsystem.usdText
 import kotlin.math.roundToInt
 
+/**
+ * Insights. [providerName] is how it shows a saved provider's name: feature/analytics doesn't use core/ui, so the
+ * app hands over its `providerName` (a preset's English name, "Custom" or "On this phone …", in the app's
+ * language; any other name as it is). Without one, the name shows as saved.
+ */
 @Composable
 fun AnalyticsRoute(
     onBack: () -> Unit,
     onOpenConversation: (String) -> Unit,
     viewModel: AnalyticsViewModel = hiltViewModel(),
+    providerName: (Resources, String) -> String = { _, name -> name },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    AnalyticsScreen(state, onBack = onBack, onPeriod = viewModel::setPeriod, onOpenConversation = onOpenConversation, onTurnOnPrices = viewModel::turnOnPrices)
+    val resources = LocalResources.current
+    AnalyticsScreen(
+        state,
+        onBack = onBack,
+        onPeriod = viewModel::setPeriod,
+        onOpenConversation = onOpenConversation,
+        onTurnOnPrices = viewModel::turnOnPrices,
+        providerName = { providerName(resources, it) },
+    )
 }
 
 @Composable
@@ -114,6 +128,7 @@ internal fun AnalyticsScreen(
     onPeriod: (AnalyticsPeriod) -> Unit,
     onOpenConversation: (String) -> Unit,
     onTurnOnPrices: () -> Unit = {},
+    providerName: (String) -> String = { it },
 ) {
     val report = state.report
     Scaffold(
@@ -175,13 +190,15 @@ internal fun AnalyticsScreen(
                     // A breakdown is only worth showing once something has a price.
                     if (report.cost.models.any { it.cost.priced > 0 }) {
                         item(key = "cost-models-label") { SectionLabel(stringResource(R.string.analytics_section_spend_models)) }
-                        item(key = "cost-models") { CostRows(report.cost.models.map { m -> costModelTitle(m, report, state.catalog, state.listed) to m.cost }, Modifier.entrance(2)) }
+                        item(key = "cost-models") {
+                            CostRows(report.cost.models.map { m -> costModelTitle(m, report, state.catalog, state.listed, providerName) to m.cost }, Modifier.entrance(2))
+                        }
                         item(key = "cost-sources-label") { SectionLabel(stringResource(R.string.analytics_section_spend_sources)) }
                         item(key = "cost-sources") { CostRows(report.cost.sources.map { sourceLabel(it.source) to it.cost }, Modifier.entrance(2)) }
                     }
                     if (report.models.isNotEmpty()) {
                         item(key = "models-label") { SectionLabel(stringResource(R.string.analytics_section_models)) }
-                        item(key = "models") { ModelsCard(report, state.catalog, state.listed, Modifier.entrance(2)) }
+                        item(key = "models") { ModelsCard(report, state.catalog, state.listed, providerName, Modifier.entrance(2)) }
                     }
                     // Only worth a section once something besides chat replies used tokens.
                     if (report.sources.any { it.source != UsageSource.CHAT }) {
@@ -379,24 +396,36 @@ private fun CostRows(rows: List<Pair<String, CostEstimate>>, modifier: Modifier 
 }
 
 /** The model's name as [ModelsCard] shows it. */
-private fun costModelTitle(m: ModelCost, report: AnalyticsReport, catalog: ModelCatalogIndex?, listed: Map<String, ModelList>): String =
-    report.models.firstOrNull { it.providerId == m.providerId && it.model == m.model }?.let { modelTitle(it, catalog, listed) }
-        ?: m.model.takeIf { it.isNotBlank() }?.let(dev.locus.core.model.ModelNames::short) ?: m.providerName
+private fun costModelTitle(
+    m: ModelCost,
+    report: AnalyticsReport,
+    catalog: ModelCatalogIndex?,
+    listed: Map<String, ModelList>,
+    providerName: (String) -> String,
+): String =
+    report.models.firstOrNull { it.providerId == m.providerId && it.model == m.model }?.let { modelTitle(it, catalog, listed, providerName) }
+        ?: m.model.takeIf { it.isNotBlank() }?.let(dev.locus.core.model.ModelNames::short) ?: providerName(m.providerName)
 
 @Composable
-private fun ModelsCard(report: AnalyticsReport, catalog: ModelCatalogIndex?, listed: Map<String, ModelList>, modifier: Modifier = Modifier) {
+private fun ModelsCard(
+    report: AnalyticsReport,
+    catalog: ModelCatalogIndex?,
+    listed: Map<String, ModelList>,
+    providerName: (String) -> String,
+    modifier: Modifier = Modifier,
+) {
     val max = report.models.maxOf { it.tokens }.coerceAtLeast(1)
     CardGroup(modifier) {
         report.models.forEachIndexed { i, m ->
             if (i > 0) GroupDivider(inset = Insets.iconRow)
             ListRow(
-                title = modelTitle(m, catalog, listed),
+                title = modelTitle(m, catalog, listed, providerName),
                 leading = {
                     if (m.model.isNotBlank()) ModelLogo(m.model, size = IconSize.tile) else ProviderBadge(m.providerName, m.providerUrl, m.onDevice, size = IconSize.tile)
                 },
                 meta = {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        if (m.model.isNotBlank()) SupportingText(stringResource(R.string.analytics_models_via, m.providerName), style = LocusType.mono, maxLines = 1)
+                        if (m.model.isNotBlank()) SupportingText(stringResource(R.string.analytics_models_via, providerName(m.providerName)), style = LocusType.mono, maxLines = 1)
                         ShareBar(m.tokens.toFloat() / max)
                     }
                 },
@@ -711,8 +740,13 @@ internal fun slowToolTitle(resources: android.content.res.Resources, name: Strin
  * The name the model picker shows: the provider's own name for the model, else the models.dev
  * catalogue's, else its id as every screen shortens it ([dev.locus.core.model.ModelNames.short]).
  */
-internal fun modelTitle(m: ModelUsage, catalog: ModelCatalogIndex?, listed: Map<String, ModelList>): String {
-    if (m.model.isBlank()) return m.providerName
+internal fun modelTitle(
+    m: ModelUsage,
+    catalog: ModelCatalogIndex?,
+    listed: Map<String, ModelList>,
+    providerName: (String) -> String = { it },
+): String {
+    if (m.model.isBlank()) return providerName(m.providerName)
     val fromProvider = m.providerId?.let { (listed[it] as? ModelList.Loaded)?.models?.firstOrNull { r -> r.id == m.model }?.displayName }
     return fromProvider?.takeIf { it.isNotBlank() && it != m.model }
         ?: m.format?.let { catalog?.lookup(m.providerUrl, it, m.model)?.name?.takeIf(String::isNotBlank) }

@@ -1,5 +1,6 @@
 package dev.locus.core.data.mcp
 
+import dev.locus.core.agent.AgentErrorPhrase
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.locus.core.agent.mcp.McpAuthException
@@ -41,24 +42,24 @@ class McpSignIn @Inject constructor(
         } catch (e: McpAuthException) {
             throw e
         } catch (e: Exception) {
-            throw McpAuthException("Couldn't reach $serverUrl: ${e.message ?: e::class.simpleName}")
+            throw McpAuthException(AgentErrorPhrase.MCP_UNREACHABLE, serverUrl, e.message ?: e::class.simpleName.toString())
         }
     }
 
     /** Runs the whole browser sign-in and stores the session under [secretName]. */
     suspend fun signIn(serverUrl: String, secretName: String) = signInLock.withLock {
         withContext(Dispatchers.IO) {
-            val discovery = oauth.discover(serverUrl) ?: throw McpAuthException("This server doesn't ask for sign-in.")
+            val discovery = oauth.discover(serverUrl) ?: throw McpAuthException(AgentErrorPhrase.MCP_NO_SIGN_IN)
             // One registration per authorization server, reused for later sign-ins.
             val clientKey = SecretStore.mcpOAuthClient(discovery.server.issuer)
             val clientId = secrets.get(clientKey) ?: oauth.register(discovery.server, REDIRECT_URI).also { secrets.put(clientKey, it) }
             val pending = oauth.authorizationRequest(discovery, clientId, REDIRECT_URI)
             val listener = LoopbackRedirect.open(context, PORT, CALLBACK_PATH, anyPortIfBusy = false)
-                ?: throw McpAuthException("Another sign-in is using port $PORT. Close it and try again.")
+                ?: throw McpAuthException(AgentErrorPhrase.MCP_PORT_BUSY, PORT)
             listener.use {
                 LoopbackRedirect.openBrowser(context, pending.url)
                 try {
-                    it.await(pending.state, ::McpAuthException) { params ->
+                    it.await(pending.state, { text -> McpAuthException(text) }) { params ->
                         val session = oauth.complete(discovery, clientId, pending, params)
                         tokenLock.withLock { save(secretName, session) }
                     }

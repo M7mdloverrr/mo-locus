@@ -763,14 +763,13 @@ private class MovePath(ws: Workspace) : WorkspaceTool(ws) {
     override val changedKeys = listOf("from", "to")
 
     /** Moving something out of a connected folder, or over something in one, deletes there: that always asks. */
-    override suspend fun mustConfirm(args: JsonObject): String? = withContext(Dispatchers.IO) {
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? = withContext(Dispatchers.IO) {
         val from = runCatching { connectedTarget(args, "from") }.getOrNull()
         val to = runCatching { connectedTarget(args, "to") }.getOrNull()
         when {
             from != null && (to == null || to.folder.id != from.folder.id) ->
-                "This moves ${from.path} out of the connected folder ${from.folder.name}, which deletes it there. Deleting from a connected folder always asks."
-            to != null && args.bool("overwrite") == true ->
-                "This may replace ${to.path} in a connected folder. Deleting from a connected folder always asks."
+                ApprovalLineText(ApprovalPhrase.REASON_CONNECTED_MOVE_OUT, from.path, from.folder.name)
+            to != null && args.bool("overwrite") == true -> ApprovalLineText(ApprovalPhrase.REASON_CONNECTED_REPLACE, to.path)
             else -> null
         }
     }
@@ -911,10 +910,8 @@ private class DeletePath(ws: Workspace) : WorkspaceTool(ws) {
     override val changedKeys = listOf("path")
 
     /** Deleting from a connected folder always asks, whatever the tool's setting or remembered approvals. */
-    override suspend fun mustConfirm(args: JsonObject): String? = withContext(Dispatchers.IO) {
-        runCatching { connectedTarget(args) }.getOrNull()?.let { t ->
-            "This deletes ${t.path} from the connected folder ${t.folder.name} (a copy is kept in Locus's trash). Deleting from a connected folder always asks."
-        }
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? = withContext(Dispatchers.IO) {
+        runCatching { connectedTarget(args) }.getOrNull()?.let { t -> ApprovalLineText(ApprovalPhrase.REASON_CONNECTED_DELETE, t.path, t.folder.name) }
     }
 
     override fun run(args: JsonObject, chat: String?, changes: MutableList<Touched>): ToolResult {

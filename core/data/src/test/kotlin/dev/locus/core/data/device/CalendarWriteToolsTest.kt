@@ -174,6 +174,7 @@ class CalendarWriteToolsTest {
         val call = args("title" to "Lunch", "start" to "2026-11-10T13:00", "guests" to "bo@example.com, Cy@Example.com")
         val reason = assertNotNull(tool.mustConfirm(call))
         assertTrue("bo@example.com" in reason && "cy@example.com" in reason && "invitation" in reason, reason)
+        assertEquals("Invites bo@example.com, cy@example.com: the calendar's server emails each of them an invitation.", reason)
         assertNull(tool.rememberScope(call))
         val preview = assertNotNull(tool.preview(call))
         val invites = preview.rows.single { it.label == "Invites" }
@@ -286,6 +287,11 @@ class CalendarWriteToolsTest {
         assertTrue("15:00–16:00" in rows.getValue("When").value)
         assertEquals("Rua Augusta", rows.getValue("Where").value)
         assertTrue(rows.getValue("Guests").outward)
+        // The card words each label from data, in English exactly the row's label; the event's own values have none.
+        rows.values.forEach { assertEquals(it.label, assertNotNull(it.labelText).english) }
+        assertNull(rows.getValue("Deletes").valueText)
+        assertEquals("Deleting an event always needs your confirmation; it's removed on the calendar's server too.", tool.mustConfirm(call))
+        assertEquals(dev.locus.core.model.ApprovalPhrase.REASON_CALENDAR_DELETE, tool.mustConfirmText(call)?.phrase)
         val result = tool.execute(call)
         assertTrue("Deleted “Dentist”" in result.content, result.content)
         assertEquals(listOf(5L), s.data.deleted)

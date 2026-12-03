@@ -67,6 +67,7 @@ import dev.locus.core.designsystem.SecretContent
 import dev.locus.core.data.lock.AppLock
 import dev.locus.core.ui.AppLockGate
 import dev.locus.core.ui.ChatLockGate
+import dev.locus.core.ui.providerName
 import dev.locus.feature.activity.ActivityRoute as ActivityScreen
 import dev.locus.feature.browser.BrowserRoute as BrowserScreen
 import dev.locus.feature.library.LibraryRoute as LibraryScreen
@@ -329,7 +330,7 @@ private fun LocusNavigation(shareIntents: SharedFlow<Intent>, appLock: AppLock) 
                 }
                 entry<LibraryRoute> { key -> LibraryScreen(onBack = pop, initialTab = key.tab, initialTemplate = key.template, onOpenChat = { backStack.add(ChatRoute(it)) }, suggestMemories = key.suggestMemories) }
                 entry<TasksRoute> { TasksScreen(onBack = pop, onOpenChat = { backStack.add(ChatRoute(it)) }) }
-                entry<AnalyticsRoute> { AnalyticsScreen(onBack = pop, onOpenConversation = { backStack.add(ChatRoute(it)) }) }
+                entry<AnalyticsRoute> { AnalyticsScreen(onBack = pop, onOpenConversation = { backStack.add(ChatRoute(it)) }, providerName = { r, name -> r.providerName(name) }) }
                 entry<SettingsRoute> { key ->
                     SettingsScreen(
                         initialPage = key.page,

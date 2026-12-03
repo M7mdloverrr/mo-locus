@@ -1,5 +1,6 @@
 package dev.locus.feature.chat
 
+import dev.locus.core.ui.providerName
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -169,7 +170,7 @@ internal fun PlanRunConfirmSheet(confirm: PlanRunConfirm, onRun: () -> Unit, onC
         onConfirm = onRun,
         onDismiss = onCancel,
         message = when {
-            confirm.otherProvider != null -> stringResource(R.string.chat_plan_run_confirm_provider, confirm.otherProvider)
+            confirm.otherProvider != null -> stringResource(R.string.chat_plan_run_confirm_provider, providerName(confirm.otherProvider))
             confirm.first -> stringResource(R.string.chat_plan_run_confirm_first, confirm.run.label)
             else -> stringResource(R.string.chat_plan_run_confirm_over)
         },

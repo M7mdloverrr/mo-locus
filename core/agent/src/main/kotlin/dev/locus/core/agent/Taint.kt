@@ -1,5 +1,7 @@
 package dev.locus.core.agent
 
+import dev.locus.core.model.ApprovalPhrase
+import dev.locus.core.model.ApprovalLineText
 import dev.locus.core.llm.LlmJson
 import dev.locus.core.model.DiscoveryTools
 import dev.locus.core.model.LocalNetwork
@@ -137,34 +139,56 @@ object Taint {
      * Why this call must be confirmed because the run is tainted ([sources] non-empty), or null when it
      * may go ahead as usual. [trustedHosts] are the hosts the user named or set up in Locus.
      */
-    suspend fun reason(tool: Tool, args: JsonObject, sources: Set<String>, trustedHosts: Set<String>): String? {
+    suspend fun reason(tool: Tool, args: JsonObject, sources: Set<String>, trustedHosts: Set<String>): String? =
+        reasonText(tool, args, sources, trustedHosts)?.english
+
+    /** [reason] as data, for the approval card to word in the user's language; its English is [reason]'s. */
+    suspend fun reasonText(tool: Tool, args: JsonObject, sources: Set<String>, trustedHosts: Set<String>): ApprovalLineText? {
         if (sources.isEmpty()) return null
         val name = tool.spec.name
-        val from = sources.sorted().let { s -> s.take(3).joinToString() + if (s.size > 3) " and ${s.size - 3} more" else "" }
-        val prefix = "Tainted run: it has read outside content (from $from), which could be steering it."
-        if (name in PERSISTENT) return "$prefix This would keep something for later chats."
-        val observation = tool.isObservation(args)
-        if (name in URL_OBSERVATIONS && observation) {
-            val host = args.str("url")?.let(LocalNetwork::plainHostOf)?.let(::normal) ?: return "$prefix This opens an address it chose."
-            if (trusted(host, trustedHosts)) return null
-            return "$prefix This opens $host, which you haven't named; the address itself can carry data out."
+        val from = sourcesText(sources)
+        val observation = name !in PERSISTENT && tool.isObservation(args)
+        return when {
+            name in PERSISTENT -> ApprovalLineText(ApprovalPhrase.REASON_TAINT_KEEPS, from)
+            name in URL_OBSERVATIONS && observation -> urlReason(args, from, trustedHosts)
+            !observation && ToolCapability.of(name) == ToolCapability.OUTWARD -> outwardReason(tool, args, from, trustedHosts)
+            // A project linked to an SSH machine: the call copies the project's files there first.
+            else -> tool.sendsOffPhone(args)?.let { host -> ApprovalLineText(ApprovalPhrase.REASON_TAINT_OFF_PHONE, from, host) }
         }
-        if (!observation && ToolCapability.of(name) == ToolCapability.OUTWARD) {
-            // A click or keystroke on a page open in the agent's browser. On a host the user named (or set up
-            // in Locus) it falls back to the tool's own checks (SensitiveActions: submits, sign-ins, payments,
-            // outward labels, password and code fields), so ordinary browsing there doesn't ask on every step.
-            // The host is the browser's record of the page; nothing the page or the model says can add one.
-            val page = tool.pageAction(args)
-            if (page != null) {
-                val host = normal(page.host)
-                return if (trusted(host, trustedHosts)) null else "$prefix This acts on a page on $host, which you haven't named."
-            }
-            return "$prefix This sends or changes something outside the phone."
-        }
-        // A project linked to an SSH machine: the call copies the project's files there first.
-        tool.sendsOffPhone(args)?.let { host -> return "$prefix This runs on $host and copies the project's files there first." }
-        return null
     }
+
+    /** A URL observation in a tainted run: it asks unless its host is one the user named or set up. */
+    private fun urlReason(args: JsonObject, from: Any, trustedHosts: Set<String>): ApprovalLineText? {
+        val host = args.str("url")?.let(LocalNetwork::plainHostOf)?.let(::normal)
+        return when {
+            host == null -> ApprovalLineText(ApprovalPhrase.REASON_TAINT_OPENS_CHOSEN, from)
+            trusted(host, trustedHosts) -> null
+            else -> ApprovalLineText(ApprovalPhrase.REASON_TAINT_OPENS_HOST, from, host)
+        }
+    }
+
+    /**
+     * An outward call in a tainted run. A click or keystroke on a page open in the agent's browser, on a host the
+     * user named (or set up in Locus), falls back to the tool's own checks (SensitiveActions: submits, sign-ins,
+     * payments, outward labels, password and code fields), so ordinary browsing there doesn't ask on every step.
+     * The host is the browser's record of the page; nothing the page or the model says can add one.
+     */
+    private suspend fun outwardReason(tool: Tool, args: JsonObject, from: Any, trustedHosts: Set<String>): ApprovalLineText? {
+        val host = tool.pageAction(args)?.let { normal(it.host) }
+        return when {
+            host == null -> ApprovalLineText(ApprovalPhrase.REASON_TAINT_OUTWARD, from)
+            trusted(host, trustedHosts) -> null
+            else -> ApprovalLineText(ApprovalPhrase.REASON_TAINT_PAGE_HOST, from, host)
+        }
+    }
+
+    /** "fetch_url, web_search, email_read and 2 more": the first [SOURCES_NAMED], sorted, then how many others. */
+    private fun sourcesText(sources: Set<String>): Any = sources.sorted().let { s ->
+        val first = s.take(SOURCES_NAMED).joinToString()
+        if (s.size > SOURCES_NAMED) ApprovalLineText(ApprovalPhrase.REASON_SOURCES_MORE, first, s.size - SOURCES_NAMED) else first
+    }
+
+    private const val SOURCES_NAMED = 3
 
     /**
      * The site a "for the rest of this task" approval covers for this call ([ApprovalRequest.siteForTask]):
@@ -181,12 +205,13 @@ object Taint {
      * read"). Clicks, options and keys carry no text the model wrote, so they don't ask here. Neither
      * "Allow site" nor a named host lifts it: the card shows the text every time.
      */
-    suspend fun typingReason(tool: Tool, args: JsonObject, privateReads: Set<String>): String? {
+    suspend fun typingReason(tool: Tool, args: JsonObject, privateReads: Set<String>): String? = typingText(tool, args, privateReads)?.english
+
+    /** [typingReason] as data, for the approval card to word in the user's language. */
+    suspend fun typingText(tool: Tool, args: JsonObject, privateReads: Set<String>): ApprovalLineText? {
         if (privateReads.isEmpty()) return null
-        val page = tool.pageAction(args)?.takeIf { it.carriesText } ?: return null
-        val from = privateReads.sorted().let { s -> s.take(3).joinToString() + if (s.size > 3) " and ${s.size - 3} more" else "" }
-        return "This task has read your private data (with $from). This types text it chose into a page on ${normal(page.host)}, " +
-            "which could post or send it on."
+        val page = tool.pageAction(args)?.takeIf { it.carriesText }
+        return page?.let { ApprovalLineText(ApprovalPhrase.REASON_TYPING_PRIVATE, sourcesText(privateReads), normal(it.host)) }
     }
 
     // ---- Disclosure: private data read, then an address that could carry it -----------------------

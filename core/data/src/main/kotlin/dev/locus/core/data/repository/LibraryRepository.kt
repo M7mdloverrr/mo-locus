@@ -1,5 +1,6 @@
 package dev.locus.core.data.repository
 
+import dev.locus.core.agent.AgentErrorPhrase
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -244,7 +245,7 @@ class LibraryRepository @Inject constructor(
             }
         }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "skill.zip"
         val input = runCatching { context.contentResolver.openInputStream(uri) }.getOrNull()
-            ?: throw SkillImportException("Couldn't open that file.")
+            ?: throw SkillImportException(AgentErrorPhrase.SKILL_COULDNT_OPEN_FILE)
         input.use { SkillImport.readZip(it, name.take(200)) }
     }
 

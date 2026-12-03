@@ -397,7 +397,7 @@ private fun VoiceApprovalCard(request: ApprovalRequest, phase: VoicePhase, onAns
     val caution = Locus.colors.caution
     LocusCard(Modifier.fillMaxWidth(), outline = caution.copy(alpha = Emphasis.toneOutline)) {
         Text(request.origin?.let { stringResource(R.string.chat_voice_wants_to, it.label) } ?: stringResource(R.string.chat_voice_allow_this), style = LocusType.cardTitle)
-        SupportingText(dev.locus.core.designsystem.localizedApprovalSummary(request.summary, request.summaryText), style = LocusType.rowSupporting, maxLines = 3)
+        SupportingText(dev.locus.core.designsystem.localizedApprovalSummary(request.summary, request.summaryText, request.reasonTexts), style = LocusType.rowSupporting, maxLines = 3)
         // A memory change is answered by tap only, after a look at what it saves: the whole note, scrolling in place.
         request.preview?.memory?.let { change ->
             Column(Modifier.heightIn(max = Sizes.inlineScroll).verticalScroll(rememberScrollState())) { dev.locus.core.ui.MemoryChangeRows(change) }

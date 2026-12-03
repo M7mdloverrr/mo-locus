@@ -852,7 +852,7 @@ class AgentRunner @Inject constructor(
             val label = base?.let { FallbackChain.label(it, target.model) } ?: dev.locus.core.model.ModelNames.short(target.model)
             val problem = planRunProblem(conversation, base, target)
             if (problem != null) {
-                update(conversationId) { it.withNotice(RunNote.PlanRunUnavailable(label, problem)) }
+                update(conversationId) { it.withNotice(RunNote.PlanRunUnavailable(label, problem.english, problem.text)) }
                 return@launch
             }
             val running = PlanRunning(target, label, FallbackChain.label(chat, chat.model))
@@ -871,7 +871,7 @@ class AgentRunner @Inject constructor(
                 run(conversationId)
             }
             // Another turn took the chat in between: nothing was sent, and the plan still waits.
-            if (!started) update(conversationId) { it.withNotice(RunNote.PlanRunUnavailable(label, "another task started in this chat")) }
+            if (!started) update(conversationId) { it.withNotice(RunNote.PlanRunUnavailable(label, PLAN_ANOTHER_TASK.english, PLAN_ANOTHER_TASK.text)) }
         }
     }
 
@@ -879,14 +879,15 @@ class AgentRunner @Inject constructor(
      * Why [target] can't run an approved plan in [conversation] ([base] is its provider, null when that's gone),
      * or null when it can. Unknown tool calling doesn't stop it (docs/design/model-capabilities.md).
      */
-    private suspend fun planRunProblem(conversation: dev.locus.core.model.Conversation, base: dev.locus.core.model.ProviderConfig?, target: dev.locus.core.model.ModelRef): String? {
-        if (base == null) return "its provider is no longer set up"
+    private suspend fun planRunProblem(
+        conversation: dev.locus.core.model.Conversation,
+        base: dev.locus.core.model.ProviderConfig?,
+        target: dev.locus.core.model.ModelRef,
+    ): dev.locus.core.data.auth.ProviderProblem? {
+        if (base == null) return PLAN_PROVIDER_GONE
         val config = chatProvider(base, conversation.copy(modelOverride = target.model))
-        access.missing(config)?.let { return it }
-        if (!conversation.chatOnly && directory.capabilities(base, config.model).tools == dev.locus.core.llm.Support.NO) {
-            return "it can't call tools, and this chat uses them"
-        }
-        return null
+        return access.problem(config)
+            ?: PLAN_NO_TOOLS.takeIf { !conversation.chatOnly && directory.capabilities(base, config.model).tools == dev.locus.core.llm.Support.NO }
     }
 
     /** The model running a chat's approved plan ([approvePlan]): which one, and how it and the chat's own model are named. */
@@ -1877,7 +1878,7 @@ class AgentRunner @Inject constructor(
         val planRun = if (compare == null && !background) planRuns[conversationId] else null
         val base = if (planRun != null) dev.locus.core.model.PlanRun.available(current, planRun.ref) else current.provider(compare?.providerId ?: conversation.providerId)
         if (base == null) {
-            val note = if (planRun != null) RunNote.PlanRunUnavailable(planRun.label, "its provider is no longer set up") else RunNote.NoProvider
+            val note = if (planRun != null) RunNote.PlanRunUnavailable(planRun.label, PLAN_PROVIDER_GONE.english, PLAN_PROVIDER_GONE.text) else RunNote.NoProvider
             taskEnds[conversationId] = TaskEnd(dev.locus.core.model.TaskOutcome.FAILED, note.english)
             update(conversationId) { it.withError(note) }
             return
@@ -2273,6 +2274,11 @@ class AgentRunner @Inject constructor(
     }
 
     private companion object {
+        /** Why an approved plan can't start on the model picked for it: the English the notice keeps, and its words. */
+        val PLAN_PROVIDER_GONE = dev.locus.core.data.auth.ProviderProblem("its provider is no longer set up", EngineText.Res(R.string.data_plan_run_provider_gone))
+        val PLAN_NO_TOOLS = dev.locus.core.data.auth.ProviderProblem("it can't call tools, and this chat uses them", EngineText.Res(R.string.data_plan_run_no_tools))
+        val PLAN_ANOTHER_TASK = dev.locus.core.data.auth.ProviderProblem("another task started in this chat", EngineText.Res(R.string.data_plan_run_another_task))
+
         val costNeedsCatalog = "Cost needs model prices: turn on model details (models.dev) in Settings → Models. Until then the cost limit is off."
 
         /** Steps a scheduled (unwatched) run may take; chats the user watches have no step limit. */

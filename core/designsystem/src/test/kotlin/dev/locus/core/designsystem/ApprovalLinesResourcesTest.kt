@@ -79,4 +79,38 @@ class ApprovalLinesResourcesTest {
         assertEquals(summary, localizedApprovalSummary(spanish, summary, null))
         assertEquals("Run: ls", localizedApprovalSummary(spanish, "Run: ls", line))
     }
+
+    @Test
+    fun theCardWordsWhyItAsksWhereItHasTheWords() {
+        val line = ApprovalLineText(ApprovalPhrase.RUN_COMMAND, "ls")
+        val taint = ApprovalLineText(ApprovalPhrase.REASON_TAINT_OUTWARD, ApprovalLineText(ApprovalPhrase.REASON_SOURCES_MORE, "email_read, fetch_url, web_read", 2))
+        // The English AgentLoop wrote before the reason became data, word for word.
+        assertEquals(
+            "Tainted run: it has read outside content (from email_read, fetch_url, web_read and 2 more), which could be steering it. " +
+                "This sends or changes something outside the phone.",
+            taint.english,
+        )
+        val summary = "Run: ls\n${taint.english}\nA reason Locus has no words for."
+        assertEquals(summary, localizedApprovalSummary(english, summary, line, listOf(taint)))
+        val spanish = resources(Locale.forLanguageTag("es"))
+        assertEquals(
+            "Ejecutar: ls\nEjecución contaminada: ha leído contenido externo (de email_read, fetch_url, web_read y 2 más), que podría estar " +
+                "dirigiéndola. Esto envía o cambia algo fuera del teléfono.\nA reason Locus has no words for.",
+            localizedApprovalSummary(spanish, summary, line, listOf(taint)),
+        )
+        // A reason the summary doesn't say (a rule held back replaced it) changes nothing but the line.
+        assertEquals("Ejecutar: ls\nSomething else.", localizedApprovalSummary(spanish, "Run: ls\nSomething else.", line, listOf(taint)))
+        // Without the line's data, its reasons are still worded.
+        assertEquals("ls\nEsto crea un nuevo despliegue de Netlify.", localizedApprovalSummary(spanish, "ls\nThis creates a new Netlify deploy.", null, listOf(ApprovalLineText(ApprovalPhrase.REASON_NETLIFY_DRAFT))))
+    }
+
+    @Test
+    fun aCalendarRowSaysItsLabelAndLocusWordsInTheLanguage() {
+        val spanish = resources(Locale.forLanguageTag("es"))
+        assertEquals("Applies to", ApprovalLineText(ApprovalPhrase.ROW_APPLIES_TO).asString(english))
+        assertEquals("Se aplica a", ApprovalLineText(ApprovalPhrase.ROW_APPLIES_TO).asString(spanish))
+        val value = ApprovalLineText(ApprovalPhrase.ROW_VALUE_EVENT, ApprovalLineText(ApprovalPhrase.ROW_VALUE_NO_TITLE), "Tue 10 Nov 2026, 09:00")
+        assertEquals("(no title) · Tue 10 Nov 2026, 09:00", value.asString(english))
+        assertEquals("(sin título) · Tue 10 Nov 2026, 09:00", value.asString(spanish))
+    }
 }

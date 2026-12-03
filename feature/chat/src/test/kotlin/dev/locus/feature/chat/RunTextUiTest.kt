@@ -60,6 +60,18 @@ class RunTextUiTest {
     private fun sample(kind: LlmErrorText.Kind): LlmErrorText = LlmErrorText(kind, listOf("OpenRouter", "429", "Rate limit exceeded"))
 
     @Test
+    fun aPresetProvidersNameIsTranslatedInItsErrors() {
+        val text = LlmErrorText(LlmErrorText.Kind.RATE_LIMITED, listOf("Custom"))
+        // English is the core's word for word; Spanish names the preset as Settings does.
+        assertEquals(text.english, llmErrorInWords(english, text))
+        assertTrue(llmErrorInWords(spanish, text).startsWith("Personalizado "), llmErrorInWords(spanish, text))
+        // A name the user gave stays as it is; ChatGPT's own messages carry no provider.
+        assertTrue(llmErrorInWords(spanish, LlmErrorText(LlmErrorText.Kind.RATE_LIMITED, listOf("My proxy"))).startsWith("My proxy "))
+        val chatGpt = LlmErrorText(LlmErrorText.Kind.CHATGPT_UNSUPPORTED_PARAM, listOf("Custom"))
+        assertTrue("Custom" in llmErrorInWords(spanish, chatGpt))
+    }
+
+    @Test
     fun everyProviderErrorReadsAsCoreWritesIt() {
         LlmErrorText.Kind.entries.forEach { kind ->
             val text = sample(kind)
@@ -138,6 +150,22 @@ class RunTextUiTest {
         val otherAgain = RunFailure.of(LlmException("o"), "o", "P", "m", 0, other, "t", null)
         listOf(one, two, three, quota, busy, busyAgain, other, otherAgain).forEach { assertEquals(it.advice, failureAdviceInWords(english, it), "${it.cause} ${it.occurrences}") }
         assertEquals(LikelyCause.REQUEST, two.cause)
+    }
+
+    @Test
+    fun aPlanThatCantStartSaysWhyInTheLanguage() {
+        val gone = RunNote.PlanRunUnavailable(
+            "claude-haiku-5-5 (Anthropic)",
+            "its provider is no longer set up",
+            dev.locus.core.linux.EngineText.Res(dev.locus.core.data.R.string.data_plan_run_provider_gone),
+        )
+        assertEquals(gone.english, runNoteInWords(english, gone))
+        assertEquals(
+            "No se pudo ejecutar el plan en claude-haiku-5-5 (Anthropic): su proveedor ya no está configurado. Elige otro modelo o ejecútalo en el de este chat.",
+            runNoteInWords(spanish, gone),
+        )
+        // Without words (an older notice), the English reason as before.
+        assertTrue("its provider is no longer set up" in runNoteInWords(spanish, gone.copy(reasonText = null)))
     }
 
     @Test

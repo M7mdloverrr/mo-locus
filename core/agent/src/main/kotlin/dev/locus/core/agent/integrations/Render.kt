@@ -242,7 +242,7 @@ private class RenderDeploy(private val api: RenderApi) : Tool {
         }
     }
 
-    override suspend fun mustConfirm(args: JsonObject) = "This starts a new deploy of ${args.str("service")} on Render, which replaces the live version when it succeeds."
+    override suspend fun mustConfirmText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.REASON_RENDER_DEPLOY, "${args.str("service")}")
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val commit = args.str("commit")?.trim()?.takeIf { it.isNotEmpty() }
@@ -380,12 +380,10 @@ private class RenderSuspend(private val api: RenderApi) : Tool {
         "${args.str("service")}",
     )
 
-    override suspend fun mustConfirm(args: JsonObject) =
-        if (args.str("action")?.trim()?.lowercase() == "resume") {
-            "This starts ${args.str("service")} again on Render, and Render bills it while it runs."
-        } else {
-            "This takes ${args.str("service")} offline on Render until it is resumed."
-        }
+    override suspend fun mustConfirmText(args: JsonObject) = ApprovalLineText(
+        if (args.str("action")?.trim()?.lowercase() == "resume") ApprovalPhrase.REASON_RENDER_RESUME else ApprovalPhrase.REASON_RENDER_SUSPEND,
+        "${args.str("service")}",
+    )
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val action = args.str("action")?.trim()?.lowercase()

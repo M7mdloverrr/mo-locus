@@ -127,7 +127,7 @@ internal fun voiceWords(resources: Resources): VoiceWords =
     sessionWords(resources, VoiceWords()).let { approvalWords(resources, it) }.let { deviceWords(resources, it) }.copy(
         activity = { tool -> localizedToolActivity(resources, tool) },
         speech = speechWords(resources),
-        approvalLine = { localizedApprovalSummary(resources, it.summary, it.summaryText) },
+        approvalLine = { localizedApprovalSummary(resources, it.summary, it.summaryText, it.reasonTexts) },
         answers = VoiceAnswers() + VoiceAnswers(
             yes = answerWords(resources, R.string.chat_voice_answer_yes),
             yesPhrases = emptySet(),

@@ -450,7 +450,7 @@ private fun HomeStatus(state: ConversationsUiState.Ready, needsYou: Int = 0) {
         running > 0 -> WrappingStatusLine(pluralStringResource(R.plurals.chat_home_working, running, running), Tone.Live)
         else -> {
             val model = state.defaultModel
-            StatusLine(if (model != null) stringResource(R.string.chat_home_ready_model, model.model.takeIf { it.isNotBlank() }?.let(dev.locus.core.model.ModelNames::short) ?: model.providerName) else stringResource(R.string.chat_home_ready), Tone.Neutral)
+            StatusLine(if (model != null) stringResource(R.string.chat_home_ready_model, model.model.takeIf { it.isNotBlank() }?.let(dev.locus.core.model.ModelNames::short) ?: providerName(model.providerName)) else stringResource(R.string.chat_home_ready), Tone.Neutral)
         }
     }
 }

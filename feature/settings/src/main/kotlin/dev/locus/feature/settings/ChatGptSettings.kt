@@ -1,5 +1,8 @@
 package dev.locus.feature.settings
 
+import dev.locus.core.ui.userText
+import dev.locus.core.designsystem.UiText
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
@@ -67,6 +70,7 @@ internal fun ChatGptAccountSection(providerId: String, signedIn: Boolean, email:
     var confirmSignOut by remember { mutableStateOf(false) }
     // Read here, since the callbacks below run outside composition.
     val signInFallback = stringResource(R.string.settings_chatgpt_signin_failed)
+    val resources = LocalResources.current
     val signOutUnconfirmed = stringResource(R.string.settings_chatgpt_signout_unconfirmed)
 
     if (signedIn) {
@@ -116,7 +120,8 @@ internal fun ChatGptAccountSection(providerId: String, signedIn: Boolean, email:
                         // Cancelled by the user: nothing to report.
                         if (it !is kotlinx.coroutines.CancellationException) {
                             messageFailed = true
-                            message = it.message ?: signInFallback
+                            // Locus's own words in the app's language; a server's as they are.
+                            message = it.userText(UiText.Plain(signInFallback)).asString(resources)
                         }
                     }
                 }

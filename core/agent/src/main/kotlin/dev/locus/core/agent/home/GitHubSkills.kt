@@ -1,5 +1,6 @@
 package dev.locus.core.agent.home
 
+import dev.locus.core.agent.AgentErrorPhrase
 import io.ktor.client.HttpClient
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
@@ -47,30 +48,30 @@ data class GitHubSkillLink(val owner: String, val repo: String, val segments: Li
             val scheme = url.substringBefore("://").lowercase()
             val rest = url.substringAfter("://").substringBefore('#').substringBefore('?')
             val host = rest.substringBefore('/').lowercase()
-            if (scheme != "https" && scheme != "http") throw SkillImportException("Use a https://github.com/… link.")
+            if (scheme != "https" && scheme != "http") throw SkillImportException(AgentErrorPhrase.GITHUB_USE_HTTPS)
             if (host != "github.com" && host != "www.github.com") {
-                throw SkillImportException("Only github.com links can be imported. For other places, download the skill as a zip and import the file.")
+                throw SkillImportException(AgentErrorPhrase.GITHUB_ONLY_GITHUB)
             }
             val parts = rest.substringAfter('/', "").split('/').filter { it.isNotEmpty() }.map { URLDecoder.decode(it.replace("+", "%2B"), "UTF-8") }
-            if (parts.size < 2) throw SkillImportException("Link to a repository or a skill folder, like https://github.com/owner/repo/tree/main/skills/my-skill.")
+            if (parts.size < 2) throw SkillImportException(AgentErrorPhrase.GITHUB_LINK_TO_REPO)
             val owner = parts[0]
             val repo = parts[1].removeSuffix(".git")
-            if (!NAME.matches(owner) || !NAME.matches(repo)) throw SkillImportException("That doesn't look like a GitHub repository link.")
+            if (!NAME.matches(owner) || !NAME.matches(repo)) throw SkillImportException(AgentErrorPhrase.GITHUB_NOT_A_REPO)
             if (parts.size == 2) return GitHubSkillLink(owner, repo, emptyList())
             val after = parts.drop(3)
-            if (after.any { it == ".." || it == "." }) throw SkillImportException("The link has an unsafe path.")
+            if (after.any { it == ".." || it == "." }) throw SkillImportException(AgentErrorPhrase.GITHUB_UNSAFE_PATH)
             return when (parts[2]) {
                 "tree" -> {
-                    if (after.isEmpty()) throw SkillImportException("The link is missing a branch after /tree/.")
+                    if (after.isEmpty()) throw SkillImportException(AgentErrorPhrase.GITHUB_NO_BRANCH)
                     GitHubSkillLink(owner, repo, after)
                 }
                 "blob" -> {
                     if (after.size < 2 || after.last() != "SKILL.md") {
-                        throw SkillImportException("That links to a single file. Link to the skill's folder, or to its SKILL.md.")
+                        throw SkillImportException(AgentErrorPhrase.GITHUB_SINGLE_FILE)
                     }
                     GitHubSkillLink(owner, repo, after.dropLast(1))
                 }
-                else -> throw SkillImportException("Link to a repository root or a folder (…/tree/<branch>/<folder>).")
+                else -> throw SkillImportException(AgentErrorPhrase.GITHUB_ROOT_OR_FOLDER)
             }
         }
     }
@@ -109,31 +110,29 @@ class GitHubSkillFetcher(
                 if (SkillImport.isJunk(rel)) continue
                 when (o.str("type")) {
                     "dir" -> {
-                        if (++folders > limits.maxGitHubFolders) throw SkillImportException("The skill has more than ${limits.maxGitHubFolders} folders.")
+                        if (++folders > limits.maxGitHubFolders) throw SkillImportException(AgentErrorPhrase.GITHUB_TOO_MANY_FOLDERS, limits.maxGitHubFolders)
                         val sub = get(contentsPath(link, o.str("path") ?: continue), ref, token)
-                        queue.addLast("$rel/" to (parse(sub) as? JsonArray ?: throw SkillImportException("GitHub sent an unexpected answer for $rel.")))
+                        queue.addLast("$rel/" to (parse(sub) as? JsonArray ?: throw SkillImportException(AgentErrorPhrase.GITHUB_UNEXPECTED_LISTING, rel)))
                     }
                     "file" -> {
                         if (o["download_url"]?.jsonPrimitive?.contentOrNull == null) {
-                            throw SkillImportException("$rel is a git submodule. Skills with submodules can't be imported.")
+                            throw SkillImportException(AgentErrorPhrase.GITHUB_SUBMODULE, rel)
                         }
                         val size = o["size"]?.jsonPrimitive?.longOrNull ?: 0
-                        if (size > limits.maxFileBytes) throw SkillImportException("$rel is larger than ${SkillImport.mb(limits.maxFileBytes)}, the limit for one file in a skill.")
+                        if (size > limits.maxFileBytes) throw SkillImportException(AgentErrorPhrase.SKILL_FILE_TOO_LARGE, rel, SkillImport.mb(limits.maxFileBytes))
                         total += size
-                        if (total > limits.maxTotalBytes) throw SkillImportException("The skill is larger than ${SkillImport.mb(limits.maxTotalBytes)}, the limit for one skill.")
-                        if (files.size + 1 > limits.maxFiles) throw SkillImportException("The skill has more than ${limits.maxFiles} files.")
+                        if (total > limits.maxTotalBytes) throw SkillImportException(AgentErrorPhrase.GITHUB_TOO_LARGE, SkillImport.mb(limits.maxTotalBytes))
+                        if (files.size + 1 > limits.maxFiles) throw SkillImportException(AgentErrorPhrase.GITHUB_TOO_MANY_FILES, limits.maxFiles)
                         files[rel] = download(link, o.str("path") ?: rel, ref, token, rel)
                     }
-                    "symlink" -> throw SkillImportException("$rel is a symbolic link. Skills with links can't be imported.")
-                    "submodule" -> throw SkillImportException("$rel is a git submodule. Skills with submodules can't be imported.")
-                    else -> throw SkillImportException("$rel has a type Locus can't import.")
+                    "symlink" -> throw SkillImportException(AgentErrorPhrase.GITHUB_SYMLINK, rel)
+                    "submodule" -> throw SkillImportException(AgentErrorPhrase.GITHUB_SUBMODULE, rel)
+                    else -> throw SkillImportException(AgentErrorPhrase.GITHUB_UNKNOWN_TYPE, rel)
                 }
             }
         }
         if ("SKILL.md" !in files) {
-            throw SkillImportException(
-                "There is no SKILL.md in ${if (path.isEmpty()) "the repository's top folder" else path}. Link to the folder that holds the skill's SKILL.md.",
-            )
+            throw if (path.isEmpty()) SkillImportException(AgentErrorPhrase.GITHUB_NO_SKILL_MD_TOP) else SkillImportException(AgentErrorPhrase.GITHUB_NO_SKILL_MD_IN, path)
         }
         val source = SkillSource(
             kind = "github",
@@ -157,13 +156,10 @@ class GitHubSkillFetcher(
             }
             if (response.status.value == 404) continue
             val body = parse(checked(response))
-            if (body !is JsonArray) throw SkillImportException("That link points to a file. Link to the skill's folder instead.")
+            if (body !is JsonArray) throw SkillImportException(AgentErrorPhrase.GITHUB_LINK_IS_FILE)
             return Located(ref, path, body)
         }
-        throw SkillImportException(
-            if (token == null) "GitHub couldn't find that repository, branch or folder. Check the link. Private repositories need a GitHub token in Settings → Integrations → GitHub."
-            else "GitHub couldn't find that repository, branch or folder. Check the link, and that your GitHub token can read the repository.",
-        )
+        throw SkillImportException(if (token == null) AgentErrorPhrase.GITHUB_NOT_FOUND_NO_TOKEN else AgentErrorPhrase.GITHUB_NOT_FOUND_TOKEN)
     }
 
     private suspend fun get(path: String, ref: String?, token: String?): String {
@@ -171,7 +167,7 @@ class GitHubSkillFetcher(
             common(token)
             if (ref != null) parameter("ref", ref)
         }
-        if (response.status.value == 404) throw SkillImportException("GitHub couldn't find part of the skill. It may have changed while importing; try again.")
+        if (response.status.value == 404) throw SkillImportException(AgentErrorPhrase.GITHUB_CHANGED)
         return checked(response)
     }
 
@@ -182,7 +178,7 @@ class GitHubSkillFetcher(
         }
         checkStatus(response)
         val bytes = response.readRawBytes()
-        if (bytes.size > limits.maxFileBytes) throw SkillImportException("$rel is larger than ${SkillImport.mb(limits.maxFileBytes)}, the limit for one file in a skill.")
+        if (bytes.size > limits.maxFileBytes) throw SkillImportException(AgentErrorPhrase.SKILL_FILE_TOO_LARGE, rel, SkillImport.mb(limits.maxFileBytes))
         return bytes
     }
 
@@ -217,18 +213,15 @@ class GitHubSkillFetcher(
         if (status in 200..299) return
         if ((status == 403 || status == 429) && response.headers["x-ratelimit-remaining"] == "0") {
             val reset = response.headers["x-ratelimit-reset"]?.toLongOrNull()?.let { SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(it * 1000)) }
-            throw SkillImportException(
-                "GitHub's hourly request limit is used up" + (reset?.let { "; it resets at $it" } ?: "") +
-                    ". Adding a GitHub token in Settings → Integrations → GitHub raises the limit from 60 to 5,000 requests an hour.",
-            )
+            throw if (reset == null) SkillImportException(AgentErrorPhrase.GITHUB_RATE_LIMIT) else SkillImportException(AgentErrorPhrase.GITHUB_RATE_LIMIT_RESET, reset)
         }
-        if (status == 401) throw SkillImportException("GitHub rejected the token saved in Settings → Integrations → GitHub. Replace it, or remove it to import public skills without one.")
+        if (status == 401) throw SkillImportException(AgentErrorPhrase.GITHUB_TOKEN_REJECTED)
         val message = runCatching { (parse(response.bodyAsText()) as? JsonObject)?.str("message") }.getOrNull()
-        throw SkillImportException("GitHub answered $status${message?.let { ": ${it.take(200)}" } ?: ""}.")
+        throw if (message == null) SkillImportException(AgentErrorPhrase.GITHUB_ANSWERED, status) else SkillImportException(AgentErrorPhrase.GITHUB_ANSWERED_MESSAGE, status, message.take(200))
     }
 
     private fun parse(text: String): JsonElement = runCatching { json.parseToJsonElement(text) }
-        .getOrElse { throw SkillImportException("GitHub sent an answer Locus couldn't read.") }
+        .getOrElse { throw SkillImportException(AgentErrorPhrase.GITHUB_UNREADABLE) }
 
     private fun JsonObject.str(key: String) = this[key]?.jsonPrimitive?.contentOrNull
 

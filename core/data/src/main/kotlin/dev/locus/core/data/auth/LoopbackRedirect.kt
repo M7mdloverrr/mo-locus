@@ -1,5 +1,7 @@
 package dev.locus.core.data.auth
 
+import dev.locus.core.agent.AgentErrorText
+import dev.locus.core.agent.AgentErrorPhrase
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
@@ -45,12 +47,12 @@ internal class LoopbackRedirect private constructor(
     val redirectUri: String get() = "http://127.0.0.1:${server.localPort}$path"
 
     /** Waits up to five minutes for the redirect with [state] and hands its query to [onCallback]. */
-    suspend fun await(state: String, failure: (String) -> Exception, onCallback: suspend (Map<String, String>) -> Unit) {
-        val params = awaitRedirect(state, SIGN_IN_WAIT_MS) ?: throw failure("Sign-in timed out. Try again.")
+    suspend fun await(state: String, failure: (AgentErrorText) -> Exception, onCallback: suspend (Map<String, String>) -> Unit) {
+        val params = awaitRedirect(state, SIGN_IN_WAIT_MS) ?: throw failure(AgentErrorText(AgentErrorPhrase.SIGN_IN_TIMED_OUT))
         val back = withTimeoutOrNull(10 * 60_000L) {
             ProcessLifecycleOwner.get().lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.STARTED) }
         }
-        if (back == null) throw failure("Sign-in wasn't finished: Locus wasn't reopened. Try again.")
+        if (back == null) throw failure(AgentErrorText(AgentErrorPhrase.SIGN_IN_NOT_REOPENED))
         onCallback(params)
     }
 

@@ -28,19 +28,22 @@ fun ApprovalLineText.asString(resources: Resources): String {
 
 /**
  * [summary] (an approval's line, then why it asks, if it says) with its first part, [line]'s English,
- * in the user's language. Said as it is when there's no [line] or [summary] doesn't start with its
+ * in the user's language, and each line of why it asks that is one of [reasons]' English, in the user's
+ * language too. A part is said as it is when there's no data for it or the summary doesn't have its
  * English, so the card never shows something other than what was asked.
  */
-fun localizedApprovalSummary(resources: Resources, summary: String, line: ApprovalLineText?): String {
-    if (line == null) return summary
-    val english = line.english
-    return if (summary.startsWith(english)) line.asString(resources) + summary.removePrefix(english) else summary
+fun localizedApprovalSummary(resources: Resources, summary: String, line: ApprovalLineText?, reasons: List<ApprovalLineText> = emptyList()): String {
+    val (head, rest) = if (line != null && summary.startsWith(line.english)) line.asString(resources) to summary.removePrefix(line.english) else null to summary
+    // Why it asks: each reason Locus worded as data, where the summary has its English as a line of its own.
+    val lines = rest.split("\n").map { l -> reasons.firstOrNull { it.english == l }?.asString(resources) ?: l }
+    return (head ?: "") + lines.joinToString("\n")
 }
 
 /** [localizedApprovalSummary] in the composition's resources, so it follows a language change. */
 @Composable
 @ReadOnlyComposable
-fun localizedApprovalSummary(summary: String, line: ApprovalLineText?): String = localizedApprovalSummary(LocalResources.current, summary, line)
+fun localizedApprovalSummary(summary: String, line: ApprovalLineText?, reasons: List<ApprovalLineText> = emptyList()): String =
+    localizedApprovalSummary(LocalResources.current, summary, line, reasons)
 
 /** The string (a plural for a plural phrase) for each [ApprovalPhrase]; ApprovalLinesResourcesTest checks every one has one. */
 internal fun ApprovalPhrase.res(): Int = APPROVAL_RES.getValue(this)
@@ -120,4 +123,64 @@ private val APPROVAL_RES: Map<ApprovalPhrase, Int> = mapOf(
     ApprovalPhrase.CHANGE_EVENT to R.string.designsystem_approval_change_event,
     ApprovalPhrase.DELETE_EVENT to R.string.designsystem_approval_delete_event,
     ApprovalPhrase.CANCEL_REMINDER to R.string.designsystem_approval_cancel_reminder,
+    ApprovalPhrase.REASON_SOURCES_MORE to R.string.designsystem_approval_reason_sources_more,
+    ApprovalPhrase.REASON_TAINT_KEEPS to R.string.designsystem_approval_reason_taint_keeps,
+    ApprovalPhrase.REASON_TAINT_OPENS_CHOSEN to R.string.designsystem_approval_reason_taint_opens_chosen,
+    ApprovalPhrase.REASON_TAINT_OPENS_HOST to R.string.designsystem_approval_reason_taint_opens_host,
+    ApprovalPhrase.REASON_TAINT_PAGE_HOST to R.string.designsystem_approval_reason_taint_page_host,
+    ApprovalPhrase.REASON_TAINT_OUTWARD to R.string.designsystem_approval_reason_taint_outward,
+    ApprovalPhrase.REASON_TAINT_OFF_PHONE to R.string.designsystem_approval_reason_taint_off_phone,
+    ApprovalPhrase.REASON_TYPING_PRIVATE to R.string.designsystem_approval_reason_typing_private,
+    ApprovalPhrase.REASON_CONNECTOR_DESTRUCTIVE to R.string.designsystem_approval_reason_connector_destructive,
+    ApprovalPhrase.REASON_CONNECTOR_OUTWARD to R.string.designsystem_approval_reason_connector_outward,
+    ApprovalPhrase.REASON_CONNECTOR_WRITE to R.string.designsystem_approval_reason_connector_write,
+    ApprovalPhrase.REASON_CONNECTED_MOVE_OUT to R.string.designsystem_approval_reason_connected_move_out,
+    ApprovalPhrase.REASON_CONNECTED_REPLACE to R.string.designsystem_approval_reason_connected_replace,
+    ApprovalPhrase.REASON_CONNECTED_DELETE to R.string.designsystem_approval_reason_connected_delete,
+    ApprovalPhrase.REASON_EMAIL_SEND to R.string.designsystem_approval_reason_email_send,
+    ApprovalPhrase.REASON_CLOUDFLARE_PUBLISH to R.string.designsystem_approval_reason_cloudflare_publish,
+    ApprovalPhrase.REASON_NETLIFY_PRODUCTION to R.string.designsystem_approval_reason_netlify_production,
+    ApprovalPhrase.REASON_NETLIFY_DRAFT to R.string.designsystem_approval_reason_netlify_draft,
+    ApprovalPhrase.REASON_VERCEL_PRODUCTION to R.string.designsystem_approval_reason_vercel_production,
+    ApprovalPhrase.REASON_VERCEL_PREVIEW to R.string.designsystem_approval_reason_vercel_preview,
+    ApprovalPhrase.REASON_RENDER_DEPLOY to R.string.designsystem_approval_reason_render_deploy,
+    ApprovalPhrase.REASON_RENDER_RESUME to R.string.designsystem_approval_reason_render_resume,
+    ApprovalPhrase.REASON_RENDER_SUSPEND to R.string.designsystem_approval_reason_render_suspend,
+    ApprovalPhrase.REASON_SUPABASE_SQL_DESTRUCTIVE to R.string.designsystem_approval_reason_supabase_sql_destructive,
+    ApprovalPhrase.REASON_SUPABASE_SQL to R.string.designsystem_approval_reason_supabase_sql,
+    ApprovalPhrase.REASON_SUPABASE_FUNCTION to R.string.designsystem_approval_reason_supabase_function,
+    ApprovalPhrase.REASON_SUPABASE_FUNCTION_OPEN to R.string.designsystem_approval_reason_supabase_function_open,
+    ApprovalPhrase.REASON_DNS_CHANGE to R.string.designsystem_approval_reason_dns_change,
+    ApprovalPhrase.REASON_DNS_DELETE to R.string.designsystem_approval_reason_dns_delete,
+    ApprovalPhrase.REASON_PAGES_DEPLOY_LIVE to R.string.designsystem_approval_reason_pages_deploy_live,
+    ApprovalPhrase.REASON_PAGES_DEPLOY to R.string.designsystem_approval_reason_pages_deploy,
+    ApprovalPhrase.REASON_CALENDAR_INVITES to R.string.designsystem_approval_reason_calendar_invites,
+    ApprovalPhrase.REASON_CALENDAR_DELETE to R.string.designsystem_approval_reason_calendar_delete,
+    ApprovalPhrase.REASON_BROWSER_LONG_QUERY to R.string.designsystem_approval_reason_browser_long_query,
+    ApprovalPhrase.REASON_BROWSER_UPLOAD to R.string.designsystem_approval_reason_browser_upload,
+    ApprovalPhrase.ROW_CALENDAR to R.string.designsystem_approval_row_calendar,
+    ApprovalPhrase.ROW_EVENT to R.string.designsystem_approval_row_event,
+    ApprovalPhrase.ROW_APPLIES_TO to R.string.designsystem_approval_row_applies_to,
+    ApprovalPhrase.ROW_NEW_TITLE to R.string.designsystem_approval_row_new_title,
+    ApprovalPhrase.ROW_NEW_TIME to R.string.designsystem_approval_row_new_time,
+    ApprovalPhrase.ROW_NEW_PLACE to R.string.designsystem_approval_row_new_place,
+    ApprovalPhrase.ROW_NEW_NOTES to R.string.designsystem_approval_row_new_notes,
+    ApprovalPhrase.ROW_NEW_REPEAT to R.string.designsystem_approval_row_new_repeat,
+    ApprovalPhrase.ROW_INVITES to R.string.designsystem_approval_row_invites,
+    ApprovalPhrase.ROW_DELETES to R.string.designsystem_approval_row_deletes,
+    ApprovalPhrase.ROW_WHEN to R.string.designsystem_approval_row_when,
+    ApprovalPhrase.ROW_REPEATS to R.string.designsystem_approval_row_repeats,
+    ApprovalPhrase.ROW_WHERE to R.string.designsystem_approval_row_where,
+    ApprovalPhrase.ROW_GUESTS to R.string.designsystem_approval_row_guests,
+    ApprovalPhrase.ROW_TITLE to R.string.designsystem_approval_row_title,
+    ApprovalPhrase.ROW_NOTES to R.string.designsystem_approval_row_notes,
+    ApprovalPhrase.ROW_REMINDER to R.string.designsystem_approval_row_reminder,
+    ApprovalPhrase.ROW_VALUE_NO_TITLE to R.string.designsystem_approval_row_value_no_title,
+    ApprovalPhrase.ROW_VALUE_CLEARED to R.string.designsystem_approval_row_value_cleared,
+    ApprovalPhrase.ROW_VALUE_EVENT to R.string.designsystem_approval_row_value_event,
+    ApprovalPhrase.ROW_VALUE_EVERY_OCCURRENCE to R.string.designsystem_approval_row_value_every_occurrence,
+    ApprovalPhrase.ROW_VALUE_EVERY_OCCURRENCE_GOES to R.string.designsystem_approval_row_value_every_occurrence_goes,
+    ApprovalPhrase.ROW_VALUE_CALENDAR_LATER to R.string.designsystem_approval_row_value_calendar_later,
+    ApprovalPhrase.ROW_VALUE_AT_START to R.string.designsystem_approval_row_value_at_start,
+    ApprovalPhrase.ROW_VALUE_MINUTES_BEFORE to R.string.designsystem_approval_row_value_minutes_before,
 )

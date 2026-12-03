@@ -216,7 +216,7 @@ internal class CalendarCreate(private val w: CalendarWriter) : Tool {
     override fun describe(args: JsonObject) = describeText(args).english
     override fun describeText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.ADD_TO_CALENDAR, args.str("title").orEmpty().take(80))
 
-    override suspend fun mustConfirm(args: JsonObject): String? = guests(args.str("guests")).takeIf { it.isNotEmpty() }?.let(::guestsReason)
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? = guests(args.str("guests")).takeIf { it.isNotEmpty() }?.let(::guestsReason)
 
     override suspend fun precheck(args: JsonObject): String? = checked {
         event(args)
@@ -288,7 +288,7 @@ internal class CalendarUpdate(private val w: CalendarWriter) : Tool {
     override fun describe(args: JsonObject) = describeText(args).english
     override fun describeText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.CHANGE_EVENT)
 
-    override suspend fun mustConfirm(args: JsonObject): String? = guests(args.str("add_guests")).takeIf { it.isNotEmpty() }?.let(::guestsReason)
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? = guests(args.str("add_guests")).takeIf { it.isNotEmpty() }?.let(::guestsReason)
 
     override suspend fun precheck(args: JsonObject): String? = checked {
         w.access()?.let { return it }
@@ -305,16 +305,16 @@ internal class CalendarUpdate(private val w: CalendarWriter) : Tool {
         val event = w.eventIn(calendar, eventId(args))
         val c = change(args, event)
         val rows = mutableListOf(
-            ApprovalPreview.Row("Calendar", calendar.name),
-            ApprovalPreview.Row("Event", "${event.title.ifBlank { "(no title)" }} · ${w.when_(event.start, event.end, event.allDay)}"),
+            row(ApprovalPhrase.ROW_CALENDAR, calendar.name),
+            row(ApprovalPhrase.ROW_EVENT, ApprovalLineText(ApprovalPhrase.ROW_VALUE_EVENT, titleOf(event.title), w.when_(event.start, event.end, event.allDay))),
         )
-        if (event.recurring) rows += ApprovalPreview.Row("Applies to", "Every occurrence (${describeRule(event.rrule)})")
-        c.title?.let { rows += ApprovalPreview.Row("New title", it) }
-        c.times?.let { rows += ApprovalPreview.Row("New time", w.when_(it.start, it.end, it.allDay)) }
-        c.location?.let { rows += ApprovalPreview.Row("New place", it.ifEmpty { "(cleared)" }) }
-        c.notes?.let { rows += ApprovalPreview.Row("New notes", it.ifEmpty { "(cleared)" }) }
-        c.rrule?.let { rows += ApprovalPreview.Row("New repeat", describeRule(it)) }
-        if (c.addAttendees.isNotEmpty()) rows += ApprovalPreview.Row("Invites", c.addAttendees.joinToString(", "), outward = true)
+        if (event.recurring) rows += row(ApprovalPhrase.ROW_APPLIES_TO, ApprovalLineText(ApprovalPhrase.ROW_VALUE_EVERY_OCCURRENCE, describeRule(event.rrule)))
+        c.title?.let { rows += row(ApprovalPhrase.ROW_NEW_TITLE, it) }
+        c.times?.let { rows += row(ApprovalPhrase.ROW_NEW_TIME, w.when_(it.start, it.end, it.allDay)) }
+        c.location?.let { rows += row(ApprovalPhrase.ROW_NEW_PLACE, cleared(it)) }
+        c.notes?.let { rows += row(ApprovalPhrase.ROW_NEW_NOTES, cleared(it)) }
+        c.rrule?.let { rows += row(ApprovalPhrase.ROW_NEW_REPEAT, describeRule(it)) }
+        if (c.addAttendees.isNotEmpty()) rows += row(ApprovalPhrase.ROW_INVITES, c.addAttendees.joinToString(", "), outward = true)
         ApprovalPreview(rows)
     }.getOrNull()
 
@@ -374,7 +374,7 @@ internal class CalendarDelete(private val w: CalendarWriter) : Tool {
     override fun describe(args: JsonObject) = describeText(args).english
     override fun describeText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.DELETE_EVENT)
 
-    override suspend fun mustConfirm(args: JsonObject): String = "Deleting an event always needs your confirmation; it's removed on the calendar's server too."
+    override suspend fun mustConfirmText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.REASON_CALENDAR_DELETE)
 
     override suspend fun precheck(args: JsonObject): String? = checked {
         w.access()?.let { return it }
@@ -387,12 +387,12 @@ internal class CalendarDelete(private val w: CalendarWriter) : Tool {
         val event = w.eventIn(calendar, eventId(args))
         ApprovalPreview(
             listOfNotNull(
-                ApprovalPreview.Row("Calendar", calendar.name),
-                ApprovalPreview.Row("Deletes", event.title.ifBlank { "(no title)" }),
-                ApprovalPreview.Row("When", w.when_(event.start, event.end, event.allDay)),
-                event.rrule.takeIf { it.isNotBlank() }?.let { ApprovalPreview.Row("Repeats", "${describeRule(it)}: every occurrence goes") },
-                event.location.takeIf { it.isNotBlank() }?.let { ApprovalPreview.Row("Where", it) },
-                event.attendees.takeIf { it.isNotEmpty() }?.let { ApprovalPreview.Row("Guests", it.joinToString(", "), outward = true) },
+                row(ApprovalPhrase.ROW_CALENDAR, calendar.name),
+                row(ApprovalPhrase.ROW_DELETES, titleOf(event.title)),
+                row(ApprovalPhrase.ROW_WHEN, w.when_(event.start, event.end, event.allDay)),
+                event.rrule.takeIf { it.isNotBlank() }?.let { row(ApprovalPhrase.ROW_REPEATS, ApprovalLineText(ApprovalPhrase.ROW_VALUE_EVERY_OCCURRENCE_GOES, describeRule(it))) },
+                event.location.takeIf { it.isNotBlank() }?.let { row(ApprovalPhrase.ROW_WHERE, it) },
+                event.attendees.takeIf { it.isNotEmpty() }?.let { row(ApprovalPhrase.ROW_GUESTS, it.joinToString(", "), outward = true) },
             ),
         )
     }.getOrNull()
@@ -423,8 +423,26 @@ private fun eventId(args: JsonObject): Long = args.str("event_id")?.trim()?.toLo
     ?: throw ToolException("event_id must be the number calendar_read shows after “id”.")
 
 // The guests first, so they show even where the card cuts the line short.
-private fun guestsReason(guests: List<String>) =
-    "Invites ${guests.joinToString()}: the calendar's server emails each of them an invitation."
+private fun guestsReason(guests: List<String>) = ApprovalLineText(ApprovalPhrase.REASON_CALENDAR_INVITES, guests.joinToString())
+
+/**
+ * A field row in English for the audit log and proposals, with its label (and, for words Locus writes, its value)
+ * as data for the card ([ApprovalPreview.Row.labelText]).
+ */
+private fun row(label: ApprovalPhrase, value: String, outward: Boolean = false) =
+    ApprovalPreview.Row(label.english, value, outward, labelText = ApprovalLineText(label))
+
+private fun row(label: ApprovalPhrase, value: ApprovalLineText) =
+    ApprovalPreview.Row(label.english, value.english, labelText = ApprovalLineText(label), valueText = value)
+
+/** An event's title, or "(no title)", as data when it's Locus's words. */
+private fun titleOf(title: String): Any = title.ifBlank { null } ?: ApprovalLineText(ApprovalPhrase.ROW_VALUE_NO_TITLE)
+
+/** A changed place or notes: what it becomes, or "(cleared)" as data. */
+private fun cleared(value: String): Any = value.ifEmpty { null } ?: ApprovalLineText(ApprovalPhrase.ROW_VALUE_CLEARED)
+
+/** A row whose value may be Locus's own words ([titleOf], [cleared]). */
+private fun row(label: ApprovalPhrase, value: Any) = if (value is ApprovalLineText) row(label, value) else row(label, value.toString())
 
 /** "This calendar", for a call without guests in the calendar Settings → Phone names. */
 private suspend fun calendarScope(w: CalendarWriter, tool: String, args: JsonObject): ApprovalScope? {
@@ -445,14 +463,20 @@ internal fun guests(text: String?): List<String> {
 }
 
 internal fun eventRows(e: NewEvent, calendar: WritableCalendar?, w: CalendarWriter): List<ApprovalPreview.Row> = listOfNotNull(
-    ApprovalPreview.Row("Calendar", calendar?.let { if (it.account.isNotBlank() && it.account != it.name) "${it.name} (${it.account})" else it.name } ?: "Asked once calendar access is allowed"),
-    ApprovalPreview.Row("Title", e.title),
-    ApprovalPreview.Row("When", w.when_(e.start, e.end, e.allDay)),
-    e.rrule.takeIf { it.isNotBlank() }?.let { ApprovalPreview.Row("Repeats", describeRule(it)) },
-    e.location.takeIf { it.isNotBlank() }?.let { ApprovalPreview.Row("Where", it) },
-    e.notes.takeIf { it.isNotBlank() }?.let { ApprovalPreview.Row("Notes", it) },
-    e.reminderMinutes?.let { ApprovalPreview.Row("Reminder", if (it == 0) "At the start" else "$it min before") },
-    e.attendees.takeIf { it.isNotEmpty() }?.let { ApprovalPreview.Row("Invites", it.joinToString(", "), outward = true) },
+    row(
+        ApprovalPhrase.ROW_CALENDAR,
+        calendar?.let { if (it.account.isNotBlank() && it.account != it.name) "${it.name} (${it.account})" else it.name }
+            ?: ApprovalLineText(ApprovalPhrase.ROW_VALUE_CALENDAR_LATER),
+    ),
+    row(ApprovalPhrase.ROW_TITLE, e.title),
+    row(ApprovalPhrase.ROW_WHEN, w.when_(e.start, e.end, e.allDay)),
+    e.rrule.takeIf { it.isNotBlank() }?.let { row(ApprovalPhrase.ROW_REPEATS, describeRule(it)) },
+    e.location.takeIf { it.isNotBlank() }?.let { row(ApprovalPhrase.ROW_WHERE, it) },
+    e.notes.takeIf { it.isNotBlank() }?.let { row(ApprovalPhrase.ROW_NOTES, it) },
+    e.reminderMinutes?.let {
+        row(ApprovalPhrase.ROW_REMINDER, if (it == 0) ApprovalLineText(ApprovalPhrase.ROW_VALUE_AT_START) else ApprovalLineText(ApprovalPhrase.ROW_VALUE_MINUTES_BEFORE, it))
+    },
+    e.attendees.takeIf { it.isNotEmpty() }?.let { row(ApprovalPhrase.ROW_INVITES, it.joinToString(", "), outward = true) },
 )
 
 private val DAY = DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.ROOT)

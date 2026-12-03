@@ -98,6 +98,11 @@ data class ApprovalRequest(
      * voice mode to say in the user's language; its English is where [summary] starts. Null: shown as [summary] is.
      */
     val summaryText: dev.locus.core.model.ApprovalLineText? = null,
+    /**
+     * Why it asks, the lines after the tool's line in [summary] that Locus words as data (taint, a tool's own
+     * reason, [Tool.mustConfirmText]): the card says each in the user's language where [summary] has its English.
+     */
+    val reasonTexts: List<dev.locus.core.model.ApprovalLineText> = emptyList(),
 ) {
     /**
      * Why only a tap in Locus may answer this, never a remote button (docs/design/telegram-remote.md); null
@@ -1731,7 +1736,8 @@ class AgentLoop(
         // With the call's context: a browser call's page host (Tool.pageAction) is the calling chat's own page.
         val scope = callContext(conversationId, call.id, transcript, review, taint) + ChatScope.element(limits.project)
         val siteAllowed = basePolicy != ToolPolicy.DENY && withContext(scope) { taint.siteAllowed(tool, args) }
-        val taintReason = if (basePolicy == ToolPolicy.DENY || siteAllowed) null else withContext(scope) { taint.reason(tool, args) }
+        val taintText = if (basePolicy == ToolPolicy.DENY || siteAllowed) null else withContext(scope) { taint.reasonText(tool, args) }
+        val taintReason = taintText?.english
         if (taintReason != null && limits.readOnly && !proposable) {
             return Authorized(
                 ApprovalDecision.POLICY_DENIED,
@@ -1752,7 +1758,8 @@ class AgentLoop(
         }
         // Text the model chose, typed into a page after the run read private data, asks on any host; "Allow site"
         // doesn't lift it (Taint.typingReason). Background runs can't type at all (not an observation).
-        val typing = if (basePolicy == ToolPolicy.DENY) null else withContext(scope) { taint.typing(tool, args) }
+        val typingText = if (basePolicy == ToolPolicy.DENY) null else withContext(scope) { taint.typingText(tool, args) }
+        val typing = typingText?.english
         // A call outside the manifest of a skill the run has loaded asks first (SkillScope, docs/design/skill-manifests.md).
         val skillReason = if (basePolicy == ToolPolicy.DENY) null else taint.skills.reason(tool, args)
         if (skillReason != null && limits.readOnly && !proposable) {
@@ -1770,11 +1777,17 @@ class AgentLoop(
             )
         }
         // With the call's context, like precheck: the browser checks the calling chat's own page.
-        val ownReason = if (basePolicy == ToolPolicy.DENY) {
-            null
+        val (ownText, ownReason) = if (basePolicy == ToolPolicy.DENY) {
+            null to null
         } else {
-            withContext(callContext(conversationId, call.id, transcript, review, taint) + ChatScope.element(limits.project)) { tool.mustConfirm(args) }
+            withContext(callContext(conversationId, call.id, transcript, review, taint) + ChatScope.element(limits.project)) {
+                // A tool that words its reason as data ([Tool.mustConfirmText]) says the same English through mustConfirm.
+                val text = tool.mustConfirmText(args)
+                text to (text?.english ?: tool.mustConfirm(args))
+            }
         }
+        // The reasons the card can word in the user's language; any other line shows as it is.
+        val reasonTexts = listOfNotNull(ownText, taintText, typingText)
         // A call rebuilt from text the model runtime couldn't parse may be page text posing as a call: it asks
         // whatever the policy, and no remembered approval covers it (GemmaCallRepair).
         val repairedReason = if (basePolicy == ToolPolicy.DENY || call.id !in taint.repaired) null else REPAIRED_CALL_REASON
@@ -1856,7 +1869,7 @@ class AgentLoop(
             checked?.action == ReviewAction.RUN -> ApprovalDecision.REVIEWER_ALLOWED
             checked?.action == ReviewAction.BLOCK -> {
                 val reason = checked.note
-                emit(AgentEvent.ReviewerBlocked(approvalRequest(conversationId, call, tool, args, confirmReason, null, flags), reason))
+                emit(AgentEvent.ReviewerBlocked(approvalRequest(conversationId, call, tool, args, confirmReason, null, flags, reasonTexts), reason))
                 return Authorized(
                     ApprovalDecision.REVIEWER_DENIED,
                     ToolResult.error(
@@ -1895,7 +1908,7 @@ class AgentLoop(
                         checked?.audit?.verdict != "deny"
                 }
                 val preview = withContext(scope) { tool.preview(args) }
-                val request = approvalRequest(conversationId, call, tool, args, confirmReason, checked?.note, flags)
+                val request = approvalRequest(conversationId, call, tool, args, confirmReason, checked?.note, flags, reasonTexts)
                     .copy(remember = offer, rememberNote = rememberNote, siteForTask = siteOffer, reviewerFix = checked?.fix, preview = preview)
                 emit(AgentEvent.AwaitingApproval(request))
                 val reply = gate.reply(request)
@@ -1991,6 +2004,7 @@ class AgentLoop(
         confirmReason: String?,
         note: String?,
         flags: Set<ApprovalFlag>,
+        reasons: List<dev.locus.core.model.ApprovalLineText>,
     ) = ApprovalRequest(
         conversationId, call.id, tool.spec.name, tool.risk,
         tool.describe(args) + (confirmReason?.let { "\n$it" } ?: ""),
@@ -1998,6 +2012,7 @@ class AgentLoop(
         reviewerNote = note,
         flags = flags,
         summaryText = tool.describeText(args),
+        reasonTexts = reasons,
     )
 
     /** Records [call] as a proposal for the user ([AgentConfig.proposals]); the model is told it hasn't run. */
@@ -2093,7 +2108,9 @@ class AgentLoop(
             allowedSites.isNotEmpty() && Taint.siteOf(tool, args)?.let { it in allowedSites } == true
 
         /** [Taint.typingReason] for this run's private reads. */
-        suspend fun typing(tool: Tool, args: JsonObject): String? = Taint.typingReason(tool, args, privateReads)
+        suspend fun typing(tool: Tool, args: JsonObject): String? = typingText(tool, args)?.english
+
+        suspend fun typingText(tool: Tool, args: JsonObject): dev.locus.core.model.ApprovalLineText? = Taint.typingText(tool, args, privateReads)
 
         suspend fun disclosure(tool: Tool, args: JsonObject): String? {
             if (privateReads.isEmpty()) return null
@@ -2116,9 +2133,11 @@ class AgentLoop(
             return userText.any { key in it.lowercase() }
         }
 
-        suspend fun reason(tool: Tool, args: JsonObject): String? {
+        suspend fun reason(tool: Tool, args: JsonObject): String? = reasonText(tool, args)?.english
+
+        suspend fun reasonText(tool: Tool, args: JsonObject): dev.locus.core.model.ApprovalLineText? {
             if (sources.isEmpty()) return null
-            return Taint.reason(tool, args, sources, userHosts + limits.trustedHosts?.invoke().orEmpty())
+            return Taint.reasonText(tool, args, sources, userHosts + limits.trustedHosts?.invoke().orEmpty())
         }
 
         /**

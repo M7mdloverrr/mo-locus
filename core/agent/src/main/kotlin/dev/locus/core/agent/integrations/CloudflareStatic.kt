@@ -76,8 +76,7 @@ internal class CloudflareDeployStatic(private val api: CloudflareApi, private va
         "${args.str("name")}",
     )
 
-    override suspend fun mustConfirm(args: JsonObject) =
-        "This publishes the folder on a public workers.dev address and replaces any earlier version of this site."
+    override suspend fun mustConfirmText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.REASON_CLOUDFLARE_PUBLISH)
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val name = args.str("name")?.trim()?.lowercase().orEmpty()

@@ -1,5 +1,6 @@
 package dev.locus.core.agent.home
 
+import dev.locus.core.agent.AgentErrorPhrase
 import dev.locus.core.agent.SkillScope
 import kotlinx.serialization.Serializable
 import java.security.MessageDigest
@@ -100,13 +101,13 @@ data class SkillManifest(
             val network = entries["network"]?.let { list("network", it) }.orEmpty().map(::checkHost)
             val dependencies = entries["dependencies"]?.let(::dependencies) ?: SkillDependencies()
             val version = entries["version"]?.let { scalar("version", it) }?.also {
-                if (!VERSION.matches(it)) fail("The version “${it.take(40)}” isn't valid. Use a version number like 1.2.0.")
+                if (!VERSION.matches(it)) fail(AgentErrorPhrase.SKILL_BAD_VERSION, it.take(40))
             }
             val source = entries["source"]?.let { scalar("source", it) }?.also {
-                if (!it.startsWith("https://") || it.length > 500 || it.any { c -> c.isWhitespace() }) fail("source must be an https:// link to where the skill is published.")
+                if (!it.startsWith("https://") || it.length > 500 || it.any { c -> c.isWhitespace() }) fail(AgentErrorPhrase.SKILL_BAD_SOURCE)
             }
             val hash = entries["hash"]?.let { scalar("hash", it) }?.lowercase()?.also {
-                if (!HASH.matches(it)) fail("hash must be sha256: followed by 64 hex digits.")
+                if (!HASH.matches(it)) fail(AgentErrorPhrase.SKILL_BAD_HASH)
             }
             val allowed = entries["allowed-tools"]?.let { e -> (listOf(e.rest) + e.following.map { it.trim() }).filter { it.isNotEmpty() }.joinToString(" ") }
             return SkillManifest(
@@ -151,15 +152,15 @@ data class SkillManifest(
 
         private fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
 
-        private fun fail(message: String): Nothing = throw SkillImportException(message)
+        private fun fail(phrase: AgentErrorPhrase, vararg values: Any): Nothing = throw SkillImportException(phrase, *values)
 
         private fun checkCapability(c: String) {
             val (kind, id) = c.substringBefore(':') to c.substringAfter(':', "")
             when {
-                ':' in c && kind in SkillScope.SCOPED_GROUPS -> if (!ID.matches(id) || id.length > 64) fail("“${c.take(80)}” names an invalid $kind id.")
-                ':' in c -> fail("Unknown capability “${c.take(80)}”. Only ${SkillScope.SCOPED_GROUPS.joinToString { "$it:<id>" }} take an id.")
+                ':' in c && kind in SkillScope.SCOPED_GROUPS -> if (!ID.matches(id) || id.length > 64) fail(AgentErrorPhrase.SKILL_BAD_SCOPED_ID, c.take(80), kind)
+                ':' in c -> fail(AgentErrorPhrase.SKILL_UNKNOWN_SCOPED_CAPABILITY, c.take(80), SkillScope.SCOPED_GROUPS.joinToString { "$it:<id>" })
                 c in SkillScope.GROUPS || c in SkillScope.knownTools() -> Unit
-                else -> fail("Unknown capability “${c.take(80)}”. Use a tool group (${SkillScope.GROUPS.keys.joinToString()}), a tool name, or mcp:<server>.")
+                else -> fail(AgentErrorPhrase.SKILL_UNKNOWN_CAPABILITY, c.take(80), SkillScope.GROUPS.keys.joinToString())
             }
         }
 
@@ -168,21 +169,21 @@ data class SkillManifest(
 
         private fun checkHost(raw: String): String {
             val h = raw.lowercase().trimEnd('.')
-            if ("://" in h || '/' in h) fail("network lists hosts, not links: write “${h.substringAfter("://").substringBefore('/').take(60)}” instead of “${raw.take(60)}”.")
+            if ("://" in h || '/' in h) fail(AgentErrorPhrase.SKILL_NETWORK_LINK, h.substringAfter("://").substringBefore('/').take(60), raw.take(60))
             if (h == "*") return h
-            if (':' in h) fail("network host “${raw.take(60)}” has a port; list just the host.")
+            if (':' in h) fail(AgentErrorPhrase.SKILL_NETWORK_PORT, raw.take(60))
             if (!(HOST.matches(h) && '.' in h.removePrefix("*.")) && !IPV4.matches(h) && h != "localhost") {
-                fail("“${raw.take(60)}” isn't a host. Use a name like api.example.com, *.example.com for its subdomains, or * for any host.")
+                fail(AgentErrorPhrase.SKILL_NETWORK_NOT_HOST, raw.take(60))
             }
             return h
         }
 
         private fun dependencies(entry: SkillFrontmatter.Entry): SkillDependencies {
-            if (entry.rest.isNotEmpty()) fail("dependencies is a map: put apk:, npm:, pip: or skills: on the lines under it.")
+            if (entry.rest.isNotEmpty()) fail(AgentErrorPhrase.SKILL_DEPENDENCIES_NOT_MAP)
             val nested = nestedMap(entry.following)
-            nested.keys.firstOrNull { it !in DEPENDENCY_KINDS }?.let { fail("Unknown dependency kind “${it.take(40)}”. Use ${DEPENDENCY_KINDS.joinToString()}.") }
+            nested.keys.firstOrNull { it !in DEPENDENCY_KINDS }?.let { fail(AgentErrorPhrase.SKILL_DEPENDENCY_UNKNOWN_KIND, it.take(40), DEPENDENCY_KINDS.joinToString()) }
             fun of(kind: String, pattern: Regex, example: String) = nested[kind]?.let { list("dependencies.$kind", it) }.orEmpty().onEach {
-                if (!pattern.matches(it) || it.length > 200) fail("The $kind dependency “${it.take(60)}” isn't valid. Write it like “$example”.")
+                if (!pattern.matches(it) || it.length > 200) fail(AgentErrorPhrase.SKILL_DEPENDENCY_INVALID, kind, it.take(60), example)
             }
             val skills = of("skills", AgentHome.SKILL_NAME, "pdf-basics")
             return SkillDependencies(
@@ -210,14 +211,14 @@ data class SkillManifest(
                 val at = line.indexOfFirst { !it.isWhitespace() }
                 val trimmed = line.trim()
                 if (at == indent && !trimmed.startsWith("- ") && trimmed != "-") {
-                    val colon = trimmed.indexOf(':').takeIf { it > 0 } ?: fail("dependencies has a line that isn't “kind: …”: “${trimmed.take(60)}”.")
+                    val colon = trimmed.indexOf(':').takeIf { it > 0 } ?: fail(AgentErrorPhrase.SKILL_DEPENDENCIES_BAD_LINE, trimmed.take(60))
                     flush()
                     val k = trimmed.substring(0, colon).trim()
-                    if (k in out) fail("dependencies lists $k twice.")
+                    if (k in out) fail(AgentErrorPhrase.SKILL_DEPENDENCIES_TWICE, k)
                     key = k
                     rest = trimmed.substring(colon + 1).trim()
                 } else {
-                    if (key == null) fail("dependencies has an item before any kind (apk:, npm:, pip:, skills:).")
+                    if (key == null) fail(AgentErrorPhrase.SKILL_DEPENDENCIES_ITEM_FIRST)
                     following += line
                 }
             }
@@ -227,9 +228,9 @@ data class SkillManifest(
 
         /** A YAML scalar: plain or quoted, on one line. */
         private fun scalar(field: String, entry: SkillFrontmatter.Entry): String {
-            if (entry.following.any { it.isNotBlank() }) fail("$field must be a single value on its line.")
+            if (entry.following.any { it.isNotBlank() }) fail(AgentErrorPhrase.SKILL_FIELD_SINGLE_VALUE, field)
             val v = SkillFrontmatter.unquote(entry.rest.substringBefore(" #")).trim()
-            if (v.isEmpty()) fail("$field is empty.")
+            if (v.isEmpty()) fail(AgentErrorPhrase.SKILL_FIELD_EMPTY, field)
             return v
         }
 
@@ -241,19 +242,19 @@ data class SkillManifest(
             val rest = entry.rest.substringBefore(" #").trim()
             val items = when {
                 rest.startsWith("[") -> {
-                    if (!rest.endsWith("]") || entry.following.any { it.isNotBlank() }) fail("$field: write the list on one line, like [a, b], or as - items under it.")
+                    if (!rest.endsWith("]") || entry.following.any { it.isNotBlank() }) fail(AgentErrorPhrase.SKILL_FIELD_ONE_LINE_LIST, field)
                     rest.substring(1, rest.length - 1).split(',').map { it.trim() }.filter { it.isNotEmpty() }
                 }
                 rest.isEmpty() -> entry.following.filter { it.isNotBlank() && !it.trimStart().startsWith("#") }.map { line ->
                     val t = line.trim()
-                    if (!t.startsWith("- ")) fail("$field: each item goes on its own line starting with “- ”.")
+                    if (!t.startsWith("- ")) fail(AgentErrorPhrase.SKILL_FIELD_ITEM_LINES, field)
                     t.removePrefix("- ").substringBefore(" #").trim()
                 }
-                else -> fail("$field must be a list, like [${rest.take(30)}] or - items on the lines under it.")
+                else -> fail(AgentErrorPhrase.SKILL_FIELD_NOT_LIST, field, rest.take(30))
             }.map { SkillFrontmatter.unquote(it).trim() }
-            if (items.any { it.isEmpty() }) fail("$field has an empty item.")
-            if (items.size > MAX_ITEMS) fail("$field lists ${items.size} items; the limit is $MAX_ITEMS.")
-            items.firstOrNull { it.length > 200 }?.let { fail("$field has an item longer than 200 characters.") }
+            if (items.any { it.isEmpty() }) fail(AgentErrorPhrase.SKILL_FIELD_EMPTY_ITEM, field)
+            if (items.size > MAX_ITEMS) fail(AgentErrorPhrase.SKILL_FIELD_TOO_MANY_ITEMS, field, items.size, MAX_ITEMS)
+            items.firstOrNull { it.length > 200 }?.let { fail(AgentErrorPhrase.SKILL_FIELD_ITEM_TOO_LONG, field) }
             return items
         }
     }

@@ -1,5 +1,8 @@
 package dev.locus.core.agent.auth
 
+import dev.locus.core.agent.AgentErrorPhrase
+import dev.locus.core.agent.AgentErrorText
+import dev.locus.core.agent.AgentTextError
 import dev.locus.core.agent.mcp.McpOAuth
 import io.ktor.client.HttpClient
 import io.ktor.client.request.forms.submitForm
@@ -25,12 +28,19 @@ import java.security.spec.RSAPublicKeySpec
 import java.util.Base64
 
 /** [signInAgain]: the saved tokens are unusable and were (or should be) cleared. */
-class ChatGptAuthException(
+class ChatGptAuthException private constructor(
     message: String,
-    val signInAgain: Boolean = false,
+    /** The message as data, for the screen to word in the app's language; null for words that aren't Locus's own. */
+    override val text: AgentErrorText?,
+    val signInAgain: Boolean,
     /** The issued client itself was refused (`invalid_client`); the next sign-in registers a new one. */
-    val clientInvalid: Boolean = false,
-) : Exception(message)
+    val clientInvalid: Boolean,
+) : Exception(message), AgentTextError {
+    /** Words that aren't Locus's own (the loopback listener's), shown as they are. */
+    constructor(message: String, signInAgain: Boolean = false, clientInvalid: Boolean = false) : this(message, null, signInAgain, clientInvalid)
+    constructor(text: AgentErrorText, signInAgain: Boolean = false, clientInvalid: Boolean = false) : this(text.english, text, signInAgain, clientInvalid)
+    constructor(phrase: AgentErrorPhrase, vararg values: Any) : this(AgentErrorText(phrase, *values))
+}
 
 /**
  * What stays on the phone after signing out, so the next sign-in reuses the same registration:
@@ -103,9 +113,9 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
         val obj = runCatching {
             val response = http.get(DISCOVERY_URL) { header("Accept", "application/json") }
             if (response.status.value != 200) null else json.parseToJsonElement(response.bodyAsText()) as? JsonObject
-        }.getOrNull() ?: throw ChatGptAuthException("Couldn't reach OpenAI's sign-in service. Check the connection and try again.")
-        if (obj.s("issuer") != ISSUER) throw ChatGptAuthException("OpenAI's sign-in metadata names an unexpected issuer; stopped.")
-        val jwks = obj.s("jwks_uri")?.takeIf { it.startsWith("https://") } ?: throw ChatGptAuthException("OpenAI's sign-in metadata has no key set.")
+        }.getOrNull() ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_UNREACHABLE)
+        if (obj.s("issuer") != ISSUER) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_UNEXPECTED_ISSUER)
+        val jwks = obj.s("jwks_uri")?.takeIf { it.startsWith("https://") } ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_KEY_SET)
         return Discovery(jwks, obj.s("revocation_endpoint")?.takeIf { it.startsWith("https://") })
     }
 
@@ -148,18 +158,16 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
      * with: the issued one from a new registration, or the saved one (a different one is refused).
      */
     fun callbackClientId(pending: PendingAuthorization, params: Map<String, String>): String {
-        if (params["state"] != pending.state) throw ChatGptAuthException("The sign-in response didn't match this request; ignored it.")
+        if (params["state"] != pending.state) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_RESPONSE_MISMATCH)
         params["error"]?.let { error ->
-            throw ChatGptAuthException(
-                if (error == "access_denied") "Sign-in was cancelled in the browser." else "Sign-in was not completed: ${params["error_description"] ?: error}.",
-            )
+            throw if (error == "access_denied") ChatGptAuthException(AgentErrorPhrase.CHATGPT_CANCELLED) else ChatGptAuthException(AgentErrorPhrase.CHATGPT_NOT_COMPLETED, params["error_description"] ?: error)
         }
         val returned = params["client_id"]?.takeIf { it.isNotBlank() }
         return if (pending.clientId == null) {
-            if (returned == null || returned == DYNAMIC_CLIENT) throw ChatGptAuthException("OpenAI didn't finish registering Locus. Try again.")
+            if (returned == null || returned == DYNAMIC_CLIENT) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NOT_REGISTERED)
             returned
         } else {
-            if (returned != null && returned != pending.clientId) throw ChatGptAuthException("The sign-in came back for a different registration; ignored it.")
+            if (returned != null && returned != pending.clientId) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_OTHER_REGISTRATION)
             pending.clientId
         }
     }
@@ -167,7 +175,7 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
     /** Checks the redirect, exchanges its code, and verifies the ID token. */
     suspend fun complete(pending: PendingAuthorization, params: Map<String, String>, discovery: Discovery): ChatGptSession {
         val clientId = callbackClientId(pending, params)
-        val code = params["code"]?.takeIf { it.isNotBlank() } ?: throw ChatGptAuthException("Sign-in returned no authorization code.")
+        val code = params["code"]?.takeIf { it.isNotBlank() } ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_CODE)
         val response = http.submitForm(
             TOKEN_URL,
             parameters {
@@ -179,12 +187,12 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
                 append("resource", RESOURCE)
             },
         )
-        val tokens = parse(response, "Signing in")
-        val idToken = tokens.s("id_token") ?: throw ChatGptAuthException("OpenAI returned no ID token.")
+        val tokens = parse(response, AgentErrorPhrase.CHATGPT_SIGN_IN_FAILED, AgentErrorPhrase.CHATGPT_SIGN_IN_CODE_USED)
+        val idToken = tokens.s("id_token") ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_ID_TOKEN)
         val claims = verifyIdToken(idToken, clientId, pending.nonce, jwks(discovery.jwksUri))
-        val subject = claims.s("sub")?.takeIf { it.isNotBlank() } ?: throw ChatGptAuthException("The ID token names no account.")
+        val subject = claims.s("sub")?.takeIf { it.isNotBlank() } ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_ACCOUNT)
         if (pending.expectedSubject != null && subject != pending.expectedSubject) {
-            throw ChatGptAuthException("That's a different ChatGPT account from the one this provider uses. Add another ChatGPT provider for it.")
+            throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_OTHER_ACCOUNT)
         }
         return session(tokens, clientId, subject, claims.s("email"), idToken, previous = null)
     }
@@ -194,7 +202,7 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
 
     /** One refresh; the caller saves the result before anything else uses the old refresh token. */
     suspend fun refresh(session: ChatGptSession): ChatGptSession {
-        val refreshToken = session.refreshToken ?: throw ChatGptAuthException("The ChatGPT sign-in expired. Continue with ChatGPT again in Settings → Models.", signInAgain = true)
+        val refreshToken = session.refreshToken ?: throw ChatGptAuthException(AgentErrorText(AgentErrorPhrase.CHATGPT_EXPIRED), signInAgain = true)
         val response = http.submitForm(
             TOKEN_URL,
             parameters {
@@ -206,12 +214,12 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
         )
         if (response.status.value in 400..499) {
             val error = runCatching { (json.parseToJsonElement(response.bodyAsText()) as? JsonObject)?.let { it.s("error") ?: (it["error"] as? JsonObject)?.s("code") } }.getOrNull()
-            if (error == "invalid_client") throw ChatGptAuthException("OpenAI no longer knows this Locus registration. Continue with ChatGPT again in Settings → Models.", signInAgain = true, clientInvalid = true)
+            if (error == "invalid_client") throw ChatGptAuthException(AgentErrorText(AgentErrorPhrase.CHATGPT_CLIENT_INVALID), signInAgain = true, clientInvalid = true)
             if (error in TERMINAL_REFRESH_ERRORS) {
-                throw ChatGptAuthException("The ChatGPT sign-in expired or was disconnected. Continue with ChatGPT again in Settings → Models.", signInAgain = true)
+                throw ChatGptAuthException(AgentErrorText(AgentErrorPhrase.CHATGPT_EXPIRED_OR_DISCONNECTED), signInAgain = true)
             }
         }
-        return session(parse(response, "Refreshing the ChatGPT sign-in"), session.clientId, session.subject, session.email, session.idToken, previous = session)
+        return session(parse(response, AgentErrorPhrase.CHATGPT_REFRESH_FAILED, AgentErrorPhrase.CHATGPT_REFRESH_CODE_USED), session.clientId, session.subject, session.email, session.idToken, previous = session)
     }
 
     /**
@@ -240,7 +248,7 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
     }
 
     private fun session(tokens: JsonObject, clientId: String, subject: String, email: String?, idToken: String?, previous: ChatGptSession?): ChatGptSession {
-        val access = tokens.s("access_token") ?: throw ChatGptAuthException("OpenAI returned no access token.")
+        val access = tokens.s("access_token") ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_ACCESS_TOKEN)
         val expiresIn = (tokens["expires_in"] as? JsonPrimitive)?.longOrNull ?: 3_600
         val savedAt = now()
         return ChatGptSession(
@@ -261,18 +269,18 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
     private suspend fun jwks(uri: String): JsonArray = runCatching {
         val response = http.get(uri) { header("Accept", "application/json") }
         (json.parseToJsonElement(response.bodyAsText()) as? JsonObject)?.get("keys") as? JsonArray
-    }.getOrNull() ?: throw ChatGptAuthException("Couldn't load OpenAI's signing keys to check the sign-in.")
+    }.getOrNull() ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_SIGNING_KEYS)
 
     /** Verifies [idToken] and returns its claims. Allows two minutes of clock skew. */
     fun verifyIdToken(idToken: String, clientId: String, nonce: String, keys: JsonArray): JsonObject {
         val parts = idToken.split('.')
-        if (parts.size != 3) throw ChatGptAuthException("The ID token is malformed.")
+        if (parts.size != 3) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_MALFORMED)
         val header = decodeJson(parts[0])
         val claims = decodeJson(parts[1])
-        if (header.s("alg") != "RS256") throw ChatGptAuthException("The ID token uses an unexpected signature algorithm.")
+        if (header.s("alg") != "RS256") throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_ALGORITHM)
         val kid = header.s("kid")
         val jwk = keys.mapNotNull { it as? JsonObject }.firstOrNull { it.s("kty") == "RSA" && (kid == null || it.s("kid") == kid) }
-            ?: throw ChatGptAuthException("The ID token was signed with an unknown key.")
+            ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_UNKNOWN_KEY)
         val key = KeyFactory.getInstance("RSA").generatePublic(
             RSAPublicKeySpec(BigInteger(1, b64(jwk.s("n").orEmpty())), BigInteger(1, b64(jwk.s("e").orEmpty()))),
         )
@@ -283,32 +291,33 @@ class ChatGptOAuth(private val http: HttpClient, private val now: () -> Long = S
                 verify(b64(parts[2]))
             }
         }.getOrDefault(false)
-        if (!valid) throw ChatGptAuthException("The ID token's signature didn't verify; stopped.")
-        if (claims.s("iss") != ISSUER) throw ChatGptAuthException("The ID token came from an unexpected issuer; stopped.")
+        if (!valid) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_SIGNATURE)
+        if (claims.s("iss") != ISSUER) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_ISSUER)
         val audiences = when (val aud = claims["aud"]) {
             is JsonArray -> aud.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
             is JsonPrimitive -> listOfNotNull(aud.contentOrNull)
             else -> emptyList()
         }
-        if (clientId !in audiences) throw ChatGptAuthException("The ID token was issued for a different app; stopped.")
-        val exp = (claims["exp"] as? JsonPrimitive)?.longOrNull ?: throw ChatGptAuthException("The ID token has no expiry.")
-        if (exp * 1_000 + CLOCK_SKEW_MS < now()) throw ChatGptAuthException("The ID token has expired. Check the phone's clock and try again.")
-        if (claims.s("nonce") != nonce) throw ChatGptAuthException("The ID token didn't match this sign-in; stopped.")
+        if (clientId !in audiences) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_AUDIENCE)
+        val exp = (claims["exp"] as? JsonPrimitive)?.longOrNull ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_NO_EXPIRY)
+        if (exp * 1_000 + CLOCK_SKEW_MS < now()) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_EXPIRED)
+        if (claims.s("nonce") != nonce) throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_NONCE)
         return claims
     }
 
     private fun decodeJson(part: String): JsonObject =
         runCatching { json.parseToJsonElement(String(b64(part), Charsets.UTF_8)) as? JsonObject }.getOrNull()
-            ?: throw ChatGptAuthException("The ID token is malformed.")
+            ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_TOKEN_MALFORMED)
 
-    private suspend fun parse(response: HttpResponse, what: String): JsonObject {
+    /** [failed] and [codeUsed]: the phrases for what failed ("Signing in failed (400): …", "… the code was already used"). */
+    private suspend fun parse(response: HttpResponse, failed: AgentErrorPhrase, codeUsed: AgentErrorPhrase): JsonObject {
         val text = response.bodyAsText()
         val obj = runCatching { json.parseToJsonElement(text) as? JsonObject }.getOrNull()
         if (response.status.value in 200..299 && obj != null) return obj
         val error = obj?.s("error") ?: (obj?.get("error") as? JsonObject)?.s("code")
-        if (error == "invalid_grant") throw ChatGptAuthException("$what failed: the code was already used or expired. Try again.")
+        if (error == "invalid_grant") throw ChatGptAuthException(codeUsed)
         val reason = obj?.s("error_description") ?: (obj?.get("error") as? JsonObject)?.s("message") ?: error ?: text.take(200)
-        throw ChatGptAuthException("$what failed (${response.status.value}): $reason")
+        throw ChatGptAuthException(failed, response.status.value.toString(), reason)
     }
 
     private fun JsonObject.s(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
@@ -356,8 +365,8 @@ class ChatGptTokens(
     suspend fun <T> exclusive(block: suspend () -> T): T = lock.withLock { block() }
 
     suspend fun accessToken(id: String): String = lock.withLock {
-        val session = load(id) ?: throw ChatGptAuthException("Not signed in to ChatGPT. Continue with ChatGPT in Settings → Models.", signInAgain = true)
-        if (!session.canUsePlan) throw ChatGptAuthException("This sign-in doesn't allow Locus to use your ChatGPT plan. Continue with ChatGPT again and allow it.", signInAgain = true)
+        val session = load(id) ?: throw ChatGptAuthException(AgentErrorText(AgentErrorPhrase.CHATGPT_NOT_SIGNED_IN), signInAgain = true)
+        if (!session.canUsePlan) throw ChatGptAuthException(AgentErrorText(AgentErrorPhrase.CHATGPT_PLAN_NOT_ALLOWED), signInAgain = true)
         if (!oauth.needsRefresh(session)) return@withLock session.accessToken
         val fresh = try {
             oauth.refresh(session)
@@ -368,7 +377,7 @@ class ChatGptTokens(
             if (e is kotlinx.coroutines.CancellationException) throw e
             // A network hiccup: keep the session, and use the current token while it still works.
             if (session.expiresAt > now()) return@withLock session.accessToken
-            throw ChatGptAuthException("Couldn't refresh the ChatGPT sign-in: ${e.message ?: e::class.simpleName}")
+            throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_COULDNT_REFRESH, e.message ?: e::class.simpleName.toString())
         }
         save(id, fresh)
         fresh.accessToken

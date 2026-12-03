@@ -50,7 +50,18 @@ data class ApprovalPreview(
      */
     val memory: MemoryChange? = null,
 ) {
-    data class Row(val label: String, val value: String, val outward: Boolean = false)
+    /**
+     * [label] and [value] are the English the audit log and a proposal keep; [labelText] and [valueText], when
+     * set, say the same as data, for the card to word in the user's language (a proposal read back from the
+     * database has none, and shows as stored).
+     */
+    data class Row(
+        val label: String,
+        val value: String,
+        val outward: Boolean = false,
+        val labelText: ApprovalLineText? = null,
+        val valueText: ApprovalLineText? = null,
+    )
 }
 
 /**
@@ -111,8 +122,15 @@ interface Tool {
     /**
      * A reason this particular call must be confirmed even when the tool is set to Allow (for
      * example a browser click on "Pay now"). Null means the normal policy applies. Deny still wins.
+     * The tools that define [mustConfirmText] get it from there.
      */
-    suspend fun mustConfirm(args: JsonObject): String? = null
+    suspend fun mustConfirm(args: JsonObject): String? = mustConfirmText(args)?.english
+
+    /**
+     * [mustConfirm] as data, for the approval card to word in the user's language (docs/design/localization.md):
+     * its English is [mustConfirm]'s, word for word. Null: the card shows [mustConfirm] as it is.
+     */
+    suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? = null
 
     /**
      * Whether this call asks the user even when the tool is set to Allow, while a remembered approval

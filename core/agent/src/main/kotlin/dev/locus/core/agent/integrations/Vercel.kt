@@ -259,8 +259,8 @@ private class VercelDeploy(private val api: VercelApi, private val workspace: Wo
         return ApprovalLineText(phrase, redeploy ?: "${args.str("path")}", "${args.str("project")}")
     }
 
-    override suspend fun mustConfirm(args: JsonObject) =
-        if (args.bool("production") == true) "This publishes to the live production site on Vercel." else "This creates a new Vercel deployment."
+    override suspend fun mustConfirmText(args: JsonObject) =
+        ApprovalLineText(if (args.bool("production") == true) ApprovalPhrase.REASON_VERCEL_PRODUCTION else ApprovalPhrase.REASON_VERCEL_PREVIEW)
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val project = projectArg(args)

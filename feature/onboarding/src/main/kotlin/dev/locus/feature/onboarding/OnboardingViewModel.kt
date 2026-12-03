@@ -1,5 +1,6 @@
 package dev.locus.feature.onboarding
 
+import dev.locus.core.ui.userText
 import dev.locus.core.data.di.IoDispatcher
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
@@ -30,7 +31,6 @@ import dev.locus.core.data.linux.LinuxSetupState
 import dev.locus.core.data.linux.PackageState
 import dev.locus.core.linux.LinuxEnvironment
 import dev.locus.core.linux.LinuxStatus
-import dev.locus.core.linux.engineText
 import dev.locus.core.llm.ChatEvent
 import dev.locus.core.llm.ChatRequest
 import dev.locus.core.llm.RemoteModel
@@ -553,7 +553,7 @@ class OnboardingViewModel @Inject constructor(
             } catch (e: Failure) {
                 set(Job(error = e.text))
             } catch (e: Throwable) {
-                set(Job(error = e.engineText().toUiText()))
+                set(Job(error = e.userText(UiText.Plain(e.toString()))))
             }
         }
     }

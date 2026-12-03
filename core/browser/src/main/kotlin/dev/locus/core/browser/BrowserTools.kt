@@ -145,9 +145,9 @@ private class Open(browser: AgentBrowser) : BrowserTool(browser) {
     override suspend fun isObservation(args: JsonObject) = true
 
     // A long query string can smuggle data out to a site. Ask when a URL carries a lot of it.
-    override suspend fun mustConfirm(args: JsonObject): String? {
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText? {
         val query = args.str("url").orEmpty().substringAfter('?', "")
-        return if (query.length > 300) "This address carries a lot of data in it." else null
+        return if (query.length > 300) ApprovalLineText(ApprovalPhrase.REASON_BROWSER_LONG_QUERY) else null
     }
 
     override suspend fun run(args: JsonObject): ToolResult {
@@ -554,9 +554,9 @@ private class Upload(browser: AgentBrowser, private val workspace: Workspace) : 
     }
 
     // Files leave the phone: always confirm, naming them and the site.
-    override suspend fun mustConfirm(args: JsonObject): String {
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText {
         val names = runCatching { files(args).joinToString { "${it.name} (${SendFile.readableSize(it.length())})" } }.getOrElse { paths(args).joinToString() }
-        return "Uploads $names to ${browser.host()}."
+        return ApprovalLineText(ApprovalPhrase.REASON_BROWSER_UPLOAD, names, "${browser.host()}")
     }
 
     override suspend fun run(args: JsonObject): ToolResult {

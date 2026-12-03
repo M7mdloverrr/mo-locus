@@ -375,7 +375,7 @@ private fun PickerModelRow(
     val inUse = stringResource(inUseRes)
     val subtitle = listOfNotNull(
         row.detail ?: row.id.takeIf { it != row.title },
-        row.providerName.takeIf { showProvider },
+        resources.providerName(row.providerName).takeIf { showProvider },
         stringResource(R.string.chat_modelsheet_default).takeIf { row.isDefault },
         stringResource(R.string.chat_modelsheet_in_use_unlisted).takeIf { row.inUseOnly },
         stringResource(R.string.chat_modelsheet_unlisted).takeIf { row.unlisted },

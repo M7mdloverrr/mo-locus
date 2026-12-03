@@ -221,12 +221,12 @@ private class SupabaseSql(private val api: SupabaseApi) : Tool {
     override fun describe(args: JsonObject) = describeText(args).english
     override fun describeText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.SUPABASE_SQL, "${args.str("project")}", oneLine(args.str("sql").orEmpty(), 400))
 
-    override suspend fun mustConfirm(args: JsonObject): String {
+    override suspend fun mustConfirmText(args: JsonObject): ApprovalLineText {
         val words = SqlCheck.destructiveWords(args.str("sql").orEmpty())
         return if (words.isNotEmpty()) {
-            "This SQL can delete or overwrite data in ${args.str("project")} (${words.joinToString(", ")}). It can't be undone."
+            ApprovalLineText(ApprovalPhrase.REASON_SUPABASE_SQL_DESTRUCTIVE, "${args.str("project")}", words.joinToString(", "))
         } else {
-            "This SQL runs with full rights and can change the database of ${args.str("project")}."
+            ApprovalLineText(ApprovalPhrase.REASON_SUPABASE_SQL, "${args.str("project")}")
         }
     }
 
@@ -296,9 +296,11 @@ private class SupabaseFunctionDeploy(private val api: SupabaseApi, private val w
     override fun describe(args: JsonObject) = describeText(args).english
     override fun describeText(args: JsonObject) = ApprovalLineText(ApprovalPhrase.SUPABASE_FUNCTION_DEPLOY, "${args.str("path")}", "${args.str("slug")}", "${args.str("project")}")
 
-    override suspend fun mustConfirm(args: JsonObject) =
-        "This deploys Edge Function ${args.str("slug")} to ${args.str("project")} and it goes live immediately" +
-            if (args.bool("verify_jwt") == false) ", callable by anyone without a key." else "."
+    override suspend fun mustConfirmText(args: JsonObject) = ApprovalLineText(
+        if (args.bool("verify_jwt") == false) ApprovalPhrase.REASON_SUPABASE_FUNCTION_OPEN else ApprovalPhrase.REASON_SUPABASE_FUNCTION,
+        "${args.str("slug")}",
+        "${args.str("project")}",
+    )
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val slug = args.str("slug")?.trim().orEmpty()

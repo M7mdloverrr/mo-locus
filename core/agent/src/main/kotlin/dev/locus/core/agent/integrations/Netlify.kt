@@ -206,8 +206,8 @@ private class NetlifyDeploy(private val api: NetlifyApi, private val workspace: 
         "${args.str("site")}",
     )
 
-    override suspend fun mustConfirm(args: JsonObject) =
-        if (args.bool("production") == true) "This replaces the live Netlify site." else "This creates a new Netlify deploy."
+    override suspend fun mustConfirmText(args: JsonObject) =
+        ApprovalLineText(if (args.bool("production") == true) ApprovalPhrase.REASON_NETLIFY_PRODUCTION else ApprovalPhrase.REASON_NETLIFY_DRAFT)
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val production = args.bool("production") == true

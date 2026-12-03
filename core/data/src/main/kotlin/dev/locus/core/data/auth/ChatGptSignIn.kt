@@ -1,5 +1,6 @@
 package dev.locus.core.data.auth
 
+import dev.locus.core.agent.AgentErrorPhrase
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.locus.core.agent.auth.ChatGptAccount
@@ -59,11 +60,11 @@ class ChatGptSignIn @Inject constructor(
             val account = account(providerId)
             val hostId = hostId()
             val listener = LoopbackRedirect.open(context, PORT, ChatGptOAuth.CALLBACK_PATH, anyPortIfBusy = true)
-                ?: throw ChatGptAuthException("Couldn't open a port for the sign-in. Try again.")
+                ?: throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_NO_PORT)
             listener.use {
                 val pending = oauth.authorizationRequest(hostId, it.redirectUri, account, idTokenHint = load(providerId)?.idToken)
                 LoopbackRedirect.openBrowser(context, pending.url)
-                it.await(pending.state, ::ChatGptAuthException) { params ->
+                it.await(pending.state, { text -> ChatGptAuthException(text) }) { params ->
                     val session = try {
                         oauth.complete(pending, params, discovery)
                     } catch (e: ChatGptAuthException) {
@@ -73,7 +74,7 @@ class ChatGptSignIn @Inject constructor(
                     }
                     putAccount(providerId, ChatGptAccount(session.clientId, session.subject, session.email, planDeclined = !session.canUsePlan))
                     if (!session.canUsePlan) {
-                        throw ChatGptAuthException("ChatGPT didn't allow Locus to use your plan. Continue with ChatGPT again and allow plan use, or use an API key provider.")
+                        throw ChatGptAuthException(AgentErrorPhrase.CHATGPT_PLAN_REFUSED)
                     }
                     tokens.exclusive { save(providerId, session) }
                 }

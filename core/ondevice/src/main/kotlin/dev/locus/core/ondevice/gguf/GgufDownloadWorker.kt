@@ -87,8 +87,8 @@ class GgufDownloadWorker @AssistedInject constructor(
 }
 
 /**
- * The words for a download's progress, shared by the notification and Settings. The notification says them in
- * the app's language ([progress] with resources); Settings still uses the English forms.
+ * The words for a download's progress, shared by the notification and Settings, which say them in the app's
+ * language (the forms that take resources). The English forms are the words both wrote before, for tests.
  */
 object GgufDownloadText {
     /** A no-break space: a figure and its unit ("1.9 GB", "4 min") never break across lines. */
@@ -135,6 +135,9 @@ object GgufDownloadText {
     /** "0.8 / 1.9 GB" in one unit for both figures (GB from 100 MB up, else MB); "0.8 GB" without a total. */
     fun amount(bytes: Long, total: Long?): String = amount(bytes, total, Locale.ROOT)
 
+    /** [amount] with [resources]' number format ("0,8 / 1,9 GB"), for Settings. */
+    fun amount(resources: Resources, bytes: Long, total: Long?): String = amount(bytes, total, resources.configuration.locales[0])
+
     private fun amount(bytes: Long, total: Long?, locale: Locale): String {
         val gb = (total ?: bytes) >= 100_000_000
         fun f(b: Long) = if (gb) "%.1f".format(locale, b / 1e9) else "${b / 1_000_000}"
@@ -144,6 +147,9 @@ object GgufDownloadText {
 
     /** "4.2 MB/s · 3 min left", or null before there's a speed. */
     fun rate(bytesPerSecond: Long?, etaSeconds: Long?): String? = rate(bytesPerSecond, etaSeconds, Words.ENGLISH)
+
+    /** [rate] in [resources]' language ("4,2 MB/s · quedan 3 min"), for Settings. */
+    fun rate(resources: Resources, bytesPerSecond: Long?, etaSeconds: Long?): String? = rate(bytesPerSecond, etaSeconds, Words.of(resources))
 
     private fun rate(bytesPerSecond: Long?, etaSeconds: Long?, words: Words): String? = listOfNotNull(
         bytesPerSecond?.let { "%.1f".format(words.locale, it / 1e6) + "${NBSP}MB/s" },

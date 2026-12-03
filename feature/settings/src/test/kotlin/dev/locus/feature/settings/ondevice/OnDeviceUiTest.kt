@@ -8,6 +8,7 @@ import dev.locus.core.ondevice.OnDeviceCatalog
 import dev.locus.core.ondevice.gguf.DownloadException
 import dev.locus.core.ondevice.gguf.GgufCatalog
 import dev.locus.core.ondevice.gguf.GgufDownloadState
+import dev.locus.core.ondevice.gguf.GgufDownloadText
 import dev.locus.core.ondevice.gguf.HfError
 import dev.locus.feature.settings.SettingsPage
 import dev.locus.feature.settings.settingsPageFor
@@ -107,6 +108,24 @@ class OnDeviceUiTest {
         assertTrue(statusLines(res, DownloadUi.Paused(30, 100)).endsWith("\nPaused"))
         assertEquals("1.3\u00A0GB", gb(1_280_835_840, java.util.Locale.US))
         assertEquals("1,3\u00A0GB", gb(1_280_835_840, java.util.Locale.forLanguageTag("pt-BR")))
+    }
+
+    @Test
+    fun downloadProgressIsInTheAppsLanguage() {
+        val nb = "\u00A0"
+        val running = DownloadUi.Running(800_000_000, 1_915_305_312, 4_200_000, 190)
+        // English: exactly the words Settings wrote before (GgufDownloadText's English forms).
+        assertEquals("0.8$nb/${nb}1.9${nb}GB\n4.2${nb}MB/s \u00B7 4${nb}min${nb}left", statusLines(res, running))
+        assertEquals(
+            listOfNotNull(GgufDownloadText.amount(800_000_000, 1_915_305_312), GgufDownloadText.rate(4_200_000, 190)).joinToString("\n"),
+            statusLines(res, running),
+        )
+        assertEquals("0.8$nb/${nb}1.9${nb}GB\nPaused", statusLines(res, DownloadUi.Paused(800_000_000, 1_915_305_312)))
+        val spanish = ApplicationProvider.getApplicationContext<Context>().let { c ->
+            val config = android.content.res.Configuration(c.resources.configuration).apply { setLocale(java.util.Locale.forLanguageTag("es")) }
+            c.createConfigurationContext(config).resources
+        }
+        assertEquals("0,8$nb/${nb}1,9${nb}GB\n4,2${nb}MB/s \u00B7 quedan 4${nb}min", statusLines(spanish, running))
     }
 
     @Test

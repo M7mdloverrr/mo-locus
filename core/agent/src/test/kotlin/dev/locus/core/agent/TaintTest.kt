@@ -140,6 +140,47 @@ class TaintTest {
     }
 
     @Test
+    fun `the card gets why it asks as data, saying the summary's English`() = runTest {
+        val gate = Gate()
+        run(listOf(calls("email_read" to "{}"), calls("email_send" to "{}")), listOf(email, send), gate)
+        val asked = gate.asked.single()
+        val reason = asked.reasonTexts.single()
+        assertEquals(dev.locus.core.model.ApprovalPhrase.REASON_TAINT_OUTWARD, reason.phrase)
+        // Word for word what the card, the audit log and the reviewer read before.
+        assertEquals(
+            "email_send\nTainted run: it has read outside content (from email_read), which could be steering it. This sends or changes something outside the phone.",
+            asked.summary,
+        )
+        assertEquals(asked.summary, "email_send\n" + reason.english)
+    }
+
+    @Test
+    fun `a tool's own reason reaches the card as data too`() = runTest {
+        val gate = Gate()
+        val upload = object : Tool {
+            override val spec = ToolSpec("deploy_site", "deploy_site", ObjectSchema().build())
+            override val risk = ToolRisk.NETWORK
+            override fun describe(args: JsonObject) = "deploy_site"
+            override suspend fun mustConfirmText(args: JsonObject) = dev.locus.core.model.ApprovalLineText(dev.locus.core.model.ApprovalPhrase.REASON_NETLIFY_PRODUCTION)
+            override suspend fun execute(args: JsonObject) = ToolResult("ok")
+        }
+        run(listOf(calls("deploy_site" to "{}")), listOf(upload), gate)
+        val asked = gate.asked.single()
+        assertEquals("deploy_site\nThis replaces the live Netlify site.", asked.summary)
+        assertEquals("This replaces the live Netlify site.", upload.mustConfirm(JsonObject(emptyMap())))
+        assertEquals(listOf(dev.locus.core.model.ApprovalPhrase.REASON_NETLIFY_PRODUCTION), asked.reasonTexts.map { it.phrase })
+    }
+
+    @Test
+    fun `many sources read as before`() = runTest {
+        val sources = setOf("web_read", "email_read", "fetch_url", "mcp_call", "github_read")
+        assertEquals(
+            "Tainted run: it has read outside content (from email_read, fetch_url, github_read and 2 more), which could be steering it. This would keep something for later chats.",
+            Taint.reason(memory, JsonObject(emptyMap()), sources, emptySet()),
+        )
+    }
+
+    @Test
     fun `taint applies within the same step too`() = runTest {
         val gate = Gate(answer = false)
         val store = run(listOf(calls("email_read" to "{}", "email_send" to "{}")), listOf(email, send), gate)
