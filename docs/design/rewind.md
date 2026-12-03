@@ -75,6 +75,9 @@ A `call_tool` is classified by the tool it names (`DiscoveryTools.unwrap`, as th
 the user's next message, or joins at the next step boundary. It says the chat was rewound, that what came after is
 on a branch it no longer sees, which files were put back (read them again), which were left as they are, and the
 actions that ran and stay, with their commands. Undo notes and a rewind note pending at once go in one note.
+Both lists are sorted. In a project chat the paths are relative to the project's folder, as its tools see them: the
+folder is looked up from the chat's project when the note is taken (and kept), so the first note after a restart,
+which goes out before the turn's run starts, names them the same way (#434).
 
 **Confirm sheet.** Title "Rewind to here?", what happens to the chat, the files that go back (icon, name,
 "Changed after this point: goes back" / "Made after this point: moves to the trash" / "Deleted after this point:

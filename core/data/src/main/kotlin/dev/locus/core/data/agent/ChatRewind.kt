@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Rewind here (docs/design/rewind.md) and the notes it and Undo leave for a chat's agent: what a rewind would do,
  * doing it while holding the chat ([slot]), and telling the agent before its next request. [folderOf] is a chat's
- * project folder from its last run, to show paths as its agent sees them.
+ * project folder ("" outside projects), to show paths as its agent sees them; asked only when a note is pending.
  */
 internal class ChatRewind(
     private val conversations: ConversationRepository,
@@ -22,7 +22,7 @@ internal class ChatRewind(
     /** Change tracking, for Rewind here's files. */
     private val changes: ChangeRepository,
     private val slot: ChatSlot,
-    private val folderOf: (String) -> String?,
+    private val folderOf: suspend (String) -> String,
 ) {
     /**
      * Paths the user undid from a chat's changes card that its agent hasn't been told about yet. They
@@ -51,13 +51,17 @@ internal class ChatRewind(
      * The notes for the agent's next request: a rewind first (what it no longer sees), then files undone from a
      * changes card. One string, so it rides on the next message or step boundary as the undo note always did.
      */
-    fun takeUndoNote(conversationId: String): String? {
-        // Undo records paths from the workspace root; a project chat's agent knows them from its folder.
-        val prefix = folderOf(conversationId)?.let { "$it/" }
+    suspend fun takeUndoNote(conversationId: String): String? {
+        val rewind = rewindNotes.remove(conversationId)
+        val undo = undoNotes.remove(conversationId)
+        if (rewind == null && undo == null) return null
+        // Undo records paths from the workspace root; a project chat's agent knows them from its folder, which is
+        // looked up here (not taken from a run) since the note often goes out before the turn's run starts.
+        val prefix = folderOf(conversationId).takeIf { it.isNotEmpty() }?.let { "$it/" }
         fun shown(paths: List<String>) = if (prefix == null) paths else paths.map { it.removePrefix(prefix) }
-        val rewound = rewindNotes.remove(conversationId)?.let { ModeNote.rewound(shown(it.restored), shown(it.notRestored), it.effects) }
-        val undone = undoNotes.remove(conversationId)?.let { ModeNote.userUndid(shown(it)) }
-        return listOfNotNull(rewound, undone).joinToString(" ").ifEmpty { null }
+        val rewound = rewind?.let { ModeNote.rewound(shown(it.restored), shown(it.notRestored), it.effects) }
+        val undone = undo?.let { ModeNote.userUndid(shown(it)) }
+        return listOfNotNull(rewound, undone).joinToString(" ")
     }
 
     /** What Rewind here from [messageId] would do (nothing is changed): null when it isn't offered there ([Rewind.plan]). */
@@ -95,7 +99,7 @@ internal class ChatRewind(
         if (recovery.missingResults.isNotEmpty()) {
             conversations.append(Message(UUID.randomUUID().toString(), conversationId, Role.TOOL, recovery.missingResults, System.currentTimeMillis()))
         }
-        val note = RewindNote(outcome.restored.sorted(), outcome.skipped.map { it.path }, effects.map { it.note })
+        val note = RewindNote(outcome.restored.sorted(), outcome.skipped.map { it.path }.sorted(), effects.map { it.note })
         rewindNotes.merge(conversationId, note) { old, new -> old + new }
         slot.update(conversationId) {
             it.copy(

@@ -261,7 +261,10 @@ class AgentRunner @Inject constructor(
     /** The task each running scheduled run belongs to, by chat: its proposals are recorded under it. */
     private val proposers = ConcurrentHashMap<String, dev.locus.core.data.needsyou.ProposalOrigin>()
 
-    /** Each chat's project folder from its last run, to show undone paths as its agent sees them. */
+    /**
+     * Each chat's project folder ("" outside projects), to show undone paths as its agent sees them: set by its
+     * runs, or looked up the first time a note needs it ([folderOf]). A chat with messages can't change project.
+     */
     private val folders = ConcurrentHashMap<String, String>()
 
     private val _states = MutableStateFlow<Map<String, RunState>>(emptyMap())
@@ -372,7 +375,7 @@ class AgentRunner @Inject constructor(
     ) { _states.value[it]?.summaryDraft }
 
     /** Rewind here and the notes it and Undo leave for the agent (docs/design/rewind.md). */
-    private val rewinds = ChatRewind(conversations, tools, changes, chatSlot) { folders[it] }
+    private val rewinds = ChatRewind(conversations, tools, changes, chatSlot, ::folderOf)
 
     /** What the user sent while a chat's agent worked (steer and queue); saved per chat, see [MessageQueue]. */
     private val queue = MessageQueue(
@@ -679,6 +682,13 @@ class AgentRunner @Inject constructor(
 
     /** Throws away every queued message of the chat (Discard). */
     fun discardQueued(conversationId: String) = queue.clear(conversationId)
+
+    /**
+     * [conversationId]'s project folder ("" outside projects): from its runs, else from its project, since the
+     * first note after a restart goes out before any run has set it (#434).
+     */
+    private suspend fun folderOf(conversationId: String): String =
+        folders[conversationId] ?: projects.scopeOf(conversations.get(conversationId))?.folder.orEmpty().also { folders[conversationId] = it }
 
     /** Adds the chat's queued messages, oldest first, as the user's messages; true if there were any. */
     private suspend fun appendQueued(conversationId: String): Boolean {
@@ -1523,7 +1533,7 @@ class AgentRunner @Inject constructor(
         val chatScope = projects.scopeOf(conversation)
         // A saved workflow's run: its declared tools and approval points add approvals (docs/design/workflows.md).
         val workflowPlan = dev.locus.core.agent.workflow.WorkflowRender.active(conversations.history(conversationId))
-        if (chatScope != null) folders[conversationId] = chatScope.folder else folders.remove(conversationId)
+        folders[conversationId] = chatScope?.folder.orEmpty()
         // A new turn: the per-turn helper limits start over.
         subagents.engine.beginTurn(conversationId)
 
