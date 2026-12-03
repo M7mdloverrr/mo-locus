@@ -19,8 +19,6 @@
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun newBudget: RunBudget?</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun recoverInterrupted</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
-    <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun runOverride: Message?</ID>
-    <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun runProposal: ProposalApproval</ID>
     <ID>CyclomaticComplexMethod:AgentService.kt:AgentService$private fun statusNotification: Notification</ID>
     <ID>CyclomaticComplexMethod:AgentStatus.kt:internal fun agentStatus: AgentStatus</ID>
     <ID>CyclomaticComplexMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
@@ -73,8 +71,6 @@
     <ID>LargeClass:AgentRunner.kt:AgentRunner</ID>
     <ID>LongMethod:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
     <ID>LongMethod:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
-    <ID>LongMethod:AgentRunner.kt:AgentRunner$private suspend fun runOverride: Message?</ID>
-    <ID>LongMethod:AgentRunner.kt:AgentRunner$private suspend fun runProposal: ProposalApproval</ID>
     <ID>LongMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
     <ID>LongMethod:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
     <ID>LongMethod:ChatGptExport.kt:ChatGptExport$private fun readMessage: Read</ID>
@@ -100,7 +96,6 @@
     <ID>MagicNumber:AgentRunner.kt:200</ID>
     <ID>MagicNumber:AgentRunner.kt:AgentRunner$160</ID>
     <ID>MagicNumber:AgentRunner.kt:AgentRunner$4</ID>
-    <ID>MagicNumber:AgentRunner.kt:AgentRunner$500</ID>
     <ID>MagicNumber:AgentService.kt:AgentService$34</ID>
     <ID>MagicNumber:AgentService.kt:AgentService$37</ID>
     <ID>MagicNumber:AgentService.kt:AgentService$40</ID>
@@ -325,9 +320,6 @@
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun notifyIfResearch</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun planRunProblem: String?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun runOverride: Message?</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun runProposal: ProposalApproval</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$suspend fun approveProposal: ProposalApproval</ID>
     <ID>ReturnCount:AndroidCalendar.kt:AndroidCalendar.Companion$fun parseDuration: Long?</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun calendar: UserPick&lt;List&lt;CalendarItem&gt;&gt;</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun pickContact: UserPick&lt;PickedContact&gt;</ID>

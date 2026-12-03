@@ -389,11 +389,17 @@ class AgentRunner @Inject constructor(
         return listOfNotNull(rewound, undone).joinToString(" ").ifEmpty { null }
     }
 
-    /**
-     * Blocked calls the user chose to run while that chat's turn was still going, oldest first. They run
-     * at the next step boundary ([boundaryMessages]), or when the turn ends if it ends first.
-     */
-    private val queuedOverrides = ConcurrentHashMap<String, List<ReviewerBlock>>()
+    /** "Run anyway" on calls the safety reviewer blocked: run now, or queued for the running turn's next step boundary. */
+    private val overrides = ReviewerOverrides(conversations, settings, tools, projects, this::update)
+
+    /** Approve in Needs you (docs/design/needs-you.md). */
+    private val proposalApprover = ProposalApprover(proposals, conversations, settings, tools, projects, library)
+
+    /** A chat's slot and run state, for [proposalApprover]. */
+    private val chatSlot = object : ChatSlot {
+        override fun <T> hold(conversationId: String, block: suspend () -> T) = holdSlot(conversationId, block)
+        override fun update(conversationId: String, transform: (RunState) -> RunState) = this@AgentRunner.update(conversationId, transform)
+    }
 
     /** What the user sent while a chat's agent worked (steer and queue); saved per chat, see [MessageQueue]. */
     private val queue = MessageQueue(
@@ -719,7 +725,7 @@ class AgentRunner @Inject constructor(
      * confirmed once stored (see [run]).
      */
     private suspend fun boundaryMessages(conversationId: String): List<Message> {
-        val ran = runQueuedOverrides(conversationId)
+        val ran = overrides.runQueued(conversationId)
         val taken = queue.take(conversationId)
         val undone = takeUndoNote(conversationId)
         if (taken.isEmpty() && undone == null) return ran
@@ -734,27 +740,6 @@ class AgentRunner @Inject constructor(
         } else {
             messages.dropLast(1) + messages.last().let { it.copy(parts = it.parts + note) }
         }
-    }
-
-    /**
-     * Runs the calls the user chose to run anyway while the task worked, oldest first, as part of the
-     * running step (the loop's [dev.locus.core.agent.ToolCallContext] is current here). Returns their
-     * notes for the loop to append. Cancelled part-way: results already in are stored, and calls not yet
-     * run go back to the queue, so the turn's end offers them again.
-     */
-    private suspend fun runQueuedOverrides(conversationId: String): List<Message> {
-        val overrides = queuedOverrides.remove(conversationId).orEmpty()
-        val ran = mutableListOf<Message>()
-        overrides.forEachIndexed { i, block ->
-            try {
-                runOverride(conversationId, block, midTask = true)?.let(ran::add)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                queuedOverrides.merge(conversationId, overrides.drop(i + 1)) { newer, older -> older + newer }
-                kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { ran.forEach { conversations.append(it) } }
-                throw e
-            }
-        }
-        return ran
     }
 
     /**
@@ -1202,12 +1187,12 @@ class AgentRunner @Inject constructor(
                 // finished meanwhile, and messages the user queued after the last step boundary: add them
                 // now, then let the agent continue. After an error, queued messages wait for the user.
                 while (true) {
-                    val queued = queuedOverrides.remove(conversationId).orEmpty()
+                    val queued = overrides.take(conversationId)
                     val reports = if (settings.current().subagentReportsContinue) subagents.engine.takeUncollected(conversationId) else emptyList()
                     val messages = _states.value[conversationId]?.error == null && queue.has(conversationId)
                     if (queued.isEmpty() && reports.isEmpty() && !messages) break
                     // The turn ended before a step boundary: they run now and start the next turn.
-                    queued.forEach { block -> runOverride(conversationId, block, midTask = false)?.let { conversations.append(it) } }
+                    queued.forEach { block -> overrides.run(conversationId, block, midTask = false)?.let { conversations.append(it) } }
                     if (reports.isNotEmpty()) appendHelperReports(conversationId, reports)
                     if (messages) appendQueued(conversationId)
                     run(conversationId)
@@ -1225,9 +1210,7 @@ class AgentRunner @Inject constructor(
                 // Taken for a step boundary but never stored (cancelled in between): back in the queue.
                 queue.restore(conversationId)
                 // Cancelled with overrides still queued: offer them again rather than run them.
-                queuedOverrides.remove(conversationId)?.let { left ->
-                    update(conversationId) { st -> st.copy(reviewerBlocks = st.reviewerBlocks.map { b -> if (left.any { it.callId == b.callId }) b.copy(queued = false) else b }) }
-                }
+                overrides.offerAgain(conversationId)
                 budgets.remove(conversationId)?.let { b -> recordBudget(conversationId, b, null, null) }
                 library.refresh()
                 // The slot is held until the cleanup above is done (none of it may touch a newer run's
@@ -1350,7 +1333,7 @@ class AgentRunner @Inject constructor(
      */
     suspend fun forget(conversationId: String) {
         queue.clear(conversationId)
-        queuedOverrides.remove(conversationId)
+        overrides.drop(conversationId)
         takeovers[conversationId]?.let { takeOver(conversationId, it) }
         subagents.engine.cancelChildren(conversationId)
         jobs[conversationId]?.takeIf { it !in quietJobs }?.let { job ->
@@ -1515,13 +1498,13 @@ class AgentRunner @Inject constructor(
         val block = _states.value[conversationId]?.reviewerBlocks?.firstOrNull { it.callId == callId && !it.queued } ?: return
         if (jobs.containsKey(conversationId)) {
             update(conversationId) { st -> st.copy(reviewerBlocks = st.reviewerBlocks.map { if (it.callId == callId) it.copy(queued = true) else it }) }
-            queuedOverrides.merge(conversationId, listOf(block)) { older, newer -> older + newer }
+            overrides.enqueue(conversationId, block)
             return
         }
         start(conversationId) {
             // Refused (the tool is gone, or a limit now says no): the chat says why and no turn starts,
             // which would send a request ending on the assistant's last reply (#337).
-            val ran = runOverride(conversationId, block, midTask = false) ?: return@start
+            val ran = overrides.run(conversationId, block, midTask = false) ?: return@start
             conversations.append(ran)
             run(conversationId)
         }
@@ -1530,82 +1513,6 @@ class AgentRunner @Inject constructor(
     fun dismissReviewerBlock(conversationId: String, callId: String) =
         update(conversationId) { st -> st.copy(reviewerBlocks = st.reviewerBlocks.filterNot { it.callId == callId && !it.queued }) }
 
-    /**
-     * Runs a blocked call for the user and returns the message carrying its result, for the caller to
-     * append; null when it couldn't run (the chat says why). Deny and the chat's own limits still apply
-     * (they may have changed since). The original call was already answered with the block and history
-     * is append-only, so the result reaches the agent as a hidden note: [midTask], a note of its own
-     * inside the running task ([ModeNote.ranAnyway]); otherwise on a short user message that starts a
-     * turn. Cancelled before the call finished, its card is offered again.
-     */
-    private suspend fun runOverride(conversationId: String, block: ReviewerBlock, midTask: Boolean): Message? {
-        update(conversationId) { st -> st.copy(reviewerBlocks = st.reviewerBlocks.filterNot { it.callId == block.callId }) }
-        val restoreCard = {
-            update(conversationId) { st -> st.copy(reviewerBlocks = st.reviewerBlocks.filterNot { it.callId == block.callId } + block.copy(queued = false)) }
-        }
-        val tool = tools.forChat(conversations.get(conversationId))[block.toolName]
-        val args = runCatching { kotlinx.serialization.json.Json.parseToJsonElement(block.argumentsJson) as kotlinx.serialization.json.JsonObject }.getOrNull()
-        if (tool == null || args == null) {
-            update(conversationId) { it.withNotice(RunNote.ToolGone) }
-            return null
-        }
-        val c = conversations.get(conversationId)
-        val current = settings.current()
-        val refusal = ChatPolicy.denial(tool, args, planMode = c?.planMode == true, disabled = c?.disabledTools.orEmpty(), temporary = c?.temporary == true)
-            ?: ChatPolicy.projectDenial(tool, args, c?.projectId?.let { current.projectPolicies[it] })
-            ?: "the tool is turned off in Settings → Permissions".takeIf { tools.policy(tool, current, c?.projectId) == ToolPolicy.DENY }
-        if (refusal != null) {
-            update(conversationId) { it.copy(notice = "Couldn't run it: $refusal") }
-            return null
-        }
-        val startedAt = System.currentTimeMillis()
-        update(conversationId) { it.copy(activeTool = tool.spec.name) }
-        // At a step boundary it runs as one of the step's calls: the run's context under its own call id
-        // (its workspace changes go to this turn), with the project scope the loop set. Idle, as before,
-        // in the chat's project.
-        val callContext = if (midTask) kotlin.coroutines.coroutineContext[dev.locus.core.agent.ToolCallContext]?.forCall(block.callId) else null
-        val context = callContext ?: dev.locus.core.agent.ChatScope.element(projects.scopeOf(c))
-        val result = try {
-            kotlinx.coroutines.withContext(context) { tool.execute(args) }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            restoreCard()
-            throw e
-        } catch (e: dev.locus.core.agent.ToolException) {
-            dev.locus.core.agent.ToolResult.error(e.message.orEmpty())
-        } catch (e: Exception) {
-            dev.locus.core.agent.ToolResult.error("${e::class.simpleName}: ${e.message}")
-        } finally {
-            update(conversationId) { it.copy(activeTool = null) }
-        }
-        conversations.record(
-            AuditEntry(
-                id = UUID.randomUUID().toString(),
-                conversationId = conversationId,
-                callId = block.callId,
-                toolName = block.toolName,
-                argumentsJson = block.argumentsJson,
-                decision = dev.locus.core.model.ApprovalDecision.USER_APPROVED,
-                resultPreview = dev.locus.core.model.ReviewAudit(verdict = "deny", reason = block.reason, overridden = true).prefix(result.content.take(500)),
-                isError = result.isError,
-                startedAt = startedAt,
-                finishedAt = System.currentTimeMillis(),
-            ),
-        )
-        // Output from a tool that reads outside text is marked as such, so it taints the run (Taint.sourcesIn).
-        val output = result.content.take(OVERRIDE_RESULT_CHARS).let { out ->
-            if (dev.locus.core.agent.Taint.isSource(block.toolName, out) && !dev.locus.core.agent.UntrustedContent.isMarked(out)) {
-                dev.locus.core.agent.UntrustedContent.wrap(out, dev.locus.core.agent.UntrustedContent.note("${block.toolName} output"))
-            } else {
-                out
-            }
-        }
-        val note = "[From Locus, not typed by the user] The user overrode the safety reviewer and ran your blocked ${block.toolName} call " +
-            "(${block.callId}) themselves, with the same arguments. " + (if (result.isError) "It failed:" else "Its result:") +
-            "\n$output\nContinue the task from here."
-        val head = if (midTask) Part.Text(ModeNote.wrap(ModeNote.ranAnyway(block.summary))) else Part.Text("Run anyway: ${block.summary}")
-        return Message(UUID.randomUUID().toString(), conversationId, Role.USER, listOf(head, Part.Text(ModeNote.result(note))), System.currentTimeMillis())
-    }
-
     fun dismissMessages(conversationId: String) = update(conversationId) { it.copy(error = null, failure = null, notice = null, interrupted = false) }
 
     /**
@@ -1613,126 +1520,7 @@ class AgentRunner @Inject constructor(
      * with today's settings (docs/design/needs-you.md), and adds how it went to the run's chat as a note the agent
      * reads next time. It holds the chat while it runs, so it never lands in the middle of a turn.
      */
-    suspend fun approveProposal(id: String): ProposalApproval {
-        val p = proposals.get(id) ?: return ProposalApproval.Gone
-        if (p.expired(proposals.now())) return ProposalApproval.Expired
-        if (p.status != dev.locus.core.data.needsyou.ProposalStatus.PENDING) return ProposalApproval.Gone
-        val held = holdSlot(p.conversationId) { runProposal(p) } ?: return ProposalApproval.Busy
-        return held.await()
-    }
-
-    private suspend fun runProposal(p: dev.locus.core.data.needsyou.Proposal): ProposalApproval {
-        // The claim decides: of two taps (or a tap racing an expiry) exactly one gets past it.
-        if (!proposals.claim(p.id)) {
-            return if (proposals.get(p.id)?.expired(proposals.now()) == true) ProposalApproval.Expired else ProposalApproval.Gone
-        }
-        try {
-            val conversation = conversations.get(p.conversationId) ?: run {
-                proposals.finish(p.id, ran = false, outcome = "Its chat was deleted.")
-                return ProposalApproval.Blocked("Its chat was deleted.")
-            }
-            val current = settings.current()
-            val registry = tools.forChat(conversation)
-            val chatScope = projects.scopeOf(conversation)
-            val history = conversations.history(p.conversationId)
-            val workflowPlan = dev.locus.core.agent.workflow.WorkflowRender.active(history)
-            // A path that now leads into a folder connected from the phone's storage (the user's own files) was never
-            // proposable; it isn't run from a proposal either, whatever the card said.
-            val target = registry[p.toolName]
-            val callArgs = runCatching { kotlinx.serialization.json.Json.parseToJsonElement(p.argumentsJson) as kotlinx.serialization.json.JsonObject }.getOrNull()
-            if (target != null && callArgs != null && kotlinx.coroutines.withContext(dev.locus.core.agent.ChatScope.element(chatScope)) { target.asksFirst(callArgs) }) {
-                val why = "It now writes to a folder connected from the phone's storage, which a proposal can't. Ask for it in a chat."
-                proposals.finish(p.id, ran = false, outcome = why)
-                conversations.append(
-                    Message(
-                        UUID.randomUUID().toString(), p.conversationId, Role.USER,
-                        listOf(Part.Text(ModeNote.wrap(ModeNote.proposalApproved(p.summary))), Part.Text(ModeNote.result(dev.locus.core.agent.Proposals.blockedNote(p.toolName, p.callId, why)))),
-                        System.currentTimeMillis(),
-                    ),
-                )
-                return ProposalApproval.Blocked(why)
-            }
-            // The user's tap on Approve, for this call only: the request the checks build must be the proposed call,
-            // asking for nothing the card didn't show. Nothing can be remembered (no ApprovalMemory below).
-            var refusal: String? = null
-            val gate = ApprovalGate { request ->
-                val shown = p.flags - dev.locus.core.agent.ApprovalFlag.ESCALATED
-                val asked = (request.flags ?: dev.locus.core.agent.ApprovalFlag.entries.toSet()) - dev.locus.core.agent.ApprovalFlag.ESCALATED
-                val more = asked - shown
-                when {
-                    request.toolName != p.toolName || request.argumentsJson != p.argumentsJson -> {
-                        refusal = "It isn't the call that was proposed."
-                        false
-                    }
-                    more.isNotEmpty() -> {
-                        refusal = "Since it was proposed, it also needs a confirmation for something the card didn't show (" +
-                            more.sorted().joinToString { it.label } + "). Ask for it again in a chat."
-                        false
-                    }
-                    else -> true
-                }
-            }
-            val loop = AgentLoop(
-                model = NoModel,
-                tools = registry,
-                policyFor = { tool -> tools.policy(tool, current, conversation.projectId) },
-                gate = gate,
-                store = conversations,
-                config = AgentConfig(
-                    restrict = { tool, args ->
-                        val c = conversations.get(p.conversationId)
-                        ChatPolicy.denial(tool, args, planMode = c?.planMode == true, disabled = c?.disabledTools.orEmpty(), temporary = c?.temporary == true)
-                            ?: ChatPolicy.projectDenial(tool, args, c?.projectId?.let { settings.current().projectPolicies[it] })
-                    },
-                    // Always asks, so the user's Approve is what lets it run (recorded as approved by the user), and a
-                    // workflow's own approval points still apply.
-                    escalate = { tool, args ->
-                        workflowPlan?.let { plan -> dev.locus.core.agent.workflow.WorkflowScope.escalation(plan, tool, args) } ?: PROPOSAL_ESCALATION
-                    },
-                    trustedHosts = { tools.userHosts(settings.current()) + tools.addressBarHosts(p.conversationId) },
-                    skillManifests = dev.locus.core.agent.SkillManifests { library.skillManifest(it) },
-                    scope = chatScope,
-                    spill = tools.outputSpill,
-                    // The project's block rules apply to an approved proposal too (docs/design/rules.md).
-                    rules = chatScope?.let { ProjectRuleRunner(it.projectId, settings::current, tools.linux) },
-                ),
-                ids = { UUID.randomUUID().toString() },
-            )
-            update(p.conversationId) { it.copy(activeTool = p.toolName) }
-            val ran = try {
-                loop.runApproved(p.conversationId, Part.ToolCall(p.callId, p.toolName, p.argumentsJson), history, p.taintSources)
-            } finally {
-                update(p.conversationId) { it.copy(activeTool = null) }
-            }
-            val output = ran.content.take(OVERRIDE_RESULT_CHARS)
-            val result: ProposalApproval
-            val note: String
-            if (ran.ran) {
-                result = if (ran.isError) ProposalApproval.Failed(output) else ProposalApproval.Ran
-                note = dev.locus.core.agent.Proposals.approvedNote(p.toolName, p.callId, ran.isError, output)
-            } else {
-                val why = refusal ?: output
-                result = ProposalApproval.Blocked(why)
-                note = dev.locus.core.agent.Proposals.blockedNote(p.toolName, p.callId, why)
-            }
-            proposals.finish(p.id, ran = result == ProposalApproval.Ran, outcome = (result as? ProposalApproval.Blocked)?.reason ?: output)
-            conversations.append(
-                Message(
-                    UUID.randomUUID().toString(), p.conversationId, Role.USER,
-                    listOf(Part.Text(ModeNote.wrap(ModeNote.proposalApproved(p.summary))), Part.Text(ModeNote.result(note))),
-                    System.currentTimeMillis(),
-                ),
-            )
-            return result
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { proposals.finish(p.id, ran = false, outcome = "Stopped before it finished.") }
-            throw e
-        } catch (e: Exception) {
-            val why = "${e::class.simpleName}: ${e.message}"
-            proposals.finish(p.id, ran = false, outcome = why)
-            return ProposalApproval.Failed(why)
-        }
-    }
+    suspend fun approveProposal(id: String): ProposalApproval = proposalApprover.approve(id, chatSlot)
 
     /** Declines proposal [id] in Needs you; false when it was no longer waiting. */
     suspend fun declineProposal(id: String): Boolean = proposals.decline(id)
@@ -2284,10 +2072,6 @@ class AgentRunner @Inject constructor(
         /** Steps a scheduled (unwatched) run may take; chats the user watches have no step limit. */
         const val BACKGROUND_MAX_STEPS = 40
         const val REFLECT_AFTER_TOOLS = 6
-        /** The line that makes a proposal ask when it's approved, so the user's tap is what runs it. */
-        private const val PROPOSAL_ESCALATION = "Proposed by a scheduled or triggered run; the user approved it in Needs you."
-
-        const val OVERRIDE_RESULT_CHARS = 20_000
 
         /** How long deleting a chat waits for its cancelled run to finish its cleanup. */
         const val FORGET_WAIT_MS = 5_000L
