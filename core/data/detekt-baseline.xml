@@ -16,7 +16,6 @@
     <ID>ComplexCondition:Updates.kt:Updates$s is UpdateState.Available || s is UpdateState.UpToDate || (s is UpdateState.Failed &amp;&amp; s.release != null &amp;&amp; !hasDownload(s.release))</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun recoverInterrupted</ID>
-    <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
     <ID>CyclomaticComplexMethod:AgentService.kt:AgentService$private fun statusNotification: Notification</ID>
     <ID>CyclomaticComplexMethod:AgentStatus.kt:internal fun agentStatus: AgentStatus</ID>
     <ID>CyclomaticComplexMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
@@ -68,7 +67,6 @@
     <ID>FunctionNaming:CalendarWriteTools.kt:CalendarWriter$fun when_: String</ID>
     <ID>LargeClass:AgentRunner.kt:AgentRunner</ID>
     <ID>LongMethod:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
-    <ID>LongMethod:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
     <ID>LongMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
     <ID>LongMethod:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
     <ID>LongMethod:ChatGptExport.kt:ChatGptExport$private fun readMessage: Read</ID>
@@ -310,7 +308,6 @@
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun boundaryMessages: List&lt;Message&gt;</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun notifyIfResearch</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
     <ID>ReturnCount:AndroidCalendar.kt:AndroidCalendar.Companion$fun parseDuration: Long?</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun calendar: UserPick&lt;List&lt;CalendarItem&gt;&gt;</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun pickContact: UserPick&lt;PickedContact&gt;</ID>

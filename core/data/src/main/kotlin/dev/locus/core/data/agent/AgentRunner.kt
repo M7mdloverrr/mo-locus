@@ -1402,6 +1402,36 @@ class AgentRunner @Inject constructor(
      */
     private suspend fun run(conversationId: String, background: Boolean = false, compare: dev.locus.core.model.ModelRef? = null) {
         val conversation = conversations.get(conversationId) ?: return
+        val turn = prepareTurn(conversationId, conversation, background, compare) ?: return
+        val loop = turnLoop(conversationId, turn)
+        val events = TurnEvents(conversationId, turn.provider)
+        streamTurn(conversationId, conversation, loop, events)
+
+        // Side jobs aren't urgent: while the phone is hot or in battery saver they wait (DeferredWork).
+        if (events.completed && !turn.readOnly && compare == null) afterTurn.schedule(conversation, turn.provider, turn.current, events.toolsUsed)
+    }
+
+    /** What a turn of [conversation] runs on ([prepareTurn]): [base] is the provider before the chat's model and effort. */
+    private data class Turn(
+        val conversation: dev.locus.core.model.Conversation,
+        val current: dev.locus.core.model.AppSettings,
+        val background: Boolean,
+        val compare: dev.locus.core.model.ModelRef?,
+        val readOnly: Boolean,
+        val base: dev.locus.core.model.ProviderConfig,
+        val provider: dev.locus.core.model.ProviderConfig,
+    )
+
+    /**
+     * The settings a turn reads once, whether it may write, and the model it runs on. Null when it can't
+     * start (its provider is gone or isn't ready): the chat shows why, and the task ends as failed.
+     */
+    private suspend fun prepareTurn(
+        conversationId: String,
+        conversation: dev.locus.core.model.Conversation,
+        background: Boolean,
+        compare: dev.locus.core.model.ModelRef?,
+    ): Turn? {
         val current = settings.current()
         // A scheduled run, or the Telegram chat under its default rules (docs/design/telegram-remote.md):
         // read-only, nothing that asks. The Telegram chat can still be steered, since someone is there.
@@ -1409,13 +1439,37 @@ class AgentRunner @Inject constructor(
         // An approved plan's task on the model the user picked for it (docs/design/plan-run.md). Its provider
         // must still be there: it never falls back to another provider the way a chat's own does.
         val planRun = if (compare == null && !background) planRuns[conversationId] else null
+        val base = turnBase(conversationId, conversation, current, planRun, compare) ?: return null
+        return readyProvider(conversationId, conversation, base, planRun, compare)?.let { provider ->
+            Turn(conversation, current, background, compare, readOnly, base, provider)
+        }
+    }
+
+    /** The provider a turn starts from: the plan's, the comparison's or the chat's; null (and said so) when it's gone. */
+    private fun turnBase(
+        conversationId: String,
+        conversation: dev.locus.core.model.Conversation,
+        current: dev.locus.core.model.AppSettings,
+        planRun: PlanRunning?,
+        compare: dev.locus.core.model.ModelRef?,
+    ): dev.locus.core.model.ProviderConfig? {
         val base = if (planRun != null) dev.locus.core.model.PlanRun.available(current, planRun.ref) else current.provider(compare?.providerId ?: conversation.providerId)
         if (base == null) {
             val note = if (planRun != null) RunNote.PlanRunUnavailable(planRun.label, PLAN_PROVIDER_GONE.english, PLAN_PROVIDER_GONE.text) else RunNote.NoProvider
             taskEnds[conversationId] = TaskEnd(dev.locus.core.model.TaskOutcome.FAILED, note.english)
             update(conversationId) { it.withError(note) }
-            return
         }
+        return base
+    }
+
+    /** [base] with the turn's model and the chat's effort, shown on the chat; null (and said so) when it isn't ready. */
+    private suspend fun readyProvider(
+        conversationId: String,
+        conversation: dev.locus.core.model.Conversation,
+        base: dev.locus.core.model.ProviderConfig,
+        planRun: PlanRunning?,
+        compare: dev.locus.core.model.ModelRef?,
+    ): dev.locus.core.model.ProviderConfig? {
         // The comparison's or the plan's model, with the chat's own effort mapped to its format.
         val provider = chatProvider(
             base,
@@ -1427,274 +1481,365 @@ class AgentRunner @Inject constructor(
         )
         if (compare != null) update(conversationId) { it.copy(comparing = FallbackChain.label(provider, provider.model)) }
         if (planRun != null) update(conversationId) { it.copy(planRun = planRun.label) }
-        access.problem(provider)?.let { problem ->
-            taskEnds[conversationId] = TaskEnd(dev.locus.core.model.TaskOutcome.FAILED, problem.english)
-            update(conversationId) { it.withError(RunNote.ProviderNotReady(problem)) }
-            return
-        }
+        val problem = access.problem(provider) ?: return provider
+        taskEnds[conversationId] = TaskEnd(dev.locus.core.model.TaskOutcome.FAILED, problem.english)
+        update(conversationId) { it.withError(RunNote.ProviderNotReady(problem)) }
+        return null
+    }
 
-        val gate = object : ApprovalGate {
-            override suspend fun request(request: ApprovalRequest) = awaitApproval(conversationId, request)
-            override suspend fun answer(request: ApprovalRequest) = awaitReply(conversationId, request).answer
-            override suspend fun reply(request: ApprovalRequest) = awaitReply(conversationId, request)
-        }
+    /** Approvals a chat's turn asks for, on its chat. */
+    private inner class ChatGate(private val conversationId: String) : ApprovalGate {
+        override suspend fun request(request: ApprovalRequest) = awaitApproval(conversationId, request)
+        override suspend fun answer(request: ApprovalRequest) = awaitReply(conversationId, request).answer
+        override suspend fun reply(request: ApprovalRequest) = awaitReply(conversationId, request)
+    }
+
+    /** The model that actually got a turn's latest request, after any fallback: what "What was sent" shows. */
+    private class Served(var model: dev.locus.core.llm.ChatModel, var provider: dev.locus.core.model.ProviderConfig)
+
+    /** What [turnLoop] works out before it configures the loop ([turnConfig]). */
+    private class LoopInputs(
+        val chatScope: dev.locus.core.model.ChatScopeSpec?,
+        val workflowPlan: dev.locus.core.agent.workflow.WorkflowPlan?,
+        val reviewer: dev.locus.core.agent.ReviewerSetup?,
+        val fallbacks: List<dev.locus.core.agent.FallbackModel>,
+        val served: Served,
+    )
+
+    /** The agent loop for [turn]: the chat's project, workflow, reviewer, model and backups, and its [AgentConfig]. */
+    private suspend fun turnLoop(conversationId: String, turn: Turn): AgentLoop {
+        val conversation = turn.conversation
+        val provider = turn.provider
+        val gate = ChatGate(conversationId)
         val chatScope = projects.scopeOf(conversation)
         // A saved workflow's run: its declared tools and approval points add approvals (docs/design/workflows.md).
         val workflowPlan = dev.locus.core.agent.workflow.WorkflowRender.active(conversations.history(conversationId))
         folders[conversationId] = chatScope?.folder.orEmpty()
         // A new turn: the per-turn helper limits start over.
         subagents.engine.beginTurn(conversationId)
-
-        // The safety reviewer: never for read-only background runs, and only with a usable model.
-        val reviewer = if (readOnly || current.reviewerMode == dev.locus.core.model.ReviewerMode.OFF) null else reviewerModel.reviewerFor(provider, conversationId)?.let {
-            dev.locus.core.agent.ReviewerSetup(
-                reviewer = it,
-                mode = current.reviewerMode,
-                allowOutward = current.reviewerApprovesOutward,
-                // From the full history: what the user typed before a compaction still counts, the summary never does.
-                trustedMessages = dev.locus.core.agent.trustedUserMessages(conversations.history(conversationId)),
-            )
-        }
-
+        val reviewer = turnReviewer(conversationId, turn)
         val model = if (provider.format == ApiFormat.ON_DEVICE) onDevice.chatModel(provider.model) else access.chatModel(provider)
-        // What "What was sent" shows: the model that actually got the request, after any fallback.
-        var sentModel = model
-        var sentProvider = provider
-        // The fallback chain (Settings → Models → Backup models): the same request, on the next model.
-        // Each backup carries what's known of it, so one that can't serve this chat (no vision with images
-        // in it, a window smaller than the context so far) is skipped (docs/design/model-capabilities.md).
-        // A comparison is that model or nothing: no backups.
-        val fallbacks = if (compare != null) emptyList() else FallbackChain.resolve(current, base, provider.model).map { (backup, backupModel) ->
-            val config = chatProvider(backup, conversation.copy(modelOverride = backupModel))
-            dev.locus.core.agent.FallbackModel(config.id, config.model, FallbackChain.label(config, config.model), directory.capabilities(backup, config.model)) {
-                access.missing(config)?.let { throw dev.locus.core.llm.LlmException(it) }
-                access.chatModel(config).also { sentModel = it; sentProvider = config }
-            }
-        }
-        val loop = AgentLoop(
+        val served = Served(model, provider)
+        val fallbacks = turnFallbacks(turn, served)
+        return AgentLoop(
             model = model,
             // Fixed when the chat was created (see ToolCatalog.forChat), so the cached prefix holds.
             tools = tools.forChat(conversation),
             // The global policy with the chat's project's overlay (docs/design/projects.md).
-            policyFor = { tool -> tools.policy(tool, current, conversation.projectId) },
+            policyFor = { tool -> tools.policy(tool, turn.current, conversation.projectId) },
             gate = gate,
             store = conversations,
-            config = AgentConfig(
-                // A chat runs until it's done, the user stops it or its task budget says so. A scheduled
-                // run has no one watching, so it keeps a backstop.
-                maxSteps = if (readOnly) BACKGROUND_MAX_STEPS else null,
-                readOnly = readOnly,
-                // A scheduled or triggered task: when it stops, it says so in words that fit (no tools menu to point at).
-                unattended = background,
-                // What the user queued while this step ran (steer and queue); background runs have no one typing.
-                atStepBoundary = if (background || compare != null) null else ({ boundaryMessages(conversationId) }),
-                // The user took a scheduled run's chat over: it stops at the next step boundary, nothing cut off mid-call.
-                stopAtBoundary = if (background) ({ takeovers[conversationId]?.requested == true }) else null,
-                // Read fresh for every call, so flipping plan mode or a tool off mid-run applies to the next call.
-                restrict = { tool, args ->
-                    val c = conversations.get(conversationId)
-                    // A temporary chat refuses memory tools here; its helpers inherit this restriction.
-                    ChatPolicy.denial(tool, args, planMode = c?.planMode == true, disabled = c?.disabledTools.orEmpty(), temporary = c?.temporary == true)
-                        ?: ChatPolicy.projectDenial(tool, args, c?.projectId?.let { settings.current().projectPolicies[it] })
-                        // A comparison's second answer only reads (docs/design/compare-models.md).
-                        ?: if (compare != null) ChatPolicy.compareDenial(tool, args) else null
-                },
-                chatReadOnly = { compare != null || ChatMode.of(conversations.get(conversationId)?.disabledTools.orEmpty()) == ChatMode.READ_ONLY },
-                escalate = workflowPlan?.let { plan -> { tool, args -> dev.locus.core.agent.workflow.WorkflowScope.escalation(plan, tool, args) } },
-                reviewer = reviewer,
-                // "What was sent": keeps a reference to the request (no copy, no serialising), in memory only.
-                onRequest = { request, replyId -> sent.record(conversationId, sentModel, sentProvider, request, replyId) },
-                // Stored with each reply, so Insights knows exactly which model answered.
-                providerId = provider.id,
-                model = provider.model,
-                fallbacks = fallbacks,
-                modelLabel = FallbackChain.label(provider, provider.model),
-                // view_image says so instead of showing images to a model that can't see them (docs/design/view-image.md).
-                vision = if (provider.format == ApiFormat.ON_DEVICE) dev.locus.core.llm.Support.NO else directory.capabilities(provider, provider.model).vision,
-                budget = budgets[conversationId],
-                // A workflow that asks for it (the research report) finishes from what it has when the budget stops it.
-                budgetWrapUp = workflowPlan?.wrapUp?.ifBlank { null },
-                // Hosts the user set up, and hosts they typed in this chat's browser address bar, count as named
-                // by them once the run is tainted (docs/design/taint.md).
-                trustedHosts = { tools.userHosts(settings.current()) + tools.addressBarHosts(conversationId) },
-                // A loaded skill with a manifest holds the run to it (docs/design/skill-manifests.md).
-                skillManifests = dev.locus.core.agent.SkillManifests { library.skillManifest(it) },
-                // A background run has nobody to ask: reaching the budget stops it.
-                budgetGate = if (readOnly) BudgetGate { _, _ -> false } else BudgetGate { b, limit -> budgets.ask(conversationId, b, limit) },
-                // Long tasks summarise themselves at a step boundary before the window fills, and recover from an overflow.
-                compaction = compactionSetup(provider, current, directory.price(provider)),
-                // A long tool result keeps its start and end inline; all of it is saved under .locus/out/.
-                spill = tools.outputSpill,
-                // A project chat's tools work in the project's folder and memory.
-                scope = chatScope,
-                // "Allow for this chat" and "Always allow …" (docs/design/remembered-approvals.md); a background run asks nobody.
-                approvals = if (readOnly) null else ChatApprovalMemory(settings, conversationId, chatScope?.projectId),
-                // Ending with open todos, a failed command or unchecked edits gets one nudge (never in scheduled runs).
-                completionCheck = !readOnly && compare == null,
-                // The user pauses between turns (reading, approving, answering): keep the conversation cached
-                // for an hour (docs/design/cost.md). A scheduled or triggered run has nobody pausing it.
-                longCache = !background,
-                // Old tool results leave what's sent after a day's gap, never on Anthropic (docs/design/cold-cache-clearing.md).
-                coldClearing = current.clearColdToolResults,
-                // A scheduled or triggered task's outward calls wait in Needs you instead of being refused (docs/design/needs-you.md).
-                proposals = if (background) proposers[conversationId]?.let(proposals::sink) else null,
-                // The project's rules (docs/design/rules.md): blocks, after-edit and before-finishing commands; helpers inherit them.
-                rules = chatScope?.let { ProjectRuleRunner(it.projectId, settings::current, tools.linux) },
-            ),
+            config = turnConfig(conversationId, turn, LoopInputs(chatScope, workflowPlan, reviewer, fallbacks, served)),
             ids = { UUID.randomUUID().toString() },
         )
+    }
 
+    /** The safety reviewer: never for read-only background runs, and only with a usable model. */
+    private suspend fun turnReviewer(conversationId: String, turn: Turn): dev.locus.core.agent.ReviewerSetup? =
+        if (turn.readOnly || turn.current.reviewerMode == dev.locus.core.model.ReviewerMode.OFF) {
+            null
+        } else {
+            reviewerModel.reviewerFor(turn.provider, conversationId)?.let {
+                dev.locus.core.agent.ReviewerSetup(
+                    reviewer = it,
+                    mode = turn.current.reviewerMode,
+                    allowOutward = turn.current.reviewerApprovesOutward,
+                    // From the full history: what the user typed before a compaction still counts, the summary never does.
+                    trustedMessages = dev.locus.core.agent.trustedUserMessages(conversations.history(conversationId)),
+                )
+            }
+        }
+
+    /**
+     * The fallback chain (Settings → Models → Backup models): the same request, on the next model. Each
+     * backup carries what's known of it, so one that can't serve this chat (no vision with images in it, a
+     * window smaller than the context so far) is skipped (docs/design/model-capabilities.md). A comparison
+     * is that model or nothing: no backups. A backup that opens becomes [served].
+     */
+    private suspend fun turnFallbacks(turn: Turn, served: Served): List<dev.locus.core.agent.FallbackModel> =
+        if (turn.compare != null) {
+            emptyList()
+        } else {
+            FallbackChain.resolve(turn.current, turn.base, turn.provider.model).map { (backup, backupModel) ->
+                val config = chatProvider(backup, turn.conversation.copy(modelOverride = backupModel))
+                dev.locus.core.agent.FallbackModel(config.id, config.model, FallbackChain.label(config, config.model), directory.capabilities(backup, config.model)) {
+                    access.missing(config)?.let { throw dev.locus.core.llm.LlmException(it) }
+                    access.chatModel(config).also { served.model = it; served.provider = config }
+                }
+            }
+        }
+
+    /** How the loop runs [turn]: its limits, checks, approvals, budget, compaction and project, each read as the turn starts. */
+    private suspend fun turnConfig(conversationId: String, turn: Turn, inputs: LoopInputs): AgentConfig {
+        val readOnly = turn.readOnly
+        val background = turn.background
+        val compare = turn.compare
+        val provider = turn.provider
+        val current = turn.current
+        val chatScope = inputs.chatScope
+        val workflowPlan = inputs.workflowPlan
+        return AgentConfig(
+            // A chat runs until it's done, the user stops it or its task budget says so. A scheduled
+            // run has no one watching, so it keeps a backstop.
+            maxSteps = if (readOnly) BACKGROUND_MAX_STEPS else null,
+            readOnly = readOnly,
+            // A scheduled or triggered task: when it stops, it says so in words that fit (no tools menu to point at).
+            unattended = background,
+            // What the user queued while this step ran (steer and queue); background runs have no one typing.
+            atStepBoundary = stepBoundary(conversationId, background, compare),
+            // The user took a scheduled run's chat over: it stops at the next step boundary, nothing cut off mid-call.
+            stopAtBoundary = takeoverStop(conversationId, background),
+            // Read fresh for every call, so flipping plan mode or a tool off mid-run applies to the next call.
+            restrict = turnRestriction(conversationId, compare),
+            chatReadOnly = turnReadOnly(conversationId, compare),
+            escalate = workflowPlan?.let { plan -> { tool, args -> dev.locus.core.agent.workflow.WorkflowScope.escalation(plan, tool, args) } },
+            reviewer = inputs.reviewer,
+            // "What was sent": keeps a reference to the request (no copy, no serialising), in memory only.
+            onRequest = { request, replyId -> sent.record(conversationId, inputs.served.model, inputs.served.provider, request, replyId) },
+            // Stored with each reply, so Insights knows exactly which model answered.
+            providerId = provider.id,
+            model = provider.model,
+            fallbacks = inputs.fallbacks,
+            modelLabel = FallbackChain.label(provider, provider.model),
+            // view_image says so instead of showing images to a model that can't see them (docs/design/view-image.md).
+            vision = if (provider.format == ApiFormat.ON_DEVICE) dev.locus.core.llm.Support.NO else directory.capabilities(provider, provider.model).vision,
+            budget = budgets[conversationId],
+            // A workflow that asks for it (the research report) finishes from what it has when the budget stops it.
+            budgetWrapUp = workflowPlan?.wrapUp?.ifBlank { null },
+            // Hosts the user set up, and hosts they typed in this chat's browser address bar, count as named
+            // by them once the run is tainted (docs/design/taint.md).
+            trustedHosts = { tools.userHosts(settings.current()) + tools.addressBarHosts(conversationId) },
+            // A loaded skill with a manifest holds the run to it (docs/design/skill-manifests.md).
+            skillManifests = dev.locus.core.agent.SkillManifests { library.skillManifest(it) },
+            // A background run has nobody to ask: reaching the budget stops it.
+            budgetGate = if (readOnly) BudgetGate { _, _ -> false } else BudgetGate { b, limit -> budgets.ask(conversationId, b, limit) },
+            // Long tasks summarise themselves at a step boundary before the window fills, and recover from an overflow.
+            compaction = compactionSetup(provider, current, directory.price(provider)),
+            // A long tool result keeps its start and end inline; all of it is saved under .locus/out/.
+            spill = tools.outputSpill,
+            // A project chat's tools work in the project's folder and memory.
+            scope = chatScope,
+            // "Allow for this chat" and "Always allow …" (docs/design/remembered-approvals.md); a background run asks nobody.
+            approvals = if (readOnly) null else ChatApprovalMemory(settings, conversationId, chatScope?.projectId),
+            // Ending with open todos, a failed command or unchecked edits gets one nudge (never in scheduled runs).
+            completionCheck = !readOnly && compare == null,
+            // The user pauses between turns (reading, approving, answering): keep the conversation cached
+            // for an hour (docs/design/cost.md). A scheduled or triggered run has nobody pausing it.
+            longCache = !background,
+            // Old tool results leave what's sent after a day's gap, never on Anthropic (docs/design/cold-cache-clearing.md).
+            coldClearing = current.clearColdToolResults,
+            // A scheduled or triggered task's outward calls wait in Needs you instead of being refused (docs/design/needs-you.md).
+            proposals = if (background) proposers[conversationId]?.let(proposals::sink) else null,
+            // The project's rules (docs/design/rules.md): blocks, after-edit and before-finishing commands; helpers inherit them.
+            rules = chatScope?.let { ProjectRuleRunner(it.projectId, settings::current, tools.linux) },
+        )
+    }
+
+    /** What the user queued while a step ran (steer and queue); background runs and comparisons have no one typing. */
+    private fun stepBoundary(conversationId: String, background: Boolean, compare: dev.locus.core.model.ModelRef?): (suspend () -> List<Message>)? =
+        if (background || compare != null) null else ({ boundaryMessages(conversationId) })
+
+    /** For a scheduled run: whether the user took its chat over, so it stops at the next step boundary. */
+    private fun takeoverStop(conversationId: String, background: Boolean): (() -> Boolean)? =
+        if (background) ({ takeovers[conversationId]?.requested == true }) else null
+
+    /** The chat's own limits on each call, read fresh: plan mode, tools turned off, its project's policy, a comparison. */
+    private fun turnRestriction(conversationId: String, compare: dev.locus.core.model.ModelRef?): suspend (dev.locus.core.agent.Tool, kotlinx.serialization.json.JsonObject) -> String? =
+        { tool, args ->
+            val c = conversations.get(conversationId)
+            // A temporary chat refuses memory tools here; its helpers inherit this restriction.
+            ChatPolicy.denial(tool, args, planMode = c?.planMode == true, disabled = c?.disabledTools.orEmpty(), temporary = c?.temporary == true)
+                ?: ChatPolicy.projectDenial(tool, args, c?.projectId?.let { settings.current().projectPolicies[it] })
+                // A comparison's second answer only reads (docs/design/compare-models.md).
+                ?: if (compare != null) ChatPolicy.compareDenial(tool, args) else null
+        }
+
+    /** Whether the chat only reads right now: a comparison always, otherwise its mode, read fresh. */
+    private fun turnReadOnly(conversationId: String, compare: dev.locus.core.model.ModelRef?): suspend () -> Boolean =
+        { compare != null || ChatMode.of(conversations.get(conversationId)?.disabledTools.orEmpty()) == ChatMode.READ_ONLY }
+
+    /** Runs [loop] on [conversation]'s context, its events reaching the chat through [events]. */
+    private suspend fun streamTurn(conversationId: String, conversation: dev.locus.core.model.Conversation, loop: AgentLoop, events: TurnEvents) = coroutineScope {
+        // Publishes the tail of a burst that's followed by a pause, so the last tokens never wait for the next one.
+        val ticker = launch {
+            while (true) {
+                delay(StreamCoalescer.DEFAULT_INTERVAL_MS)
+                events.publish(events.stream::flush)
+            }
+        }
+        try {
+            loop.run(conversation, modelContext(conversations.history(conversationId))).collect { event -> events.on(event) }
+        } finally {
+            ticker.cancel()
+        }
+    }
+
+    /**
+     * How one turn's events show on its chat ([run]): streamed text and reasoning, the live thinking time,
+     * the tool running, notes and notices, and how the turn ended. Also counts the tools it used and
+     * whether it completed, for the side jobs after it.
+     */
+    private inner class TurnEvents(private val conversationId: String, private val provider: dev.locus.core.model.ProviderConfig) {
         var toolsUsed = 0
+            private set
         var completed = false
+            private set
+
         // Token deltas are coalesced: every state update fans out to every screen observing [states]
         // (home, chat) and the notification, so one update per token made the whole app stutter.
         val stream = StreamCoalescer()
+
+        // Thinking time for the live block: from the step's first reasoning to its first answer text or tool call.
+        private var thinkingSince: Long? = null
+        private var thoughtDone = false
+
         // Taking a snapshot and applying it happen under one lock, so the ticker can never apply stale
         // text after the collector has cleared it.
         fun publish(take: () -> StreamCoalescer.Snapshot?) = synchronized(stream) {
             val snapshot = take() ?: return@synchronized
             update(conversationId) { it.copy(streamingText = snapshot.text ?: it.streamingText, reasoning = snapshot.reasoning ?: it.reasoning) }
         }
-        // Thinking time for the live block: from the step's first reasoning to its first answer text or tool call.
-        var thinkingSince: Long? = null
-        var thoughtDone = false
-        fun endThinking() {
+
+        private fun endThinking() {
             val since = thinkingSince ?: return
             if (thoughtDone) return
             thoughtDone = true
             update(conversationId) { it.copy(thoughtMs = System.currentTimeMillis() - since) }
         }
-        fun resetting(block: () -> Unit) = synchronized(stream) { block() }
-        coroutineScope {
-            // Publishes the tail of a burst that's followed by a pause, so the last tokens never wait for the next one.
-            val ticker = launch {
-                while (true) {
-                    delay(StreamCoalescer.DEFAULT_INTERVAL_MS)
+
+        private fun resetting(block: () -> Unit) = synchronized(stream) { block() }
+
+        suspend fun on(event: AgentEvent) {
+            when (event) {
+                is AgentEvent.TextDelta -> {
+                    endThinking()
+                    publish { stream.text(event.text) }
+                }
+                is AgentEvent.ReasoningDelta -> reasoning(event)
+                is AgentEvent.StepStarted -> stepStarted(event)
+                is AgentEvent.Retrying, is AgentEvent.FellBack, is AgentEvent.Compacting -> restarting(event)
+                is AgentEvent.MessageAppended -> appended(event)
+                else -> {
+                    // Everything else is rare; show the text streamed so far before it.
                     publish(stream::flush)
+                    rare(event)
                 }
-            }
-            try {
-                loop.run(conversation, modelContext(conversations.history(conversationId))).collect { event ->
-                    when (event) {
-                        is AgentEvent.TextDelta -> {
-                            endThinking()
-                            publish { stream.text(event.text) }
-                        }
-                        is AgentEvent.ReasoningDelta -> {
-                            if (thinkingSince == null || thoughtDone) {
-                                // First reasoning of the step, or thinking resumed after the answer began.
-                                if (thinkingSince == null) thinkingSince = System.currentTimeMillis()
-                                thoughtDone = false
-                                val since = thinkingSince
-                                update(conversationId) { it.copy(thinkingSince = since, thoughtMs = null) }
-                            }
-                            publish { stream.reasoning(event.text) }
-                        }
-                        is AgentEvent.StepStarted -> {
-                            thinkingSince = null
-                            thoughtDone = false
-                            resetting {
-                                stream.reset()
-                                update(conversationId) { it.copy(streamingText = "", progress = "", reasoning = "", thinkingSince = null, thoughtMs = null, activeTool = null, step = event.step) }
-                            }
-                        }
-                        is AgentEvent.Retrying, is AgentEvent.FellBack, is AgentEvent.Compacting -> {
-                            val progress = when (event) {
-                                is AgentEvent.Retrying -> retryNote(event)
-                                is AgentEvent.FellBack -> fallbackNote(event)
-                                is AgentEvent.Compacting -> RunNote.Compacting(event.overflow)
-                                else -> null
-                            }
-                            thinkingSince = null
-                            thoughtDone = false
-                            resetting {
-                                stream.reset()
-                                // A retry also drops a tool call that had started streaming, so its name goes too.
-                                update(conversationId) { it.copy(streamingText = "", reasoning = "", thinkingSince = null, thoughtMs = null, activeTool = null).withProgress(progress) }
-                            }
-                        }
-                        is AgentEvent.MessageAppended -> {
-                            // A queued message is in the chat now: it no longer needs keeping.
-                            if (event.message.role == Role.USER) queue.delivered(conversationId, event.message.id)
-                            // This run's latest reply: what it answers with if it ends here.
-                            if (event.message.role == Role.ASSISTANT) runRecords[conversationId]?.reply = event.message.text.ifBlank { null }
-                            resetting {
-                                publish(stream::flush)
-                                stream.clearText()
-                                if (event.message.role == Role.ASSISTANT) {
-                                    // The saved turn now carries its reasoning ("Thought for Ns"); drop the live block.
-                                    stream.reset()
-                                    thinkingSince = null
-                                    thoughtDone = false
-                                    update(conversationId) { it.copy(streamingText = "", reasoning = "", thinkingSince = null, thoughtMs = null) }
-                                } else {
-                                    update(conversationId) { it.copy(streamingText = "") }
-                                }
-                            }
-                        }
-                        else -> {
-                            // Everything else is rare; show the text streamed so far before it.
-                            publish(stream::flush)
-                            when (event) {
-                                is AgentEvent.ToolCallStarted -> {
-                                    endThinking()
-                                    update(conversationId) { it.copy(activeTool = event.name) }
-                                }
-                                is AgentEvent.ReviewerBlocked -> {
-                                    val r = event.request
-                                    val block = ReviewerBlock(r.callId, r.toolName, r.summary.lineSequence().first(), r.argumentsJson, event.reason, summaryText = r.summaryText)
-                                    update(conversationId) { it.copy(reviewerBlocks = it.reviewerBlocks.filterNot { b -> b.callId == r.callId } + block) }
-                                }
-                                is AgentEvent.ToolFinished -> {
-                                    toolsUsed++
-                                    update(conversationId) { it.copy(activeTool = null) }
-                                }
-                                // A project rule's command (docs/design/rules.md): shown as running like a tool.
-                                is AgentEvent.RuleRunning -> update(conversationId) { it.copy(activeTool = event.name?.let { dev.locus.core.model.ProjectRules.ENTRY }) }
-                                is AgentEvent.Compacted -> {
-                                    usage.record(dev.locus.core.model.UsageSource.COMPACTION, conversationId, event.providerId, event.model, event.usage, event.durationMs)
-                                    update(conversationId) { it.withProgress(null).withNotice(RunNote.Compacted(event.replaced)) }
-                                }
-                                is AgentEvent.CompactionFailed -> update(conversationId) { it.withProgress(null).withNotice(RunNote.CompactionFailed(event.reason)) }
-                                // A summary started in the background that wasn't used was billed: it counts like any other.
-                                is AgentEvent.SummaryUnused -> usage.record(dev.locus.core.model.UsageSource.COMPACTION, conversationId, event.providerId, event.model, event.usage, event.durationMs)
-                                is AgentEvent.Finished -> {
-                                    // A model failure gets its details and what to try next (docs/design/provider-failures.md).
-                                    val failure = (event.outcome as? Outcome.Failed)?.let { runFailure(conversationId, it, provider) }
-                                    if (event.outcome == Outcome.Completed) lastFailures.remove(conversationId)
-                                    update(conversationId) {
-                                        taskEnds[conversationId] = taskEnd(event.outcome)
-                                        when (val outcome = event.outcome) {
-                                            Outcome.Completed -> it.also { completed = true }
-                                            is Outcome.Failed -> it.copy(
-                                                error = listOfNotNull(
-                                                    outcome.message,
-                                                    dev.locus.core.data.device.LocalNetworkAccess.blockedHint(context, provider.baseUrl, provider.name),
-                                                ).joinToString("\n\n"),
-                                                failure = failure,
-                                            )
-                                            is Outcome.Refused -> it.withNotice(RunNote.Refused(outcome.detail))
-                                            is Outcome.StepLimitReached -> it.withNotice(RunNote.StepLimit(outcome.steps))
-                                            is Outcome.BudgetStopped -> outcome.reached?.takeIf { r -> r.english == outcome.message }
-                                                ?.let { r -> it.withNotice(RunNote.BudgetStopped(r)) }
-                                                ?: it.copy(notice = "${outcome.message} Send a message to go on.")
-                                            is Outcome.ToolLoopStopped -> it.copy(notice = outcome.loop.message)
-                                            Outcome.Interrupted -> it.withProgress(null).withNotice(RunNote.TookOver(message = queue.has(conversationId)))
-                                        }
-                                    }
-                                }
-                                else -> Unit
-                            }
-                        }
-                    }
-                }
-            } finally {
-                ticker.cancel()
             }
         }
 
-        // Side jobs aren't urgent: while the phone is hot or in battery saver they wait (DeferredWork).
-        if (completed && !readOnly && compare == null) afterTurn.schedule(conversation, provider, current, toolsUsed)
+        private fun reasoning(event: AgentEvent.ReasoningDelta) {
+            if (thinkingSince == null || thoughtDone) {
+                // First reasoning of the step, or thinking resumed after the answer began.
+                if (thinkingSince == null) thinkingSince = System.currentTimeMillis()
+                thoughtDone = false
+                val since = thinkingSince
+                update(conversationId) { it.copy(thinkingSince = since, thoughtMs = null) }
+            }
+            publish { stream.reasoning(event.text) }
+        }
+
+        private fun stepStarted(event: AgentEvent.StepStarted) {
+            thinkingSince = null
+            thoughtDone = false
+            resetting {
+                stream.reset()
+                update(conversationId) { it.copy(streamingText = "", progress = "", reasoning = "", thinkingSince = null, thoughtMs = null, activeTool = null, step = event.step) }
+            }
+        }
+
+        /** A retry, a backup model or a summary: the step starts over, with a note saying why. */
+        private fun restarting(event: AgentEvent) {
+            val progress = when (event) {
+                is AgentEvent.Retrying -> retryNote(event)
+                is AgentEvent.FellBack -> fallbackNote(event)
+                is AgentEvent.Compacting -> RunNote.Compacting(event.overflow)
+                else -> null
+            }
+            thinkingSince = null
+            thoughtDone = false
+            resetting {
+                stream.reset()
+                // A retry also drops a tool call that had started streaming, so its name goes too.
+                update(conversationId) { it.copy(streamingText = "", reasoning = "", thinkingSince = null, thoughtMs = null, activeTool = null).withProgress(progress) }
+            }
+        }
+
+        private fun appended(event: AgentEvent.MessageAppended) {
+            // A queued message is in the chat now: it no longer needs keeping.
+            if (event.message.role == Role.USER) queue.delivered(conversationId, event.message.id)
+            // This run's latest reply: what it answers with if it ends here.
+            if (event.message.role == Role.ASSISTANT) runRecords[conversationId]?.reply = event.message.text.ifBlank { null }
+            resetting {
+                publish(stream::flush)
+                stream.clearText()
+                if (event.message.role == Role.ASSISTANT) {
+                    // The saved turn now carries its reasoning ("Thought for Ns"); drop the live block.
+                    stream.reset()
+                    thinkingSince = null
+                    thoughtDone = false
+                    update(conversationId) { it.copy(streamingText = "", reasoning = "", thinkingSince = null, thoughtMs = null) }
+                } else {
+                    update(conversationId) { it.copy(streamingText = "") }
+                }
+            }
+        }
+
+        private suspend fun rare(event: AgentEvent) {
+            when (event) {
+                is AgentEvent.ToolCallStarted -> {
+                    endThinking()
+                    update(conversationId) { it.copy(activeTool = event.name) }
+                }
+                is AgentEvent.ReviewerBlocked -> {
+                    val r = event.request
+                    val block = ReviewerBlock(r.callId, r.toolName, r.summary.lineSequence().first(), r.argumentsJson, event.reason, summaryText = r.summaryText)
+                    update(conversationId) { it.copy(reviewerBlocks = it.reviewerBlocks.filterNot { b -> b.callId == r.callId } + block) }
+                }
+                is AgentEvent.ToolFinished -> {
+                    toolsUsed++
+                    update(conversationId) { it.copy(activeTool = null) }
+                }
+                // A project rule's command (docs/design/rules.md): shown as running like a tool.
+                is AgentEvent.RuleRunning -> update(conversationId) { it.copy(activeTool = event.name?.let { dev.locus.core.model.ProjectRules.ENTRY }) }
+                is AgentEvent.Compacted -> {
+                    usage.record(dev.locus.core.model.UsageSource.COMPACTION, conversationId, event.providerId, event.model, event.usage, event.durationMs)
+                    update(conversationId) { it.withProgress(null).withNotice(RunNote.Compacted(event.replaced)) }
+                }
+                is AgentEvent.CompactionFailed -> update(conversationId) { it.withProgress(null).withNotice(RunNote.CompactionFailed(event.reason)) }
+                // A summary started in the background that wasn't used was billed: it counts like any other.
+                is AgentEvent.SummaryUnused -> usage.record(dev.locus.core.model.UsageSource.COMPACTION, conversationId, event.providerId, event.model, event.usage, event.durationMs)
+                is AgentEvent.Finished -> finished(event.outcome)
+                else -> Unit
+            }
+        }
+
+        private suspend fun finished(outcome: Outcome) {
+            // A model failure gets its details and what to try next (docs/design/provider-failures.md).
+            val failure = (outcome as? Outcome.Failed)?.let { runFailure(conversationId, it, provider) }
+            if (outcome == Outcome.Completed) lastFailures.remove(conversationId)
+            update(conversationId) {
+                taskEnds[conversationId] = taskEnd(outcome)
+                endState(it, outcome, failure)
+            }
+        }
+
+        private fun endState(state: RunState, outcome: Outcome, failure: dev.locus.core.agent.RunFailure?): RunState = when (outcome) {
+            Outcome.Completed -> state.also { completed = true }
+            is Outcome.Failed -> state.copy(
+                error = listOfNotNull(
+                    outcome.message,
+                    dev.locus.core.data.device.LocalNetworkAccess.blockedHint(context, provider.baseUrl, provider.name),
+                ).joinToString("\n\n"),
+                failure = failure,
+            )
+            is Outcome.Refused -> state.withNotice(RunNote.Refused(outcome.detail))
+            is Outcome.StepLimitReached -> state.withNotice(RunNote.StepLimit(outcome.steps))
+            is Outcome.BudgetStopped -> outcome.reached?.takeIf { r -> r.english == outcome.message }
+                ?.let { r -> state.withNotice(RunNote.BudgetStopped(r)) }
+                ?: state.copy(notice = "${outcome.message} Send a message to go on.")
+            is Outcome.ToolLoopStopped -> state.copy(notice = outcome.loop.message)
+            Outcome.Interrupted -> state.withProgress(null).withNotice(RunNote.TookOver(message = queue.has(conversationId)))
+        }
     }
 
     /** Runs [conversationId]'s side jobs held for heat or battery saver now ("Run anyway"). */
