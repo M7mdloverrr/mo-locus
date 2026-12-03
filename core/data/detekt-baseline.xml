@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:AgentRunner.kt:AgentRunner$completed &amp;&amp; !readOnly &amp;&amp; compare == null &amp;&amp; toolsUsed &gt;= REFLECT_AFTER_TOOLS &amp;&amp; provider.format != ApiFormat.ON_DEVICE &amp;&amp; reflects(conversation, current)</ID>
     <ID>ComplexCondition:AutomationRequest.kt:AutomationRequest.Companion$k.isBlank() || k.length &gt; MAX_NAME_CHARS || !k.all { it.isLetterOrDigit() || it == '_' || it == '-' }</ID>
     <ID>ComplexCondition:BackupArchive.kt:BackupArchive$name.isEmpty() || name.startsWith("/") || '\\' in name || '\u0000' in name</ID>
     <ID>ComplexCondition:BackupCrypto.kt:BackupCrypto$header.format &lt; 1 || header.kdf != KDF || header.cipher != CIPHER || header.iterations !in MIN_ITERATIONS..MAX_ITERATIONS</ID>
@@ -16,7 +15,6 @@
     <ID>ComplexCondition:TranscriptReader.kt:TranscriptReader.Companion$providerId == null &amp;&amp; model == null &amp;&amp; firstTokenMs == null &amp;&amp; totalMs == null &amp;&amp; fallbackFrom == null</ID>
     <ID>ComplexCondition:Updates.kt:Updates$s is UpdateState.Available || s is UpdateState.UpToDate || (s is UpdateState.Failed &amp;&amp; s.release != null &amp;&amp; !hasDownload(s.release))</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
-    <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun newBudget: RunBudget?</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun recoverInterrupted</ID>
     <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
     <ID>CyclomaticComplexMethod:AgentService.kt:AgentService$private fun statusNotification: Notification</ID>
@@ -299,7 +297,6 @@
     <ID>MagicNumber:TriggerRules.kt:TriggerRules$60_000L</ID>
     <ID>MagicNumber:WidgetFeed.kt:WidgetText$12</ID>
     <ID>MagicNumber:WorkspaceRepository.kt:WorkspaceRepository$4</ID>
-    <ID>MayBeConstant:AgentRunner.kt:AgentRunner.Companion$val costNeedsCatalog = "Cost needs model prices: turn on model details (models.dev) in Settings → Models. Until then the cost limit is off."</ID>
     <ID>NestedBlockDepth:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
     <ID>NestedBlockDepth:BackupArchive.kt:BackupArchive$fun write</ID>
     <ID>NestedBlockDepth:CalendarWriteTools.kt:Recurrence$fun normalize: String</ID>
@@ -312,7 +309,6 @@
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun &lt;T&gt; holdSlot: kotlinx.coroutines.Deferred&lt;T&gt;?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun boundaryMessages: List&lt;Message&gt;</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun newBudget: RunBudget?</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun notifyIfResearch</ID>
     <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun run</ID>
     <ID>ReturnCount:AndroidCalendar.kt:AndroidCalendar.Companion$fun parseDuration: Long?</ID>
