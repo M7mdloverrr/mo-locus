@@ -242,6 +242,9 @@ class SettingsRepository @Inject constructor(
     /** Quick start: these skipped steps come back on Home as setup cards (docs/design/onboarding-quick-start.md). */
     suspend fun deferSetup(items: Set<dev.locus.core.model.SetupItem>) = store.updateData { it.copy(setupLater = it.setupLater + items) }
 
+    /** Home's import card was dismissed, or chats were imported: it goes for good (docs/design/import-chats.md). */
+    suspend fun closeImportOffer() = store.updateData { if (it.importOfferClosed) it else it.copy(importOfferClosed = true) }
+
     /** A deferred step that was set up or dismissed: its Home card goes for good. */
     suspend fun clearSetup(items: Set<dev.locus.core.model.SetupItem>) = store.updateData {
         if (it.setupLater.none { item -> item in items }) it else it.copy(setupLater = it.setupLater - items)

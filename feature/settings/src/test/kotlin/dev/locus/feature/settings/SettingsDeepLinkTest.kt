@@ -43,5 +43,9 @@ class SettingsDeepLinkTest {
         assertNull(settingsBack(SettingsPage.SelfTest, start = SettingsPage.SelfTest))
         assertNull(settingsBack(SettingsPage.Storage, start = SettingsPage.Storage))
         assertEquals(SettingsPage.Diagnostics, settingsBack(SettingsPage.Storage, start = SettingsPage.Diagnostics))
+        // The import's own page, from onboarding or Home's card (#324): back returns there; reached in Settings, to Backup & restore.
+        assertEquals(SettingsPage.ImportChats, settingsPageFor(SettingsDestination.ImportChats))
+        assertNull(settingsBack(SettingsPage.ImportChats, start = SettingsPage.ImportChats))
+        assertEquals(SettingsPage.Backup, settingsBack(SettingsPage.ImportChats, start = SettingsPage.Hub))
     }
 }

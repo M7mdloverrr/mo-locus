@@ -495,6 +495,9 @@
     <string name="chat_home_setup_linux_title">安装 Linux</string>
     <string name="chat_home_setup_linux_body">这部手机上的小型 Linux 系统可以让智能体运行命令、Python 和 git。</string>
     <string name="chat_home_setup_linux_action">打开工作区</string>
+    <string name="chat_home_import_title">导入你的 ChatGPT 或 Claude 对话</string>
+    <string name="chat_home_import_body">导入它们的数据导出文件，把以前的对话保留在这里：只读、可搜索，新对话也可以接着其中一个继续。文件只在这台手机上读取。</string>
+    <string name="chat_home_import_action">导入对话</string>
     <string name="chat_home_setup_ssh_title">添加一台机器</string>
     <string name="chat_home_setup_ssh_body">让智能体在你通过 SSH 连接的电脑上运行命令。</string>
     <string name="chat_home_setup_ssh_action">添加机器</string>

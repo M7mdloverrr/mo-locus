@@ -1,0 +1,315 @@
+[
+  {
+    "title": "Balcony herb garden",
+    "create_time": 1785000000.123456,
+    "update_time": 1785000900.5,
+    "mapping": {
+      "client-created-root": {
+        "id": "client-created-root",
+        "message": null,
+        "parent": null
+      },
+      "s0000000-0000-4000-8000-000000000001": {
+        "id": "s0000000-0000-4000-8000-000000000001",
+        "message": {
+          "id": "s0000000-0000-4000-8000-000000000001",
+          "author": { "role": "system", "name": null, "metadata": {} },
+          "create_time": null,
+          "update_time": null,
+          "content": { "content_type": "text", "parts": [""] },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 0.0,
+          "metadata": { "is_visually_hidden_from_conversation": true }
+        },
+        "parent": "client-created-root"
+      },
+      "c0000000-0000-4000-8000-000000000002": {
+        "id": "c0000000-0000-4000-8000-000000000002",
+        "message": {
+          "id": "c0000000-0000-4000-8000-000000000002",
+          "author": { "role": "user", "name": null, "metadata": {} },
+          "create_time": null,
+          "content": {
+            "content_type": "user_editable_context",
+            "user_profile": "The user prefers short answers.",
+            "user_instructions": "Answer in plain words."
+          },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": { "is_visually_hidden_from_conversation": true, "user_context_message_data": { "about_user_message": "Synthetic profile" } }
+        },
+        "parent": "s0000000-0000-4000-8000-000000000001"
+      },
+      "u1000000-0000-4000-8000-000000000003": {
+        "id": "u1000000-0000-4000-8000-000000000003",
+        "message": {
+          "id": "u1000000-0000-4000-8000-000000000003",
+          "author": { "role": "user", "name": null, "metadata": {} },
+          "create_time": 1785000010.25,
+          "update_time": null,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": [
+              {
+                "content_type": "image_asset_pointer",
+                "asset_pointer": "sediment://file_00000000aaaa1111bbbb2222cccc3333",
+                "size_bytes": 24,
+                "width": 4,
+                "height": 3,
+                "fovea": null,
+                "metadata": null
+              },
+              "Which herbs grow well on a north-facing balcony?"
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {
+            "attachments": [
+              { "id": "file_00000000aaaa1111bbbb2222cccc3333", "size": 24, "name": "balcony.jpg", "mime_type": "image/jpeg", "width": 4, "height": 3 }
+            ],
+            "request_id": "req-synthetic-1",
+            "message_source": null,
+            "timestamp_": "absolute"
+          }
+        },
+        "parent": "c0000000-0000-4000-8000-000000000002"
+      },
+      "p1000000-0000-4000-8000-000000000004": {
+        "id": "p1000000-0000-4000-8000-000000000004",
+        "message": {
+          "id": "p1000000-0000-4000-8000-000000000004",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000012.0,
+          "content": { "content_type": "text", "parts": ["Thinking about how much light a shaded balcony gets."] },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1.0,
+          "metadata": { "model_slug": "gpt-5-thinking", "default_model_slug": "gpt-5", "parent_id": "u1000000-0000-4000-8000-000000000003" }
+        },
+        "parent": "u1000000-0000-4000-8000-000000000003"
+      },
+      "t1000000-0000-4000-8000-000000000005": {
+        "id": "t1000000-0000-4000-8000-000000000005",
+        "message": {
+          "id": "t1000000-0000-4000-8000-000000000005",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000013.0,
+          "content": {
+            "content_type": "thoughts",
+            "thoughts": [ { "summary": "Shade-tolerant herbs", "content": "Mint, parsley and chives tolerate shade; basil does not.", "chunks": [], "finished": true } ],
+            "source_analysis_msg_id": "t-src-1"
+          },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": { "reasoning_status": "is_reasoning", "model_slug": "gpt-5-thinking" }
+        },
+        "parent": "p1000000-0000-4000-8000-000000000004"
+      },
+      "r1000000-0000-4000-8000-000000000006": {
+        "id": "r1000000-0000-4000-8000-000000000006",
+        "message": {
+          "id": "r1000000-0000-4000-8000-000000000006",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000020.0,
+          "content": { "content_type": "reasoning_recap", "content": "Thought for 9s" },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": { "reasoning_status": "reasoning_ended", "finished_duration_sec": 9 }
+        },
+        "parent": "t1000000-0000-4000-8000-000000000005"
+      },
+      "a1000000-0000-4000-8000-000000000007": {
+        "id": "a1000000-0000-4000-8000-000000000007",
+        "message": {
+          "id": "a1000000-0000-4000-8000-000000000007",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000021.5,
+          "content": {
+            "content_type": "text",
+            "parts": ["Mint, parsley and chives cope with shade \ue200cite\ue202turn0search0\ue202turn0search2\ue201. \ue203Water them less often\ue204 than on a sunny balcony.citeturn0search1"]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {
+            "content_references": [
+              { "matched_text": "\ue200cite\ue202turn0search0\ue202turn0search2\ue201", "start_idx": 41, "end_idx": 77, "type": "grouped_webpages", "items": [ { "title": "Herbs for shade", "url": "https://example.com/shade-herbs", "attribution": "example.com" } ] }
+            ],
+            "model_slug": "gpt-5-thinking",
+            "finish_details": { "type": "stop" }
+          }
+        },
+        "parent": "r1000000-0000-4000-8000-000000000006"
+      },
+      "u2000000-0000-4000-8000-000000000008": {
+        "id": "u2000000-0000-4000-8000-000000000008",
+        "message": {
+          "id": "u2000000-0000-4000-8000-000000000008",
+          "author": { "role": "user", "name": null, "metadata": {} },
+          "create_time": 1785000100.0,
+          "content": { "content_type": "text", "parts": ["Can you make it a table?"] },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": {}
+        },
+        "parent": "a1000000-0000-4000-8000-000000000007"
+      },
+      "a2000000-0000-4000-8000-000000000009": {
+        "id": "a2000000-0000-4000-8000-000000000009",
+        "message": {
+          "id": "a2000000-0000-4000-8000-000000000009",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000105.0,
+          "content": { "content_type": "text", "parts": ["<box>DIL.useState(rows)</box>"] },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {
+            "model_dil_v2": { "fallbackMarkdown": "| Herb | Light |\n|---|---|\n| Mint | shade |\n| Chives | part shade<escape>*</escape> |" },
+            "model_slug": "gpt-5"
+          }
+        },
+        "parent": "u2000000-0000-4000-8000-000000000008"
+      },
+      "u2b00000-0000-4000-8000-00000000000a": {
+        "id": "u2b00000-0000-4000-8000-00000000000a",
+        "message": {
+          "id": "u2b00000-0000-4000-8000-00000000000a",
+          "author": { "role": "user", "name": null, "metadata": {} },
+          "create_time": 1785000200.0,
+          "content": { "content_type": "text", "parts": ["Which of them is easiest to keep alive?"] },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": {}
+        },
+        "parent": "a1000000-0000-4000-8000-000000000007"
+      },
+      "k2b00000-0000-4000-8000-00000000000b": {
+        "id": "k2b00000-0000-4000-8000-00000000000b",
+        "message": {
+          "id": "k2b00000-0000-4000-8000-00000000000b",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000201.0,
+          "content": { "content_type": "code", "language": "unknown", "text": "{\"search_query\": [{\"q\": \"easiest herb to grow\"}]}" },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1.0,
+          "recipient": "web.run",
+          "metadata": {}
+        },
+        "parent": "u2b00000-0000-4000-8000-00000000000a"
+      },
+      "w2b00000-0000-4000-8000-00000000000c": {
+        "id": "w2b00000-0000-4000-8000-00000000000c",
+        "message": {
+          "id": "w2b00000-0000-4000-8000-00000000000c",
+          "author": { "role": "tool", "name": "web.run", "metadata": {} },
+          "create_time": 1785000202.0,
+          "content": { "content_type": "text", "parts": ["Search results: chives regrow after cutting."] },
+          "status": "finished_successfully",
+          "weight": 0.0,
+          "metadata": {}
+        },
+        "parent": "k2b00000-0000-4000-8000-00000000000b"
+      },
+      "a2b00000-0000-4000-8000-00000000000d": {
+        "id": "a2b00000-0000-4000-8000-00000000000d",
+        "message": {
+          "id": "a2b00000-0000-4000-8000-00000000000d",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1785000203.0,
+          "content": { "content_type": "text", "parts": ["Chives are the easiest: they regrow after every cut."] },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": { "model_slug": "gpt-5" }
+        },
+        "parent": "w2b00000-0000-4000-8000-00000000000c"
+      }
+    },
+    "moderation_results": [],
+    "current_node": "a2000000-0000-4000-8000-000000000009",
+    "plugin_ids": null,
+    "conversation_id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0001",
+    "conversation_template_id": null,
+    "gizmo_id": null,
+    "gizmo_type": null,
+    "is_archived": false,
+    "is_starred": null,
+    "safe_urls": ["https://example.com/shade-herbs"],
+    "blocked_urls": [],
+    "default_model_slug": "gpt-5",
+    "conversation_origin": null,
+    "voice": null,
+    "async_status": null,
+    "disabled_tool_ids": [],
+    "is_do_not_remember": false,
+    "memory_scope": "global_enabled",
+    "sugar_item_id": null,
+    "id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0001"
+  },
+  {},
+  {
+    "title": "Squeaky bike brake",
+    "create_time": 1786000000.0,
+    "update_time": 1786000300.0,
+    "mapping": {
+      "client-created-root": { "id": "client-created-root", "message": null, "parent": null },
+      "v1000000-0000-4000-8000-000000000101": {
+        "id": "v1000000-0000-4000-8000-000000000101",
+        "message": {
+          "id": "v1000000-0000-4000-8000-000000000101",
+          "author": { "role": "user", "name": null, "metadata": {} },
+          "create_time": 1786000010.0,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": [
+              { "content_type": "audio_transcription", "text": "My rear brake squeaks when it rains.", "direction": "in", "decoding_id": null },
+              {
+                "content_type": "real_time_user_audio_video_asset_pointer",
+                "expiry_datetime": "2026-12-31T00:00:00+00:00",
+                "frames_asset_pointers": [],
+                "video_container_asset_pointer": null,
+                "audio_asset_pointer": { "content_type": "audio_asset_pointer", "asset_pointer": "sediment://file_00000000dddd4444eeee5555ffff6666", "size_bytes": 2048, "format": "wav" },
+                "audio_start_timestamp": 1.5
+              }
+            ]
+          },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": { "voice_mode_message": true }
+        },
+        "parent": "client-created-root"
+      },
+      "v2000000-0000-4000-8000-000000000102": {
+        "id": "v2000000-0000-4000-8000-000000000102",
+        "message": {
+          "id": "v2000000-0000-4000-8000-000000000102",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1786000015.0,
+          "content": {
+            "content_type": "multimodal_text",
+            "parts": [
+              { "content_type": "audio_transcription", "text": "Clean the rim and the pads first, then check the pad angle.", "direction": "out", "decoding_id": null },
+              { "content_type": "audio_asset_pointer", "asset_pointer": "sediment://file_000000007777888899990000aaaabbbb", "size_bytes": 4096, "format": "wav", "metadata": null }
+            ]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": { "voice_mode_message": true, "model_slug": "gpt-5" }
+        },
+        "parent": "v1000000-0000-4000-8000-000000000101"
+      }
+    },
+    "moderation_results": [],
+    "current_node": "node-that-is-not-in-the-export",
+    "conversation_id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0002",
+    "default_model_slug": "gpt-5",
+    "is_archived": false,
+    "id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0002"
+  }
+]

@@ -60,6 +60,7 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -173,6 +174,14 @@ class OnboardingViewModel @Inject constructor(
     /** Where the persona files are read and written: Dispatchers.IO in the app, the test graph's IO in tests. */
     @param:IoDispatcher private val io: CoroutineDispatcher,
 ) : ViewModel() {
+
+    /**
+     * How many chats were imported from ChatGPT or Claude, for the Done step's import row
+     * (docs/design/import-chats.md): the import runs in Settings, and back returns to that step.
+     */
+    val importedChats: StateFlow<Int> =
+        conversations.all.map { list -> list.count { dev.locus.core.model.ImportedChats.isImported(it.id) } }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     /** Whether this build can check GitHub for updates, so the privacy step asks (docs/design/updates.md). */
     val offerUpdateCheck: Boolean get() = updates.availability.canSchedule

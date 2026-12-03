@@ -70,9 +70,7 @@ internal fun BackupRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val importState by imports.state.collectAsStateWithLifecycle()
-    // Exports are zips, or the conversations JSON on its own; several at once for Claude's split download.
-    val pickExport = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { imports.picked(it) }
-    val resources = LocalResources.current
+    val pickExport = rememberImportChatsFlow(imports)
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { viewModel.backup(it) }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { viewModel.pickedRestoreFile(it) }
     // Saved, like the sheet's fields: turning the phone mid-way keeps the password sheet open and filled.
@@ -88,17 +86,9 @@ internal fun BackupRoute(
         onDismissResult = viewModel::dismissResult,
         onRestore = { open.launch(arrayOf("*/*")) },
         importState = importState,
-        onImportChats = { pickExport.launch(arrayOf("*/*")) },
+        onImportChats = pickExport,
         onDismissImport = imports::dismissOutcome,
         onSuggestMemories = onSuggestMemories,
-    )
-    ImportChatsSheet(
-        step = importState.step,
-        onChoose = imports::choose,
-        onImport = { imports.import(importTexts(resources)) },
-        onCancel = imports::cancel,
-        onClose = imports::close,
-        onChooseAnother = { imports.close(); pickExport.launch(arrayOf("*/*")) },
     )
 
     if (askPassword) {

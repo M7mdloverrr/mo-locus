@@ -200,6 +200,12 @@ class HomeScreenshots : ScreenshotTest() {
         Home(ConversationsUiState.Ready(rows = emptyList(), hasProvider = true, defaultModel = ready.defaultModel, setup = SetupItem.entries))
     }
 
+    /** A first run with nothing set aside: the empty Home offers the ChatGPT or Claude import (#324). */
+    @Test
+    fun homeImportOffer() = snap("home-import-offer") {
+        Home(ConversationsUiState.Ready(rows = emptyList(), hasProvider = true, defaultModel = ready.defaultModel, offerImport = true))
+    }
+
     /** Later: chats and a task result, with the last skipped step left. */
     @Test
     fun homeSetupLast() = snap("home-setup-last") { Home(ready.copy(setup = listOf(SetupItem.Connectors)), projects) }

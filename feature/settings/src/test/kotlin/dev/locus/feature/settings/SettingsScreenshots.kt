@@ -813,6 +813,9 @@ class SettingsScreenshots : ScreenshotTest() {
         content = backupWithImport(ImportChatsUiState(outcome = ImportOutcome(dev.locus.core.data.chatimport.ImportResult(412, 0, 0), cancelled = true))),
     )
 
+    /** The import's own page, from onboarding's Done step and Home's card (#324): how to get the export, then the import. */
+    @Test fun importPage() = snap("settings-import-page", heightDp = 1400) { ImportChatsPage(ImportChatsUiState(), onBack = {}, onImport = {}) }
+
     private fun importSheet(step: ImportStep) = @androidx.compose.runtime.Composable {
         ImportChatsSheet(step, onChoose = {}, onImport = {}, onCancel = {}, onClose = {}, onChooseAnother = {})
     }

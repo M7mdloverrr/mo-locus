@@ -530,6 +530,9 @@
     <string name="chat_home_setup_linux_title">Install Linux</string>
     <string name="chat_home_setup_linux_body">A small Linux system on this phone lets the agent run commands, Python and git.</string>
     <string name="chat_home_setup_linux_action">Open Workspace</string>
+    <string name="chat_home_import_title">Bring your ChatGPT or Claude chats</string>
+    <string name="chat_home_import_body">Import their data export to keep your old chats here: read-only, searchable, and a new chat can pick up from one. The file is read on this phone.</string>
+    <string name="chat_home_import_action">Import chats</string>
     <string name="chat_home_setup_ssh_title">Add a machine</string>
     <string name="chat_home_setup_ssh_body">Let the agent run commands on a computer you reach over SSH.</string>
     <string name="chat_home_setup_ssh_action">Add a machine</string>

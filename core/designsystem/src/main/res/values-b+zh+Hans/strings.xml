@@ -598,6 +598,7 @@
     <string name="designsystem_settings_ssh">SSH 主机</string>
     <string name="designsystem_settings_logins">已保存的登录</string>
     <string name="designsystem_settings_backup">备份与恢复</string>
+    <string name="designsystem_settings_import_chats">从 ChatGPT 或 Claude 导入</string>
     <string name="designsystem_settings_about">关于与隐私</string>
     <string name="designsystem_settings_diagnostics">诊断</string>
     <string name="designsystem_settings_self_test">自检</string>

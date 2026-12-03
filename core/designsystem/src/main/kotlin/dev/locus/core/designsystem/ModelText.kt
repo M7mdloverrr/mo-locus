@@ -258,6 +258,7 @@ fun SettingsDestination.pathRes(): List<Int> = when (this) {
     SettingsDestination.Ssh -> listOf(R.string.designsystem_settings_ssh)
     SettingsDestination.Logins -> listOf(R.string.designsystem_settings_logins)
     SettingsDestination.Backup -> listOf(R.string.designsystem_settings_backup)
+    SettingsDestination.ImportChats -> listOf(R.string.designsystem_settings_backup, R.string.designsystem_settings_import_chats)
     SettingsDestination.About -> listOf(R.string.designsystem_settings_about)
     SettingsDestination.Diagnostics -> listOf(R.string.designsystem_settings_about, R.string.designsystem_settings_diagnostics)
     SettingsDestination.SelfTest -> listOf(R.string.designsystem_settings_about, R.string.designsystem_settings_diagnostics, R.string.designsystem_settings_self_test)

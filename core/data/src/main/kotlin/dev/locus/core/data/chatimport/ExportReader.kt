@@ -50,7 +50,10 @@ data class ReadSummary(
  * - a zip that holds the conversations as another zip (OpenAI's privacy portal `Conversations__….zip`,
  *   Claude's `conversations-000.zip`), one level deep;
  * - a Claude zip with `conversations.json` (other files, such as `projects.json`, are skipped);
- * - a conversations JSON file on its own.
+ * - a conversations JSON file on its own;
+ * - several of these at once, such as everything Claude's manifest lists: a part without conversations
+ *   (projects, memories, the manifest itself) adds nothing, and only when no part has any does the read
+ *   fail, with [ExportProblem.NoConversations].
  *
  * Each element is recognised by its shape (ChatGPT's `mapping`, Claude's `chat_messages`), the way
  * LibreChat's importer does, so a file's name doesn't decide. See docs/design/import-chats.md.
@@ -78,6 +81,8 @@ class ExportReader(private val attachedLabel: (String) -> String = { "Attached: 
                 val result = when (sniff(input)) {
                     Kind.ZIP -> readZip(ZipInputStream(input), depth = 0, onEntry)
                     Kind.JSON -> readJson(input, onEntry).let { FileResult(1, it) }
+                    // ChatGPT's export_manifest.json, Claude's manifest-….json: part of an export, no chats.
+                    Kind.MANIFEST -> FileResult(0, false)
                     Kind.OTHER -> throw ExportException(ExportProblem.NotAnExport)
                 }
                 conversationFiles += result.files
@@ -119,7 +124,7 @@ class ExportReader(private val attachedLabel: (String) -> String = { "Attached: 
                 }
             }
         }
-        if (files == 0 && depth == 0) throw ExportException(ExportProblem.NoConversations)
+        // A zip without conversations (Claude's projects-000.zip) is one part of the pick; [read] decides.
         return FileResult(files, truncated)
     }
 
@@ -165,7 +170,7 @@ class ExportReader(private val attachedLabel: (String) -> String = { "Attached: 
         }
     }
 
-    private enum class Kind { ZIP, JSON, OTHER }
+    private enum class Kind { ZIP, JSON, MANIFEST, OTHER }
 
     private fun sniff(input: BufferedInputStream): Kind {
         input.mark(8)
@@ -174,7 +179,33 @@ class ExportReader(private val attachedLabel: (String) -> String = { "Attached: 
         input.reset()
         if (n == 4 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte() && head[2] == 3.toByte() && head[3] == 4.toByte()) return Kind.ZIP
         if (n <= 0) return Kind.OTHER
-        return if (startsArray(input)) Kind.JSON else Kind.OTHER
+        return when {
+            startsArray(input) -> Kind.JSON
+            isManifest(input) -> Kind.MANIFEST
+            else -> Kind.OTHER
+        }
+    }
+
+    /**
+     * Whether [input] is an export's manifest: a JSON object listing the export's files, ChatGPT's
+     * `{"version": 1, "logical_files": …}` or Claude's `{"version": "1.0", …, "data_files": […]}`. Only
+     * its start is read; the stream is left where it was.
+     */
+    private fun isManifest(input: BufferedInputStream): Boolean {
+        input.mark(MANIFEST_PEEK)
+        try {
+            val head = ByteArray(MANIFEST_PEEK)
+            var n = 0
+            while (n < head.size) {
+                val r = input.read(head, n, head.size - n)
+                if (r < 0) break
+                n += r
+            }
+            val text = String(head, 0, n, Charsets.UTF_8).trimStart('\uFEFF', ' ', '\n', '\r', '\t')
+            return text.startsWith("{") && MANIFEST_KEYS.any { "\"$it\"" in text }
+        } finally {
+            input.reset()
+        }
     }
 
     /** Whether [input] starts (after a byte-order mark and whitespace) with `[`; the stream is left where it was. */
@@ -232,6 +263,8 @@ class ExportReader(private val attachedLabel: (String) -> String = { "Attached: 
         val CONVERSATIONS = Regex("conversations(-\\d+)?\\.json")
         const val BUFFER = 64 * 1024
         const val PEEK = 4096
+        const val MANIFEST_PEEK = 16 * 1024
+        val MANIFEST_KEYS = listOf("logical_files", "data_files", "export_files")
         const val REPORT_EVERY = 256 * 1024L
     }
 }

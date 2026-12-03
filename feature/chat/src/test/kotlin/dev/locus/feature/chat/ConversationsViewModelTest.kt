@@ -323,6 +323,49 @@ class ConversationsViewModelTest {
         assertTrue(f.graph.settingsRepository.current().setupLater.isEmpty())
     }
 
+    // ---- The import card (docs/design/import-chats.md, #324)
+
+    @Test
+    fun `an empty home offers the import until it's dismissed, and stays dismissed`() = runTest {
+        val f = setupFixture(settings.copy(onboardingDone = true))
+        assertTrue(f.vm.ready().offerImport)
+        f.vm.dismissImportOffer()
+        f.vm.ready { !it.offerImport }
+        assertTrue(f.graph.settingsRepository.current().importOfferClosed)
+        // A new Home (the app reopened) reads the same.
+        val again = host.add(ConversationsViewModel(f.graph.conversations, f.graph.settingsRepository, f.graph.directory, f.graph.runner, f.graph.library, f.graph.tasks, f.graph.workspaceRepository))
+        backgroundScope.launch { again.uiState.collect {} }
+        runCurrent()
+        assertFalse(again.ready().offerImport)
+    }
+
+    @Test
+    fun `importing chats takes the import card away for good, a chat of one's own hides it`() = runTest {
+        val f = setupFixture(settings.copy(onboardingDone = true))
+        assertTrue(f.vm.ready().offerImport)
+        // A chat made in Locus: Home isn't empty any more, but the offer isn't closed.
+        val own = f.graph.conversations.create(null).id
+        f.graph.conversations.appendUserMessage(own, "hello")
+        f.vm.ready { !it.offerImport }
+        assertFalse(f.graph.settingsRepository.current().importOfferClosed)
+        f.graph.conversations.delete(own)
+        f.vm.ready { it.offerImport }
+
+        val export = """[{"title":"Old chat","create_time":1700000000,"update_time":1700000060,"id":"x1","current_node":"a",""" +
+            """"mapping":{"u":{"id":"u","parent":null,"message":{"id":"u","author":{"role":"user"},"content":{"content_type":"text","parts":["hi"]}}},""" +
+            """"a":{"id":"a","parent":"u","message":{"id":"a","author":{"role":"assistant"},"content":{"content_type":"text","parts":["hello"]}}}}}]"""
+        val file = dev.locus.core.data.chatimport.ExportFile("conversations.json", null) { export.byteInputStream() }
+        val importer = dev.locus.core.data.chatimport.ChatImporter(f.graph.conversations)
+        importer.import(listOf(file), importer.scan(listOf(file)).plan().ids)
+        f.vm.ready { !it.offerImport }
+        runCurrent()
+        assertTrue(f.graph.settingsRepository.current().importOfferClosed)
+        // Deleting the imported chats doesn't bring it back.
+        f.graph.conversations.allOnce().forEach { f.graph.conversations.delete(it.id) }
+        runCurrent()
+        assertFalse(f.vm.ready().offerImport)
+    }
+
     @Test
     fun `linux counts as done once installed or when it can't run on the phone`() {
         val s = AppSettings()

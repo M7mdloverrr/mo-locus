@@ -243,6 +243,11 @@
     <string name="onboarding_done_linux_missing">未安装。随时可在“工作区”中安装。</string>
     <string name="onboarding_done_machines">主机</string>
     <string name="onboarding_done_integrations">集成</string>
+    <string name="onboarding_done_import_title">导入你的 ChatGPT 或 Claude 对话</string>
+    <string name="onboarding_done_import_body">把它们的数据导出导入为只读对话，可在这里搜索</string>
+    <plurals name="onboarding_done_import_done">
+        <item quantity="other">已导入 %1$d 个对话。点按可继续导入。</item>
+    </plurals>
     <string name="onboarding_done_none">无</string>
     <string name="onboarding_done_checked">完成</string>
 

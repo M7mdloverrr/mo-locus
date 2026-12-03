@@ -40,6 +40,12 @@ data class AppSettings(
      * before Quick start existed, or went through every step, never see a card.
      */
     val setupLater: Set<SetupItem> = emptySet(),
+    /**
+     * Home's "Bring your ChatGPT or Claude chats" card is done with: dismissed, or chats were imported
+     * (docs/design/import-chats.md). Until then an empty Home offers the import. Not sealed: it grants
+     * nothing, and editing it outside Locus only shows or hides a card.
+     */
+    val importOfferClosed: Boolean = false,
     /** The AI safety reviewer for tool calls; runs on the helper model. Off until the user turns it on. */
     val reviewerMode: ReviewerMode = ReviewerMode.OFF,
     /**

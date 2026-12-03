@@ -1,0 +1,93 @@
+[
+  {
+    "title": null,
+    "create_time": 1787000000.75,
+    "update_time": 1787000060.75,
+    "mapping": {
+      "client-created-root": { "id": "client-created-root", "message": null, "parent": null },
+      "q1000000-0000-4000-8000-000000000201": {
+        "id": "q1000000-0000-4000-8000-000000000201",
+        "message": {
+          "id": "q1000000-0000-4000-8000-000000000201",
+          "author": { "role": "user", "name": null, "metadata": {} },
+          "create_time": 1787000001.0,
+          "content": { "content_type": "text", "parts": ["Convert 180 °C to Fahrenheit"] },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": {}
+        },
+        "parent": "client-created-root"
+      },
+      "q2000000-0000-4000-8000-000000000202": {
+        "id": "q2000000-0000-4000-8000-000000000202",
+        "message": {
+          "id": "q2000000-0000-4000-8000-000000000202",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1787000002.0,
+          "content": { "content_type": "code", "language": "python", "text": "print(180 * 9 / 5 + 32)" },
+          "status": "finished_successfully",
+          "end_turn": false,
+          "weight": 1.0,
+          "recipient": "python",
+          "metadata": {}
+        },
+        "parent": "q1000000-0000-4000-8000-000000000201"
+      },
+      "q3000000-0000-4000-8000-000000000203": {
+        "id": "q3000000-0000-4000-8000-000000000203",
+        "message": {
+          "id": "q3000000-0000-4000-8000-000000000203",
+          "author": { "role": "tool", "name": "python", "metadata": {} },
+          "create_time": 1787000003.0,
+          "content": { "content_type": "execution_output", "text": "356.0" },
+          "status": "finished_successfully",
+          "weight": 1.0,
+          "metadata": { "is_complete": true }
+        },
+        "parent": "q2000000-0000-4000-8000-000000000202"
+      },
+      "q4000000-0000-4000-8000-000000000204": {
+        "id": "q4000000-0000-4000-8000-000000000204",
+        "message": {
+          "id": "q4000000-0000-4000-8000-000000000204",
+          "author": { "role": "assistant", "name": null, "metadata": {} },
+          "create_time": 1787000004.0,
+          "content": { "content_type": "text", "parts": [ { "content_type": "text", "text": "180 °C is 356 °F." } ] },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": { "model_slug": "gpt-5" }
+        },
+        "parent": "q3000000-0000-4000-8000-000000000203"
+      }
+    },
+    "current_node": "q4000000-0000-4000-8000-000000000204",
+    "conversation_id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0003",
+    "default_model_slug": "gpt-5",
+    "id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0003"
+  },
+  {
+    "title": "New chat",
+    "create_time": 1787100000.0,
+    "update_time": 1787100000.0,
+    "mapping": {
+      "client-created-root": { "id": "client-created-root", "message": null, "parent": null },
+      "e1000000-0000-4000-8000-000000000301": {
+        "id": "e1000000-0000-4000-8000-000000000301",
+        "message": {
+          "id": "e1000000-0000-4000-8000-000000000301",
+          "author": { "role": "system", "name": null, "metadata": {} },
+          "create_time": null,
+          "content": { "content_type": "text", "parts": [""] },
+          "status": "finished_successfully",
+          "weight": 0.0,
+          "metadata": { "is_visually_hidden_from_conversation": true }
+        },
+        "parent": "client-created-root"
+      }
+    },
+    "current_node": "e1000000-0000-4000-8000-000000000301",
+    "conversation_id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0004",
+    "id": "6a1f0c2e-5b7d-4c11-9e3a-2b8d4f6a0004"
+  }
+]

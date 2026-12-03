@@ -281,6 +281,12 @@
     <string name="onboarding_done_linux_missing">Not installed. Install it any time in Workspace.</string>
     <string name="onboarding_done_machines">Machines</string>
     <string name="onboarding_done_integrations">Integrations</string>
+    <string name="onboarding_done_import_title">Bring your ChatGPT or Claude chats</string>
+    <string name="onboarding_done_import_body">Import their data export as read-only chats you can search here</string>
+    <plurals name="onboarding_done_import_done">
+        <item quantity="one">%1$d chat imported. Tap to import more.</item>
+        <item quantity="other">%1$d chats imported. Tap to import more.</item>
+    </plurals>
     <string name="onboarding_done_none">None</string>
     <string name="onboarding_done_checked">Done</string>
 

@@ -649,6 +649,7 @@
     <string name="designsystem_settings_ssh">SSH machines</string>
     <string name="designsystem_settings_logins">Saved logins</string>
     <string name="designsystem_settings_backup">Backup &amp; restore</string>
+    <string name="designsystem_settings_import_chats">Import from ChatGPT or Claude</string>
     <string name="designsystem_settings_about">About &amp; privacy</string>
     <string name="designsystem_settings_diagnostics">Diagnostics</string>
     <string name="designsystem_settings_self_test">Self-test</string>

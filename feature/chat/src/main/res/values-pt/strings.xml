@@ -551,6 +551,9 @@
     <string name="chat_home_setup_linux_title">Instale o Linux</string>
     <string name="chat_home_setup_linux_body">Um pequeno sistema Linux neste telefone permite que o agente execute comandos, Python e git.</string>
     <string name="chat_home_setup_linux_action">Abrir Espaço de trabalho</string>
+    <string name="chat_home_import_title">Traga seus chats do ChatGPT ou do Claude</string>
+    <string name="chat_home_import_body">Importe a exportação de dados deles para manter aqui suas conversas antigas: somente leitura, pesquisáveis, e um novo chat pode continuar a partir de uma. O arquivo é lido neste celular.</string>
+    <string name="chat_home_import_action">Importar chats</string>
     <string name="chat_home_setup_ssh_title">Adicione uma máquina</string>
     <string name="chat_home_setup_ssh_body">Deixe o agente executar comandos em um computador que você acessa por SSH.</string>
     <string name="chat_home_setup_ssh_action">Adicionar uma máquina</string>

@@ -1,0 +1,12 @@
+{
+  "uuid": "9e000000-0000-4000-8000-0000000000a1",
+  "name": "Garden planning",
+  "description": "Synthetic project for Locus's tests.",
+  "is_private": true,
+  "is_starter_project": false,
+  "prompt_template": "Keep answers short.",
+  "created_at": "2026-08-01T10:00:00.000000+00:00",
+  "updated_at": "2026-08-02T10:00:00.000000+00:00",
+  "creator": { "uuid": "acc00000-0000-4000-8000-000000000000", "full_name": "Sample Person" },
+  "docs": [ { "uuid": "d0000000-0000-4000-8000-0000000000d1", "filename": "beds.md", "content": "Bed A: herbs. Bed B: beans.", "created_at": "2026-08-01T10:05:00.000000+00:00" } ]
+}

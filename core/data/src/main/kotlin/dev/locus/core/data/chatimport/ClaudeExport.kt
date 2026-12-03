@@ -47,6 +47,9 @@ internal object ClaudeExport {
                 return@forEachIndexed
             }
             val text = StringBuilder()
+            // Image and document blocks name files whose bytes the export doesn't have.
+            val blockFiles = ArrayList<String>()
+            var images = 0
             fun add(s: String?) {
                 val t = s?.trim().orEmpty()
                 if (t.isEmpty()) return
@@ -61,6 +64,8 @@ internal object ClaudeExport {
                         "text" -> add(block.text("text"))
                         "voice_note" -> add(listOfNotNull(block.text("title"), block.text("text")).joinToString("\n"))
                         in HIDDEN_BLOCKS -> Unit
+                        "image" -> block.fileName().let { name -> if (name != null) blockFiles += name else images++ }
+                        "document" -> block.fileName().let { name -> if (name != null) blockFiles += name else unknown++ }
                         else -> if (type != null && block.text("text") != null) add(block.text("text")) else unknown++
                     }
                 }
@@ -80,8 +85,11 @@ internal object ClaudeExport {
             val files = m.arr("files").orEmpty().mapNotNull { (it as? JsonObject)?.text("file_name")?.trim()?.takeIf(String::isNotEmpty) } +
                 m.arr("attachments").orEmpty().mapNotNull { a ->
                     (a as? JsonObject)?.takeIf { it.text("extracted_content").isNullOrBlank() }?.text("file_name")?.trim()?.takeIf(String::isNotEmpty)
-                }
-            raw += RawNode(id, parent, shown = text.isNotEmpty() || files.isNotEmpty(), role = role, text = text.toString(), createdAt = time, notImported = files)
+                } + blockFiles
+            raw += RawNode(
+                id, parent, shown = text.isNotEmpty() || files.isNotEmpty() || images > 0, role = role, text = text.toString(), createdAt = time,
+                notImported = files, imagesNotImported = images,
+            )
         }
         val linked = raw.any { it.parentId != null }
         val nodes = if (linked) raw else {
@@ -105,8 +113,12 @@ internal object ClaudeExport {
                 activeLeaf = tree.activeLeaf,
                 unknownParts = unknown,
                 notImported = tree.messages.flatMap { it.notImported },
+                imagesNotImported = tree.messages.sumOf { it.imagesNotImported },
                 model = obj.text("model"),
             ),
         )
     }
+
+    /** The name an image or document block gives its file, if any (`file_name`, `name` or `title`). */
+    private fun JsonObject.fileName(): String? = sequenceOf("file_name", "name", "title").firstNotNullOfOrNull { text(it)?.trim()?.takeIf(String::isNotEmpty) }
 }

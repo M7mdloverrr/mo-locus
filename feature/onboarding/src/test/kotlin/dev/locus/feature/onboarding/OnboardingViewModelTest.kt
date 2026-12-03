@@ -386,6 +386,22 @@ class OnboardingViewModelTest {
     }
 
     @Test
+    fun `the done step's import row counts the chats imported from it (#324)`() = runTest {
+        val g = TestGraph(backgroundScope, withModel)
+        val vm = vm(g)
+        assertEquals(0, vm.importedChats.first())
+        // Locus's own chats don't count.
+        g.conversations.appendUserMessage(g.conversations.create(null).id, "hello")
+        val export = """[{"title":"Old chat","create_time":1700000000,"update_time":1700000060,"id":"x1","current_node":"a",""" +
+            """"mapping":{"u":{"id":"u","parent":null,"message":{"id":"u","author":{"role":"user"},"content":{"content_type":"text","parts":["hi"]}}},""" +
+            """"a":{"id":"a","parent":"u","message":{"id":"a","author":{"role":"assistant"},"content":{"content_type":"text","parts":["hello"]}}}}}]"""
+        val file = dev.locus.core.data.chatimport.ExportFile("conversations.json", null) { export.byteInputStream() }
+        val importer = dev.locus.core.data.chatimport.ChatImporter(g.conversations)
+        importer.import(listOf(file), importer.scan(listOf(file)).plan().ids)
+        assertEquals(1, vm.importedChats.first { it > 0 })
+    }
+
+    @Test
     fun `saving the identity later clears its setup card`() = runTest {
         val g = TestGraph(backgroundScope, withModel.copy(onboardingDone = true, setupLater = setOf(SetupItem.Identity, SetupItem.Ssh)))
         val vm = vm(g)

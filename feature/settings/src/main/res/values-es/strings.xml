@@ -1344,6 +1344,10 @@
     <!-- Import chats from ChatGPT or Claude (docs/design/import-chats.md) -->
     <string name="settings_import_section">Chats de otras apps</string>
     <string name="settings_import_title">Importar de ChatGPT o Claude</string>
+    <string name="settings_import_get_section">Primero, pide tu exportación</string>
+    <string name="settings_import_get_chatgpt">En ChatGPT: Configuración → Controles de datos → Exportar datos. OpenAI envía por correo un enlace de descarga cuando está lista, lo que puede tardar hasta 7 días. El enlace funciona 24 horas.</string>
+    <string name="settings_import_get_claude">En claude.ai o la app de escritorio (la app del teléfono no puede exportar): Configuración → Privacidad → Exportar datos. Anthropic envía un enlace que caduca a las 24 horas. Descarga el zip de conversaciones.</string>
+    <string name="settings_import_get_note">Después elige abajo el .zip descargado. Si la exportación llegó en varios archivos, elígelos todos a la vez.</string>
     <string name="settings_import_subtitle">Su exportación de datos (.zip), como chats de solo lectura</string>
     <string name="settings_import_ok">Aceptar</string>
     <string name="settings_import_note">El archivo se lee en este teléfono y no se sube nada. Solo se importa el texto de los chats; los archivos y las imágenes se indican por su nombre. Los chats importados no se pueden continuar, pero un chat nuevo puede leerlos.</string>

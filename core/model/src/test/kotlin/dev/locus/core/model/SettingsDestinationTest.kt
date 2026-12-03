@@ -60,6 +60,9 @@ class SettingsDestinationTest {
             // A page's own words lead back to it.
             assertEquals(d, SettingsDestination.inText("See Settings → ${d.path.joinToString(" → ")}."), d.name)
         }
+        // The import page is below Backup & restore; Backup & restore alone is still Backup.
+        assertEquals(SettingsDestination.ImportChats, SettingsDestination.inText("Open Settings → Backup & restore → Import from ChatGPT or Claude."))
+        assertEquals(SettingsDestination.Backup, SettingsDestination.inText("Open Settings → Backup & restore."))
         assertNull(SettingsDestination.fromName("Hub"))
         assertNull(SettingsDestination.fromName(null))
     }

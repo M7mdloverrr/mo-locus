@@ -247,6 +247,13 @@
     <string name="onboarding_done_linux_missing">Não instalado. Instale quando quiser em Espaço de trabalho.</string>
     <string name="onboarding_done_machines">Máquinas</string>
     <string name="onboarding_done_integrations">Integrações</string>
+    <string name="onboarding_done_import_title">Traga seus chats do ChatGPT ou do Claude</string>
+    <string name="onboarding_done_import_body">Importe a exportação de dados deles como chats somente leitura que você pode pesquisar aqui</string>
+    <plurals name="onboarding_done_import_done">
+        <item quantity="one">%1$d chat importado. Toque para importar mais.</item>
+        <item quantity="many">%1$d chats importados. Toque para importar mais.</item>
+        <item quantity="other">%1$d chats importados. Toque para importar mais.</item>
+    </plurals>
     <string name="onboarding_done_none">Nenhum</string>
     <string name="onboarding_done_checked">Concluído</string>
 

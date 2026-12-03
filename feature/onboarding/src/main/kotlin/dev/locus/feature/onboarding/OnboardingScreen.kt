@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -286,6 +287,21 @@ private fun ColumnScope.DoneStep(state: OnboardingUiState, viewModel: Onboarding
         Summary(
             LocusIcons.Plug, stringResource(R.string.onboarding_done_integrations),
             state.integrations.filter { it.second }.takeIf { it.isNotEmpty() }?.joinToString { it.first.name }, stringResource(R.string.onboarding_done_none),
+        )
+    }
+    // Coming from ChatGPT or Claude: the import is one tap away (docs/design/import-chats.md). It opens
+    // Settings → Backup & restore → Import from ChatGPT or Claude; back returns here.
+    val imported by viewModel.importedChats.collectAsStateWithLifecycle()
+    val settings = Locus.settings
+    CardGroup {
+        ListRow(
+            stringResource(R.string.onboarding_done_import_title),
+            subtitle = if (imported > 0) pluralStringResource(R.plurals.onboarding_done_import_done, imported, imported) else stringResource(R.string.onboarding_done_import_body),
+            titleMaxLines = 3,
+            subtitleMaxLines = Int.MAX_VALUE,
+            onClick = settings?.let { links -> { links.open(SettingsDestination.ImportChats) } },
+            leading = { IconTile(LocusIcons.Chats, tint = if (imported > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) },
+            trailing = if (settings != null) ({ RowChevron() }) else null,
         )
     }
 }

@@ -630,6 +630,7 @@
     <string name="designsystem_settings_ssh">Máquinas SSH</string>
     <string name="designsystem_settings_logins">Inicios de sesión guardados</string>
     <string name="designsystem_settings_backup">Copia de seguridad y restauración</string>
+    <string name="designsystem_settings_import_chats">Importar de ChatGPT o Claude</string>
     <string name="designsystem_settings_about">Acerca de y privacidad</string>
     <string name="designsystem_settings_diagnostics">Diagnóstico</string>
     <string name="designsystem_settings_self_test">Autoprueba</string>

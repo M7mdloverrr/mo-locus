@@ -1,0 +1,125 @@
+[
+  {
+    "uuid": "5c1a7e00-0000-4000-8000-0000000000c1",
+    "name": "Weekend hike packing list",
+    "summary": "",
+    "created_at": "2026-09-12T07:30:00.000000+00:00",
+    "updated_at": "2026-09-12T08:10:00.654321+00:00",
+    "account": { "uuid": "acc00000-0000-4000-8000-000000000000" },
+    "chat_messages": [
+      {
+        "uuid": "h1000000-0000-4000-8000-0000000000c1",
+        "text": "What should I pack for a two-day hike?",
+        "content": [
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "injected_prompt_block", "prompt": "<date_note>Today is a Saturday.</date_note>", "injection_source": "date_note" },
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "text", "text": "What should I pack for a two-day hike? Bergwanderung 🥾", "citations": [] }
+        ],
+        "sender": "human",
+        "created_at": "2026-09-12T07:30:01.000000+00:00",
+        "updated_at": "2026-09-12T07:30:01.000000+00:00",
+        "attachments": [
+          { "file_name": "", "file_size": 26, "file_type": "txt", "extracted_content": "Route: ridge loop, 18 km." }
+        ],
+        "files": [ { "file_name": "trail-map.png", "file_uuid": "f0000000-0000-4000-8000-0000000000f1" } ],
+        "parent_message_uuid": "00000000-0000-4000-8000-000000000000"
+      },
+      {
+        "uuid": "a1000000-0000-4000-8000-0000000000c1",
+        "text": "",
+        "content": [
+          {
+            "start_timestamp": "2026-09-12T07:30:05.000000+00:00", "stop_timestamp": "2026-09-12T07:30:08.000000+00:00", "flags": null,
+            "type": "thinking", "thinking": "Two days, one night: shelter, water, layers.", "summaries": [ { "summary": "Listing essentials" } ],
+            "cut_off": false, "truncated": false, "signature": "c2lnbmF0dXJl", "hidden": false, "thinking_hidden": false, "alternative_display_type": null
+          },
+          {
+            "start_timestamp": "2026-09-12T07:30:08.000000+00:00", "stop_timestamp": "2026-09-12T07:30:09.000000+00:00", "flags": null,
+            "type": "tool_use", "id": "toolu_synthetic_01", "name": "WebSearch", "input": { "query": "two day hike packing list" },
+            "message": "Searching the web", "integration_name": null, "icon_name": null, "display_content": null, "mcp_server_url": null
+          },
+          {
+            "start_timestamp": null, "stop_timestamp": null, "flags": null,
+            "type": "tool_result", "tool_use_id": "toolu_synthetic_01", "name": "",
+            "content": [ { "type": "knowledge", "title": "Packing for an overnight hike", "url": "https://example.com/overnight", "text": "Bring a headlamp and a filter.", "metadata": { "type": "webpage_metadata" } } ],
+            "is_error": false, "structured_content": null, "meta": null, "display_content": null
+          },
+          {
+            "start_timestamp": null, "stop_timestamp": null, "flags": null,
+            "type": "text", "text": "Pack layers, a water filter and a headlamp.",
+            "citations": [ { "uuid": "cit00000-0000-4000-8000-000000000001", "start_index": 0, "end_index": 42, "details": { "type": "web_search_citation", "url": "https://example.com/overnight" } } ],
+            "citations_grouping_mode": null
+          },
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "token_budget", "remaining": 1000 }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-09-12T07:30:10.000000+00:00",
+        "updated_at": "2026-09-12T07:30:10.000000+00:00",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": "h1000000-0000-4000-8000-0000000000c1"
+      },
+      {
+        "uuid": "a1b00000-0000-4000-8000-0000000000c1",
+        "text": "Retry: layers, a filter, a headlamp and spare socks.",
+        "content": [
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "text", "text": "Retry: layers, a filter, a headlamp and spare socks.", "citations": [] }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-09-12T07:40:00.000000+00:00",
+        "updated_at": "2026-09-12T07:40:00.000000+00:00",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": "h1000000-0000-4000-8000-0000000000c1"
+      },
+      {
+        "uuid": "h2000000-0000-4000-8000-0000000000c1",
+        "text": "",
+        "content": [
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "voice_note", "title": "Voice note", "text": "Do I need a stove?" },
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "image", "file_uuid": "f0000000-0000-4000-8000-0000000000f2" }
+        ],
+        "sender": "human",
+        "created_at": "2026-09-12T08:00:00.000000+00:00",
+        "updated_at": "2026-09-12T08:00:00.000000+00:00",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": "a1b00000-0000-4000-8000-0000000000c1"
+      },
+      {
+        "uuid": "a2000000-0000-4000-8000-0000000000c1",
+        "text": "A small stove helps for a hot dinner.",
+        "content": [
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "redacted_thinking" },
+          { "start_timestamp": null, "stop_timestamp": null, "flags": null, "type": "text", "text": "A small stove helps for a hot dinner.", "citations": [] }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-09-12T08:00:05.000000+00:00",
+        "updated_at": "2026-09-12T08:00:05.000000+00:00",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": "h2000000-0000-4000-8000-0000000000c1"
+      }
+    ]
+  },
+  {
+    "uuid": "5c1a7e00-0000-4000-8000-0000000000c2",
+    "name": "",
+    "summary": "",
+    "created_at": "2024-05-02T18:00:00.000000Z",
+    "updated_at": "2024-05-02T18:03:00.000000Z",
+    "account": { "uuid": "acc00000-0000-4000-8000-000000000000" },
+    "chat_messages": [
+      { "uuid": "o2000000-0000-4000-8000-0000000000c2", "text": "Rinse it twice, then simmer for 15 minutes.", "sender": "assistant", "created_at": "2024-05-02T18:01:00.000000Z", "updated_at": "2024-05-02T18:01:00.000000Z", "attachments": [], "files": [] },
+      { "uuid": "o1000000-0000-4000-8000-0000000000c2", "text": "How do I cook quinoa?", "sender": "human", "created_at": "2024-05-02T18:00:30.000000Z", "updated_at": "2024-05-02T18:00:30.000000Z", "attachments": [], "files": [] }
+    ]
+  },
+  {
+    "uuid": "5c1a7e00-0000-4000-8000-0000000000c3",
+    "name": "Untitled",
+    "summary": "",
+    "created_at": "2026-10-01T09:00:00.000000+00:00",
+    "updated_at": "2026-10-01T09:00:00.000000+00:00",
+    "account": { "uuid": "acc00000-0000-4000-8000-000000000000" },
+    "chat_messages": []
+  }
+]

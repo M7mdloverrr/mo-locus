@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -239,6 +240,9 @@ fun ConversationsRoute(
                 }
             },
             onDismissSetup = viewModel::dismissSetup,
+            // The import on its own page, with how to get the export; back returns here.
+            onImportChats = { settingsLinks?.open(SettingsDestination.ImportChats) ?: onOpenSettings() },
+            onDismissImport = viewModel::dismissImportOffer,
             onSetLocked = { row, locked -> locker.toggle(row.conversation.id, locked, row.redacted) },
         ),
     )
@@ -270,6 +274,10 @@ internal class HomeActions(
     val onDismissSetup: (SetupItem) -> Unit = {},
     /** Lock this chat, or remove its lock (docs/design/app-lock.md). */
     val onSetLocked: (ConversationRow, Boolean) -> Unit = { _, _ -> },
+    /** The empty Home's import card: Settings → Backup & restore → Import from ChatGPT or Claude (docs/design/import-chats.md). */
+    val onImportChats: () -> Unit = {},
+    /** The import card's close button: it doesn't come back. */
+    val onDismissImport: () -> Unit = {},
 )
 
 /** The All chats filter value for chats outside any project. */
@@ -520,15 +528,32 @@ private fun HomeList(
             item(key = "files-label") { SectionLabel(stringResource(R.string.chat_home_recent_files), action = stringResource(R.string.chat_home_all), onAction = actions.onOpenWorkspace) }
             item(key = "files") { RecentFiles(state, actions.onOpenWorkspaceFile, Modifier.entrance(3)) }
         }
-        if (state.rows.isEmpty()) {
-            item(key = "first") {
-                // On the same edge as the cards' text, like every note on the page.
-                SectionNote(
-                    stringResource(R.string.chat_home_no_chats),
-                    Modifier.padding(top = Spacing.xl).entrance(2),
-                )
-            }
+        if (state.rows.isEmpty()) emptyHomeItems(state.offerImport, actions)
+    }
+}
+
+/** Home with no chats yet: the import offer, while it stands, and the note that there are none. */
+private fun LazyListScope.emptyHomeItems(offerImport: Boolean, actions: HomeActions) {
+    // Someone switching from ChatGPT or Claude: their history, offered while Home has no chats.
+    if (offerImport) {
+        item(key = "import") {
+            SetupCard(
+                title = stringResource(R.string.chat_home_import_title),
+                body = stringResource(R.string.chat_home_import_body),
+                icon = LocusIcons.Chats,
+                action = stringResource(R.string.chat_home_import_action),
+                onAction = actions.onImportChats,
+                onDismiss = actions.onDismissImport,
+                modifier = Modifier.animateItem().padding(top = Spacing.md).entrance(2),
+            )
         }
+    }
+    item(key = "first") {
+        // On the same edge as the cards' text, like every note on the page.
+        SectionNote(
+            stringResource(R.string.chat_home_no_chats),
+            Modifier.padding(top = Spacing.xl).entrance(2),
+        )
     }
 }
 

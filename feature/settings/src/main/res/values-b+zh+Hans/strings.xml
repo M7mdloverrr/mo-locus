@@ -1268,6 +1268,10 @@
     <!-- Import chats from ChatGPT or Claude (docs/design/import-chats.md) -->
     <string name="settings_import_section">来自其他应用的对话</string>
     <string name="settings_import_title">从 ChatGPT 或 Claude 导入</string>
+    <string name="settings_import_get_section">先申请导出数据</string>
+    <string name="settings_import_get_chatgpt">在 ChatGPT 中：设置 → 数据控制 → 导出数据。准备好后 OpenAI 会通过邮件发送下载链接，最长可能需要 7 天。链接 24 小时内有效。</string>
+    <string name="settings_import_get_claude">在 claude.ai 或桌面应用中（手机应用无法导出）：设置 → 隐私 → 导出数据。Anthropic 会发送一个 24 小时后失效的链接。请下载对话（conversations）zip 文件。</string>
+    <string name="settings_import_get_note">然后在下方选择下载的 .zip 文件。如果导出分成了多个文件，请一次全部选中。</string>
     <string name="settings_import_subtitle">将其数据导出文件（.zip）导入为只读对话</string>
     <string name="settings_import_ok">好</string>
     <string name="settings_import_note">文件在这部手机上读取，不会上传任何内容。只导入对话的文字；文件和图片仅列出名称。导入的对话不能继续，但新对话可以读取它们。</string>

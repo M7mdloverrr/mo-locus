@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
@@ -183,6 +184,11 @@ sealed interface ConversationsUiState {
         val setup: List<dev.locus.core.model.SetupItem> = emptyList(),
         /** The phone has a screen lock, so a chat can be locked (docs/design/app-lock.md). */
         val chatLockAvailable: Boolean = false,
+        /**
+         * Home has no chats and the import card wasn't dismissed: it offers "Bring your ChatGPT or Claude
+         * chats" (docs/design/import-chats.md). Gone once chats are imported.
+         */
+        val offerImport: Boolean = false,
     ) : ConversationsUiState
 }
 
@@ -255,6 +261,17 @@ class ConversationsViewModel @Inject constructor(
         // A deferred step set up anywhere (Settings, the Workspace, the agent) is cleared for good, so its
         // card doesn't come back if, say, the machine is later removed.
         checklist?.let { c -> viewModelScope.launch { c.settled.collect { c.clear(it) } } }
+        // Chats were imported (from the card, onboarding or Settings): the import card is done for good,
+        // even if those chats are deleted later.
+        viewModelScope.launch {
+            conversations.all.first { list -> list.any { dev.locus.core.model.ImportedChats.isImported(it.id) } }
+            settings.closeImportOffer()
+        }
+    }
+
+    /** The import card's close button: it doesn't come back. */
+    fun dismissImportOffer() {
+        viewModelScope.launch { settings.closeImportOffer() }
     }
 
     /** The close button on a setup card: that step's card doesn't come back. */
@@ -477,6 +494,8 @@ class ConversationsViewModel @Inject constructor(
             counts = counts,
             setup = setup,
             chatLockAvailable = lock.available,
+            // Not while searching: an empty result isn't an empty Home.
+            offerImport = !s.importOfferClosed && q.isNullOrBlank() && all.isEmpty(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ConversationsUiState.Loading)
 
