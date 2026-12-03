@@ -14,8 +14,6 @@
     <ID>ComplexCondition:SftpTransfer.kt:SftpTransfer$next &lt; end &amp;&amp; queue.size &lt; IN_FLIGHT &amp;&amp; (next &lt; sizeEnd || queue.isEmpty())</ID>
     <ID>ComplexCondition:TranscriptReader.kt:TranscriptReader.Companion$providerId == null &amp;&amp; model == null &amp;&amp; firstTokenMs == null &amp;&amp; totalMs == null &amp;&amp; fallbackFrom == null</ID>
     <ID>ComplexCondition:Updates.kt:Updates$s is UpdateState.Available || s is UpdateState.UpToDate || (s is UpdateState.Failed &amp;&amp; s.release != null &amp;&amp; !hasDownload(s.release))</ID>
-    <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
-    <ID>CyclomaticComplexMethod:AgentRunner.kt:AgentRunner$private suspend fun recoverInterrupted</ID>
     <ID>CyclomaticComplexMethod:AgentService.kt:AgentService$private fun statusNotification: Notification</ID>
     <ID>CyclomaticComplexMethod:AgentStatus.kt:internal fun agentStatus: AgentStatus</ID>
     <ID>CyclomaticComplexMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
@@ -66,7 +64,6 @@
     <ID>DestructuringDeclarationWithTooManyEntries:VaultIsolationTest.kt:VaultIsolationTest$val (anthropicChat, openAiChat, openAiList, anthropicList) = graph.requests</ID>
     <ID>FunctionNaming:CalendarWriteTools.kt:CalendarWriter$fun when_: String</ID>
     <ID>LargeClass:AgentRunner.kt:AgentRunner</ID>
-    <ID>LongMethod:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
     <ID>LongMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
     <ID>LongMethod:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
     <ID>LongMethod:ChatGptExport.kt:ChatGptExport$private fun readMessage: Read</ID>
@@ -78,7 +75,6 @@
     <ID>LongMethod:ScheduledRun.kt:ScheduledRun$suspend fun run: Result</ID>
     <ID>LongMethod:SubagentRunner.kt:SubagentRunner$override suspend fun prepare: PreparedChild</ID>
     <ID>LongMethod:TriggerEngine.kt:TriggerEngine$suspend fun deliver: Outcome</ID>
-    <ID>LoopWithTooManyJumpStatements:AgentRunner.kt:AgentRunner$for</ID>
     <ID>LoopWithTooManyJumpStatements:BackupArchive.kt:BackupArchive$while</ID>
     <ID>LoopWithTooManyJumpStatements:ChatHistoryTools.kt:ChatHistoryRead$for</ID>
     <ID>LoopWithTooManyJumpStatements:EventSources.kt:CalendarEvents$for</ID>
@@ -300,14 +296,6 @@
     <ID>NestedBlockDepth:CalendarWriteTools.kt:Recurrence$fun normalize: String</ID>
     <ID>NestedBlockDepth:ChatGptExport.kt:ChatGptExport$private fun readMessage: Read</ID>
     <ID>NestedBlockDepth:RemoteSync.kt:RemoteSync$suspend fun scanRemote: RemoteScan</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$fun edit: Boolean</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$fun send</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$fun sendCompare: Boolean</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$fun sendRemote: RemoteSend</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun &lt;T&gt; holdSlot: kotlinx.coroutines.Deferred&lt;T&gt;?</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private fun startRun: String?</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun boundaryMessages: List&lt;Message&gt;</ID>
-    <ID>ReturnCount:AgentRunner.kt:AgentRunner$private suspend fun notifyIfResearch</ID>
     <ID>ReturnCount:AndroidCalendar.kt:AndroidCalendar.Companion$fun parseDuration: Long?</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun calendar: UserPick&lt;List&lt;CalendarItem&gt;&gt;</ID>
     <ID>ReturnCount:AndroidPhone.kt:AndroidPhone$override suspend fun pickContact: UserPick&lt;PickedContact&gt;</ID>

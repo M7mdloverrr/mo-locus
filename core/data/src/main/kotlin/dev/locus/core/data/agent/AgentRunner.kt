@@ -45,7 +45,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
@@ -509,9 +508,9 @@ class AgentRunner @Inject constructor(
      * with the message as outside text for the model ([ModeNote.result]), never as the user's words.
      */
     fun send(conversationId: String, text: String, attachments: List<Part.Attachment> = emptyList(), picked: String? = null) {
-        if (text.isBlank() && attachments.isEmpty() && picked == null) return
+        val nothing = text.isBlank() && attachments.isEmpty() && picked == null
         // A read-only imported archive takes no messages, not even queued ones (see [startRun]).
-        if (dev.locus.core.model.ImportedChats.isImported(conversationId)) return
+        if (nothing || dev.locus.core.model.ImportedChats.isImported(conversationId)) return
         if (jobs.containsKey(conversationId)) {
             val takeover = takeovers[conversationId]
             if (takeover != null) {
@@ -519,9 +518,9 @@ class AgentRunner @Inject constructor(
                 // message waits, marked, and runs as a normal turn once the run has stopped at its next step boundary.
                 queueBehindRun(conversationId) { queue.add(conversationId, text.trim(), attachments, note = ModeNote.TAKEN_OVER, result = picked) }
                 takeOver(conversationId, takeover)
-                return
+            } else {
+                queueBehindRun(conversationId) { queue.add(conversationId, text.trim(), attachments, result = picked) }
             }
-            queueBehindRun(conversationId) { queue.add(conversationId, text.trim(), attachments, result = picked) }
             return
         }
         // A new message moves on: earlier blocked calls are no longer offered.
@@ -564,9 +563,8 @@ class AgentRunner @Inject constructor(
         picked: String? = null,
         onSent: suspend (userMessageId: String) -> Unit = {},
     ): Boolean {
-        if (text.isBlank() && attachments.isEmpty() && picked == null) return false
-        if (dev.locus.core.model.ImportedChats.isImported(conversationId)) return false
-        if (jobs.containsKey(conversationId)) return false
+        val nothing = text.isBlank() && attachments.isEmpty() && picked == null
+        if (nothing || dev.locus.core.model.ImportedChats.isImported(conversationId) || jobs.containsKey(conversationId)) return false
         update(conversationId) { it.copy(reviewerBlocks = emptyList()) }
         return start(conversationId) {
             if (compaction.needsCompaction(conversationId)) compaction.compactBeforeTurn(conversationId)
@@ -660,10 +658,10 @@ class AgentRunner @Inject constructor(
      */
     fun sendRemote(conversationId: String, text: String, note: String): RemoteSend {
         if (text.isBlank()) return RemoteSend.Failed
-        if (!jobs.containsKey(conversationId)) sendFromApp(conversationId, text, note)?.let { return RemoteSend.Started(it) }
+        val fresh = if (jobs.containsKey(conversationId)) null else sendFromApp(conversationId, text, note)
         // Busy (or a turn won the chat a moment ago): it joins that turn as a mid-task note. If that
         // turn ended just now, the message starts the next one instead.
-        val started = queueBehindRun(conversationId) { queue.add(conversationId, text.trim(), note = note) }
+        val started = fresh ?: queueBehindRun(conversationId) { queue.add(conversationId, text.trim(), note = note) }
         return started?.let { RemoteSend.Started(it) } ?: RemoteSend.Queued
     }
 
@@ -708,13 +706,12 @@ class AgentRunner @Inject constructor(
         val planMode = conversations.get(conversationId)?.planMode == true
         // Marked as mid-task: the agent reads it now and carries on, rather than taking it as a new task.
         val messages = taken.map { it.toChatMessage(conversationId, planMode, midTask = true) }
-        if (undone == null) return ran + messages
         // An undo rides on the last message the user queued, or joins as a note of its own (ModeNote.isAgentNote).
-        val note = Part.Text(ModeNote.wrap(undone))
-        return ran + if (messages.isEmpty()) {
-            listOf(Message(UUID.randomUUID().toString(), conversationId, Role.USER, listOf(note), System.currentTimeMillis()))
-        } else {
-            messages.dropLast(1) + messages.last().let { it.copy(parts = it.parts + note) }
+        val note = undone?.let { Part.Text(ModeNote.wrap(it)) }
+        return ran + when {
+            note == null -> messages
+            messages.isEmpty() -> listOf(Message(UUID.randomUUID().toString(), conversationId, Role.USER, listOf(note), System.currentTimeMillis()))
+            else -> messages.dropLast(1) + messages.last().let { it.copy(parts = it.parts + note) }
         }
     }
 
@@ -746,8 +743,7 @@ class AgentRunner @Inject constructor(
      * keeps the text and the attachments (#339).
      */
     fun edit(conversationId: String, messageId: String, text: String, attachments: List<Part.Attachment> = emptyList()): Boolean {
-        if (text.isBlank() && attachments.isEmpty()) return false
-        if (busy(conversationId)) return false
+        if ((text.isBlank() && attachments.isEmpty()) || busy(conversationId)) return false
         update(conversationId) { it.copy(reviewerBlocks = emptyList()) }
         return start(conversationId) {
             val original = conversations.history(conversationId).firstOrNull { it.id == messageId } ?: return@start
@@ -922,13 +918,14 @@ class AgentRunner @Inject constructor(
             }
         }
         quietJobs += job
-        if (jobs.putIfAbsent(conversationId, job) != null) {
+        val won = jobs.putIfAbsent(conversationId, job) == null
+        if (won) {
+            job.start()
+        } else {
             quietJobs -= job
             job.cancel()
-            return null
         }
-        job.start()
-        return job
+        return job.takeIf { won }
     }
 
     /**
@@ -976,8 +973,8 @@ class AgentRunner @Inject constructor(
 
     private suspend fun notifyIfResearch(conversationId: String, end: TaskEnd) {
         if (end.outcome == dev.locus.core.model.TaskOutcome.STOPPED) return
-        val plan = dev.locus.core.agent.workflow.WorkflowRender.active(conversations.history(conversationId)) ?: return
-        if (plan.id != dev.locus.core.agent.workflow.ResearchWorkflow.ID) return
+        val plan = dev.locus.core.agent.workflow.WorkflowRender.active(conversations.history(conversationId))
+            ?.takeIf { it.id == dev.locus.core.agent.workflow.ResearchWorkflow.ID } ?: return
         // Worded in the app's language when posted (docs/design/localization.md, "Notifications"); the goal is the user's words.
         val title = when (end.outcome) {
             dev.locus.core.model.TaskOutcome.DONE -> R.string.data_notif_research_done
@@ -996,76 +993,95 @@ class AgentRunner @Inject constructor(
 
     /** As [start], returning the new run's id (for [awaitRun]) instead; null when nothing started. */
     private fun startRun(conversationId: String, auto: BackgroundStart? = null, task: Boolean = true, block: suspend () -> Unit): String? {
-        if (jobs.containsKey(conversationId)) return null
         // An imported chat is a read-only archive (docs/design/import-chats.md): nothing ever runs in it, so
         // its messages never become a provider request. Its screen offers no way to send; this is the backstop.
-        if (dev.locus.core.model.ImportedChats.isImported(conversationId)) return null
+        if (jobs.containsKey(conversationId) || dev.locus.core.model.ImportedChats.isImported(conversationId)) return null
         val record = RunRecord(UUID.randomUUID().toString())
         // Created lazily and started only once it holds the chat's slot, so a caller that loses the race
         // runs nothing and changes nothing.
-        val job = scope.launch(start = CoroutineStart.LAZY) {
-            val self = coroutineContext[Job]!!
-            // The task's record for its receipt ([task] is false for a summary the user asked for: not a task).
-            taskEnds.remove(conversationId)
-            val taskId = if (task) receipts.begin(conversationId) else null
-            var failure: Throwable? = null
-            try {
-                // One budget for everything this job runs: the turn, and any continuation with helper reports.
-                budgets.start(conversationId)
-                block()
-                // Calls the user ran anyway while the turn was going, reports of background helpers that
-                // finished meanwhile, and messages the user queued after the last step boundary: add them
-                // now, then let the agent continue. After an error, queued messages wait for the user.
-                while (true) {
-                    val queued = overrides.take(conversationId)
-                    val reports = if (settings.current().subagentReportsContinue) subagents.engine.takeUncollected(conversationId) else emptyList()
-                    val messages = _states.value[conversationId]?.error == null && queue.has(conversationId)
-                    if (queued.isEmpty() && reports.isEmpty() && !messages) break
-                    // The turn ended before a step boundary: they run now and start the next turn.
-                    queued.forEach { block -> overrides.run(conversationId, block, midTask = false)?.let { conversations.append(it) } }
-                    if (reports.isNotEmpty()) appendHelperReports(conversationId, reports)
-                    if (messages) appendQueued(conversationId)
-                    run(conversationId)
-                }
-            } catch (e: Throwable) {
-                failure = e
-                throw e
-            } finally {
-                // An approved plan's model serves this task only (docs/design/plan-run.md): the chat is back on its own.
-                val ranPlan = planRuns.remove(conversationId)
-                val end = taskEndOf(conversationId, failure)
-                // Whoever waits for this run hears how it ended now, before any cleanup that could fail.
-                finishRecord(conversationId, record, end)
-                taskId?.let { receipts.finish(it, end.outcome, end.detail) }
-                // Taken for a step boundary but never stored (cancelled in between): back in the queue.
-                queue.restore(conversationId)
-                // Cancelled with overrides still queued: offer them again rather than run them.
-                overrides.offerAgain(conversationId)
-                budgets.finish(conversationId)
-                library.refresh()
-                // The slot is held until the cleanup above is done (none of it may touch a newer run's
-                // budget or overrides), and freed only if this job still holds it.
-                jobs.remove(conversationId, self)
-                // Background helpers may still be asking; their requests stay. Skipped if a newer run
-                // took the chat meanwhile: its state is its own. Emitted after the slot is free, so
-                // AgentService sees the run gone and can stop.
-                updateIfIdle(conversationId) { st ->
-                    st.copy(running = false, streamingText = "", progress = "", reasoning = "", thinkingSince = null, thoughtMs = null, activeTool = null, approvals = st.approvals.filter { it.origin != null }, budgetPause = null, planRun = null)
-                        // Said where the user looks next, unless the run ended with a notice of its own.
-                        .let { s -> if (ranPlan != null && s.notice == null) s.withNotice(RunNote.PlanRunDone(ranPlan.label, ranPlan.chatLabel)) else s }
-                }
-                // A research run that finished while Locus was in the background says so (docs/design/deep-research.md).
-                scope.launch { notifyIfResearch(conversationId, end) }
-                // A helper that finished just as this turn ended.
-                scope.launch { continueWithHelperReports(conversationId) }
-                // Sent just as the turn was ending (after its last check): start the next turn with it.
-                // Not after Stop or an error: those wait in the chat for Send or Discard.
-                if (isActive && _states.value[conversationId]?.error == null && queue.has(conversationId)) scope.launch { resume(conversationId, BackgroundStart.QUEUED) }
-            }
+        val job = scope.launch(start = CoroutineStart.LAZY) { runJob(conversationId, record, task, coroutineContext[Job]!!, block) }
+        val started = takeSlot(conversationId, job) && startHeld(conversationId, auto, record, job)
+        return if (started) record.id else null
+    }
+
+    /** What a run's [self] job does ([startRun]): [block], what's waiting after it, then the cleanup however it ended. */
+    private suspend fun runJob(conversationId: String, record: RunRecord, task: Boolean, self: Job, block: suspend () -> Unit) {
+        // The task's record for its receipt ([task] is false for a summary the user asked for: not a task).
+        taskEnds.remove(conversationId)
+        val taskId = if (task) receipts.begin(conversationId) else null
+        var failure: Throwable? = null
+        try {
+            // One budget for everything this job runs: the turn, and any continuation with helper reports.
+            budgets.start(conversationId)
+            block()
+            continueWithWaiting(conversationId)
+        } catch (e: Throwable) {
+            failure = e
+            throw e
+        } finally {
+            endJob(conversationId, record, taskId, failure, self)
         }
-        // The one place a run takes a chat: atomic, so of callers racing on any threads exactly one wins.
-        // Taking the slot and showing the run happen together under slotLock, so an older run's last
-        // updateIfIdle lands either before both or not at all.
+    }
+
+    /**
+     * Calls the user ran anyway while the turn was going, reports of background helpers that finished
+     * meanwhile, and messages the user queued after the last step boundary: add them now, then let the
+     * agent continue. After an error, queued messages wait for the user.
+     */
+    private suspend fun continueWithWaiting(conversationId: String) {
+        while (true) {
+            val queued = overrides.take(conversationId)
+            val reports = if (settings.current().subagentReportsContinue) subagents.engine.takeUncollected(conversationId) else emptyList()
+            val messages = _states.value[conversationId]?.error == null && queue.has(conversationId)
+            if (queued.isEmpty() && reports.isEmpty() && !messages) break
+            // The turn ended before a step boundary: they run now and start the next turn.
+            queued.forEach { block -> overrides.run(conversationId, block, midTask = false)?.let { conversations.append(it) } }
+            if (reports.isNotEmpty()) appendHelperReports(conversationId, reports)
+            if (messages) appendQueued(conversationId)
+            run(conversationId)
+        }
+    }
+
+    /** A run's cleanup ([runJob]): how it ended for whoever waits, its receipt, the chat's slot and state, and what comes next. */
+    private suspend fun endJob(conversationId: String, record: RunRecord, taskId: String?, failure: Throwable?, self: Job) {
+        // An approved plan's model serves this task only (docs/design/plan-run.md): the chat is back on its own.
+        val ranPlan = planRuns.remove(conversationId)
+        val end = taskEndOf(conversationId, failure)
+        // Whoever waits for this run hears how it ended now, before any cleanup that could fail.
+        finishRecord(conversationId, record, end)
+        taskId?.let { receipts.finish(it, end.outcome, end.detail) }
+        // Taken for a step boundary but never stored (cancelled in between): back in the queue.
+        queue.restore(conversationId)
+        // Cancelled with overrides still queued: offer them again rather than run them.
+        overrides.offerAgain(conversationId)
+        budgets.finish(conversationId)
+        library.refresh()
+        // The slot is held until the cleanup above is done (none of it may touch a newer run's
+        // budget or overrides), and freed only if this job still holds it.
+        jobs.remove(conversationId, self)
+        // Background helpers may still be asking; their requests stay. Skipped if a newer run
+        // took the chat meanwhile: its state is its own. Emitted after the slot is free, so
+        // AgentService sees the run gone and can stop.
+        updateIfIdle(conversationId) { st ->
+            st.copy(running = false, streamingText = "", progress = "", reasoning = "", thinkingSince = null, thoughtMs = null, activeTool = null, approvals = st.approvals.filter { it.origin != null }, budgetPause = null, planRun = null)
+                // Said where the user looks next, unless the run ended with a notice of its own.
+                .let { s -> if (ranPlan != null && s.notice == null) s.withNotice(RunNote.PlanRunDone(ranPlan.label, ranPlan.chatLabel)) else s }
+        }
+        // A research run that finished while Locus was in the background says so (docs/design/deep-research.md).
+        scope.launch { notifyIfResearch(conversationId, end) }
+        // A helper that finished just as this turn ended.
+        scope.launch { continueWithHelperReports(conversationId) }
+        // Sent just as the turn was ending (after its last check): start the next turn with it.
+        // Not after Stop or an error: those wait in the chat for Send or Discard.
+        if (self.isActive && _states.value[conversationId]?.error == null && queue.has(conversationId)) scope.launch { resume(conversationId, BackgroundStart.QUEUED) }
+    }
+
+    /**
+     * The one place a run takes a chat: atomic, so of callers racing on any threads exactly one wins. Taking
+     * the slot and showing the run happen together under slotLock, so an older run's last updateIfIdle lands
+     * either before both or not at all. A [job] that lost is cancelled.
+     */
+    private fun takeSlot(conversationId: String, job: Job): Boolean {
         val won = synchronized(slotLock) {
             (jobs.putIfAbsent(conversationId, job) == null).also { won ->
                 // Background helpers' pending approvals and count carry over into the new turn, as do queued messages.
@@ -1076,10 +1092,12 @@ class AgentRunner @Inject constructor(
                 }
             }
         }
-        if (!won) {
-            job.cancel()
-            return null
-        }
+        if (!won) job.cancel()
+        return won
+    }
+
+    /** Starts [job], which holds the chat's slot; false (the slot freed) when Android refused the service for a run Locus started on its own. */
+    private fun startHeld(conversationId: String, auto: BackgroundStart?, record: RunRecord, job: Job): Boolean {
         // Only the slot's holder is the chat's current run, so only its replies are recorded as this run's.
         runRecords[conversationId] = record
         rememberRecord(record)
@@ -1093,11 +1111,12 @@ class AgentRunner @Inject constructor(
             finishRecord(conversationId, record, TaskEnd(dev.locus.core.model.TaskOutcome.STOPPED, "Android didn't let Locus start in the background"))
             jobs.remove(conversationId, job)
             runCatching { onBackgroundStartRefused(conversationId, EngineText.Res(auto.titleRes), EngineText.Res(R.string.data_notif_continue_text)) }
-            return null
+            return false
         }
         job.start()
-        return record.id
+        return true
     }
+
 
     /** One run of a chat, from taking its slot to freeing it: the reply it ended with and how it ended. */
     private class RunRecord(val id: String) {
@@ -1280,8 +1299,23 @@ class AgentRunner @Inject constructor(
         runCatching { proposals.recoverInterrupted() }
         // Tasks the app was killed in the middle of end now, as interrupted, so their receipts say so.
         receipts.closeInterrupted { id -> jobs.containsKey(id) || _states.value[id]?.scheduled == true }
-        // Queued messages survive the app being killed: forget those already in their chat (added just
-        // before it died) and those of deleted chats. The rest show in their chat, to send or discard.
+        recoverQueued()
+        // Helpers cut off with the app keep their chat, are marked interrupted and are never offered "Continue".
+        for (helperChat in conversations.helpersWithStatus(dev.locus.core.model.SubagentStatus.RUNNING)) {
+            if (!subagents.engine.isChild(helperChat.id)) recoverHelper(helperChat.id)
+        }
+        // allOnce() lists the user's chats only; hidden helper chats were handled above.
+        for (conversation in conversations.allOnce()) {
+            // Imported archives never ran here, so there's nothing to recover (and thousands of them shouldn't slow startup).
+            if (!jobs.containsKey(conversation.id) && !dev.locus.core.model.ImportedChats.isImported(conversation.id)) recoverChat(conversation.id)
+        }
+    }
+
+    /**
+     * Queued messages survive the app being killed ([recoverInterrupted]): forget those already in their chat
+     * (added just before it died) and those of deleted chats. The rest show in their chat, to send or discard.
+     */
+    private suspend fun recoverQueued() {
         for (chatId in queue.load()) {
             if (conversations.get(chatId) == null) {
                 queue.clear(chatId)
@@ -1289,44 +1323,42 @@ class AgentRunner @Inject constructor(
                 queue.dropDelivered(chatId, conversations.history(chatId).mapTo(HashSet()) { it.id })
             }
         }
-        // Helpers cut off with the app keep their chat, are marked interrupted and are never offered "Continue".
-        for (helperChat in conversations.helpersWithStatus(dev.locus.core.model.SubagentStatus.RUNNING)) {
-            if (subagents.engine.isChild(helperChat.id)) continue
-            val helperHistory = conversations.history(helperChat.id)
-            // The audit log tells a call that was running from calls that never started.
-            val recovery = recoverTranscript(helperHistory, conversations.auditedDangling(helperChat.id, helperHistory))
-            if (recovery.missingResults.isNotEmpty()) {
-                conversations.append(Message(UUID.randomUUID().toString(), helperChat.id, Role.TOOL, recovery.missingResults, System.currentTimeMillis()))
-            }
-            conversations.setHelperStatus(helperChat.id, dev.locus.core.model.SubagentStatus.INTERRUPTED)
+    }
+
+    /** A helper cut off with the app ([recoverInterrupted]): its open calls answered, marked interrupted. */
+    private suspend fun recoverHelper(helperId: String) {
+        val helperHistory = conversations.history(helperId)
+        // The audit log tells a call that was running from calls that never started.
+        val recovery = recoverTranscript(helperHistory, conversations.auditedDangling(helperId, helperHistory))
+        if (recovery.missingResults.isNotEmpty()) {
+            conversations.append(Message(UUID.randomUUID().toString(), helperId, Role.TOOL, recovery.missingResults, System.currentTimeMillis()))
         }
-        // allOnce() lists the user's chats only; hidden helper chats were handled above.
-        for (conversation in conversations.allOnce()) {
-            if (jobs.containsKey(conversation.id)) continue
-            // Imported archives never ran here, so there's nothing to recover (and thousands of them shouldn't slow startup).
-            if (dev.locus.core.model.ImportedChats.isImported(conversation.id)) continue
-            val history = conversations.history(conversation.id)
-            // A parent cut off mid agent_spawn or agent_send: say which helper it was, so the agent can pick up from there.
-            val helperTools = setOf(dev.locus.core.model.SubagentTools.SPAWN, dev.locus.core.model.SubagentTools.SEND)
-            val helpers = if (history.any { m -> m.toolCalls.any { it.name in helperTools } }) conversations.helpers(conversation.id) else emptyList()
-            val helpersByCall = helpers.associateBy { it.parentCallId }
-            val helpersById = helpers.associateBy { it.id }
-            val recovery = recoverTranscript(history, conversations.auditedDangling(conversation.id, history)) { call ->
-                when (call.name) {
-                    dev.locus.core.model.SubagentTools.SPAWN ->
-                        helpersByCall[call.id].let { dev.locus.core.agent.tools.SubagentReport.interruptedResult(it?.id, it?.title) }
-                    dev.locus.core.model.SubagentTools.SEND ->
-                        dev.locus.core.agent.tools.SubagentReport.sendTarget(call.argumentsJson)?.let(helpersById::get)
-                            ?.let { dev.locus.core.agent.tools.SubagentReport.interruptedResult(it.id, it.title) }
-                    else -> null
-                }
+        conversations.setHelperStatus(helperId, dev.locus.core.model.SubagentStatus.INTERRUPTED)
+    }
+
+    /** A user's chat after the app was killed ([recoverInterrupted]): its open calls answered, and Continue offered if its turn never finished. */
+    private suspend fun recoverChat(conversationId: String) {
+        val history = conversations.history(conversationId)
+        // A parent cut off mid agent_spawn or agent_send: say which helper it was, so the agent can pick up from there.
+        val helperTools = setOf(dev.locus.core.model.SubagentTools.SPAWN, dev.locus.core.model.SubagentTools.SEND)
+        val helpers = if (history.any { m -> m.toolCalls.any { it.name in helperTools } }) conversations.helpers(conversationId) else emptyList()
+        val helpersByCall = helpers.associateBy { it.parentCallId }
+        val helpersById = helpers.associateBy { it.id }
+        val recovery = recoverTranscript(history, conversations.auditedDangling(conversationId, history)) { call ->
+            when (call.name) {
+                dev.locus.core.model.SubagentTools.SPAWN ->
+                    helpersByCall[call.id].let { dev.locus.core.agent.tools.SubagentReport.interruptedResult(it?.id, it?.title) }
+                dev.locus.core.model.SubagentTools.SEND ->
+                    dev.locus.core.agent.tools.SubagentReport.sendTarget(call.argumentsJson)?.let(helpersById::get)
+                        ?.let { dev.locus.core.agent.tools.SubagentReport.interruptedResult(it.id, it.title) }
+                else -> null
             }
-            if (recovery.missingResults.isNotEmpty()) {
-                conversations.append(Message(UUID.randomUUID().toString(), conversation.id, Role.TOOL, recovery.missingResults, System.currentTimeMillis()))
-            }
-            if (recovery.unfinished) {
-                update(conversation.id) { it.copy(interrupted = true).withNotice(RunNote.ClosedMidTask) }
-            }
+        }
+        if (recovery.missingResults.isNotEmpty()) {
+            conversations.append(Message(UUID.randomUUID().toString(), conversationId, Role.TOOL, recovery.missingResults, System.currentTimeMillis()))
+        }
+        if (recovery.unfinished) {
+            update(conversationId) { it.copy(interrupted = true).withNotice(RunNote.ClosedMidTask) }
         }
     }
 
