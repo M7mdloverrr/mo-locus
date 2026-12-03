@@ -83,6 +83,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -101,6 +102,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -180,41 +182,14 @@ fun ChatRoute(
     // Each chat has its own browser; the full-screen browser opened from here shows this chat's.
     LaunchedEffect(viewModel) { viewModel.focusBrowser() }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    // The user signed in themselves in the live browser panel: offer to save it (docs/design/browser.md, "Saved logins").
-    val loginOffer by viewModel.browser.loginOffer.collectAsStateWithLifecycle()
-    val loginScope = androidx.compose.runtime.rememberCoroutineScope()
-    loginOffer?.let { offer ->
-        dev.locus.core.ui.SaveLoginSheet(
-            host = dev.locus.core.model.SiteOrigin.host(offer.origin),
-            username = offer.username,
-            isUpdate = offer.isUpdate,
-            onSave = { user -> loginScope.launch { runCatching { viewModel.browser.saveOffer(user) } } },
-            onNever = { loginScope.launch { runCatching { viewModel.browser.neverOfferSite() } } },
-            onDismiss = viewModel.browser::dismissOffer,
-        )
-    }
+    SaveLoginOffer(viewModel.browser)
     val project by viewModel.projectInfo.collectAsStateWithLifecycle()
     val projectNotice by viewModel.projectNotice.collectAsStateWithLifecycle()
     var projectSheet by remember { mutableStateOf(false) }
     val remote by viewModel.remoteInfo.collectAsStateWithLifecycle()
     var remoteSheet by remember { mutableStateOf(false) }
     val empty = !state.loading && state.items.isEmpty()
-    // The chip under the title: the chat's project, or (when there are projects) a way to put a new chat in one.
-    // A temporary chat is never in a project: ChatScreen shows its Temporary line there instead.
-    val projectHeader: (@Composable () -> Unit)? = when {
-        state.controls.temporary -> null
-        project.current != null -> {
-            {
-                // A project linked to an SSH machine says so next to its name: "Running on build-server".
-                androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(dev.locus.core.designsystem.Spacing.md)) {
-                    ProjectChip(project.current!!.name, onClick = { projectSheet = true })
-                    remote?.let { RemoteChip(it, onClick = { remoteSheet = true }) }
-                }
-            }
-        }
-        project.all.isNotEmpty() -> { { ProjectChip(stringResource(if (empty) R.string.chat_screen_add_to_project else R.string.chat_screen_no_project), onClick = { projectSheet = true }) } }
-        else -> null
-    }
+    val projectHeader = projectHeader(state, project, remote, onProject = { projectSheet = true }, onRemote = { remoteSheet = true })
     remote?.takeIf { remoteSheet }?.let { info ->
         ChatRemoteSheet(info, onDismiss = { remoteSheet = false }, onOpenProject = { onOpenProject(info.projectId) })
     }
@@ -343,53 +318,14 @@ fun ChatRoute(
         projectHeader = projectHeader,
         feedbackState = feedbackState,
         reasoningText = reasoningText,
-        controls = ChatControlActions(
-            setModel = viewModel::setModel,
-            prepareModels = viewModel::prepareModels,
-            toggleFavorite = { viewModel.toggleFavorite(it) },
-            changeModels = { id, change -> viewModel.changePickerModels(id, change) },
-            reloadModels = viewModel::reloadModels,
-            enableCatalog = viewModel::enableCatalog,
-            setEffort = { viewModel.setEffort(it) },
-            setPlanMode = { viewModel.setPlanMode(it) },
-            setToolEnabled = { key, on -> viewModel.setToolEnabled(key, on) },
-            setBudget = { viewModel.setBudget(it) },
-            answerBudget = { viewModel.answerBudget(it) },
-            setMode = { viewModel.setMode(it) },
-            approvePlan = viewModel::approvePlan,
-            cancelPlan = { viewModel.cancelPlan() },
-            runAnyway = viewModel::runAnyway,
-            dismissReviewerBlock = viewModel::dismissReviewerBlock,
-            setCompare = viewModel::setCompare,
-            keepAnswer = viewModel::keepAnswer,
-            confirmCompare = viewModel::confirmCompare,
-            dismissCompare = viewModel::dismissCompareConfirm,
-            setPlanRun = viewModel::setPlanRun,
-            confirmPlanRun = viewModel::confirmPlanRun,
-            dismissPlanRun = viewModel::dismissPlanRunConfirm,
-        ),
-        branches = BranchActions(
-            regenerate = { viewModel.regenerate(it) },
-            edit = viewModel::edit,
-            switchTo = { viewModel.switchBranch(it) },
-            fork = { id, user -> viewModel.fork(id, user, onOpenChat) },
-        ),
+        controls = viewModel.controlActions(),
+        branches = viewModel.branchActions(onOpenChat),
         queue = QueueActions(
             edit = viewModel::editQueued,
             cancel = viewModel::cancelQueued,
             discard = viewModel::discardQueued,
         ),
-        browserView = { modifier ->
-            val activity = androidx.compose.ui.platform.LocalContext.current.findActivity()
-            if (activity != null) {
-                androidx.compose.ui.viewinterop.AndroidView(
-                    factory = { dev.locus.core.browser.WebViewHost(activity, viewModel.browser, conversationId) },
-                    modifier = modifier,
-                    // Detach on close so the browser keeps working off screen.
-                    onRelease = { host -> host.release() },
-                )
-            }
-        },
+        browserView = { modifier -> ChatBrowserView(viewModel.browser, conversationId, modifier) },
         aside = aside,
         asideActions = remember(viewModel) { AsideActions(ask = viewModel::askAside, dismiss = viewModel::dismissAside, clear = viewModel::clearAside) },
         draft = draft,
@@ -402,37 +338,14 @@ fun ChatRoute(
         compareConfirm = compareConfirm,
         planRunConfirm = planRunConfirm,
         heatServices = heatServices,
-        heatActions = remember(viewModel) {
-            HeatActions(
-                light = viewModel::sendLight, sendAnyway = viewModel::sendDespiteHeat, dismiss = viewModel::dismissHeatHold,
-                runDeferred = viewModel::runDeferredNow,
-                stopServices = { viewModel.stopServicesForHeat() }, dismissServices = { viewModel.dismissHeatServices() },
-            )
-        },
+        heatActions = remember(viewModel) { viewModel.heatActions() },
         warningActions = remember(viewModel) {
             SendWarningActions(switchAndSend = viewModel::switchAndSend, sendAnyway = viewModel::sendAnyway, dismiss = viewModel::dismissSendWarning)
         },
-        changes = remember(viewModel) {
-            ChangeActions(
-                check = viewModel::checkUndo,
-                checkTurn = viewModel::checkUndoTurn,
-                undo = { ids -> viewModel.undo(ids = ids) },
-                undoTurn = { turn -> viewModel.undo(turnId = turn) },
-            )
-        },
+        changes = remember(viewModel) { viewModel.changeActions() },
         workflows = workflows,
         rewindPreview = rewindPreview,
-        history = remember(viewModel) {
-            HistoryActions(
-                prepareRewind = viewModel::prepareRewind,
-                confirmRewind = viewModel::confirmRewind,
-                dismissRewind = viewModel::dismissRewind,
-                summariseFrom = viewModel::summariseFrom,
-                useSummary = viewModel::useSummary,
-                discardSummary = viewModel::discardSummary,
-                editSummary = viewModel::editSummary,
-            )
-        },
+        history = remember(viewModel) { viewModel.historyActions() },
         prompts = prompts,
     )
     if (voiceOpen) {
@@ -441,11 +354,7 @@ fun ChatRoute(
             settings = state.voice,
             onSend = send,
             onAnswer = viewModel::answer,
-            blocked = when {
-                sendWarning != null -> stringResource(R.string.chat_voice_say_blocked_model)
-                heatHold != null -> stringResource(R.string.chat_voice_say_blocked_heat)
-                else -> null
-            },
+            blocked = voiceBlocked(sendWarning, heatHold),
             onExit = { voiceOpen = false },
         )
     }
@@ -453,6 +362,130 @@ fun ChatRoute(
     }
     }
 }
+
+/** The user signed in themselves in the live browser panel: offer to save it (docs/design/browser.md, "Saved logins"). */
+@Composable
+private fun SaveLoginOffer(browser: dev.locus.core.browser.AgentBrowser) {
+    val loginOffer by browser.loginOffer.collectAsStateWithLifecycle()
+    val loginScope = androidx.compose.runtime.rememberCoroutineScope()
+    loginOffer?.let { offer ->
+        dev.locus.core.ui.SaveLoginSheet(
+            host = dev.locus.core.model.SiteOrigin.host(offer.origin),
+            username = offer.username,
+            isUpdate = offer.isUpdate,
+            onSave = { user -> loginScope.launch { runCatching { browser.saveOffer(user) } } },
+            onNever = { loginScope.launch { runCatching { browser.neverOfferSite() } } },
+            onDismiss = browser::dismissOffer,
+        )
+    }
+}
+
+/**
+ * The chip under the title: the chat's project, or (when there are projects) a way to put a new chat in one.
+ * A temporary chat is never in a project: ChatScreen shows its Temporary line there instead.
+ */
+private fun projectHeader(
+    state: ChatUiState,
+    project: ChatProjectInfo,
+    remote: ChatRemoteInfo?,
+    onProject: () -> Unit,
+    onRemote: () -> Unit,
+): (@Composable () -> Unit)? {
+    val empty = !state.loading && state.items.isEmpty()
+    val current = project.current
+    return when {
+        state.controls.temporary -> null
+        current != null -> {
+            {
+                // A project linked to an SSH machine says so next to its name: "Running on build-server".
+                androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(dev.locus.core.designsystem.Spacing.md)) {
+                    ProjectChip(current.name, onClick = onProject)
+                    remote?.let { RemoteChip(it, onClick = onRemote) }
+                }
+            }
+        }
+        project.all.isNotEmpty() -> { { ProjectChip(stringResource(if (empty) R.string.chat_screen_add_to_project else R.string.chat_screen_no_project), onClick = onProject) } }
+        else -> null
+    }
+}
+
+/** The live browser panel's page: this chat's browser in a WebView, detached on close so it keeps working off screen. */
+@Composable
+private fun ChatBrowserView(browser: dev.locus.core.browser.AgentBrowser, conversationId: String, modifier: Modifier = Modifier) {
+    val activity = androidx.compose.ui.platform.LocalContext.current.findActivity()
+    if (activity != null) {
+        androidx.compose.ui.viewinterop.AndroidView(
+            factory = { dev.locus.core.browser.WebViewHost(activity, browser, conversationId) },
+            modifier = modifier,
+            // Detach on close so the browser keeps working off screen.
+            onRelease = { host -> host.release() },
+        )
+    }
+}
+
+/** Why voice mode can't send just now: the model can't take the message, or the phone is too hot. */
+@Composable
+private fun voiceBlocked(sendWarning: SendWarning?, heatHold: HeatHold?): String? = when {
+    sendWarning != null -> stringResource(R.string.chat_voice_say_blocked_model)
+    heatHold != null -> stringResource(R.string.chat_voice_say_blocked_heat)
+    else -> null
+}
+
+private fun ChatViewModel.controlActions() = ChatControlActions(
+    setModel = ::setModel,
+    prepareModels = ::prepareModels,
+    toggleFavorite = { toggleFavorite(it) },
+    changeModels = { id, change -> changePickerModels(id, change) },
+    reloadModels = ::reloadModels,
+    enableCatalog = ::enableCatalog,
+    setEffort = { setEffort(it) },
+    setPlanMode = { setPlanMode(it) },
+    setToolEnabled = { key, on -> setToolEnabled(key, on) },
+    setBudget = { setBudget(it) },
+    answerBudget = { answerBudget(it) },
+    setMode = { setMode(it) },
+    approvePlan = ::approvePlan,
+    cancelPlan = { cancelPlan() },
+    runAnyway = ::runAnyway,
+    dismissReviewerBlock = ::dismissReviewerBlock,
+    setCompare = ::setCompare,
+    keepAnswer = ::keepAnswer,
+    confirmCompare = ::confirmCompare,
+    dismissCompare = ::dismissCompareConfirm,
+    setPlanRun = ::setPlanRun,
+    confirmPlanRun = ::confirmPlanRun,
+    dismissPlanRun = ::dismissPlanRunConfirm,
+)
+
+private fun ChatViewModel.branchActions(onOpenChat: (id: String, draft: String?) -> Unit) = BranchActions(
+    regenerate = { regenerate(it) },
+    edit = ::edit,
+    switchTo = { switchBranch(it) },
+    fork = { id, user -> fork(id, user, onOpenChat) },
+)
+
+private fun ChatViewModel.heatActions() = HeatActions(
+    light = ::sendLight, sendAnyway = ::sendDespiteHeat, dismiss = ::dismissHeatHold,
+    runDeferred = ::runDeferredNow,
+    stopServices = { stopServicesForHeat() }, dismissServices = { dismissHeatServices() },
+)
+
+private fun ChatViewModel.changeActions() = ChangeActions(
+    check = ::checkUndo,
+    checkTurn = ::checkUndoTurn,
+    undo = { ids -> undo(ids = ids) },
+    undoTurn = { turn -> undo(turnId = turn) },
+)
+
+private fun ChatViewModel.historyActions() = HistoryActions(
+    prepareRewind = ::prepareRewind,
+    confirmRewind = ::confirmRewind,
+    dismissRewind = ::dismissRewind,
+    summariseFrom = ::summariseFrom,
+    useSummary = ::useSummary,
+    discardSummary = ::discardSummary,
+    editSummary = ::editSummary,
+)
 
 /**
  * The publish sheet while one is open. Publishing from a locked chat asks for authentication right
@@ -595,16 +628,276 @@ internal fun ChatScreen(
     /** An approval on another model waiting for the user's OK (docs/design/plan-run.md); null when none. */
     planRunConfirm: PlanRunConfirm? = null,
 ) {
-    // Opening at a search result: until it's been shown, keep the list where we put it.
-    var focus by rememberSaveable { mutableStateOf(focusMessageId) }
-    var flashKey by remember { mutableStateOf<String?>(null) }
-    var panel by rememberSaveable { mutableStateOf<LivePanelKind?>(null) }
-    // Hoisted so the empty-state suggestions can fill the composer.
-    var text by rememberSaveable { mutableStateOf(draft ?: savedDraft) }
-    var sheet by rememberSaveable { mutableStateOf<ControlSheet?>(null) }
-    // What a temporary chat means, from the Temporary chip under the title.
-    var temporarySheet by rememberSaveable { mutableStateOf(false) }
-    if (temporarySheet) TemporarySheet(onDismiss = { temporarySheet = false })
+    val ui = ChatScreenState(
+        // Opening at a search result: until it's been shown, keep the list where we put it.
+        focusState = rememberSaveable { mutableStateOf(focusMessageId) },
+        flashKeyState = remember { mutableStateOf<String?>(null) },
+        panelState = rememberSaveable { mutableStateOf<LivePanelKind?>(null) },
+        // Hoisted so the empty-state suggestions can fill the composer.
+        textState = rememberSaveable { mutableStateOf(draft ?: savedDraft) },
+        sheetState = rememberSaveable { mutableStateOf<ControlSheet?>(null) },
+        // What a temporary chat means, from the Temporary chip under the title.
+        temporarySheetState = rememberSaveable { mutableStateOf(false) },
+        // The composer's Aside switch: the next Send asks a side question (as `/btw`) instead of messaging the task.
+        asideOnState = rememberSaveable { mutableStateOf(false) },
+        // Plans the user cancelled here; Cancel also turns plan mode off, which is what persists.
+        cancelledPlansState = rememberSaveable { mutableStateOf(listOf<String>()) },
+        // The user message being edited: sending makes a branch beside it. Null sends a new message.
+        editingState = rememberSaveable { mutableStateOf<String?>(null) },
+        // The queued message being edited (steer and queue): sending changes it before it goes.
+        editingQueuedState = rememberSaveable { mutableStateOf<String?>(null) },
+        // What the composer held when an edit began: it comes back when the edit is sent or cancelled (#319).
+        stashedState = rememberSaveable { mutableStateOf<String?>(null) },
+        // Summarise from here: the message whose sheet is open.
+        summariseFromState = rememberSaveable { mutableStateOf<String?>(null) },
+        // A new summary draft opens its editor once; closing it leaves the draft as a card at the end of the chat.
+        reviewedDraftState = rememberSaveable { mutableStateOf<String?>(null) },
+        reviewingState = rememberSaveable { mutableStateOf(false) },
+        // The checkpoint whose summary is being edited.
+        editingSummaryState = rememberSaveable { mutableStateOf<String?>(null) },
+        showTokensState = remember { mutableStateOf(false) },
+        // The error banner's Details: what failed, with the provider's scrubbed answer.
+        showFailureState = remember { mutableStateOf(false) },
+        // A search result on another branch: switch to it once.
+        askedBranchState = rememberSaveable { mutableStateOf(false) },
+    )
+    HeldSendSheets(ui, sendWarning, warningActions, heatHold, heatActions, compareConfirm, planRunConfirm, controls)
+    val composerDraft = ui.composerDraft
+    LaunchedEffect(composerDraft) { onDraftChange(composerDraft) }
+    // Back leaves an edit (restoring the draft) or the Aside switch before it leaves the chat (#319).
+    androidx.activity.compose.BackHandler(enabled = ui.editingAny || ui.asideOn) {
+        if (ui.editingAny) ui.endEdit() else ui.asideOn = false
+    }
+    HistorySheets(state, ui, rewindPreview, history)
+    val readAloud = rememberChatReadAloud(state.run.running, voiceActive, state.voice.rate)
+    ChatInfoSheets(state, ui, sent, onCompact, showSent = onShowSent, hideSent = onHideSent)
+    val listState = rememberLazyListState()
+    val live = rememberLiveTranscript(state, listState, streamingText, holdPosition = ui.focus != null)
+    val scope = rememberCoroutineScope()
+    TranscriptEffects(state, state.rows, listState, ui, branches)
+    val receiptActions = rememberReceiptActions(listState, state.rows, scope, ui, workflows, onOpenActivity)
+    // The chat hosts its own messages, so they show above the composer rather than over it.
+    ProvideLocusFeedback(feedbackState) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            snackbarHost = { LocusFeedbackHost(feedbackState) },
+            topBar = { ChatTopBar(state, ui, ChatHeaderSlots(projectHeader, lockButton, waiting, onOpenWaiting), onBack, onSaveExport) },
+            bottomBar = {
+                val dock = DockActions(
+                    onSend = onSend, onStop = onStop, onResume = onResume, onDismissMessages = onDismissMessages, onCompact = onCompact,
+                    onOpenBrowser = onOpenBrowser, onContinueImported = onContinueImported, onAnswer = onAnswer, onRemember = onRemember,
+                    onDenyWithReason = onDenyWithReason, onAnswerQuestion = onAnswerQuestion, onAttach = onAttach,
+                    onRemoveAttachment = onRemoveAttachment, onRemovePick = onRemovePick, onVoiceMode = onVoiceMode,
+                    controls = controls, queue = queue, branches = branches, asideActions = asideActions, heatActions = heatActions,
+                    workflows = workflows, aside = aside, heatServices = heatServices, prompts = prompts,
+                )
+                ChatDock(state, ui, live.follower, live.index, dock, onJumpToLatest = { scope.launch { live.follower.resume() } })
+            },
+        ) { padding ->
+            // The transcript, beside a live panel when one is open.
+            val content = TranscriptContent(listState, state.rows, live.index, live.showLive, { live.shown.value }, reasoningText)
+            val actions = TranscriptActions(controls, branches, history, changes, queue, receiptActions, readAloud, workflows, onShowSent, sentKept)
+            ChatBody(padding, state, ui, LivePanelHost(browserView, onOpenBrowser, onOpenTerminal), content, actions)
+        }
+    } // ProvideLocusFeedback
+}
+
+/**
+ * [ChatScreen]'s own state: the composer's text and the edits that borrow it (#319), which sheet or live
+ * panel is open, and the search result being brought into view. [ChatScreen] creates each value, so
+ * its saved-state key stays there; this reads and writes them for the screen's parts.
+ */
+@androidx.compose.runtime.Stable
+private data class ChatScreenState(
+    private val focusState: MutableState<String?>,
+    private val flashKeyState: MutableState<String?>,
+    private val panelState: MutableState<LivePanelKind?>,
+    private val textState: MutableState<String>,
+    private val sheetState: MutableState<ControlSheet?>,
+    private val temporarySheetState: MutableState<Boolean>,
+    private val asideOnState: MutableState<Boolean>,
+    private val cancelledPlansState: MutableState<List<String>>,
+    private val editingState: MutableState<String?>,
+    private val editingQueuedState: MutableState<String?>,
+    private val stashedState: MutableState<String?>,
+    private val summariseFromState: MutableState<String?>,
+    private val reviewedDraftState: MutableState<String?>,
+    private val reviewingState: MutableState<Boolean>,
+    private val editingSummaryState: MutableState<String?>,
+    private val showTokensState: MutableState<Boolean>,
+    private val showFailureState: MutableState<Boolean>,
+    private val askedBranchState: MutableState<Boolean>,
+) {
+    var focus by focusState
+    var flashKey by flashKeyState
+    var panel by panelState
+    var text by textState
+    var sheet by sheetState
+    var temporarySheet by temporarySheetState
+    var asideOn by asideOnState
+    var cancelledPlans by cancelledPlansState
+    var editing by editingState
+    var editingQueued by editingQueuedState
+    var stashed by stashedState
+    var summariseFrom by summariseFromState
+    var reviewedDraft by reviewedDraftState
+    var reviewing by reviewingState
+    var editingSummary by editingSummaryState
+    var showTokens by showTokensState
+    var showFailure by showFailureState
+    var askedBranch by askedBranchState
+
+    /** A message, or a queued one, is being edited in the composer. */
+    val editingAny: Boolean get() = editing != null || editingQueued != null
+
+    /** The draft is what the user typed for a new message; while an edit is open, it's the text set aside. */
+    val composerDraft: String get() = if (editingAny) stashed.orEmpty() else text
+
+    fun beginEdit(edited: String) {
+        if (editing == null && editingQueued == null) stashed = text
+        text = edited
+    }
+
+    fun endEdit() {
+        when {
+            editingQueued != null -> text = stashed.orEmpty()
+            // Closing a message's edit over an empty composer keeps its text, to send as a new message
+            // (docs/design/branching.md); a draft that was there comes back instead.
+            editing != null -> stashed?.takeIf { it.isNotBlank() }?.let { text = it }
+        }
+        editing = null
+        editingQueued = null
+        stashed = null
+    }
+
+    /** Nothing was sent: the message goes back into the composer, unless the user has typed since. */
+    fun restore(message: String) {
+        if (text.isBlank()) text = message
+    }
+
+    /**
+     * The queued message being edited was sent meanwhile: there's nothing left to change, so stop editing
+     * (the typed text stays in the box, to send as a new message or clear).
+     */
+    fun dropQueuedEdit() {
+        editingQueued = null
+        // The draft set aside for the edit comes back after the typed text, so neither is lost (#319).
+        stashed?.takeIf { it.isNotBlank() && it != text }?.let { text = if (text.isBlank()) it else "$text\n\n$it" }
+        stashed = null
+    }
+
+    /** The composer's Send: a side question, a queued message's or a message's edit, or a new message. */
+    fun send(asideActions: AsideActions, queue: QueueActions, branches: BranchActions, canBranch: Boolean, onSend: (String) -> Unit) {
+        val target = editing
+        val queuedTarget = editingQueued
+        // A side question (`/btw …` or the Aside switch) is answered apart: it never edits,
+        // queues or sends anything to the task.
+        val side = sideCommandFor(text, asideOn)
+        if (side != null) {
+            asideActions.ask(side)
+            asideOn = false
+            text = ""
+        } else {
+            val sent = when {
+                queuedTarget != null -> { queue.edit(queuedTarget, text); true }
+                // Not started (the chat got busy, which it says): the text and the edit stay (#339).
+                target != null && canBranch -> branches.edit(target, text)
+                else -> { onSend(text); true }
+            }
+            if (sent) {
+                text = ""
+                // An edit sent: the draft set aside for it comes back.
+                endEdit()
+            }
+        }
+    }
+
+    fun togglePanel(kind: LivePanelKind) {
+        panel = if (panel == kind) null else kind
+    }
+}
+
+/** What the transcript shows besides its rows: the turn in progress, and the one pass over the rows (#321). */
+private class TranscriptContent(
+    val list: LazyListState,
+    val rows: List<TranscriptRow>,
+    val index: TranscriptIndex,
+    val showLive: Boolean,
+    val streamed: () -> String,
+    val reasoning: () -> String,
+)
+
+/** What the transcript's rows can do. */
+private data class TranscriptActions(
+    val controls: ChatControlActions,
+    val branches: BranchActions,
+    val history: HistoryActions,
+    val changes: ChangeActions,
+    val queue: QueueActions,
+    val receipts: ReceiptActions,
+    val readAloud: ReadAloud,
+    val workflows: WorkflowActions,
+    /** Opens "What was sent" for a reply's request (its message id). */
+    val showSent: (String?) -> Unit,
+    val sentKept: (String) -> Boolean,
+)
+
+/** The header's slots from the route: the project chip, the lock, and other chats waiting. */
+private class ChatHeaderSlots(
+    val projectHeader: (@Composable () -> Unit)?,
+    val lockButton: (@Composable () -> Unit)?,
+    val waiting: WaitingBannerState?,
+    val onOpenWaiting: (String) -> Unit,
+)
+
+/** What a live panel needs from the route: the browser's view, and the full-screen browser and terminal. */
+private class LivePanelHost(
+    val browserView: (@Composable (Modifier) -> Unit)?,
+    val onOpenBrowser: () -> Unit,
+    val onOpenTerminal: () -> Unit,
+)
+
+/** What the dock under the transcript (its cards and the composer) can do, and what it shows besides the chat's state. */
+private data class DockActions(
+    val onSend: (String) -> Unit,
+    val onStop: () -> Unit,
+    val onResume: () -> Unit,
+    val onDismissMessages: () -> Unit,
+    val onCompact: () -> Unit,
+    val onOpenBrowser: () -> Unit,
+    val onContinueImported: () -> Unit,
+    val onAnswer: (String, Boolean) -> Unit,
+    val onRemember: (String, dev.locus.core.agent.ApprovalAnswer) -> Unit,
+    val onDenyWithReason: ((String, String) -> Unit)?,
+    val onAnswerQuestion: (String, dev.locus.core.agent.tools.QuestionAnswer) -> Unit,
+    val onAttach: (List<android.net.Uri>) -> Unit,
+    val onRemoveAttachment: (Part.Attachment) -> Unit,
+    val onRemovePick: () -> Unit,
+    val onVoiceMode: (() -> Unit)?,
+    val controls: ChatControlActions,
+    val queue: QueueActions,
+    val branches: BranchActions,
+    val asideActions: AsideActions,
+    val heatActions: HeatActions,
+    val workflows: WorkflowActions,
+    val aside: dev.locus.core.data.agent.SideThread?,
+    val heatServices: List<String>,
+    val prompts: ComposerPrompts?,
+)
+
+/** The sheets that hold a message before it goes, and what a temporary chat means. */
+@Composable
+private fun HeldSendSheets(
+    ui: ChatScreenState,
+    sendWarning: SendWarning?,
+    warningActions: SendWarningActions,
+    heatHold: HeatHold?,
+    heatActions: HeatActions,
+    compareConfirm: CompareConfirm?,
+    planRunConfirm: PlanRunConfirm?,
+    controls: ChatControlActions,
+) {
+    if (ui.temporarySheet) TemporarySheet(onDismiss = { ui.temporarySheet = false })
     if (sendWarning != null) {
         SendWarningDialog(
             sendWarning,
@@ -613,13 +906,13 @@ internal fun ChatScreen(
             // Nothing was sent: the message goes back into the composer and the model sheet opens, so the
             // user picks a model and sends again.
             onChooseModel = {
-                if (text.isBlank()) text = sendWarning.text
+                ui.restore(sendWarning.text)
                 warningActions.dismiss()
-                sheet = ControlSheet.Model
+                ui.sheet = ControlSheet.Model
             },
             // Nothing was sent: the message goes back into the composer.
             onCancel = {
-                if (text.isBlank()) text = sendWarning.text
+                ui.restore(sendWarning.text)
                 warningActions.dismiss()
             },
         )
@@ -631,7 +924,7 @@ internal fun ChatScreen(
             onSendAnyway = heatActions.sendAnyway,
             // Nothing was sent: the message goes back into the composer, to send once the phone cools.
             onNotNow = {
-                if (text.isBlank()) text = heatHold.text
+                ui.restore(heatHold.text)
                 heatActions.dismiss()
             },
         )
@@ -642,150 +935,146 @@ internal fun ChatScreen(
             onSend = controls.confirmCompare,
             // Nothing was sent: the message goes back into the composer.
             onCancel = {
-                if (text.isBlank()) text = compareConfirm.text
+                ui.restore(compareConfirm.text)
                 controls.dismissCompare()
             },
         )
     }
     // Nothing ran: the plan still waits, with its model still picked.
     if (planRunConfirm != null) PlanRunConfirmSheet(planRunConfirm, onRun = controls.confirmPlanRun, onCancel = controls.dismissPlanRun)
-    // The composer's Aside switch: the next Send asks a side question (as `/btw`) instead of messaging the task.
-    var asideOn by rememberSaveable { mutableStateOf(false) }
-    // Plans the user cancelled here; Cancel also turns plan mode off, which is what persists.
-    var cancelledPlans by rememberSaveable { mutableStateOf(listOf<String>()) }
-    // The user message being edited: sending makes a branch beside it. Null sends a new message.
-    var editing by rememberSaveable { mutableStateOf<String?>(null) }
-    // The queued message being edited (steer and queue): sending changes it before it goes.
-    var editingQueued by rememberSaveable { mutableStateOf<String?>(null) }
-    // What the composer held when an edit began: it comes back when the edit is sent or cancelled (#319).
-    var stashed by rememberSaveable { mutableStateOf<String?>(null) }
-    val beginEdit = { edited: String ->
-        if (editing == null && editingQueued == null) stashed = text
-        text = edited
-    }
-    val endEdit = {
-        when {
-            editingQueued != null -> text = stashed.orEmpty()
-            // Closing a message's edit over an empty composer keeps its text, to send as a new message
-            // (docs/design/branching.md); a draft that was there comes back instead.
-            editing != null -> stashed?.takeIf { it.isNotBlank() }?.let { text = it }
-        }
-        editing = null
-        editingQueued = null
-        stashed = null
-    }
-    // The draft is what the user typed for a new message; while an edit is open, it's the text set aside.
-    val composerDraft = if (editing != null || editingQueued != null) stashed.orEmpty() else text
-    LaunchedEffect(composerDraft) { onDraftChange(composerDraft) }
-    // Back leaves an edit (restoring the draft) or the Aside switch before it leaves the chat (#319).
-    androidx.activity.compose.BackHandler(enabled = editing != null || editingQueued != null || asideOn) {
-        if (editing != null || editingQueued != null) endEdit() else asideOn = false
-    }
-    // Branch actions wait while the agent works: a run continues the branch it started on.
-    val canBranch = !state.run.running
-    // A plan's Edit starts the reply that changes it (#319).
-    val planChangePrefix = stringResource(R.string.chat_screen_plan_change_prefix)
-    // Rewind here and Summarise from here (docs/design/rewind.md): the confirm sheets and the summary editor.
+}
+
+/** Rewind here and Summarise from here (docs/design/rewind.md): the confirm sheets and the summary editor. */
+@Composable
+private fun HistorySheets(state: ChatUiState, ui: ChatScreenState, rewindPreview: dev.locus.core.data.agent.RewindPreview?, history: HistoryActions) {
     rewindPreview?.let { preview ->
         RewindSheet(
             preview,
             onConfirm = {
                 history.confirmRewind { draft ->
                     // A user message rewound to goes back into the composer, as Edit would put it there.
-                    editing = null
-                    editingQueued = null
-                    text = draft
+                    ui.editing = null
+                    ui.editingQueued = null
+                    ui.text = draft
                 }
             },
             onDismiss = history.dismissRewind,
         )
     }
-    var summariseFrom by rememberSaveable { mutableStateOf<String?>(null) }
+    SummariseFromSheet(state, ui, history)
+    SummaryDraftEditor(state, ui, history)
+    CheckpointSummaryEditor(state, ui, history)
+}
+
+/** Summarise from here's sheet, while it's still offered for its message. */
+@Composable
+private fun SummariseFromSheet(state: ChatUiState, ui: ChatScreenState, history: HistoryActions) {
     // No longer offered (a run started, the chat moved on): the sheet closes.
-    val summariseActions = summariseFrom?.let { state.messageActions[it] }?.takeIf { it.summarise == null && !state.run.running }
-    LaunchedEffect(summariseFrom, summariseActions, state.loading) { if (summariseActions == null && !state.loading) summariseFrom = null }
-    summariseFrom?.let { id ->
+    val summariseActions = ui.summariseFrom?.let { state.messageActions[it] }?.takeIf { it.summarise == null && !state.run.running }
+    LaunchedEffect(ui.summariseFrom, summariseActions, state.loading) { if (summariseActions == null && !state.loading) ui.summariseFrom = null }
+    ui.summariseFrom?.let { id ->
         summariseActions?.let { actions ->
             SummariseSheet(
                 userMessage = state.items.any { it is ChatItem.User && it.key == id },
                 count = actions.summariseCount,
-                onConfirm = { instructions -> summariseFrom = null; history.summariseFrom(id, instructions) },
-                onDismiss = { summariseFrom = null },
+                onConfirm = { instructions -> ui.summariseFrom = null; history.summariseFrom(id, instructions) },
+                onDismiss = { ui.summariseFrom = null },
             )
         }
     }
-    // A new draft opens its editor once; closing it leaves the draft as a card at the end of the chat.
+}
+
+/** A new summary draft opens its editor once; closing it leaves the draft as a card at the end of the chat. */
+@Composable
+private fun SummaryDraftEditor(state: ChatUiState, ui: ChatScreenState, history: HistoryActions) {
     val draftSummary = state.run.summaryDraft
-    var reviewedDraft by rememberSaveable { mutableStateOf<String?>(null) }
-    var reviewing by rememberSaveable { mutableStateOf(false) }
     val draftKey = draftSummary?.let { "${it.messageId}:${it.text.hashCode()}" }
     LaunchedEffect(draftKey) {
-        if (draftKey != null && draftKey != reviewedDraft) {
-            reviewedDraft = draftKey
-            reviewing = true
+        if (draftKey != null && draftKey != ui.reviewedDraft) {
+            ui.reviewedDraft = draftKey
+            ui.reviewing = true
         }
     }
-    if (draftSummary != null && reviewing) {
+    if (draftSummary != null && ui.reviewing) {
         SummaryEditorSheet(
             initial = draftSummary.text,
             count = draftSummary.replaced,
             review = true,
-            onSave = { reviewing = false; history.useSummary(it) },
-            onDismiss = { reviewing = false },
-            onDiscard = { reviewing = false; history.discardSummary() },
+            onSave = { ui.reviewing = false; history.useSummary(it) },
+            onDismiss = { ui.reviewing = false },
+            onDiscard = { ui.reviewing = false; history.discardSummary() },
         )
     }
-    var editingSummary by rememberSaveable { mutableStateOf<String?>(null) }
-    // Only while the model hasn't read it: the sheet closes once that changes.
-    val editedCheckpoint = editingSummary?.takeIf { it == state.editableCheckpoint && !state.run.running }
+}
+
+/** A checkpoint's summary in the editor, only while the model hasn't read it: the sheet closes once that changes. */
+@Composable
+private fun CheckpointSummaryEditor(state: ChatUiState, ui: ChatScreenState, history: HistoryActions) {
+    val editedCheckpoint = ui.editingSummary?.takeIf { it == state.editableCheckpoint && !state.run.running }
         ?.let { id -> state.items.firstOrNull { it.key == id } as? ChatItem.Checkpoint }
-    LaunchedEffect(editingSummary, editedCheckpoint, state.loading) { if (editedCheckpoint == null && !state.loading) editingSummary = null }
-    editingSummary?.let { id ->
+    LaunchedEffect(ui.editingSummary, editedCheckpoint, state.loading) { if (editedCheckpoint == null && !state.loading) ui.editingSummary = null }
+    ui.editingSummary?.let { id ->
         editedCheckpoint?.let { checkpoint ->
             SummaryEditorSheet(
                 initial = checkpoint.summary,
                 count = checkpoint.replaced,
                 review = false,
-                onSave = { editingSummary = null; history.editSummary(id, it) },
-                onDismiss = { editingSummary = null },
+                onSave = { ui.editingSummary = null; history.editSummary(id, it) },
+                onDismiss = { ui.editingSummary = null },
             )
         }
     }
-    // Read aloud: one reply at a time; a new message (any run starting) or leaving the chat stops it.
+}
+
+/** Read aloud: one reply at a time; a new message (any run starting), voice mode or leaving the chat stops it. */
+@Composable
+private fun rememberChatReadAloud(running: Boolean, voiceActive: Boolean, rate: Float): ReadAloud {
     val readAloud = rememberReadAloud()
-    LaunchedEffect(state.run.running) { if (state.run.running) readAloud.stop() }
+    LaunchedEffect(running) { if (running) readAloud.stop() }
     LaunchedEffect(voiceActive) { if (voiceActive) readAloud.stop() }
-    readAloud.rate = state.voice.rate
-    var showTokens by remember { mutableStateOf(false) }
-    if (showTokens) {
+    readAloud.rate = rate
+    return readAloud
+}
+
+/** The header's context breakdown, "What was sent", and an error's details. */
+@Composable
+private fun ChatInfoSheets(
+    state: ChatUiState,
+    ui: ChatScreenState,
+    sent: SentState?,
+    onCompact: () -> Unit,
+    showSent: (String?) -> Unit,
+    hideSent: () -> Unit,
+) {
+    if (ui.showTokens) {
         TokensSheet(
             state.tokens,
             state.provider,
             canCompact = !state.run.running && state.items.size >= 4,
-            onCompact = { showTokens = false; onCompact() },
-            onShowSent = { showTokens = false; onShowSent(null) },
-            onDismiss = { showTokens = false },
+            onCompact = { ui.showTokens = false; onCompact() },
+            onShowSent = { ui.showTokens = false; showSent(null) },
+            onDismiss = { ui.showTokens = false },
         )
     }
-    sent?.let { WhatWasSentSheet(it, onDismiss = onHideSent) }
-    // The error banner's Details: what failed, with the provider's scrubbed answer.
-    var showFailure by remember { mutableStateOf(false) }
+    sent?.let { WhatWasSentSheet(it, onDismiss = hideSent) }
     val failure = state.run.failure
     val failureMessage = state.run.error
-    if (showFailure && failure != null && failureMessage != null) {
-        FailureDetailsSheet(failure, failureMessage, onDismiss = { showFailure = false })
+    if (ui.showFailure && failure != null && failureMessage != null) {
+        FailureDetailsSheet(failure, failureMessage, onDismiss = { ui.showFailure = false })
     }
-    val rows = state.rows
-    val listState = rememberLazyListState()
+}
 
-    // The runner clears the streamed text as soon as the message is saved, but the saved message reaches
-    // us a moment later through the database. Keep showing the streamed text until the transcript changes
-    // (or briefly, if it was discarded by a retry), so the reply doesn't vanish and reappear.
+/**
+ * What the live bubble shows. The runner clears the streamed text as soon as the message is saved, but the
+ * saved message reaches us a moment later through the database. Keep showing the streamed text until the
+ * transcript changes (or briefly, if it was discarded by a retry), so the reply doesn't vanish and reappear.
+ * A derived state (not read here) so per-delta changes only reach the composables that read it.
+ */
+@Composable
+private fun rememberShownStream(items: List<ChatItem>, streamingText: () -> String): androidx.compose.runtime.State<String> {
     val held = remember { HeldStream() }
-    val signature = rememberUpdatedState(state.items.size to state.items.lastOrNull()?.key)
+    val signature = rememberUpdatedState(items.size to items.lastOrNull()?.key)
     val expiredHold = remember { mutableStateOf<String?>(null) }
-    // What the live bubble shows. Computed in a derived state (not read here) so per-delta changes only
-    // reach the composables that read it.
     val shownStream = remember {
         derivedStateOf {
             val live = streamingText()
@@ -796,7 +1085,6 @@ internal fun ChatScreen(
             }
         }
     }
-    val hasStream by remember { derivedStateOf { shownStream.value.isNotEmpty() } }
     val holding by remember { derivedStateOf { streamingText().isEmpty() && shownStream.value.isNotEmpty() } }
     LaunchedEffect(holding) {
         if (holding) {
@@ -805,6 +1093,23 @@ internal fun ChatScreen(
             expiredHold.value = text
         }
     }
+    return shownStream
+}
+
+/** The transcript's turn in progress, and how the list follows it. */
+private class LiveTranscript(
+    /** What the live bubble shows ([rememberShownStream]). */
+    val shown: androidx.compose.runtime.State<String>,
+    val showLive: Boolean,
+    val index: TranscriptIndex,
+    val follower: TranscriptFollower,
+)
+
+@Composable
+private fun rememberLiveTranscript(state: ChatUiState, listState: LazyListState, streamingText: () -> String, holdPosition: Boolean): LiveTranscript {
+    val rows = state.rows
+    val shownStream = rememberShownStream(state.items, streamingText)
+    val hasStream by remember { derivedStateOf { shownStream.value.isNotEmpty() } }
     val showLive = state.run.running || hasStream
     // One pass over the transcript per change, not one per row (#321).
     val index = remember(state.items) { transcriptIndex(state.items) }
@@ -815,522 +1120,643 @@ internal fun ChatScreen(
         contentVersion = Triple(rows.size, showLive, state.run.activeTool),
         streamLength = { shownStream.value.length },
         lastUserKey = index.lastUserKey,
-        holdPosition = focus != null,
+        holdPosition = holdPosition,
     )
-    val scope = rememberCoroutineScope()
+    return LiveTranscript(shownStream, showLive, index, follower)
+}
 
+/**
+ * The transcript's effects: bring a search result into view, wash it, stop editing a queued message that
+ * went, and close a browser panel with nothing left to show.
+ */
+@Composable
+private fun TranscriptEffects(state: ChatUiState, rows: List<TranscriptRow>, listState: LazyListState, ui: ChatScreenState, branches: BranchActions) {
     // Bring a search result's message into view: switch to its branch if it's on another one (once),
     // then scroll to its row and wash it briefly so the eye finds it.
-    var askedBranch by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(focus, rows, state.loading) {
-        val target = focus ?: return@LaunchedEffect
+    LaunchedEffect(ui.focus, rows, state.loading) {
+        val target = ui.focus ?: return@LaunchedEffect
         if (state.loading) return@LaunchedEffect
         val index = rows.indexOfFirst { row -> row.containsKey(target) }
         when {
             index >= 0 -> {
                 listState.scrollToItem(index)
-                flashKey = rows[index].key
-                focus = null
+                ui.flashKey = rows[index].key
+                ui.focus = null
             }
-            !askedBranch -> { askedBranch = true; branches.switchTo(target) }
-            else -> focus = null // not in this chat any more (deleted): just show the chat
+            !ui.askedBranch -> { ui.askedBranch = true; branches.switchTo(target) }
+            else -> ui.focus = null // not in this chat any more (deleted): just show the chat
         }
     }
     // Its own effect: clearing focus above restarts that one, which would cancel the wait.
-    LaunchedEffect(flashKey) {
-        if (flashKey != null) {
+    LaunchedEffect(ui.flashKey) {
+        if (ui.flashKey != null) {
             delay(1_600)
-            flashKey = null
+            ui.flashKey = null
         }
     }
-
-    // A queued message being edited was sent meanwhile: there's nothing left to change, so stop
-    // editing (the typed text stays in the box, to send as a new message or clear).
-    LaunchedEffect(editingQueued, state.run.queued, state.loading) {
-        val id = editingQueued ?: return@LaunchedEffect
-        if (!state.loading && state.run.queued.none { it.id == id }) {
-            editingQueued = null
-            // The draft set aside for the edit comes back after the typed text, so neither is lost (#319).
-            stashed?.takeIf { it.isNotBlank() && it != text }?.let { text = if (text.isBlank()) it else "$text\n\n$it" }
-            stashed = null
-        }
+    // A queued message being edited was sent meanwhile: stop editing it.
+    LaunchedEffect(ui.editingQueued, state.run.queued, state.loading) {
+        val id = ui.editingQueued ?: return@LaunchedEffect
+        if (!state.loading && state.run.queued.none { it.id == id }) ui.dropQueuedEdit()
     }
-
-    // A panel button shows only when its panel has something to show: commands this chat ran (or one
-    // running now), and a page actually open in the browser that this chat used (or browsing now).
-    // An open panel keeps its button so it can be closed.
-    val activeTool = state.run.activeTool
-    val toggles = remember(index, activeTool, state.browserHasPage, panel) {
-        panelToggles(index, activeTool, state.browserHasPage, panel)
-    }
-    val browsingNow = activeTool?.isBrowserTool() == true
+    val browsingNow = state.run.activeTool?.isBrowserTool() == true
     // Nothing to show any more (e.g. the app restarted, so no page is open): close the browser panel.
     LaunchedEffect(state.browserHasPage, browsingNow) {
-        if (panel == LivePanelKind.Browser && !state.browserHasPage && !browsingNow) panel = null
+        if (ui.panel == LivePanelKind.Browser && !state.browserHasPage && !browsingNow) ui.panel = null
     }
+}
 
-    // A receipt's links: its files and checks scroll to their cards (and wash them briefly); approvals open Activity.
+/** A receipt's links: its files and checks scroll to their cards (and wash them briefly); approvals open Activity. */
+@Composable
+private fun rememberReceiptActions(
+    listState: LazyListState,
+    rows: List<TranscriptRow>,
+    scope: kotlinx.coroutines.CoroutineScope,
+    ui: ChatScreenState,
+    workflows: WorkflowActions,
+    onOpenActivity: (dev.locus.core.model.TaskActivityFilter) -> Unit,
+): ReceiptActions {
     val currentRows by rememberUpdatedState(rows)
-    val receiptActions = remember(listState, onOpenActivity, workflows) {
+    return remember(listState, onOpenActivity, workflows) {
         ReceiptActions(
             saveWorkflow = workflows.saveFromTask,
             showCard = { key ->
                 val index = currentRows.indexOfFirst { it.containsKey(key) }
                 if (index >= 0) {
                     scope.launch { listState.animateScrollToItem(index) }
-                    flashKey = currentRows[index].key
+                    ui.flashKey = currentRows[index].key
                 }
             },
             openActivity = onOpenActivity,
         )
     }
+}
 
-    // The transcript list; a lambda so it can share the screen with a live panel.
-    val transcript: @Composable (Modifier, androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp) -> Unit = { modifier, top, bottom ->
-        // Links in the transcript ask first when they could carry data out (LinkGuard); a reply sets its own taint.
-        androidx.compose.runtime.CompositionLocalProvider(LocalLinkContext provides state.links) {
-        Box(modifier) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(
-                    start = Spacing.lg,
-                    end = Spacing.lg,
-                    top = top + Spacing.sm,
-                    // The dock's height already includes its fade (DockFade), which is the gap above it.
-                    bottom = bottom,
-                ),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md),
-            ) {
-                items(rows, key = { it.key }, contentType = { it.contentType }) { row ->
-                    // Replies swap in for the streamed turn in the same frame: no fade, so nothing flashes.
-                    val swap = row is TranscriptRow.Single && row.item is ChatItem.Assistant
-                    val wash by androidx.compose.animation.animateColorAsState(
-                        if (row.key == flashKey) Tone.Brand.container() else androidx.compose.ui.graphics.Color.Transparent,
-                        label = "search result",
-                    )
-                    Box(
-                        (if (swap) Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null) else Modifier.animateItem())
-                            .background(wash, MaterialTheme.shapes.large),
-                    ) {
-                        when (row) {
-                            is TranscriptRow.Single -> when (val item = row.item) {
-                                is ChatItem.User -> UserBubble(
-                                    item.text, item.attachments,
-                                    picked = item.picked,
-                                    onEdit = { beginEdit(item.text); editingQueued = null; editing = item.key },
-                                    planMode = item.planMode,
-                                    midTask = item.midTask,
-                                    branch = item.branch,
-                                    branchEnabled = canBranch,
-                                    onSwitch = branches.switchTo,
-                                    onFork = { branches.fork(item.key, true) },
-                                    historyMenu = { close ->
-                                        HistoryMenuItems(
-                                            state.messageActions[item.key] ?: MessageActions(),
-                                            running = state.run.running,
-                                            onRewind = { close(); history.prepareRewind(item.key) },
-                                            onSummarise = { close(); summariseFrom = item.key },
-                                        )
-                                    },
-                                    archive = state.importedFrom != null,
-                                )
-                                is ChatItem.Assistant -> if (item.text.isNotBlank()) androidx.compose.runtime.CompositionLocalProvider(
-                                    LocalLinkContext provides state.links.copy(outsideContent = item.outsideContent),
-                                ) {
-                                    AssistantText(
-                                        item.text, item.usage,
-                                        model = item.model?.takeIf { item.turn?.branch != null },
-                                        compare = item.compare,
-                                        onKeep = { item.compare?.let { c -> item.model?.let { m -> controls.keepAnswer(c.userMessageId, m) } } },
-                                        receipt = item.receipt,
-                                        receiptActions = receiptActions,
-                                        speed = item.speed,
-                                        fallbackNote = item.fallbackNote,
-                                        turn = item.turn,
-                                        branchEnabled = canBranch,
-                                        onRegenerate = branches.regenerate,
-                                        onSwitch = branches.switchTo,
-                                        onFork = { branches.fork(item.key, false) },
-                                        historyMenu = { close ->
-                                            HistoryMenuItems(
-                                                state.messageActions[item.key] ?: MessageActions(),
-                                                running = state.run.running,
-                                                onRewind = { close(); history.prepareRewind(item.key) },
-                                                onSummarise = { close(); summariseFrom = item.key },
-                                            )
-                                        },
-                                        archive = state.importedFrom != null,
-                                        onWhatWasSent = { onShowSent(item.key) },
-                                        whatWasSentKept = { sentKept(item.key) },
-                                        reading = readAloud.reading == item.key,
-                                        onReadAloud = { readAloud.toggle(item.key, item.text) },
-                                        // The task this reply belongs to: the first receipt after it (a finished task has one).
-                                        onSaveWorkflow = workflows.saveFromTask?.let { save ->
-                                            index.taskByReply[item.key]?.let { id -> { save(id) } }
-                                        },
-                                    )
-                                }
-                                is ChatItem.TurnEnd -> if (canBranch && state.importedFrom == null) TurnEndRow(item.turn, onRegenerate = branches.regenerate, onSwitch = branches.switchTo)
-                                is ChatItem.Checkpoint -> CheckpointCard(
-                                    item,
-                                    onEdit = { editingSummary = item.key }.takeIf { state.editableCheckpoint == item.key && !state.run.running },
-                                )
-                                is ChatItem.Thought -> if (item.inSteps) StepsGroup(listOf(item), activeTool = activeTool) else ThoughtRow(item)
-                                is ChatItem.Plan -> PlanCard(
-                                    item,
-                                    actionable = item.status == PlanStatus.Waiting && item.key !in cancelledPlans && state.pendingApproval == null,
-                                    onApprove = controls.approvePlan,
-                                    // Only into an empty composer: a draft is never replaced (#319).
-                                    onEdit = { if (text.isBlank()) text = "$planChangePrefix " },
-                                    onCancel = { cancelledPlans = cancelledPlans + item.key; controls.cancelPlan() },
-                                    // Plan mode's "Run with" (docs/design/plan-run.md): an imported archive runs nothing.
-                                    chatModel = state.controls.model,
-                                    runWith = state.controls.planRun,
-                                    onRunWith = { sheet = ControlSheet.PlanRun }.takeIf { state.importedFrom == null },
-                                )
-                                is ChatItem.ToolCall, is ChatItem.Note -> StepsGroup(listOf(item), activeTool = activeTool)
-                                is ChatItem.SentFile -> SentFileCard(item)
-                                is ChatItem.ProviderDraft -> ProviderDraftCard(item)
-                                is ChatItem.Changes -> ChangesCard(item, changes)
-                                is ChatItem.Verification -> StepsGroup(listOf(item), activeTool = activeTool)
-                                is ChatItem.Receipt -> if (!item.attached) ReceiptLine(item, receiptActions)
-                            }
-                            is TranscriptRow.Steps -> StepsGroup(row.steps, activeTool = activeTool)
-                        }
-                    }
-                }
-                // After a rewind: the later messages are one tap away, on their branch.
-                if (state.laterBranch != null && !state.run.running) item(key = "later-branch", contentType = "later-branch") {
-                    Box(Modifier.animateItem()) { LaterBranchRow(onShow = { state.laterBranch?.let(branches.switchTo) }) }
-                }
-                // A summary waiting for review: used only when the user says so.
-                state.run.summaryDraft?.let { d ->
-                    if (!state.run.running) item(key = "summary-draft", contentType = "summary-draft") {
-                        Box(Modifier.animateItem()) { PendingSummaryCard(d, onReview = { reviewing = true }, onDiscard = history.discardSummary) }
-                    }
-                }
-                if (showLive) item(key = "live", contentType = "live") {
-                    Box(Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)) { LiveTurn(state, streamed = { shownStream.value }, reasoning = reasoningText) }
-                }
-                // Sent while the agent works: they join the chat at its next step (or start the next turn).
-                items(state.run.queued, key = { "queued:${it.id}" }, contentType = { "queued" }) { queued ->
-                    Box(Modifier.animateItem()) {
-                        QueuedBubble(
-                            queued,
-                            running = state.run.running,
-                            editing = editingQueued == queued.id,
-                            onEdit = { beginEdit(queued.text); editing = null; editingQueued = queued.id },
-                            onCancel = {
-                                if (editingQueued == queued.id) endEdit()
-                                queue.cancel(queued.id)
-                            },
-                        )
-                    }
-                }
-            }
+/**
+ * The header. The model is shown (and changed) in the composer's bar, so it has just the title, and under
+ * it the chat's project (and where its commands run); then the meters, the lock and Share.
+ */
+@Composable
+private fun ChatTopBar(
+    state: ChatUiState,
+    ui: ChatScreenState,
+    slots: ChatHeaderSlots,
+    onBack: () -> Unit,
+    onSaveExport: suspend (name: String, file: java.io.File) -> String,
+) {
+    // The task's spend toward its budget, while one is set and the task runs. Tap for its use
+    // and limits (changes there apply to the next task). Then the context in use.
+    val budgetMeter = state.run.budget?.takeIf { state.run.running }
+    val meters: (@Composable () -> Unit)? = if (budgetMeter != null || state.tokens.context > 0) {
+        {
+            budgetMeter?.let { BudgetMeterChip(it, paused = state.run.budgetPause != null, onClick = { ui.sheet = ControlSheet.Budget }) }
+            if (state.tokens.context > 0) ContextMeter(state.tokens, onClick = { ui.showTokens = true })
         }
-        }
+    } else {
+        null
     }
-
-    // The chat hosts its own messages, so they show above the composer rather than over it.
-    ProvideLocusFeedback(feedbackState) {
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        snackbarHost = { LocusFeedbackHost(feedbackState) },
-        topBar = {
-            // The model is shown (and changed) in the composer's bar, so the header has just the title,
-            // and under it the chat's project (and where its commands run).
-            // The task's spend toward its budget, while one is set and the task runs. Tap for its use
-            // and limits (changes there apply to the next task). Then the context in use.
-            val budgetMeter = state.run.budget?.takeIf { state.run.running }
-            val meters: (@Composable () -> Unit)? = if (budgetMeter != null || state.tokens.context > 0) {
-                {
-                    budgetMeter?.let { BudgetMeterChip(it, paused = state.run.budgetPause != null, onClick = { sheet = ControlSheet.Budget }) }
-                    if (state.tokens.context > 0) ContextMeter(state.tokens, onClick = { showTokens = true })
+    // At a large font the meters move under the title, so the title keeps the width.
+    val metersBelow = meters != null && largeFont()
+    // A temporary chat says so under its title, where a project chip would be (it's never in one).
+    val titleHeader: (@Composable () -> Unit)? = when {
+        state.importedFrom != null -> ({ ImportedMarker(state.importedFrom) })
+        state.controls.temporary -> ({ TemporaryMarker(onClick = { ui.temporarySheet = true }) })
+        else -> slots.projectHeader
+    }
+    // Other chats waiting for the user sit under the title, on the bar's own background so the transcript doesn't show through.
+    Surface(color = MaterialTheme.colorScheme.background) { Column {
+    LocusTopBar(
+        state.title,
+        onBack = onBack,
+        status = if (metersBelow) {
+            {
+                Column {
+                    titleHeader?.invoke()
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) { meters?.invoke() }
                 }
-            } else {
-                null
             }
-            // At a large font the meters move under the title, so the title keeps the width.
-            val metersBelow = meters != null && largeFont()
-            // A temporary chat says so under its title, where a project chip would be (it's never in one).
-            val titleHeader: (@Composable () -> Unit)? = when {
-                state.importedFrom != null -> ({ ImportedMarker(state.importedFrom) })
-                state.controls.temporary -> ({ TemporaryMarker(onClick = { temporarySheet = true }) })
-                else -> projectHeader
-            }
-            // Other chats waiting for the user sit under the title, on the bar's own background so the transcript doesn't show through.
-            Surface(color = MaterialTheme.colorScheme.background) { Column {
-            LocusTopBar(
-                state.title,
-                onBack = onBack,
-                status = if (metersBelow) {
-                    {
-                        Column {
-                            titleHeader?.invoke()
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) { meters?.invoke() }
-                        }
-                    }
-                } else {
-                    titleHeader
-                },
-                actions = {
-                    if (!metersBelow) meters?.invoke()
-                    lockButton?.invoke()
-                    // Nothing to share until the chat has a message.
-                    if (state.items.isNotEmpty()) ShareChatButton(state.title, state.createdAt, state.items, onSaveExport)
-                },
-            )
-            WaitingChatsSlot(waiting, onOpenWaiting, Modifier.padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.xs))
-            } }
+        } else {
+            titleHeader
         },
-        bottomBar = {
-            // An imported archive has no composer: a read-only band and "Continue in Locus" instead.
-            val imported = state.importedFrom
-            if (imported != null) {
-                ImportedDock(imported, state.createdAt, onContinueImported)
-            } else {
-            // One solid band under the composer and what's docked to it, with a short fade above, so the
-            // transcript never shows through the gaps between cards. The transcript gets the band's height
-            // as bottom padding, so its last item ends above it.
-            FloatingLayer { BottomDock { Column(Modifier.navigationBarsPadding().imePadding()) {
-                // Jump to latest has its own spot at the band's top edge, at the end, so it never covers a card.
-                AnimatedVisibility(
-                    visible = follower.hasUnseen && !follower.following,
-                    enter = fadeIn() + expandVertically(),
-                    exit = fadeOut() + shrinkVertically(),
-                ) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.lg), horizontalArrangement = Arrangement.End) {
-                        JumpToLatest(onClick = { scope.launch { follower.resume() } })
-                    }
-                }
-                val bannerModifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs)
-                // The cards above the composer scroll within at most ~45% of what the keyboard leaves, so
-                // on a small phone they can't push the text box off screen.
-                val imeHeight = with(LocalDensity.current) { WindowInsets.ime.getBottom(this).toDp() }
-                // While an approval or a question waits, the transcript matters less than answering it: the cards
-                // get more of the height, and the card scrolls its own buttons into view (a large font).
-                val waiting = state.pendingApproval != null || state.pendingQuestion != null
-                val cardsMax = (LocalConfiguration.current.screenHeightDp.dp - imeHeight) * if (waiting) 0.6f else 0.45f
-                Column(Modifier.heightIn(max = cardsMax).verticalScroll(rememberScrollState())) {
-                    // After an error or an interrupted run, the transcript is intact: run the model again from where it ends.
-                    val canResume = !state.run.running && (state.run.interrupted || state.run.error != null)
-                    val failureActions = FailureActions(
-                        onDetails = { showFailure = true },
-                        onCompact = onCompact.takeIf { !state.run.running && state.items.size >= 4 },
-                        onSwitchModel = { sheet = ControlSheet.Model },
-                    )
-                    // Queued messages that weren't sent (Stop, an error, or Locus closed): send them now or drop them.
-                    val unsent = if (state.run.running) 0 else state.run.queued.size
-                    val discardQueued = {
-                        if (editingQueued != null) endEdit()
-                        queue.discard()
-                    }
-                    if (canResume && unsent > 0) {
-                        // One banner for both: Continue runs the chat again and sends the queued messages with it.
-                        Banner(
-                            stoppedWithQueuedText(LocalResources.current, state.run.error?.let { runErrorInWords(LocalResources.current, it, state.run.failure, state.run.errorNote, inWords = false) }, unsent),
-                            if (state.run.error != null) Tone.Critical else Tone.Brand,
-                            bannerModifier,
-                            actionsBelow = true,
-                        ) {
-                            SettingsActionFor(state.run.error)
-                            if (state.run.failure != null && state.run.error != null) TextButton(onClick = failureActions.onDetails) { Text(stringResource(R.string.chat_screen_details)) }
-                            TextButton(onClick = discardQueued) { Text(stringResource(R.string.chat_screen_discard)) }
-                            TextButton(onClick = onResume) { Text(stringResource(R.string.chat_screen_continue)) }
-                        }
-                    } else {
-                        MessagesBanner(
-                            state.run.error,
-                            runNotice(LocalResources.current, state.run),
-                            onDismissMessages,
-                            bannerModifier,
-                            onContinue = if (canResume) onResume else null,
-                            continueLabel = stringResource(if (state.run.error != null) R.string.chat_screen_try_again else R.string.chat_screen_continue),
-                            failure = state.run.failure,
-                            failureActions = failureActions,
-                            errorNote = state.run.errorNote,
-                        )
-                        if (unsent > 0) {
-                            Banner(pluralStringResource(R.plurals.chat_screen_queued_not_sent, unsent, unsent), Tone.Brand, bannerModifier, actionsBelow = true) {
-                                TextButton(onClick = discardQueued) { Text(stringResource(R.string.chat_screen_discard)) }
-                                TextButton(onClick = onResume) { Text(stringResource(R.string.chat_screen_send)) }
-                            }
-                        }
-                    }
-                    // The chat ends on the user's message with nothing running (the error was dismissed, or the
-                    // reply never came): offer to run it again, e.g. after switching to another model.
-                    if (!canResume && !state.run.running && state.run.notice == null && state.run.queued.isEmpty() && state.items.lastOrNull() is ChatItem.User) {
-                        Banner(stringResource(R.string.chat_screen_no_reply), Tone.Neutral, bannerModifier) { TextButton(onClick = onResume) { Text(stringResource(R.string.chat_screen_run_again)) } }
-                    }
-                    state.browserHandoff?.let {
-                        Banner(it, Tone.Caution, bannerModifier, title = stringResource(R.string.chat_screen_browser_title)) { Button(onClick = onOpenBrowser) { Text(stringResource(R.string.chat_screen_open)) } }
-                    }
-                    editing?.let {
-                        Banner(
-                            stringResource(R.string.chat_screen_editing_body),
-                            Tone.Brand,
-                            bannerModifier,
-                            title = stringResource(R.string.chat_screen_editing_title),
-                        ) {
-                            IconButton(onClick = endEdit) { Icon(LocusIcons.Close, contentDescription = stringResource(R.string.chat_screen_stop_editing)) }
-                        }
-                    }
-                    editingQueued?.let {
-                        Banner(stringResource(R.string.chat_screen_editing_queued_body), Tone.Brand, bannerModifier, title = stringResource(R.string.chat_screen_editing_queued_title)) {
-                            IconButton(onClick = endEdit) { Icon(LocusIcons.Close, contentDescription = stringResource(R.string.chat_screen_stop_editing)) }
-                        }
-                    }
-                    ReviewerBlockChips(state.run.reviewerBlocks, controls.runAnyway, controls.dismissReviewerBlock, bannerModifier)
-                    state.run.budgetPause?.let { pause -> BudgetPauseCard(pause, state.run.budget, controls.answerBudget, bannerModifier) }
-                    state.pendingApproval?.let { ApprovalCard(it, onAnswer, onRemember, bannerModifier, onDenyWithReason = onDenyWithReason) }
-                    state.pendingQuestion?.let { QuestionCard(it, onAnswerQuestion, bannerModifier) }
-                    aside?.takeIf { it.open }?.let { thread ->
-                        SideQuestionCard(thread, running = state.run.running, onDismiss = asideActions.dismiss, onClear = asideActions.clear, modifier = bannerModifier)
-                    }
-                    if (heatServices.isNotEmpty()) {
-                        // The body says the phone is hot; the title says what to do about it. The actions wrap at a large font.
-                        Banner(dev.locus.core.data.device.LinuxHeatAdvice.messageText(heatServices).asString(), Tone.Caution, bannerModifier, title = stringResource(R.string.chat_screen_cool_title), actionsBelow = true) {
-                            androidx.compose.foundation.layout.FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.End, itemVerticalAlignment = Alignment.CenterVertically) {
-                                TextButton(onClick = heatActions.dismissServices) { Text(stringResource(R.string.chat_screen_not_now)) }
-                                TextButton(onClick = heatActions.stopServices) { Text(stringResource(R.string.chat_screen_stop_services)) }
-                            }
-                        }
-                    }
-                    // Side jobs held for heat or battery saver: say so, and let the user run them now.
-                    state.run.paused?.takeIf { !state.run.running }?.let { PausedChip(it, heatActions.runDeferred) }
-                    // Follow-ups after a reply. They go as soon as the user types, sends or the agent runs, and
-                    // slide in and out rather than jumping the dock.
-                    FollowUps(
-                        state.run.suggestions,
-                        visible = !state.run.running && state.pendingApproval == null && state.pendingQuestion == null && text.isBlank(),
-                        onPick = { onSend(it) },
-                    )
-                }
-                LocusComposer(
-                    text = text,
-                    onTextChange = { text = it },
-                    settings = ComposerSettings(
-                        state.provider, state.providers, state.controls, state.connectors, state.picker,
-                        taskMeter = state.run.budget?.takeIf { state.run.running },
-                    ),
-                    actions = remember(controls, onAttach, onRemoveAttachment, onRemovePick, onCompact, workflows, onVoiceMode) {
-                        ComposerActions(
-                            setModel = controls.setModel,
-                            prepareModels = controls.prepareModels,
-                            toggleFavorite = controls.toggleFavorite,
-                            changeModels = controls.changeModels,
-                            reloadModels = controls.reloadModels,
-                            enableCatalog = controls.enableCatalog,
-                            setEffort = controls.setEffort,
-                            setPlanMode = controls.setPlanMode,
-                            setToolEnabled = controls.setToolEnabled,
-                            setBudget = controls.setBudget,
-                            setMode = controls.setMode,
-                            onAttach = onAttach,
-                            onRemoveAttachment = onRemoveAttachment,
-                            onRemovePick = onRemovePick,
-                            onCompact = onCompact,
-                            onWorkflows = workflows.pick,
-                            onVoiceMode = onVoiceMode,
-                            setCompare = controls.setCompare,
-                            setPlanRun = controls.setPlanRun,
-                        )
-                    },
-                    sheet = sheet,
-                    onSheet = { sheet = it },
-                    // The live panels' toggles, at the composer's top right while the chat has something in them.
-                    panels = listOfNotNull(
-                        ComposerPanel(
-                            LocusIcons.Terminal, stringResource(R.string.chat_screen_terminal),
-                            open = panel == LivePanelKind.Terminal,
-                            live = activeTool in TERMINAL_TOOLS,
-                            onToggle = { panel = if (panel == LivePanelKind.Terminal) null else LivePanelKind.Terminal },
-                        ).takeIf { toggles.terminal },
-                        ComposerPanel(
-                            LocusIcons.Globe, stringResource(R.string.chat_screen_browser),
-                            open = panel == LivePanelKind.Browser,
-                            live = browsingNow,
-                            onToggle = { panel = if (panel == LivePanelKind.Browser) null else LivePanelKind.Browser },
-                        ).takeIf { toggles.browser },
-                    ),
-                    attachments = state.pendingAttachments,
-                    picked = state.pendingPick?.let { p -> if (p.host.isBlank()) p.label else "${p.label} · ${p.host}" },
-                    running = state.run.running,
-                    // While the agent works the box stays open: a message queues for its next step, even with an
-                    // approval waiting. A background helper waiting for approval must not lock the user out either.
-                    enabled = state.run.running || state.pendingApproval.let { it == null || it.origin != null },
-                    // A typed message answers the agent's open question.
-                    answering = state.pendingQuestion != null,
-                    canCompact = !state.run.running && state.items.size >= 4,
-                    aside = asideOn,
-                    onAsideChange = { asideOn = it },
-                    onSend = {
-                        val target = editing
-                        val queuedTarget = editingQueued
-                        // A side question (`/btw …` or the Aside switch) is answered apart: it never edits,
-                        // queues or sends anything to the task.
-                        val side = sideCommandFor(text, asideOn)
-                        if (side != null) {
-                            asideActions.ask(side)
-                            asideOn = false
-                            text = ""
-                        } else {
-                            val sent = when {
-                                queuedTarget != null -> { queue.edit(queuedTarget, text); true }
-                                // Not started (the chat got busy, which it says): the text and the edit stay (#339).
-                                target != null && canBranch -> branches.edit(target, text)
-                                else -> { onSend(text); true }
-                            }
-                            if (sent) {
-                                text = ""
-                                // An edit sent: the draft set aside for it comes back.
-                                endEdit()
-                            }
-                        }
-                    },
-                    onStop = onStop,
-                    // The current turn's checklist, while there's something left to do or it's being worked
-                    // on: one slim row in the composer's top edge rather than a card floating above it.
-                    prompts = prompts,
-                    dock = state.todos?.takeIf { todos -> state.run.running || todos.any { it.status != dev.locus.core.model.TodoStatus.COMPLETED } }?.let { todos ->
-                        { ChecklistStrip(todos, running = state.run.running) }
-                    },
+        actions = {
+            if (!metersBelow) meters?.invoke()
+            slots.lockButton?.invoke()
+            // Nothing to share until the chat has a message.
+            if (state.items.isNotEmpty()) ShareChatButton(state.title, state.createdAt, state.items, onSaveExport)
+        },
+    )
+    WaitingChatsSlot(slots.waiting, slots.onOpenWaiting, Modifier.padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.xs))
+    } }
+}
+
+/** Under the header: a new chat's suggestions, or the transcript, optionally beside a live view: above it on phones, beside it on wide screens. */
+@Composable
+private fun ChatBody(
+    padding: PaddingValues,
+    state: ChatUiState,
+    ui: ChatScreenState,
+    host: LivePanelHost,
+    content: TranscriptContent,
+    actions: TranscriptActions,
+) {
+    val emptyChat = !state.loading && state.items.isEmpty()
+    if (emptyChat && !state.run.running && ui.panel == null) {
+        Suggestions(Modifier.padding(padding), onPick = { ui.text = it }, temporary = state.controls.temporary)
+        return
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= ChatSizes.wideLayout
+        val panelHeight = maxHeight * 0.42f
+        val openPanel = ui.panel
+        when {
+            openPanel == null -> Transcript(padding.calculateTopPadding(), padding.calculateBottomPadding(), state, ui, content, actions, Modifier.fillMaxSize())
+            wide -> Row(Modifier.fillMaxSize()) {
+                Transcript(padding.calculateTopPadding(), padding.calculateBottomPadding(), state, ui, content, actions, Modifier.weight(1f).fillMaxHeight())
+                LivePanel(
+                    openPanel, state, onClose = { ui.panel = null }, onOpenBrowser = host.onOpenBrowser, onOpenTerminal = host.onOpenTerminal, browserView = host.browserView,
+                    modifier = Modifier.weight(1f).fillMaxHeight().padding(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding(), end = Spacing.lg),
                 )
-            } } }
             }
-        },
-    ) { padding ->
-        if (!state.loading && state.items.isEmpty() && !state.run.running && panel == null) {
-            Suggestions(Modifier.padding(padding), onPick = { text = it }, temporary = state.controls.temporary)
-            return@Scaffold
+            else -> Column(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
+                LivePanel(
+                    openPanel, state, onClose = { ui.panel = null }, onOpenBrowser = host.onOpenBrowser, onOpenTerminal = host.onOpenTerminal, browserView = host.browserView,
+                    modifier = Modifier.fillMaxWidth().height(panelHeight).padding(horizontal = Spacing.lg),
+                )
+                Transcript(0.dp, padding.calculateBottomPadding(), state, ui, content, actions, Modifier.weight(1f))
+            }
         }
-        // The transcript, optionally beside a live view: above it on phones, beside it on wide screens.
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wide = maxWidth >= ChatSizes.wideLayout
-            val panelHeight = maxHeight * 0.42f
-            val openPanel = panel
-            when {
-                openPanel == null -> transcript(Modifier.fillMaxSize(), padding.calculateTopPadding(), padding.calculateBottomPadding())
-                wide -> Row(Modifier.fillMaxSize()) {
-                    transcript(Modifier.weight(1f).fillMaxHeight(), padding.calculateTopPadding(), padding.calculateBottomPadding())
-                    LivePanel(
-                        openPanel, state, onClose = { panel = null }, onOpenBrowser = onOpenBrowser, onOpenTerminal = onOpenTerminal, browserView = browserView,
-                        modifier = Modifier.weight(1f).fillMaxHeight().padding(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding(), end = Spacing.lg),
-                    )
+    }
+}
+
+/** The transcript list; [top] and [bottom] keep its ends clear of the header and the dock. */
+@Composable
+private fun Transcript(
+    top: androidx.compose.ui.unit.Dp,
+    bottom: androidx.compose.ui.unit.Dp,
+    state: ChatUiState,
+    ui: ChatScreenState,
+    content: TranscriptContent,
+    actions: TranscriptActions,
+    modifier: Modifier = Modifier,
+) {
+    // A plan's Edit starts the reply that changes it (#319).
+    val planChangePrefix = stringResource(R.string.chat_screen_plan_change_prefix)
+    // Links in the transcript ask first when they could carry data out (LinkGuard); a reply sets its own taint.
+    androidx.compose.runtime.CompositionLocalProvider(LocalLinkContext provides state.links) {
+    Box(modifier) {
+        LazyColumn(
+            state = content.list,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = Spacing.lg,
+                end = Spacing.lg,
+                top = top + Spacing.sm,
+                // The dock's height already includes its fade (DockFade), which is the gap above it.
+                bottom = bottom,
+            ),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+        ) {
+            items(content.rows, key = { it.key }, contentType = { it.contentType }) { row ->
+                // Replies swap in for the streamed turn in the same frame: no fade, so nothing flashes.
+                val swap = row is TranscriptRow.Single && row.item is ChatItem.Assistant
+                val wash by androidx.compose.animation.animateColorAsState(
+                    if (row.key == ui.flashKey) Tone.Brand.container() else androidx.compose.ui.graphics.Color.Transparent,
+                    label = "search result",
+                )
+                Box(
+                    (if (swap) Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null) else Modifier.animateItem())
+                        .background(wash, MaterialTheme.shapes.large),
+                ) {
+                    when (row) {
+                        is TranscriptRow.Single -> TranscriptItem(row.item, state, ui, content.index, actions, planChangePrefix)
+                        is TranscriptRow.Steps -> StepsGroup(row.steps, activeTool = state.run.activeTool)
+                    }
                 }
-                else -> Column(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
-                    LivePanel(
-                        openPanel, state, onClose = { panel = null }, onOpenBrowser = onOpenBrowser, onOpenTerminal = onOpenTerminal, browserView = browserView,
-                        modifier = Modifier.fillMaxWidth().height(panelHeight).padding(horizontal = Spacing.lg),
+            }
+            // After a rewind: the later messages are one tap away, on their branch.
+            if (state.laterBranch != null && !state.run.running) item(key = "later-branch", contentType = "later-branch") {
+                Box(Modifier.animateItem()) { LaterBranchRow(onShow = { state.laterBranch?.let(actions.branches.switchTo) }) }
+            }
+            // A summary waiting for review: used only when the user says so.
+            state.run.summaryDraft?.let { d ->
+                if (!state.run.running) item(key = "summary-draft", contentType = "summary-draft") {
+                    Box(Modifier.animateItem()) { PendingSummaryCard(d, onReview = { ui.reviewing = true }, onDiscard = actions.history.discardSummary) }
+                }
+            }
+            if (content.showLive) item(key = "live", contentType = "live") {
+                Box(Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)) { LiveTurn(state, streamed = content.streamed, reasoning = content.reasoning) }
+            }
+            // Sent while the agent works: they join the chat at its next step (or start the next turn).
+            items(state.run.queued, key = { "queued:${it.id}" }, contentType = { "queued" }) { queued ->
+                Box(Modifier.animateItem()) {
+                    QueuedBubble(
+                        queued,
+                        running = state.run.running,
+                        editing = ui.editingQueued == queued.id,
+                        onEdit = { ui.beginEdit(queued.text); ui.editing = null; ui.editingQueued = queued.id },
+                        onCancel = {
+                            if (ui.editingQueued == queued.id) ui.endEdit()
+                            actions.queue.cancel(queued.id)
+                        },
                     )
-                    transcript(Modifier.weight(1f), 0.dp, padding.calculateBottomPadding())
                 }
             }
         }
     }
-    } // ProvideLocusFeedback
+    }
+}
+
+/** One message's row: the ones with actions here, the rest as cards. */
+@Composable
+private fun TranscriptItem(
+    item: ChatItem,
+    state: ChatUiState,
+    ui: ChatScreenState,
+    index: TranscriptIndex,
+    actions: TranscriptActions,
+    planChangePrefix: String,
+) {
+    when (item) {
+        is ChatItem.User -> UserRow(item, state, ui, actions)
+        is ChatItem.Assistant -> AssistantRow(item, state, ui, index, actions)
+        is ChatItem.TurnEnd -> if (!state.run.running && state.importedFrom == null) TurnEndRow(item.turn, onRegenerate = actions.branches.regenerate, onSwitch = actions.branches.switchTo)
+        is ChatItem.Checkpoint -> CheckpointCard(
+            item,
+            onEdit = { ui.editingSummary = item.key }.takeIf { state.editableCheckpoint == item.key && !state.run.running },
+        )
+        is ChatItem.Plan -> PlanRow(item, state, ui, actions.controls, planChangePrefix)
+        else -> TranscriptCard(item, state.run.activeTool, actions)
+    }
+}
+
+/** A user message, with Edit, its branches and its history menu. */
+@Composable
+private fun UserRow(item: ChatItem.User, state: ChatUiState, ui: ChatScreenState, actions: TranscriptActions) {
+    UserBubble(
+        item.text, item.attachments,
+        picked = item.picked,
+        onEdit = { ui.beginEdit(item.text); ui.editingQueued = null; ui.editing = item.key },
+        planMode = item.planMode,
+        midTask = item.midTask,
+        branch = item.branch,
+        // Branch actions wait while the agent works: a run continues the branch it started on.
+        branchEnabled = !state.run.running,
+        onSwitch = actions.branches.switchTo,
+        onFork = { actions.branches.fork(item.key, true) },
+        historyMenu = { close ->
+            HistoryMenuItems(
+                state.messageActions[item.key] ?: MessageActions(),
+                running = state.run.running,
+                onRewind = { close(); actions.history.prepareRewind(item.key) },
+                onSummarise = { close(); ui.summariseFrom = item.key },
+            )
+        },
+        archive = state.importedFrom != null,
+    )
+}
+
+/** A reply with text: its usage, receipt, branches, history menu, Read aloud and "What was sent". */
+@Composable
+private fun AssistantRow(item: ChatItem.Assistant, state: ChatUiState, ui: ChatScreenState, index: TranscriptIndex, actions: TranscriptActions) {
+    if (item.text.isBlank()) return
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalLinkContext provides state.links.copy(outsideContent = item.outsideContent),
+    ) {
+        AssistantText(
+            item.text, item.usage,
+            model = item.model?.takeIf { item.turn?.branch != null },
+            compare = item.compare,
+            onKeep = { item.compare?.let { c -> item.model?.let { m -> actions.controls.keepAnswer(c.userMessageId, m) } } },
+            receipt = item.receipt,
+            receiptActions = actions.receipts,
+            speed = item.speed,
+            fallbackNote = item.fallbackNote,
+            turn = item.turn,
+            branchEnabled = !state.run.running,
+            onRegenerate = actions.branches.regenerate,
+            onSwitch = actions.branches.switchTo,
+            onFork = { actions.branches.fork(item.key, false) },
+            historyMenu = { close ->
+                HistoryMenuItems(
+                    state.messageActions[item.key] ?: MessageActions(),
+                    running = state.run.running,
+                    onRewind = { close(); actions.history.prepareRewind(item.key) },
+                    onSummarise = { close(); ui.summariseFrom = item.key },
+                )
+            },
+            archive = state.importedFrom != null,
+            onWhatWasSent = { actions.showSent(item.key) },
+            whatWasSentKept = { actions.sentKept(item.key) },
+            reading = actions.readAloud.reading == item.key,
+            onReadAloud = { actions.readAloud.toggle(item.key, item.text) },
+            // The task this reply belongs to: the first receipt after it (a finished task has one).
+            onSaveWorkflow = actions.workflows.saveFromTask?.let { save ->
+                index.taskByReply[item.key]?.let { id -> { save(id) } }
+            },
+        )
+    }
+}
+
+/** A plan and its Approve, Edit, Cancel and Run with. */
+@Composable
+private fun PlanRow(item: ChatItem.Plan, state: ChatUiState, ui: ChatScreenState, controls: ChatControlActions, planChangePrefix: String) {
+    PlanCard(
+        item,
+        actionable = item.status == PlanStatus.Waiting && item.key !in ui.cancelledPlans && state.pendingApproval == null,
+        onApprove = controls.approvePlan,
+        // Only into an empty composer: a draft is never replaced (#319).
+        onEdit = { if (ui.text.isBlank()) ui.text = "$planChangePrefix " },
+        onCancel = { ui.cancelledPlans = ui.cancelledPlans + item.key; controls.cancelPlan() },
+        // Plan mode's "Run with" (docs/design/plan-run.md): an imported archive runs nothing.
+        chatModel = state.controls.model,
+        runWith = state.controls.planRun,
+        onRunWith = { ui.sheet = ControlSheet.PlanRun }.takeIf { state.importedFrom == null },
+    )
+}
+
+/** The rows that only show what happened: thoughts, steps, sent files, drafts, changes and receipts. */
+@Composable
+private fun TranscriptCard(item: ChatItem, activeTool: String?, actions: TranscriptActions) {
+    when (item) {
+        is ChatItem.Thought -> if (item.inSteps) StepsGroup(listOf(item), activeTool = activeTool) else ThoughtRow(item)
+        is ChatItem.ToolCall, is ChatItem.Note, is ChatItem.Verification -> StepsGroup(listOf(item), activeTool = activeTool)
+        is ChatItem.SentFile -> SentFileCard(item)
+        is ChatItem.ProviderDraft -> ProviderDraftCard(item)
+        is ChatItem.Changes -> ChangesCard(item, actions.changes)
+        is ChatItem.Receipt -> if (!item.attached) ReceiptLine(item, actions.receipts)
+        else -> Unit
+    }
+}
+
+/**
+ * Under the transcript: one solid band under the composer and what's docked to it, with a short fade
+ * above, so the transcript never shows through the gaps between cards. The transcript gets the band's
+ * height as bottom padding, so its last item ends above it. An imported archive has no composer: a
+ * read-only band and "Continue in Locus" instead.
+ */
+@Composable
+private fun ChatDock(
+    state: ChatUiState,
+    ui: ChatScreenState,
+    follower: TranscriptFollower,
+    index: TranscriptIndex,
+    dock: DockActions,
+    onJumpToLatest: () -> Unit,
+) {
+    val imported = state.importedFrom
+    if (imported != null) {
+        ImportedDock(imported, state.createdAt, dock.onContinueImported)
+        return
+    }
+    FloatingLayer { BottomDock { Column(Modifier.navigationBarsPadding().imePadding()) {
+        // Jump to latest has its own spot at the band's top edge, at the end, so it never covers a card.
+        AnimatedVisibility(
+            visible = follower.hasUnseen && !follower.following,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.lg), horizontalArrangement = Arrangement.End) {
+                JumpToLatest(onClick = onJumpToLatest)
+            }
+        }
+        DockCards(state, ui, dock)
+        ChatComposer(state, ui, index, dock)
+    } } }
+}
+
+/** The cards above the composer: the run's banners, edits, approvals and questions, then follow-ups. */
+@Composable
+private fun DockCards(state: ChatUiState, ui: ChatScreenState, dock: DockActions) {
+    val bannerModifier = dockBannerModifier()
+    // The cards above the composer scroll within at most ~45% of what the keyboard leaves, so
+    // on a small phone they can't push the text box off screen.
+    val imeHeight = with(LocalDensity.current) { WindowInsets.ime.getBottom(this).toDp() }
+    // While an approval or a question waits, the transcript matters less than answering it: the cards
+    // get more of the height, and the card scrolls its own buttons into view (a large font).
+    val waiting = state.pendingApproval != null || state.pendingQuestion != null
+    val cardsMax = (LocalConfiguration.current.screenHeightDp.dp - imeHeight) * if (waiting) 0.6f else 0.45f
+    Column(Modifier.heightIn(max = cardsMax).verticalScroll(rememberScrollState())) {
+        RunBanners(state, ui, dock)
+        state.browserHandoff?.let {
+            Banner(it, Tone.Caution, bannerModifier, title = stringResource(R.string.chat_screen_browser_title)) { Button(onClick = dock.onOpenBrowser) { Text(stringResource(R.string.chat_screen_open)) } }
+        }
+        EditingBanners(ui)
+        ReviewerBlockChips(state.run.reviewerBlocks, dock.controls.runAnyway, dock.controls.dismissReviewerBlock, bannerModifier)
+        state.run.budgetPause?.let { pause -> BudgetPauseCard(pause, state.run.budget, dock.controls.answerBudget, bannerModifier) }
+        state.pendingApproval?.let { ApprovalCard(it, dock.onAnswer, dock.onRemember, bannerModifier, onDenyWithReason = dock.onDenyWithReason) }
+        state.pendingQuestion?.let { QuestionCard(it, dock.onAnswerQuestion, bannerModifier) }
+        dock.aside?.takeIf { it.open }?.let { thread ->
+            SideQuestionCard(thread, running = state.run.running, onDismiss = dock.asideActions.dismiss, onClear = dock.asideActions.clear, modifier = bannerModifier)
+        }
+        if (dock.heatServices.isNotEmpty()) HeatServicesBanner(dock.heatServices, dock.heatActions, bannerModifier)
+        // Side jobs held for heat or battery saver: say so, and let the user run them now.
+        state.run.paused?.takeIf { !state.run.running }?.let { PausedChip(it, dock.heatActions.runDeferred) }
+        // Follow-ups after a reply. They go as soon as the user types, sends or the agent runs, and
+        // slide in and out rather than jumping the dock.
+        FollowUps(
+            state.run.suggestions,
+            visible = !state.run.running && state.pendingApproval == null && state.pendingQuestion == null && ui.text.isBlank(),
+            onPick = { dock.onSend(it) },
+        )
+    }
+}
+
+/** The run's banners: stopped with queued messages, an error or notice, unsent messages, or no reply. */
+@Composable
+private fun RunBanners(state: ChatUiState, ui: ChatScreenState, dock: DockActions) {
+    val bannerModifier = dockBannerModifier()
+    // After an error or an interrupted run, the transcript is intact: run the model again from where it ends.
+    val canResume = !state.run.running && (state.run.interrupted || state.run.error != null)
+    val failureActions = FailureActions(
+        onDetails = { ui.showFailure = true },
+        onCompact = dock.onCompact.takeIf { !state.run.running && state.items.size >= 4 },
+        onSwitchModel = { ui.sheet = ControlSheet.Model },
+    )
+    // Queued messages that weren't sent (Stop, an error, or Locus closed): send them now or drop them.
+    val unsent = if (state.run.running) 0 else state.run.queued.size
+    val discardQueued = {
+        if (ui.editingQueued != null) ui.endEdit()
+        dock.queue.discard()
+    }
+    if (canResume && unsent > 0) {
+        StoppedWithQueuedBanner(state.run, unsent, failureActions, discardQueued, dock.onResume, bannerModifier)
+    } else {
+        MessagesBanner(
+            state.run.error,
+            runNotice(LocalResources.current, state.run),
+            dock.onDismissMessages,
+            bannerModifier,
+            onContinue = if (canResume) dock.onResume else null,
+            continueLabel = stringResource(if (state.run.error != null) R.string.chat_screen_try_again else R.string.chat_screen_continue),
+            failure = state.run.failure,
+            failureActions = failureActions,
+            errorNote = state.run.errorNote,
+        )
+        if (unsent > 0) {
+            Banner(pluralStringResource(R.plurals.chat_screen_queued_not_sent, unsent, unsent), Tone.Brand, bannerModifier, actionsBelow = true) {
+                TextButton(onClick = discardQueued) { Text(stringResource(R.string.chat_screen_discard)) }
+                TextButton(onClick = dock.onResume) { Text(stringResource(R.string.chat_screen_send)) }
+            }
+        }
+    }
+    NoReplyBanner(state, canResume, dock.onResume, bannerModifier)
+}
+
+/**
+ * The chat ends on the user's message with nothing running (the error was dismissed, or the reply never
+ * came): offer to run it again, e.g. after switching to another model.
+ */
+@Composable
+private fun NoReplyBanner(state: ChatUiState, canResume: Boolean, onResume: () -> Unit, modifier: Modifier = Modifier) {
+    if (!canResume && !state.run.running && state.run.notice == null && state.run.queued.isEmpty() && state.items.lastOrNull() is ChatItem.User) {
+        Banner(stringResource(R.string.chat_screen_no_reply), Tone.Neutral, modifier) { TextButton(onClick = onResume) { Text(stringResource(R.string.chat_screen_run_again)) } }
+    }
+}
+
+/** The cards' padding in the dock above the composer. */
+private fun dockBannerModifier(): Modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs)
+
+/** One banner for a stopped run with queued messages: Continue runs the chat again and sends them with it. */
+@Composable
+private fun StoppedWithQueuedBanner(
+    run: dev.locus.core.data.agent.RunState,
+    unsent: Int,
+    failureActions: FailureActions,
+    onDiscard: () -> Unit,
+    onResume: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Banner(
+        stoppedWithQueuedText(LocalResources.current, run.error?.let { runErrorInWords(LocalResources.current, it, run.failure, run.errorNote, inWords = false) }, unsent),
+        if (run.error != null) Tone.Critical else Tone.Brand,
+        modifier,
+        actionsBelow = true,
+    ) {
+        SettingsActionFor(run.error)
+        if (run.failure != null && run.error != null) TextButton(onClick = failureActions.onDetails) { Text(stringResource(R.string.chat_screen_details)) }
+        TextButton(onClick = onDiscard) { Text(stringResource(R.string.chat_screen_discard)) }
+        TextButton(onClick = onResume) { Text(stringResource(R.string.chat_screen_continue)) }
+    }
+}
+
+/** A message, or a queued one, being edited in the composer: say so, with a way out. */
+@Composable
+private fun EditingBanners(ui: ChatScreenState) {
+    val bannerModifier = dockBannerModifier()
+    ui.editing?.let {
+        Banner(
+            stringResource(R.string.chat_screen_editing_body),
+            Tone.Brand,
+            bannerModifier,
+            title = stringResource(R.string.chat_screen_editing_title),
+        ) {
+            IconButton(onClick = ui::endEdit) { Icon(LocusIcons.Close, contentDescription = stringResource(R.string.chat_screen_stop_editing)) }
+        }
+    }
+    ui.editingQueued?.let {
+        Banner(stringResource(R.string.chat_screen_editing_queued_body), Tone.Brand, bannerModifier, title = stringResource(R.string.chat_screen_editing_queued_title)) {
+            IconButton(onClick = ui::endEdit) { Icon(LocusIcons.Close, contentDescription = stringResource(R.string.chat_screen_stop_editing)) }
+        }
+    }
+}
+
+/** Linux services running while the phone is critically hot: the body says so; the title says what to do. The actions wrap at a large font. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun HeatServicesBanner(services: List<String>, heatActions: HeatActions, modifier: Modifier = Modifier) {
+    Banner(dev.locus.core.data.device.LinuxHeatAdvice.messageText(services).asString(), Tone.Caution, modifier, title = stringResource(R.string.chat_screen_cool_title), actionsBelow = true) {
+        androidx.compose.foundation.layout.FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.End, itemVerticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = heatActions.dismissServices) { Text(stringResource(R.string.chat_screen_not_now)) }
+            TextButton(onClick = heatActions.stopServices) { Text(stringResource(R.string.chat_screen_stop_services)) }
+        }
+    }
+}
+
+/** The composer, with its controls, the live panels' toggles and the current turn's checklist. */
+@Composable
+private fun ChatComposer(state: ChatUiState, ui: ChatScreenState, index: TranscriptIndex, dock: DockActions) {
+    val controls = dock.controls
+    LocusComposer(
+        text = ui.text,
+        onTextChange = { ui.text = it },
+        settings = ComposerSettings(
+            state.provider, state.providers, state.controls, state.connectors, state.picker,
+            taskMeter = state.run.budget?.takeIf { state.run.running },
+        ),
+        actions = remember(controls, dock.onAttach, dock.onRemoveAttachment, dock.onRemovePick, dock.onCompact, dock.workflows, dock.onVoiceMode) {
+            ComposerActions(
+                setModel = controls.setModel,
+                prepareModels = controls.prepareModels,
+                toggleFavorite = controls.toggleFavorite,
+                changeModels = controls.changeModels,
+                reloadModels = controls.reloadModels,
+                enableCatalog = controls.enableCatalog,
+                setEffort = controls.setEffort,
+                setPlanMode = controls.setPlanMode,
+                setToolEnabled = controls.setToolEnabled,
+                setBudget = controls.setBudget,
+                setMode = controls.setMode,
+                onAttach = dock.onAttach,
+                onRemoveAttachment = dock.onRemoveAttachment,
+                onRemovePick = dock.onRemovePick,
+                onCompact = dock.onCompact,
+                onWorkflows = dock.workflows.pick,
+                onVoiceMode = dock.onVoiceMode,
+                setCompare = controls.setCompare,
+                setPlanRun = controls.setPlanRun,
+            )
+        },
+        sheet = ui.sheet,
+        onSheet = { ui.sheet = it },
+        // The live panels' toggles, at the composer's top right while the chat has something in them.
+        panels = composerPanels(state, ui, index),
+        attachments = state.pendingAttachments,
+        picked = state.pendingPick?.let { p -> if (p.host.isBlank()) p.label else "${p.label} · ${p.host}" },
+        running = state.run.running,
+        // While the agent works the box stays open: a message queues for its next step, even with an
+        // approval waiting. A background helper waiting for approval must not lock the user out either.
+        enabled = state.run.running || state.pendingApproval.let { it == null || it.origin != null },
+        // A typed message answers the agent's open question.
+        answering = state.pendingQuestion != null,
+        canCompact = !state.run.running && state.items.size >= 4,
+        aside = ui.asideOn,
+        onAsideChange = { ui.asideOn = it },
+        onSend = { ui.send(dock.asideActions, dock.queue, dock.branches, canBranch = !state.run.running, onSend = dock.onSend) },
+        onStop = dock.onStop,
+        // The current turn's checklist, while there's something left to do or it's being worked
+        // on: one slim row in the composer's top edge rather than a card floating above it.
+        prompts = dock.prompts,
+        dock = state.todos?.takeIf { todos -> state.run.running || todos.any { it.status != dev.locus.core.model.TodoStatus.COMPLETED } }?.let { todos ->
+            { ChecklistStrip(todos, running = state.run.running) }
+        },
+    )
+}
+
+/**
+ * The live panels' toggles. A panel button shows only when its panel has something to show: commands
+ * this chat ran (or one running now), and a page actually open in the browser that this chat used (or
+ * browsing now). An open panel keeps its button so it can be closed.
+ */
+@Composable
+private fun composerPanels(state: ChatUiState, ui: ChatScreenState, index: TranscriptIndex): List<ComposerPanel> {
+    val activeTool = state.run.activeTool
+    val toggles = remember(index, activeTool, state.browserHasPage, ui.panel) {
+        panelToggles(index, activeTool, state.browserHasPage, ui.panel)
+    }
+    return listOfNotNull(
+        ComposerPanel(
+            LocusIcons.Terminal, stringResource(R.string.chat_screen_terminal),
+            open = ui.panel == LivePanelKind.Terminal,
+            live = activeTool in TERMINAL_TOOLS,
+            onToggle = { ui.togglePanel(LivePanelKind.Terminal) },
+        ).takeIf { toggles.terminal },
+        ComposerPanel(
+            LocusIcons.Globe, stringResource(R.string.chat_screen_browser),
+            open = ui.panel == LivePanelKind.Browser,
+            live = activeTool?.isBrowserTool() == true,
+            onToggle = { ui.togglePanel(LivePanelKind.Browser) },
+        ).takeIf { toggles.browser },
+    )
 }
 
 /** Side questions (`/btw`): ask (or reopen), close the card, forget them. */

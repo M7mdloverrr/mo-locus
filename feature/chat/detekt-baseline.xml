@@ -4,7 +4,6 @@
   <CurrentIssues>
     <ID>ComplexCondition:AndroidVoice.kt:SystemEars.&lt;no name provided&gt;$!onDevice &amp;&amp; preferOffline &amp;&amp; (language || error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT)</ID>
     <ID>ComplexCondition:ChatScreen.kt:!canResume &amp;&amp; !state.run.running &amp;&amp; state.run.notice == null &amp;&amp; state.run.queued.isEmpty() &amp;&amp; state.items.lastOrNull() is ChatItem.User</ID>
-    <ID>ComplexCondition:ChatScreen.kt:!state.loading &amp;&amp; state.items.isEmpty() &amp;&amp; !state.run.running &amp;&amp; panel == null</ID>
     <ID>ComplexCondition:ChatScreen.kt:groups.isEmpty() &amp;&amp; calls.isEmpty() &amp;&amp; reads.isEmpty() &amp;&amp; shown.all { it is ChatItem.Thought }</ID>
     <ID>ComplexCondition:SpeechText.kt:SpeechText$i + 1 &lt; lines.size &amp;&amp; lines[i + 1].trim().let { it.startsWith("|") || (it.contains('|') &amp;&amp; it.isNotBlank()) }</ID>
     <ID>ComplexCondition:TranscriptRows.kt:waiting || none { it is TranscriptRow.Single &amp;&amp; it.item is ChatItem.Plan &amp;&amp; it.item.status == PlanStatus.Waiting }</ID>
@@ -27,12 +26,10 @@
     <ID>CyclomaticComplexMethod:ChatPage.kt:ChatPage$fun build: BuiltPage</ID>
     <ID>CyclomaticComplexMethod:ChatPdf.kt:PdfLayout$fun blocks: List&lt;PdfBlock&gt;</ID>
     <ID>CyclomaticComplexMethod:ChatProjectSheet.kt:@Composable internal fun ChatProjectSheet</ID>
-    <ID>CyclomaticComplexMethod:ChatScreen.kt:@Composable fun ChatRoute</ID>
     <ID>CyclomaticComplexMethod:ChatScreen.kt:@Composable private fun AssistantText</ID>
     <ID>CyclomaticComplexMethod:ChatScreen.kt:@Composable private fun StepsGroup</ID>
     <ID>CyclomaticComplexMethod:ChatScreen.kt:@Composable private fun TerminalLog</ID>
     <ID>CyclomaticComplexMethod:ChatScreen.kt:@Composable private fun ToolCallRow</ID>
-    <ID>CyclomaticComplexMethod:ChatScreen.kt:@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class) @Composable internal fun ChatScreen</ID>
     <ID>CyclomaticComplexMethod:ChatViewModel.kt:internal fun transcriptItems: List&lt;ChatItem&gt;</ID>
     <ID>CyclomaticComplexMethod:ChatViewModel.kt:internal fun turnItems: List&lt;ChatItem&gt;</ID>
     <ID>CyclomaticComplexMethod:ConversationsScreen.kt:@Composable private fun AllChats</ID>
@@ -80,7 +77,6 @@
     <ID>LongMethod:ChatScreen.kt:@Composable fun ChatRoute</ID>
     <ID>LongMethod:ChatScreen.kt:@Composable private fun AssistantText</ID>
     <ID>LongMethod:ChatScreen.kt:@Composable private fun TokensSheet</ID>
-    <ID>LongMethod:ChatScreen.kt:@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class) @Composable internal fun ChatScreen</ID>
     <ID>LongMethod:ChatViewModel.kt:internal fun turnItems: List&lt;ChatItem&gt;</ID>
     <ID>LongMethod:ConversationsScreen.kt:@Composable fun ConversationsRoute</ID>
     <ID>LongMethod:ConversationsScreen.kt:@Composable private fun AllChats</ID>
