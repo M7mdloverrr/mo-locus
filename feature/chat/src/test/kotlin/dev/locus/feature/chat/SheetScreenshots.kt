@@ -465,6 +465,53 @@ class SheetScreenshots : ScreenshotTest() {
         }
     }
 
+    /**
+     * More of the bar: a read-only chat with two tools off, changed thinking and the live panel toggles; the
+     * Aside switch on with a question typed; a running task with nothing typed (Stop, the model as its badge);
+     * a composer that can't be used yet.
+     */
+    @Test
+    fun composerBar() = snap("composer-bar-states", heightDp = 900) {
+        OnScreen {
+            LocusComposer(
+                text = "", onTextChange = {},
+                settings = Fx.settings.copy(
+                    controls = Fx.controls.copy(disabledTools = setOfNotNull(dev.locus.core.model.ChatMode.READ_ONLY.key, "run_command", "send_email"), effort = Effort.LOW, effortOverridden = true),
+                ),
+                actions = ComposerActions(), sheet = null, onSheet = {}, onSend = {},
+                panels = listOf(
+                    ComposerPanel(dev.locus.core.designsystem.LocusIcons.Terminal, "Terminal", open = true, live = true, onToggle = {}),
+                    ComposerPanel(dev.locus.core.designsystem.LocusIcons.Globe, "Browser", open = false, live = false, onToggle = {}),
+                ),
+            )
+            LocusComposer(
+                text = "Is the cache warm yet?", onTextChange = {}, settings = Fx.settings, actions = ComposerActions(), sheet = null, onSheet = {}, onSend = {},
+                aside = true, onAsideChange = {},
+            )
+            LocusComposer(
+                text = "", onTextChange = {}, settings = Fx.settings, actions = ComposerActions(), sheet = null, onSheet = {}, onSend = {},
+                running = true, onAsideChange = {},
+            )
+            LocusComposer(
+                text = "Summarise the release notes", onTextChange = {}, settings = Fx.settings, actions = ComposerActions(), sheet = null, onSheet = {}, onSend = {},
+                enabled = false,
+            )
+        }
+    }
+
+    /** A long message: the box grows to six lines and scrolls the rest; an element picked in the browser and a file wait with it. */
+    @Test
+    fun composerLongText() = snap("composer-long-text", heightDp = 600) {
+        OnScreen {
+            LocusComposer(
+                text = (1..10).joinToString("\n") { "Line $it of a long message about the checkout retry logic and its tests." },
+                onTextChange = {}, settings = Fx.settings, actions = ComposerActions(), sheet = null, onSheet = {}, onSend = {},
+                picked = "Button \"Pay now\"",
+                attachments = listOf(Part.Attachment("receipt-march.pdf", "application/pdf", "/nonexistent/receipt-march.pdf", "inbox/receipt-march.pdf", 182_000)),
+            )
+        }
+    }
+
     @Test
     fun cards() = snap("chat-cards", heightDp = 560) {
         // On the screen's background, as in the chat (without it the dark variant drew dark text on white).

@@ -1,22 +1,13 @@
 package dev.locus.feature.chat
 
-import android.content.Intent
 import android.content.res.Resources
 import android.net.Uri
-import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,11 +19,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,24 +31,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.locus.core.designsystem.CardGroup
@@ -74,17 +53,14 @@ import dev.locus.core.designsystem.IconTile
 import dev.locus.core.designsystem.Insets
 import dev.locus.core.designsystem.ListRow
 import dev.locus.core.designsystem.Locus
-import dev.locus.core.designsystem.ChatGlyphs
 import dev.locus.core.designsystem.LocusIcons
 import dev.locus.core.designsystem.LocusType
 import dev.locus.core.designsystem.RowChevron
 import dev.locus.core.designsystem.Sizes
 import dev.locus.core.designsystem.StatusDot
-import dev.locus.core.designsystem.SupportingText
 import dev.locus.core.designsystem.SwitchRow
 import dev.locus.core.designsystem.Tone
 import dev.locus.core.designsystem.LocusSheet
-import dev.locus.core.designsystem.ProviderBadge
 import dev.locus.core.designsystem.Radius
 import dev.locus.core.designsystem.SectionNote
 import dev.locus.core.designsystem.Spacing
@@ -202,41 +178,22 @@ internal fun LocusComposer(
     /** Saved prompts (docs/design/saved-prompts.md): the `/` list and + → Prompts; null where they aren't offered. */
     prompts: ComposerPrompts? = null,
 ) {
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> if (uris.isNotEmpty()) actions.onAttach(uris) }
+    val attach: (List<Uri>) -> Unit = { uris -> if (uris.isNotEmpty()) actions.onAttach(uris) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments(), attach)
     // The system Photo Picker: no storage permission, and only what the user picks is shared
     // (developer.android.com/training/data-storage/shared/photo-picker).
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PHOTOS)) { uris -> if (uris.isNotEmpty()) actions.onAttach(uris) }
+    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PHOTOS), attach)
     // The camera app writes the photo to a file Locus offers through its FileProvider; it is then
     // attached like any picked file (copied into inbox/). No CAMERA permission: Locus doesn't declare it.
     val context = LocalContext.current
-    var shot by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-        val uri = shot?.let(Uri::parse)
-        shot = null
-        if (saved && uri != null) actions.onAttach(listOf(uri))
-    }
-    val takePhoto: () -> Unit = {
-        runCatching {
-            val uri = CameraCapture.newPhotoUri(context)
-            shot = uri.toString()
-            camera.launch(uri)
-        }
-    }
+    val shot = androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved -> attachShot(saved, shot, actions.onAttach) }
     // Voice input through Android's own speech recognizer; the words land in the box for review.
-    val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { spoken ->
-            onTextChange(if (text.isBlank()) spoken else "$text $spoken")
-        }
-    }
+    val speech = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result -> dictatedText(result, text)?.let(onTextChange) }
     val canListen = remember { android.speech.SpeechRecognizer.isRecognitionAvailable(context) }
-    // A side question: the switch is on, or the text is the `/btw` command.
-    val asking = onAsideChange != null && (aside || SideCommand.parse(text) != null)
-    // While the agent works, a typed message is queued for its next step (or answers its open question).
-    // A side question needs words; attachments never go with it.
-    val canSend = enabled && if (running || asking) text.isNotBlank() else text.isNotBlank() || attachments.isNotEmpty() || picked != null
-    val controlsEnabled = enabled && !running
-    val controls = settings.controls
-    val provider = settings.provider
+    val asking = composerAsking(text, aside, hasAside = onAsideChange != null)
+    val canSend = composerCanSend(text, enabled, running, asking, hasExtras = attachments.isNotEmpty() || picked != null)
+    val flags = ComposerFlags(enabled, running, answering, aside, asking, canSend, canListen, imeSend)
 
     ComposerSheets(
         sheet = sheet,
@@ -246,21 +203,16 @@ internal fun LocusComposer(
         canCompact = canCompact,
         onPickFiles = { pick.launch(arrayOf("*/*")) },
         onPickPhotos = { photos.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
-        onTakePhoto = takePhoto,
+        onTakePhoto = { takePhoto(context, shot, camera) },
         onPrompts = prompts?.let { p -> { p.open(text) } },
     )
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Each key is acted on once, even when the composer comes back on screen later with the same key.
-    var focused by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
-    var listened by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
-    androidx.compose.runtime.LaunchedEffect(focusKey) {
-        if (focusKey > focused) {
-            focused = focusKey
-            runCatching { focus.requestFocus() }
-            keyboard?.show()
-        }
-    }
+    val focused = androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
+    val listened = androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
+    val keys = ComposerKeys(focused, listened)
+    FocusOnKey(focusKey, keys, focus)
     // A picked prompt's text lands in the box once, with the cursor at its end and the keyboard up to review it.
     val insertion = prompts?.insertion
     androidx.compose.runtime.LaunchedEffect(insertion?.serial) {
@@ -273,14 +225,7 @@ internal fun LocusComposer(
     }
     // `/` typed into an empty box: the saved prompts (and, in a chat, `/btw`) that match what follows it.
     val slash = if (prompts != null && enabled) dev.locus.core.agent.prompt.SlashQuery.of(text) else null
-    androidx.compose.runtime.LaunchedEffect(listenKey) {
-        if (listenKey > listened && canListen) {
-            listened = listenKey
-            runCatching {
-                speech.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM))
-            }
-        }
-    }
+    ListenOnKey(listenKey, keys, canListen, speech)
 
     Column(
         // A soft shadow lifts it off the content scrolling underneath.
@@ -290,205 +235,14 @@ internal fun LocusComposer(
             dock()
             dev.locus.core.designsystem.GroupDivider(inset = Spacing.lg)
         }
-        if (attachments.isNotEmpty() || picked != null) {
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()).padding(start = Spacing.md, end = Spacing.md, top = Spacing.md),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) {
-                picked?.let { ComposerPick(it, onRemove = actions.onRemovePick) }
-                attachments.forEach { a -> ComposerAttachment(a, onRemove = { actions.onRemoveAttachment(a) }) }
-            }
-        }
-        if (slash != null && prompts != null) {
-            SlashSuggestions(
-                query = slash,
-                prompts = prompts.list,
-                // `/btw` is a chat's command: shown where side questions are, so it's found the same way.
-                showBtw = onAsideChange != null,
-                onPick = { p -> prompts.pick(p, text, true) },
-                onBtw = { onTextChange("/btw ") },
-                onOpenPicker = { prompts.open("") },
-            )
-        }
-        // The panel toggles sit beside the field, so it never runs under them. They give way while there is
-        // text (the field needs the room) and come back once it's empty.
-        Row(verticalAlignment = Alignment.Top) {
-            // Text set from outside (a picked prompt, a suggestion, dictation) puts the cursor at its end;
-            // typing keeps it where it is.
-            var field by remember { androidx.compose.runtime.mutableStateOf(TextFieldValue(text, TextRange(text.length))) }
-            val shown = if (field.text == text) field else TextFieldValue(text, TextRange(text.length))
-            BasicTextField(
-                value = shown,
-                onValueChange = { field = it; if (it.text != text) onTextChange(it.text) },
-                enabled = enabled,
-                maxLines = 6,
-                textStyle = LocusType.body.copy(color = MaterialTheme.colorScheme.onSurface),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                keyboardOptions = if (imeSend) KeyboardOptions(imeAction = ImeAction.Send) else KeyboardOptions.Default,
-                keyboardActions = if (imeSend) KeyboardActions(onSend = { if (canSend) onSend() }) else KeyboardActions.Default,
-                // The tag lets instrumentation tests type into the composer (app/src/androidTest).
-                modifier = Modifier.weight(1f).heightIn(min = ComposerSizes.field).padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.md, bottom = Spacing.xs).testTag(COMPOSER_TAG)
-                    .focusRequester(focus),
-                decorationBox = { inner ->
-                    if (text.isEmpty()) {
-                        SupportingText(
-                            composerPlaceholder(LocalResources.current, asking, answering, running, controls.planMode, idle = placeholder),
-                            style = LocusType.body,
-                        )
-                    }
-                    inner()
-                },
-            )
-            AnimatedVisibility(
-                visible = panels.isNotEmpty() && text.isEmpty(),
-                enter = fadeIn() + expandHorizontally(expandFrom = Alignment.Start),
-                exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.Start),
-            ) {
-                Row(Modifier.padding(end = Spacing.sm)) {
-                    panels.forEach { p ->
-                        BarButton(p.icon, p.label, onClick = p.onToggle, active = p.open, state = stringResource(if (p.open) R.string.chat_composer_panel_open else R.string.chat_composer_panel_closed), live = p.live)
-                    }
-                }
-            }
-        }
-        Row(
-            Modifier.fillMaxWidth().padding(start = Spacing.xs, end = Spacing.sm, bottom = Spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(
-                Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                BarButton(LocusIcons.Add, stringResource(R.string.chat_composer_more), enabled = controlsEnabled, onClick = { onSheet(ControlSheet.More) })
-                // Side questions (`/btw`) without typing the command: offered while the task runs, and
-                // shown while on. Unlike the other controls it works mid-task, since it never touches the task.
-                if (onAsideChange != null && (running || aside)) {
-                    BarPill(
-                        label = stringResource(R.string.chat_composer_aside),
-                        icon = LocusIcons.Chats,
-                        active = aside,
-                        enabled = enabled,
-                        description = stringResource(R.string.chat_composer_aside_description),
-                        state = stringResource(if (aside) R.string.chat_composer_on else R.string.chat_composer_off),
-                        onClickLabel = stringResource(if (aside) R.string.chat_composer_aside_to_task else R.string.chat_composer_aside_ask),
-                        onClick = { onAsideChange(!aside) },
-                    )
-                }
-                // Chat mode and plan mode are set in the + sheet; first in the bar, so they stay in view on
-                // narrow phones, while they differ from the default. Each opens where it's changed.
-                if (controls.mode != ChatMode.FULL) {
-                    BarPill(
-                        label = stringResource(controls.mode.labelRes),
-                        icon = LocusIcons.Shield,
-                        active = true,
-                        enabled = controlsEnabled,
-                        description = stringResource(R.string.chat_composer_mode),
-                        state = stringResource(controls.mode.labelRes),
-                        onClickLabel = stringResource(R.string.chat_composer_mode_change),
-                        onClick = { onSheet(ControlSheet.Mode) },
-                    )
-                }
-                // Home: the chat the ask bar starts will be temporary. In a chat, the header says so instead.
-                if (controls.temporary && actions.setTemporary != null) {
-                    BarPill(
-                        label = stringResource(R.string.chat_temporary_marker),
-                        icon = LocusIcons.EyeOff,
-                        active = true,
-                        enabled = controlsEnabled,
-                        description = stringResource(R.string.chat_temporary_description),
-                        state = stringResource(R.string.chat_composer_on),
-                        onClickLabel = stringResource(R.string.chat_composer_temporary_about),
-                        onClick = { onSheet(ControlSheet.Temporary) },
-                    )
-                }
-                if (controls.planMode) {
-                    BarPill(
-                        label = stringResource(R.string.chat_composer_plan),
-                        icon = LocusIcons.Note,
-                        active = true,
-                        enabled = controlsEnabled,
-                        description = stringResource(R.string.chat_composer_plan_mode),
-                        state = stringResource(R.string.chat_composer_on),
-                        onClickLabel = stringResource(R.string.chat_composer_plan_change),
-                        onClick = { onSheet(ControlSheet.More) },
-                    )
-                }
-                // Compare models: the second model the next message also goes to, until it's sent.
-                controls.compare?.let { cmp ->
-                    BarPill(
-                        label = stringResource(R.string.chat_compare_pill, modelLabel(cmp.ref)).takeUnless { running },
-                        icon = LocusIcons.Layers,
-                        active = true,
-                        enabled = controlsEnabled,
-                        description = stringResource(R.string.chat_compare_pill_description, cmp.label),
-                        state = stringResource(R.string.chat_composer_on),
-                        onClickLabel = stringResource(R.string.chat_compare_pill_change),
-                        onClick = { onSheet(ControlSheet.Compare) },
-                    )
-                }
-                if (provider != null) {
-                    BarPill(
-                        // While a task runs the Aside pill and Stop take the row: the model shows as its badge
-                        // alone (named for TalkBack) rather than a name cut off at the edge.
-                        label = composerModelName(controls, provider).takeUnless { running },
-                        active = controls.modelOverridden,
-                        enabled = controlsEnabled && settings.providers.isNotEmpty(),
-                        description = stringResource(R.string.chat_composer_model, composerModelName(controls, provider)),
-                        onClickLabel = stringResource(R.string.chat_composer_model_change),
-                        onClick = { onSheet(ControlSheet.Model) },
-                        leading = { ProviderBadge(provider.name, provider.baseUrl, provider.onDevice, size = IconSize.medium, model = controls.model) },
-                    )
-                    if (provider.supportsEffort) {
-                        BarPill(
-                            label = stringResource(controls.effort.labelRes).takeIf { controls.effortOverridden },
-                            icon = ChatGlyphs.Thought,
-                            active = controls.effortOverridden,
-                            enabled = controlsEnabled,
-                            description = stringResource(R.string.chat_composer_thinking, stringResource(controls.effort.labelRes)),
-                            onClickLabel = stringResource(R.string.chat_composer_thinking_change),
-                            onClick = { onSheet(ControlSheet.Effort) },
-                        )
-                    }
-                }
-                BarButton(
-                    LocusIcons.Tool,
-                    stringResource(R.string.chat_composer_tools),
-                    enabled = controlsEnabled,
-                    active = controls.chatOnly || controls.disabledCount > 0,
-                    badge = controls.disabledCount.takeIf { it > 0 && !controls.chatOnly },
-                    state = when {
-                        controls.chatOnly -> stringResource(R.string.chat_composer_tools_none)
-                        controls.disabledCount > 0 -> pluralStringResource(R.plurals.chat_composer_tools_off, controls.disabledCount, controls.disabledCount)
-                        else -> stringResource(R.string.chat_composer_tools_all)
-                    },
-                    onClick = { onSheet(ControlSheet.Tools) },
-                )
-            }
-            Box(Modifier.padding(start = Spacing.xs)) {
-                when {
-                    running && !canSend -> RoundAction(LocusIcons.Stop, stringResource(R.string.chat_composer_stop), MaterialTheme.colorScheme.onSurface, MaterialTheme.colorScheme.surface, onClick = onStop)
-                    !canSend && canListen && enabled -> BarButton(LocusIcons.Mic, stringResource(R.string.chat_composer_speak), onLongClick = actions.onVoiceMode, longClickLabel = stringResource(R.string.chat_composer_voice_mode), onClick = {
-                        runCatching {
-                            speech.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM))
-                        }
-                    })
-                    else -> RoundAction(
-                        LocusIcons.Send,
-                        stringResource(
-                            when {
-                                asking -> R.string.chat_composer_send_aside
-                                running && !answering -> R.string.chat_composer_send_tell
-                                else -> R.string.chat_composer_send
-                            },
-                        ),
-                        if (canSend) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = Emphasis.subtleFill),
-                        if (canSend) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface.copy(alpha = Emphasis.disabled),
-                        enabled = canSend,
-                        onClick = onSend,
-                    )
-                }
-            }
-        }
+        ComposerPending(attachments, picked, actions)
+        // `/btw` is a chat's command: shown where side questions are, so it's found the same way.
+        ComposerSlash(slash, prompts, text, onTextChange, showBtw = onAsideChange != null)
+        ComposerFieldRow(text, onTextChange, flags, ComposerPlaceholder(placeholder, settings.controls.planMode), onSend, focus, panels)
+        ComposerControlRow(
+            settings, actions, flags, onSheet, onAsideChange,
+            ComposerSendActions(onSend, onStop, onListen = { runCatching { speech.launch(speechIntent()) } }, onVoiceMode = actions.onVoiceMode),
+        )
     }
 }
 
@@ -699,7 +453,7 @@ private const val SLASH_ROWS = 4
  * prompts saved yet, a bare `/` offers the picker, where one can be made.
  */
 @Composable
-private fun SlashSuggestions(
+internal fun SlashSuggestions(
     query: String,
     prompts: List<dev.locus.core.model.SavedPrompt>,
     showBtw: Boolean,
@@ -771,7 +525,7 @@ private fun SheetRow(
 
 /** A 36 dp icon in a 48 dp target: monochrome, brand when [active], with an optional count badge. */
 @Composable
-private fun BarButton(
+internal fun BarButton(
     icon: ImageVector,
     description: String,
     onClick: () -> Unit,
@@ -805,7 +559,7 @@ private fun BarButton(
 
 /** A 36 dp control in a 48 dp target that can carry a short label: the model, thinking when changed, plan when on. */
 @Composable
-private fun BarPill(
+internal fun BarPill(
     label: String?,
     active: Boolean,
     enabled: Boolean,
@@ -846,7 +600,7 @@ private fun BarPill(
 
 /** Send and stop: a filled 36 dp circle in a 48 dp target. */
 @Composable
-private fun RoundAction(icon: ImageVector, description: String, container: Color, content: Color, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun RoundAction(icon: ImageVector, description: String, container: Color, content: Color, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
         Modifier.minimumInteractiveComponentSize().size(ComposerSizes.control).clip(CircleShape).background(container)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -856,7 +610,7 @@ private fun RoundAction(icon: ImageVector, description: String, container: Color
 }
 
 @Composable
-private fun barTint(active: Boolean, enabled: Boolean): Color = when {
+internal fun barTint(active: Boolean, enabled: Boolean): Color = when {
     !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = Emphasis.disabled)
     active -> MaterialTheme.colorScheme.primary
     else -> MaterialTheme.colorScheme.onSurfaceVariant
@@ -887,7 +641,7 @@ internal fun decodeThumbnail(a: Part.Attachment): androidx.compose.ui.graphics.I
 
 /** A picked attachment waiting to be sent: a small thumbnail or the file's name, with remove. */
 @Composable
-private fun ComposerAttachment(a: Part.Attachment, onRemove: () -> Unit) {
+internal fun ComposerAttachment(a: Part.Attachment, onRemove: () -> Unit) {
     val thumb = rememberThumbnail(a)
     Row(
         Modifier.height(Sizes.touchTarget).background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium).padding(start = Spacing.xs),
@@ -910,7 +664,7 @@ private fun ComposerAttachment(a: Part.Attachment, onRemove: () -> Unit) {
 
 /** The element picked in the browser, waiting to go with the next message: the crosshair, what it is, and ✕. */
 @Composable
-private fun ComposerPick(label: String, onRemove: () -> Unit) {
+internal fun ComposerPick(label: String, onRemove: () -> Unit) {
     Row(
         Modifier.height(Sizes.touchTarget).background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.medium).padding(start = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,

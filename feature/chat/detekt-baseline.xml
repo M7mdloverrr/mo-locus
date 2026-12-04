@@ -36,7 +36,6 @@
     <ID>CyclomaticComplexMethod:ConversationsScreen.kt:@Composable private fun HomeList</ID>
     <ID>CyclomaticComplexMethod:ConversationsScreen.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun ConversationRowItem</ID>
     <ID>CyclomaticComplexMethod:ConversationsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun ConversationsScreen</ID>
-    <ID>CyclomaticComplexMethod:LocusComposer.kt:@Composable internal fun LocusComposer</ID>
     <ID>CyclomaticComplexMethod:LocusComposer.kt:@Composable private fun ComposerSheets</ID>
     <ID>CyclomaticComplexMethod:ModelPick.kt:internal fun buildModelPicker: List&lt;PickerSection&gt;</ID>
     <ID>CyclomaticComplexMethod:ModelSheet.kt:@Composable internal fun ModelSheet</ID>
@@ -83,7 +82,6 @@
     <ID>LongMethod:ConversationsScreen.kt:@Composable private fun Launcher</ID>
     <ID>LongMethod:ConversationsScreen.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun ConversationRowItem</ID>
     <ID>LongMethod:ConversationsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun ConversationsScreen</ID>
-    <ID>LongMethod:LocusComposer.kt:@Composable internal fun LocusComposer</ID>
     <ID>LongMethod:LocusComposer.kt:@Composable private fun MoreSheet</ID>
     <ID>LongMethod:ModelSheet.kt:@Composable internal fun ModelSheet</ID>
     <ID>LongMethod:ProjectEditorScreen.kt:@Composable fun ProjectEditorRoute</ID>
