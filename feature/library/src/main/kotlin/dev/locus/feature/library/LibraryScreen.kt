@@ -4,7 +4,6 @@ import dev.locus.core.model.SettingsDestination
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalResources
 import dev.locus.core.designsystem.SecretContent
-import dev.locus.core.designsystem.PasswordField
 import dev.locus.core.designsystem.asString
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -20,7 +19,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,13 +34,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.locus.core.agent.home.AgentHome
 import dev.locus.core.data.mcp.McpTemplates
-import dev.locus.core.data.mcp.SavedKeys
 import dev.locus.core.data.repository.ConnectorEntry
-import dev.locus.core.data.repository.KeyState
 import dev.locus.core.data.repository.Library
-import dev.locus.core.designsystem.LocalNetworkNote
 import dev.locus.core.designsystem.rememberLocalNetworkGate
-import dev.locus.core.designsystem.CodeTextStyle
 import dev.locus.core.designsystem.Banner
 import dev.locus.core.designsystem.CardGroup
 import dev.locus.core.designsystem.EmptyState
@@ -62,7 +56,6 @@ import dev.locus.core.designsystem.SupportingText
 import dev.locus.core.designsystem.ConfirmSheet
 import dev.locus.core.designsystem.relativeTime
 import dev.locus.core.designsystem.Insets
-import dev.locus.core.designsystem.AddRow
 import dev.locus.core.designsystem.ExpandableRow
 import dev.locus.core.designsystem.ConnectorIcon
 import dev.locus.core.designsystem.LoadingState
@@ -70,7 +63,6 @@ import dev.locus.core.designsystem.SectionLabel
 import dev.locus.core.agent.home.Connector
 import dev.locus.core.data.repository.ProjectMemory
 import androidx.compose.foundation.layout.Box
-import dev.locus.core.ui.descriptionText
 import dev.locus.core.ui.displayName
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -360,269 +352,56 @@ private fun ConnectorsTab(
     addingMcp: String?,
     onAddingMcp: (String?) -> Unit,
 ) {
-    /** The connector and the vault secret name being set. */
-    var secretFor by remember { mutableStateOf<Pair<ConnectorEntry, String>?>(null) }
-    var removing by remember { mutableStateOf<ConnectorEntry?>(null) }
-    /** The connector whose tool changes are being reviewed. */
-    var reviewingTools by rememberSaveable { mutableStateOf<String?>(null) }
-    /** The Home Assistant server whose always-confirm rules are being edited. */
-    var editingRules by rememberSaveable { mutableStateOf<String?>(null) }
+    val ui = ConnectorsTabState(
+        // The connector and the vault secret name being set.
+        secretForState = remember { mutableStateOf<Pair<ConnectorEntry, String>?>(null) },
+        removingState = remember { mutableStateOf<ConnectorEntry?>(null) },
+        // The connector whose tool changes are being reviewed.
+        reviewingToolsState = rememberSaveable { mutableStateOf<String?>(null) },
+        // The Home Assistant server whose always-confirm rules are being edited.
+        editingRulesState = rememberSaveable { mutableStateOf<String?>(null) },
+    )
     val setup by viewModel.serviceSetup.collectAsStateWithLifecycle()
     val signIn by viewModel.signInStatus.collectAsStateWithLifecycle()
     val toolChanges by viewModel.pendingTools.collectAsStateWithLifecycle()
+    val actions = viewModel.connectorActions()
     // Look for tool changes on the remote servers already in use (their sign-in or key in place). Local
     // servers aren't started just for this; theirs show once a chat lists them.
     androidx.compose.runtime.LaunchedEffect(library.connectors) {
-        viewModel.checkMcpTools(
-            library.connectors.filter { it.connector.kind == "mcp" && it.connector.local == null && !it.draft && (it.hasSecret || it.connector.auth.type == "none") }
-                .map { it.connector.id },
-        )
+        viewModel.checkMcpTools(remoteMcpInUse(library.connectors))
     }
     LazyColumn(modifier.fillMaxSize(), contentPadding = listPadding) {
         signIn?.let { status ->
-            item {
-                when (status) {
-                    is SignInStatus.Working -> Banner(
-                        stringResource(R.string.library_connectors_signing_in_body, status.label),
-                        Tone.Live,
-                        Modifier.padding(bottom = Spacing.md),
-                        title = stringResource(R.string.library_connectors_signing_in_title),
-                    ) { TextButton(onClick = viewModel::cancelSignIn) { Text(stringResource(R.string.library_action_cancel)) } }
-                    is SignInStatus.Failed -> Banner(status.message.asString(), Tone.Critical, Modifier.padding(bottom = Spacing.md), title = status.title.asString()) {
-                        TextButton(onClick = viewModel::dismissSignIn) { Text(stringResource(R.string.library_action_ok)) }
-                    }
-                }
-            }
+            item { SignInBanner(status, actions) }
         }
         item {
             SectionNote(stringResource(R.string.library_connectors_intro))
         }
-        item { CardGroup {
-            library.connectors.forEachIndexed { i, entry ->
-                if (i > 0) GroupDivider(inset = Insets.iconRow)
-                val c = entry.connector
-                if (c.local != null) {
-                    LocalMcpRow(
-                        entry,
-                        onAddSecret = { name -> secretFor = entry to name },
-                        onStart = { viewModel.startLocalMcp(c.id) },
-                        onStop = { viewModel.stopLocalMcp(c.id) },
-                        onApprove = { viewModel.approveConnector(c.id) },
-                        onReject = { viewModel.rejectConnector(c.id) },
-                        onRemove = { removing = entry },
-                        toolChanges = toolChanges[c.id].orEmpty(),
-                        onReviewTools = { reviewingTools = c.id },
-                    )
-                    return@forEachIndexed
-                }
-                ExpandableRow(
-                    title = c.displayName(LocalResources.current),
-                    subtitle = if (c.kind == "mcp") stringResource(R.string.library_connectors_subtitle_mcp, c.host)
-                    else pluralStringResource(R.plurals.library_connectors_subtitle_operations, c.operations.size, c.host, c.operations.size),
-                    leading = { ConnectorTile(c) },
-                    badge = when {
-                        entry.draft -> stringResource(R.string.library_badge_needs_review)
-                        toolChanges[c.id].orEmpty().isNotEmpty() -> toolChangesBadge(toolChanges[c.id].orEmpty())
-                        !entry.hasSecret && c.auth.type == "oauth" -> stringResource(R.string.library_connectors_badge_sign_in)
-                        entry.key == KeyState.Unconfirmed -> stringResource(R.string.library_connectors_badge_confirm_key)
-                        !entry.hasSecret -> stringResource(R.string.library_connectors_badge_needs_key)
-                        else -> null
-                    },
-                    startExpanded = entry.draft || toolChanges[c.id].orEmpty().isNotEmpty(),
-                ) {
-                    toolChanges[c.id]?.takeIf { it.isNotEmpty() }?.let { pending -> ToolChangesBanner(pending, onReview = { reviewingTools = c.id }) }
-                    Text(c.descriptionText(LocalResources.current), style = LocusType.rowSupporting)
-                    SupportingText(stringResource(R.string.library_connectors_only_talks_to, c.host))
-                    c.operations.forEach { op ->
-                        Text(
-                            stringResource(
-                                when (op.sideEffect) {
-                                    "read" -> R.string.library_connectors_op_read
-                                    "destructive" -> R.string.library_connectors_op_destructive
-                                    "outward" -> R.string.library_connectors_op_outward
-                                    else -> R.string.library_connectors_op_writes
-                                },
-                                op.method.uppercase(), op.path, op.name,
-                            ),
-                            style = CodeTextStyle,
-                        )
-                    }
-                    connectorKeyNote(LocalResources.current, entry)?.let { Text(it, style = LocusType.supporting) }
-                    // Actions wrap to a second line at a large font instead of running off the card.
-                    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-                    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.End), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        if (c.auth.type == "oauth") {
-                            if (!entry.draft) TextButton(onClick = { viewModel.signIn(c.id, c.name) }) { Text(stringResource(if (entry.hasSecret) R.string.library_connectors_sign_in_again else R.string.library_connectors_sign_in)) }
-                        } else if (c.auth.type != "none") {
-                            if (entry.key == KeyState.Unconfirmed) TextButton(onClick = { viewModel.confirmKey(c.id) }) { Text(stringResource(R.string.library_connectors_use_for_host, c.host)) }
-                            val fromTemplate = dev.locus.core.data.connectors.ConnectorTemplates.byId(c.template)?.takeIf { c.kind == "http" && !entry.draft }
-                            TextButton(onClick = { if (fromTemplate != null) onAddingMcp(McpStep.service(fromTemplate.id, fromTemplate.addressOf(c.baseUrl))) else secretFor = entry to c.auth.secret }) {
-                                Text(stringResource(if (entry.hasSecret || entry.key == KeyState.Unconfirmed) R.string.library_connectors_replace_key else R.string.library_connectors_add_key))
-                            }
-                        }
-                        if (!entry.draft && dev.locus.core.data.mcp.HomeAssistantSafety.applies(c)) {
-                            TextButton(onClick = { editingRules = c.id }) { Text(stringResource(R.string.library_connectors_what_always_asks)) }
-                        }
-                        if (entry.draft) {
-                            OutlinedButton(onClick = { viewModel.rejectConnector(c.id) }) { Text(stringResource(R.string.library_action_reject)) }
-                            Button(onClick = { viewModel.approveConnector(c.id) }) { Text(stringResource(R.string.library_action_approve)) }
-                        } else {
-                            TextButton(onClick = { removing = entry }) { Text(stringResource(R.string.library_action_remove), color = Locus.colors.critical) }
-                        }
-                    }
-                }
-            }
-            if (library.connectors.isNotEmpty()) GroupDivider(inset = Insets.iconRow)
-            AddRow(stringResource(R.string.library_connectors_add_service), LocusIcons.Add) { onAddingMcp(McpStep.SERVICES) }
-            GroupDivider(inset = Insets.iconRow)
-            AddRow(stringResource(R.string.library_connectors_add_mcp), LocusIcons.Add) { onAddingMcp(McpStep.PICK) }
-        } }
+        item { ConnectorGroup(library.connectors, toolChanges, ui, onAddingMcp, actions) }
     }
     // Outside the sheet: the sheet closes on Add while the permission question may still be open.
     val localNetwork = rememberLocalNetworkGate()
-    if (addingMcp == McpStep.PICK) {
-        McpTemplatePicker(
-            onPick = { onAddingMcp(McpStep.template(it.id)) },
-            onCustom = { onAddingMcp(McpStep.CUSTOM) },
-            onDismiss = { onAddingMcp(null) },
-        )
-    }
-    if (addingMcp == McpStep.SERVICES) {
-        ServicePicker(
-            onPickService = { viewModel.resetServiceSetup(); onAddingMcp(McpStep.service(it.id)) },
-            onPickMcp = { viewModel.resetServiceSetup(); onAddingMcp(McpStep.template(it.id)) },
-            onDismiss = { onAddingMcp(null) },
-        )
-    }
-    McpStep.serviceId(addingMcp)?.let { (id, address) ->
-        dev.locus.core.data.connectors.ConnectorTemplates.byId(id)?.let { template ->
-            ServiceTemplateSheet(
-                template,
-                setup = setup,
-                localNetwork = localNetwork,
-                initialAddress = address,
-                onTest = { a, u, k -> viewModel.testService(template, a, u, k) },
-                onAdd = { a, u, k -> viewModel.addService(template, a, u, k) },
-                onEdited = { if (setup.result != null || setup.error != null) viewModel.resetServiceSetup() },
-                onDismiss = { viewModel.resetServiceSetup(); onAddingMcp(null) },
-            )
-        }
-    }
-    McpStep.templateId(addingMcp)?.let(McpTemplates::byId)?.takeIf { it.selfHosted != null }?.let { template ->
-        HomeAssistantSheet(
-            template,
-            setup = setup,
-            localNetwork = localNetwork,
-            onTest = { a, t -> viewModel.testHomeAssistant(a, t) },
-            onAdd = { a, full, t, rules -> viewModel.addHomeAssistant(a, full, t, rules) },
-            onEdited = { if (setup.result != null || setup.error != null) viewModel.resetServiceSetup() },
-            onDismiss = { viewModel.resetServiceSetup(); onAddingMcp(null) },
-        )
-    }
-    editingRules?.let { id ->
-        library.connectors.firstOrNull { it.connector.id == id }?.connector?.let { c ->
-            HomeRulesSheet(c, onSave = { viewModel.setHomeAssistantRules(id, it); editingRules = null }, onDismiss = { editingRules = null })
-        } ?: run { editingRules = null }
-    }
-    McpStep.templateId(addingMcp)?.let(McpTemplates::byId)?.takeIf { it.selfHosted == null }?.let { template ->
-        McpTemplateSheet(
-            template,
-            linuxInstalled = library.linuxInstalled,
-            // Only the name of a built-in whose saved key fits this server; the key itself stays in the vault.
-            savedKeyFrom = SavedKeys.source(template)?.takeIf { it.id in library.savedIntegrationKeys },
-            onAdd = { form ->
-                val (url, key, env) = Triple(form.url, form.key, form.envPairs())
-                val saved = form.useSavedKey
-                // Adding connects right away (to sign in), so a local-network address asks first.
-                if (template.local != null) viewModel.addMcpTemplate(template, url, key, env)
-                else localNetwork.run(url) { viewModel.addMcpTemplate(template, url, key.takeUnless { saved }, env, useSavedKey = saved) }
-                onAddingMcp(null)
-            },
-            onDismiss = { onAddingMcp(null) },
-        )
-    }
+    AddPickerSheets(addingMcp, onAddingMcp, actions)
+    ServiceSetupSheets(addingMcp, ServiceSetupHost(setup, localNetwork), onAddingMcp, actions)
+    HomeRulesHost(library, ui, actions)
+    McpTemplateHost(addingMcp, library, localNetwork, onAddingMcp, actions)
     if (addingMcp == McpStep.CUSTOM) {
-        var local by rememberSaveable { mutableIntStateOf(0) }
-        // Saved across rotation, like the Remote/Local choice.
-        var name by rememberSaveable { mutableStateOf("") }
-        var url by rememberSaveable { mutableStateOf("https://") }
-        var token by rememberSaveable { mutableStateOf("") }
-        val form = rememberSaveable(saver = LocalMcpForm.Saver) { LocalMcpForm() }
-        val res = LocalResources.current
-        LocusSheet(
-            title = stringResource(R.string.library_connectors_add_mcp),
-            subtitle = stringResource(if (local == 0) R.string.library_connectors_custom_subtitle_remote else R.string.library_connectors_custom_subtitle_local),
-            onDismiss = { onAddingMcp(null) },
-            action = stringResource(R.string.library_action_add),
-            actionEnabled = name.isNotBlank() && if (local == 0) (url.startsWith("https://") || url.startsWith("http://")) && url.length > 10 else form.isValid,
-            onAction = {
-                if (local == 0) {
-                    val (n, u, t) = Triple(name, url, token.ifBlank { null })
-                    // Adding connects right away (to ask whether the server needs a sign-in).
-                    localNetwork.run(u) { viewModel.addMcpServer(n, u, t) }
-                } else {
-                    viewModel.addLocalMcpServer(name, form.command, form.argList(), form.envPairs())
-                }
-                onAddingMcp(null)
-            },
-        ) {
-            Segmented(listOf(stringResource(R.string.library_connectors_custom_remote), stringResource(R.string.library_connectors_custom_local)), selected = local, onSelect = { local = it }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.library_connectors_custom_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            if (local == 0) {
-                OutlinedTextField(url, { url = it.trim() }, label = { Text(stringResource(R.string.library_connectors_custom_url)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                // Plain http:// is meant for servers on this phone or the home network; say so for anything else.
-                if (dev.locus.core.model.LocalNetwork.cleartextWarning(url) != null) {
-                    Text(stringResource(R.string.library_connectors_custom_cleartext), style = LocusType.supporting, color = MaterialTheme.colorScheme.error)
-                }
-                LocalNetworkNote(url, localNetwork)
-                PasswordField(
-                    token, { token = it.trim() }, label = stringResource(R.string.library_connectors_custom_token), supportingText = stringResource(R.string.library_connectors_custom_token_hint),
-                )
-            } else {
-                LocalMcpFields(form, linuxInstalled = library.linuxInstalled, onExample = { ex -> form.command = ex.command; if (name.isBlank()) name = ex.nameIn(res) })
-            }
-        }
-    }
-    secretFor?.let { (entry, secretName) ->
-        var value by rememberSaveable { mutableStateOf("") }
-        LocusSheet(
-            title = stringResource(R.string.library_connectors_key_title, entry.connector.displayName(LocalResources.current)),
-            subtitle = if (entry.connector.local != null) stringResource(R.string.library_connectors_key_subtitle_local)
-            else stringResource(R.string.library_connectors_key_subtitle_remote, entry.connector.host),
-            onDismiss = { secretFor = null },
-            action = stringResource(R.string.library_action_save),
-            actionEnabled = value.isNotBlank(),
-            onAction = { viewModel.setSecret(entry.connector.id, secretName, value); secretFor = null },
-        ) {
-            PasswordField(value, { value = it }, label = secretName)
-        }
-    }
-    reviewingTools?.let { id ->
-        val pending = toolChanges[id].orEmpty()
-        val name = library.connectors.firstOrNull { it.connector.id == id }?.connector?.name ?: id
-        // Approved (or the server changed back) while open: nothing left to review.
-        if (pending.isEmpty()) {
-            reviewingTools = null
-        } else {
-            McpToolChangesSheet(name, pending, onApprove = { viewModel.approveTools(id); reviewingTools = null }, onDismiss = { reviewingTools = null })
-        }
-    }
-    removing?.let { entry ->
-        val c = entry.connector
-        ConfirmRemove(
-            title = stringResource(R.string.library_connectors_remove_title, c.displayName(LocalResources.current)),
-            body = stringResource(
-                when {
-                    c.local != null -> R.string.library_connectors_remove_body_local
-                    c.kind == "mcp" -> R.string.library_connectors_remove_body_mcp
-                    else -> R.string.library_connectors_remove_body_connector
-                },
-            ),
-            action = stringResource(R.string.library_action_remove),
-            onDismiss = { removing = null },
-            onConfirm = { viewModel.removeConnector(c.id); removing = null },
+        val form = CustomMcpForm(
+            localState = rememberSaveable { mutableIntStateOf(0) },
+            // Saved across rotation, like the Remote/Local choice.
+            nameState = rememberSaveable { mutableStateOf("") },
+            urlState = rememberSaveable { mutableStateOf("https://") },
+            tokenState = rememberSaveable { mutableStateOf("") },
+            local = rememberSaveable(saver = LocalMcpForm.Saver) { LocalMcpForm() },
         )
+        CustomMcpSheet(form, library.linuxInstalled, localNetwork, onAddingMcp, actions)
     }
+    ui.secretFor?.let { (entry, secretName) ->
+        var value by rememberSaveable { mutableStateOf("") }
+        KeySheet(entry to secretName, value, { value = it }, ui, actions)
+    }
+    ToolReviewHost(library, toolChanges, ui, actions)
+    ui.removing?.let { entry -> RemoveConnectorSheet(entry, ui, actions) }
 }
 
 /**

@@ -841,6 +841,108 @@ class LibraryScreenshots : ScreenshotTest() {
         snap("library-connectors-add-github", heightDp = 1000, content = screen(vm, workflows(g), 2, template = "github"))
     }
 
+    // ---- Connectors tab: banners, row states and what its buttons open
+
+    /**
+     * The populated connectors plus a Home Assistant server added from its template, Linear's tools
+     * changed since they were approved, and a server that couldn't be added.
+     */
+    private fun connectorsToReview(): Pair<TestGraph, LibraryViewModel> {
+        val g = populated()
+        g.home.addConnector(
+            Connector(
+                "home-assistant-mcp", kind = "mcp", name = "Home Assistant", description = "Lights, switches and sensors at home.",
+                baseUrl = "https://ha.example/api/mcp_server/sse", auth = Connector.Auth("bearer", secret = "home-assistant-mcp-token"),
+                template = "home-assistant", createdBy = "user",
+            ),
+        )
+        // What Linear listed after its tools were pinned; the store's own check needs the MCP SDK's types.
+        val pending = g.mcpPins.javaClass.getDeclaredField("_pending").apply { isAccessible = true }.get(g.mcpPins)
+        kotlinx.coroutines.flow.MutableStateFlow::class.java.getMethod("setValue", Any::class.java).invoke(pending, mapOf("linear" to toolChanges))
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 6 }
+        vm.addLocalMcpServer("Broken", "", emptyList(), emptyList())
+        runBlocking { withTimeout(10_000) { vm.signInStatus.first { it is SignInStatus.Failed } } }
+        return g to vm
+    }
+
+    @Test
+    fun connectorsReview() {
+        val (g, vm) = connectorsToReview()
+        snap("library-connectors-review", heightDp = 2200, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsToolChangesSheet() {
+        val (g, vm) = connectorsToReview()
+        snapAfter("library-connectors-review-tools", listOf(Step.Tap("Review changes")), heightDp = 1800, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsHomeRules() {
+        val (g, vm) = connectorsToReview()
+        snapAfter("library-connectors-home-rules", listOf(Step.Tap("Home Assistant", 1), Step.Tap("What always asks")), heightDp = 1200, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsKeySheet() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snapAfter("library-connectors-key", listOf(Step.Tap("Todoist"), Step.Tap("Replace key")), heightDp = 900, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsRemove() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snapAfter("library-connectors-remove", listOf(Step.Tap("Todoist"), Step.Tap("Remove")), heightDp = 900, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsCustomRemote() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snapAfter("library-connectors-custom-remote", listOf(Step.Tap("Add an MCP server"), Step.Tap("Custom server")), heightDp = 1200, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsCustomLocal() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snapAfter(
+            "library-connectors-custom-local", listOf(Step.Tap("Add an MCP server"), Step.Tap("Custom server"), Step.Tap("Local (Linux)")),
+            heightDp = 1600, content = screen(vm, workflows(g), 2),
+        )
+    }
+
+    @Test
+    fun connectorsServicePicker() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snapAfter("library-connectors-services", listOf(Step.Tap("Add a service")), heightDp = 1900, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsServiceSheet() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snapAfter("library-connectors-service-jellyfin", listOf(Step.Tap("Add a service"), Step.Tap("Jellyfin")), heightDp = 1600, content = screen(vm, workflows(g), 2))
+    }
+
+    @Test
+    fun connectorsHomeAssistantSheet() {
+        val g = populated()
+        val vm = LibraryViewModel(g.library)
+        vm.ready { it.library.connectors.size == 5 }
+        snap("library-connectors-add-home-assistant", heightDp = 2200, content = screen(vm, workflows(g), 2, template = "home-assistant"))
+    }
+
     @Test
     fun localMcpRows() = snap("library-local-mcp-states", heightDp = 900) {
         val fetch = Connector(

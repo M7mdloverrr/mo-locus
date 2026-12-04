@@ -9,7 +9,6 @@
     <ID>ComposableParamOrder:MemorySuggestUi.kt:@Composable internal fun MemorySuggestEntry</ID>
     <ID>CyclomaticComplexMethod:AgentsTab.kt:@Composable private fun DefinitionRow</ID>
     <ID>CyclomaticComplexMethod:ConnectorKeyNote.kt:internal fun connectorKeyNote: String?</ID>
-    <ID>CyclomaticComplexMethod:LibraryScreen.kt:@Composable private fun ConnectorsTab</ID>
     <ID>CyclomaticComplexMethod:LibraryScreen.kt:@Composable private fun MemoryTab</ID>
     <ID>CyclomaticComplexMethod:LibraryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun LibraryRoute</ID>
     <ID>CyclomaticComplexMethod:LibraryWorkflows.kt:@Composable internal fun WorkflowsCard</ID>
@@ -25,7 +24,6 @@
     <ID>LambdaParameterEventTrailing:LibraryScreen.kt:onAddingMcp: (String?) -&gt; Unit</ID>
     <ID>LambdaParameterInRestartableEffect:ServiceTemplatesUi.kt:onDismiss: () -&gt; Unit</ID>
     <ID>LongMethod:AgentsTab.kt:@Composable private fun DefinitionRow</ID>
-    <ID>LongMethod:LibraryScreen.kt:@Composable private fun ConnectorsTab</ID>
     <ID>LongMethod:LibraryScreen.kt:@Composable private fun MemoryTab</ID>
     <ID>LongMethod:LibraryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun LibraryRoute</ID>
     <ID>LongMethod:McpTemplatesUi.kt:@Composable internal fun McpTemplateSheet</ID>
