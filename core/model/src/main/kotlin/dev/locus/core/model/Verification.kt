@@ -54,7 +54,7 @@ object Verification {
 
     /** The command [line] runs, when it's a build, test or check; null otherwise. Looks at each `&&`/`;`/`||` step and takes the last match. */
     fun detect(line: String): Command? =
-        line.split("&&", "||", ";", "\n").map { normalize(it) }.mapNotNull(::detectStep).lastOrNull()
+        line.split("&&", "||", ";", "\n").map { normalize(it) }.mapNotNull(Steps::classify).lastOrNull()
 
     /**
      * A recognised command with what it runs on: its words after the program that aren't flags (subcommands,
@@ -65,7 +65,7 @@ object Verification {
     /** [line]'s [Scope], from the same step [detect] picks; null when it isn't a build, test or check. */
     fun scope(line: String): Scope? =
         line.split("&&", "||", ";", "\n").map { normalize(it) }.mapNotNull { step ->
-            detectStep(step)?.let { c ->
+            Steps.classify(step)?.let { c ->
                 val words = step.split(WHITESPACE).filter { it.isNotEmpty() }
                 // `python -m pytest` runs what `pytest` does.
                 val args = if (words.getOrNull(1) == "-m") words.drop(3) else words.drop(1)
@@ -118,7 +118,7 @@ object Verification {
         steps += rest to ""
         // Every build, test or check step must decide the status: one whose failure is hidden (an earlier
         // build piped into tail, then `; npm run lint`) makes the whole run's status unreliable.
-        return steps.indices.filter { detectStep(normalize(steps[it].first)) != null }.all { check ->
+        return steps.indices.filter { Steps.classify(normalize(steps[it].first)) != null }.all { check ->
             if (!pipefail && PIPE.containsMatchIn(steps[check].first)) return@all false
             // From the check on, only `&&` may join steps, unless nothing follows it (a trailing `;`).
             steps.drop(check).dropLast(1).all { it.second == "&&" } || steps.drop(check + 1).all { it.first.isBlank() }
@@ -142,71 +142,85 @@ object Verification {
         return s
     }
 
-    private fun detectStep(s: String): Command? {
-        val words = s.split(WHITESPACE).filter { it.isNotEmpty() }
-        if (words.isEmpty()) return null
-        val program = words[0].substringAfterLast('/')
-        val args = words.drop(1).filterNot { it.startsWith("-") }
-        fun has(vararg names: String) = args.any { a -> names.any { a == it || a.substringAfterLast(':') == it } }
-        return when (program) {
-            "gradlew", "gradle" -> when {
-                args.any { a -> a.substringAfterLast(':').let { it == "test" || it == "check" || it.matches(GRADLE_TEST) } } -> Command(Kind.TEST, "Gradle")
-                args.any { a -> a.substringAfterLast(':').let { it == "build" || it.startsWith("assemble") || it.startsWith("compile") } } -> Command(Kind.BUILD, "Gradle")
-                args.any { a -> a.substringAfterLast(':').startsWith("lint") } -> Command(Kind.CHECK, "Gradle")
-                else -> null
-            }
-            "npm", "pnpm", "yarn", "bun" -> {
-                val script = if (args.firstOrNull() == "run" || args.firstOrNull() == "run-script") args.getOrNull(1) else args.firstOrNull()
-                when {
-                    script == null -> null
-                    script == "test" || script.startsWith("test:") || script == "t" -> Command(Kind.TEST, program)
-                    script == "build" || script.startsWith("build:") -> Command(Kind.BUILD, program)
-                    script in setOf("lint", "typecheck", "check", "tsc") -> Command(Kind.CHECK, program)
-                    else -> null
-                }
-            }
-            "jest", "vitest", "mocha" -> Command(Kind.TEST, program)
-            "tsc" -> Command(Kind.CHECK, "tsc")
-            "eslint" -> Command(Kind.CHECK, "ESLint")
-            "pytest", "py.test" -> Command(Kind.TEST, "pytest")
-            "python", "python3" -> when {
-                words.getOrNull(1) == "-m" && words.getOrNull(2) == "pytest" -> Command(Kind.TEST, "pytest")
-                words.getOrNull(1) == "-m" && words.getOrNull(2) == "unittest" -> Command(Kind.TEST, "unittest")
-                else -> null
-            }
-            "cargo" -> when (args.firstOrNull()) {
-                "test", "nextest" -> Command(Kind.TEST, "cargo")
-                "build" -> Command(Kind.BUILD, "cargo")
-                "check", "clippy" -> Command(Kind.CHECK, "cargo")
-                else -> null
-            }
-            "go" -> when (args.firstOrNull()) {
-                "test" -> Command(Kind.TEST, "go")
-                "build" -> Command(Kind.BUILD, "go")
-                "vet" -> Command(Kind.CHECK, "go")
-                else -> null
-            }
-            "mvn", "mvnw" -> when {
-                has("test", "verify", "install") -> Command(Kind.TEST, "Maven")
-                has("package", "compile") -> Command(Kind.BUILD, "Maven")
-                else -> null
-            }
-            "make" -> when {
-                args.isEmpty() || has("all", "build") -> Command(Kind.BUILD, "make")
-                has("test", "check") -> Command(Kind.TEST, "make")
-                else -> null
-            }
-            "ctest" -> Command(Kind.TEST, "CTest")
-            "cmake" -> if (words.contains("--build")) Command(Kind.BUILD, "CMake") else null
-            "dotnet" -> when (args.firstOrNull()) {
-                "test" -> Command(Kind.TEST, ".NET")
-                "build" -> Command(Kind.BUILD, ".NET")
-                else -> null
-            }
-            "rspec" -> Command(Kind.TEST, "RSpec")
-            "rake" -> if (args.isEmpty() || has("test", "spec")) Command(Kind.TEST, "rake") else null
-            "phpunit" -> Command(Kind.TEST, "PHPUnit")
-            else -> null
+    /**
+     * Which build, test or check one normalised step runs, by its program: [BY_PROGRAM] holds one classifier
+     * per program the card knows, given the step's words; any other program is none.
+     */
+    private object Steps {
+        /** A step's words: [program] without its path, and the [args] after it that aren't flags. */
+        class Step(val words: List<String>) {
+            val program = words[0].substringAfterLast('/')
+            val args = words.drop(1).filterNot { it.startsWith("-") }
+            val subcommand get() = args.firstOrNull()
+
+            /** The package script `npm run build` or `npm test` runs. */
+            val script get() = if (subcommand == "run" || subcommand == "run-script") args.getOrNull(1) else subcommand
+
+            /** Whether an argument is one of [names], alone or after a `:` (`plugin:test`). */
+            fun has(vararg names: String) = args.any { a -> names.any { a == it || a.substringAfterLast(':') == it } }
+
+            /** Whether a Gradle task named here, without its project path, matches [task]. */
+            fun anyTask(task: (String) -> Boolean) = args.any { task(it.substringAfterLast(':')) }
+        }
+
+        fun classify(s: String): Command? {
+            val words = s.split(WHITESPACE).filter { it.isNotEmpty() }
+            if (words.isEmpty()) return null
+            val step = Step(words)
+            return BY_PROGRAM[step.program]?.invoke(step)
+        }
+
+        /** The first [rules] entry whose test holds for the step, in order. */
+        private fun firstOf(vararg rules: Pair<Command, (Step) -> Boolean>): (Step) -> Command? =
+            { step -> rules.firstOrNull { (_, holds) -> holds(step) }?.first }
+
+        /** By the step's first argument: `cargo test`, `go vet`. */
+        private fun bySubcommand(tool: String, kinds: Map<String, Kind>): (Step) -> Command? =
+            { step -> step.subcommand?.let { kinds[it] }?.let { Command(it, tool) } }
+
+        /** By the package script it runs, for npm, pnpm, Yarn and Bun. */
+        private fun byScript(tool: String) = firstOf(
+            Command(Kind.TEST, tool) to { s -> s.script.let { it == "test" || it?.startsWith("test:") == true || it == "t" } },
+            Command(Kind.BUILD, tool) to { s -> s.script.let { it == "build" || it?.startsWith("build:") == true } },
+            Command(Kind.CHECK, tool) to { s -> s.script in setOf("lint", "typecheck", "check", "tsc") },
+        )
+
+        private val PYTHON_MODULES = mapOf("pytest" to Command(Kind.TEST, "pytest"), "unittest" to Command(Kind.TEST, "unittest"))
+
+        private val BY_PROGRAM: Map<String, (Step) -> Command?> = buildMap {
+            val gradle = firstOf(
+                Command(Kind.TEST, "Gradle") to { s -> s.anyTask { it == "test" || it == "check" || it.matches(GRADLE_TEST) } },
+                Command(Kind.BUILD, "Gradle") to { s -> s.anyTask { it == "build" || it.startsWith("assemble") || it.startsWith("compile") } },
+                Command(Kind.CHECK, "Gradle") to { s -> s.anyTask { it.startsWith("lint") } },
+            )
+            for (p in listOf("gradlew", "gradle")) put(p, gradle)
+            for (p in listOf("npm", "pnpm", "yarn", "bun")) put(p, byScript(p))
+            for (p in listOf("jest", "vitest", "mocha")) put(p) { Command(Kind.TEST, p) }
+            put("tsc") { Command(Kind.CHECK, "tsc") }
+            put("eslint") { Command(Kind.CHECK, "ESLint") }
+            for (p in listOf("pytest", "py.test")) put(p) { Command(Kind.TEST, "pytest") }
+            // `python -m pytest`: the module right after `-m`.
+            for (p in listOf("python", "python3")) put(p) { s -> if (s.words.getOrNull(1) == "-m") s.words.getOrNull(2)?.let { PYTHON_MODULES[it] } else null }
+            put("cargo", bySubcommand("cargo", mapOf("test" to Kind.TEST, "nextest" to Kind.TEST, "build" to Kind.BUILD, "check" to Kind.CHECK, "clippy" to Kind.CHECK)))
+            put("go", bySubcommand("go", mapOf("test" to Kind.TEST, "build" to Kind.BUILD, "vet" to Kind.CHECK)))
+            val maven = firstOf(
+                Command(Kind.TEST, "Maven") to { s -> s.has("test", "verify", "install") },
+                Command(Kind.BUILD, "Maven") to { s -> s.has("package", "compile") },
+            )
+            for (p in listOf("mvn", "mvnw")) put(p, maven)
+            put(
+                "make",
+                firstOf(
+                    Command(Kind.BUILD, "make") to { s -> s.args.isEmpty() || s.has("all", "build") },
+                    Command(Kind.TEST, "make") to { s -> s.has("test", "check") },
+                ),
+            )
+            put("ctest") { Command(Kind.TEST, "CTest") }
+            put("cmake", firstOf(Command(Kind.BUILD, "CMake") to { s -> s.words.contains("--build") }))
+            put("dotnet", bySubcommand(".NET", mapOf("test" to Kind.TEST, "build" to Kind.BUILD)))
+            put("rspec") { Command(Kind.TEST, "RSpec") }
+            put("rake", firstOf(Command(Kind.TEST, "rake") to { s -> s.args.isEmpty() || s.has("test", "spec") }))
+            put("phpunit") { Command(Kind.TEST, "PHPUnit") }
         }
     }
 

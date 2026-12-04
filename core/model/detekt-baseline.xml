@@ -15,8 +15,6 @@
     <ID>CyclomaticComplexMethod:LocalNetwork.kt:LocalNetwork$private fun ipv6: IntArray?</ID>
     <ID>CyclomaticComplexMethod:ProviderDraft.kt:ProviderDrafts$fun describeSources: String</ID>
     <ID>CyclomaticComplexMethod:ServiceAddress.kt:ServiceAddress$fun check: Checked</ID>
-    <ID>CyclomaticComplexMethod:Verification.kt:Verification$private fun detectStep: Command?</ID>
-    <ID>LongMethod:Verification.kt:Verification$private fun detectStep: Command?</ID>
     <ID>LoopWithTooManyJumpStatements:ProjectRule.kt:ProjectRules$while</ID>
     <ID>MagicNumber:AppLock.kt:DeviceAuthPath.Companion$29</ID>
     <ID>MagicNumber:AppLock.kt:DeviceAuthPath.Companion$30</ID>
@@ -202,6 +200,5 @@
     <ID>TooManyFunctions:Integrity.kt:PolicySeal</ID>
     <ID>TooManyFunctions:LocalNetwork.kt:LocalNetwork</ID>
     <ID>TooManyFunctions:Message.kt:ModeNote</ID>
-    <ID>TooManyFunctions:Verification.kt:Verification</ID>
   </CurrentIssues>
 </SmellBaseline>
