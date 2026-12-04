@@ -43,8 +43,16 @@ class BrowserScreenshots : ScreenshotTest() {
         tabs = listOf(TabInfo("Casa do Alfama, Lisbon – Updated 2026 Prices", "https://www.booking.com/hotel/pt/casa-do-alfama.en-gb.html")),
     )
 
-    private fun shot(name: String, ui: BrowserUi, startEditing: String? = null, startHandBack: String? = null, startDetails: String? = null) =
-        snap(name) { BrowserScreen(ui, BrowserActions(onBack = {}), startEditing = startEditing, startHandBack = startHandBack, startDetails = startDetails) }
+    private fun shot(
+        name: String,
+        ui: BrowserUi,
+        startEditing: String? = null,
+        startHandBack: String? = null,
+        startDetails: String? = null,
+        startClear: Boolean = false,
+    ) = snap(name) {
+        BrowserScreen(ui, BrowserActions(onBack = {}), startEditing = startEditing, startHandBack = startHandBack, startDetails = startDetails, startClear = startClear)
+    }
 
     /**
      * The overflow: the page's title and address, back and forward, copy, open elsewhere, saved logins, clear. Drawn
@@ -106,6 +114,20 @@ class BrowserScreenshots : ScreenshotTest() {
         "browser-error",
         BrowserUi(page.copy(title = "", url = "https://www.bookng.com/", error = "bookng.com couldn't be reached: the address could not be found (check the spelling).")),
     )
+
+    /** The page failed while Locus drives: no Try again, since only Locus may reload. */
+    @Test
+    fun loadErrorAgentDriving() = shot(
+        "browser-error-agent",
+        BrowserUi(page.copy(title = "", url = "https://www.bookng.com/", error = "bookng.com couldn't be reached: the address could not be found (check the spelling)."), agentRunning = true),
+    )
+
+    /** "Clear browsing data", from the overflow menu: cookies, history and storage go. */
+    @Test fun clearData() = shot("browser-clear-data", BrowserUi(page), startClear = true)
+
+    /** The page's dialog on a page with no address yet: "This page" stands in for the site. */
+    @Test
+    fun dialogNoAddress() = shot("browser-dialog-no-address", BrowserUi(page.copy(url = "", dialog = PendingDialog("confirm", "Discard the changes you made?", ""))))
 
     /** Locus is acting on the page: watch-only, with Take over. */
     @Test fun agentBrowsing() = shot("browser-agent-browsing", BrowserUi(page, agentRunning = true))

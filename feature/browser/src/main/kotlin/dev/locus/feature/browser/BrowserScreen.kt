@@ -4,12 +4,10 @@ import android.content.res.Resources
 import androidx.compose.ui.platform.LocalResources
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.ClipData
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,17 +27,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.ClipEntry
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.style.TextOverflow
-import dev.locus.core.designsystem.BrowserToolbar
 import dev.locus.core.designsystem.SiteSecurity
 import dev.locus.core.designsystem.Sizes
-import kotlinx.coroutines.launch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,9 +41,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.pluralStringResource
@@ -63,20 +52,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.locus.core.browser.AgentBrowser
 import dev.locus.core.browser.WebViewHost
-import dev.locus.core.designsystem.AddressField
 import dev.locus.core.designsystem.Banner
-import dev.locus.core.designsystem.CardGroup
-import dev.locus.core.designsystem.ConfirmSheet
-import dev.locus.core.designsystem.EmptyState
-import dev.locus.core.designsystem.ErrorState
-import dev.locus.core.designsystem.GroupDivider
 import dev.locus.core.designsystem.IconSize
-import dev.locus.core.designsystem.ListRow
 import dev.locus.core.designsystem.Locus
 import dev.locus.core.designsystem.LocusFeedbackHost
 import dev.locus.core.designsystem.LocusIcons
 import dev.locus.core.designsystem.LocusScreen
-import dev.locus.core.designsystem.LocusSheet
 import dev.locus.core.designsystem.LocusType
 import dev.locus.core.designsystem.ProvideLocusFeedback
 import dev.locus.core.designsystem.Spacing
@@ -84,12 +65,9 @@ import dev.locus.core.designsystem.Stroke
 import dev.locus.core.designsystem.SupportingText
 import dev.locus.core.designsystem.Tone
 import dev.locus.core.designsystem.rememberLocusFeedbackState
-import dev.locus.core.model.SiteOrigin
-import dev.locus.core.ui.SaveLoginSheet
 import dev.locus.core.agent.ApprovalAnswer
 import dev.locus.core.agent.tools.QuestionAnswer
 import dev.locus.core.ui.ApprovalCard
-import dev.locus.core.ui.ApprovalDetailsSheet
 import dev.locus.core.ui.QuestionCard
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
@@ -100,8 +78,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.dp
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /** What the browser screen can ask for; the route wires it to [BrowserViewModel]. */
 internal class BrowserActions(
@@ -218,140 +194,41 @@ internal fun BrowserScreen(
     startEditing: String? = null,
     startHandBack: String? = null,
     startDetails: String? = null,
+    startClear: Boolean = false,
 ) {
     val state = ui.page
     val feedback = Locus.feedback
     // The approval whose Details sheet is open, by call id: it closes by itself once the request is answered anywhere.
-    var detailsFor by rememberSaveable { mutableStateOf(startDetails) }
+    val detailsFor = rememberSaveable { mutableStateOf(startDetails) }
 
-    // "Save this login?" after the user signed in themselves (docs/design/browser.md, "Saved logins").
-    ui.loginOffer?.let { offer ->
-        val loginMessage = stringResource(if (offer.isUpdate) R.string.browser_feedback_login_updated else R.string.browser_feedback_login_saved)
-        SaveLoginSheet(
-            host = SiteOrigin.host(offer.origin),
-            username = offer.username,
-            isUpdate = offer.isUpdate,
-            onSave = { user -> actions.saveLogin(user); feedback.show(loginMessage, Tone.Live) },
-            onNever = actions.neverSaveLogin,
-            onDismiss = actions.dismissLogin,
-        )
-    }
-    var confirmClear by remember { mutableStateOf(false) }
-    var clearing by remember { mutableStateOf(false) }
-    var clearError by remember { mutableStateOf<String?>(null) }
-    var showTabs by remember { mutableStateOf(false) }
-    var editing by rememberSaveable { mutableStateOf(startEditing != null) }
-    var query by rememberSaveable { mutableStateOf(startEditing.orEmpty()) }
-    var handingBack by rememberSaveable { mutableStateOf(startHandBack != null) }
-    var menu by rememberSaveable { mutableStateOf(false) }
-    val canDrive = ui.userDriving && state.hasPage
-    val context = LocalContext.current
-    val clipboard = LocalClipboard.current
+    LoginOfferSheet(ui.loginOffer, actions, feedback)
+    val confirmClear = remember { mutableStateOf(startClear) }
+    val clearing = remember { mutableStateOf(false) }
+    val clearError = remember { mutableStateOf<String?>(null) }
+    val showTabs = remember { mutableStateOf(false) }
+    val editing = rememberSaveable { mutableStateOf(startEditing != null) }
+    val query = rememberSaveable { mutableStateOf(startEditing.orEmpty()) }
+    val handingBack = rememberSaveable { mutableStateOf(startHandBack != null) }
+    val menu = rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val clipLabel = stringResource(R.string.browser_clip_link)
-    // Messages the click handlers below show, read here because a handler isn't a composable.
-    val linkCopiedMessage = stringResource(R.string.browser_feedback_link_copied)
-    val noAppMessage = stringResource(R.string.browser_feedback_no_app)
-    val clearedMessage = stringResource(R.string.browser_feedback_data_cleared)
-    val clearFailedMessage = stringResource(R.string.browser_clear_failed)
-    val pickAttachedMessage = stringResource(R.string.browser_pick_attached)
-    val onAttachPick = {
-        actions.attachPick { attached ->
-            if (attached) {
-                feedback.show(pickAttachedMessage, Tone.Live)
-                actions.onBack()
-            }
-        }
-    }
+    val bar = BrowserBarState(editing, query, menu)
+    val sheets = BrowserSheetState(showTabs, handingBack, confirmClear, clearing, clearError, detailsFor)
 
-    // System back: out of the address field, then back through the page's history, then out of the
-    // browser, as in a mobile browser. While Locus drives, the page's history is its own, so back leaves.
-    BackHandler(enabled = browserBack(ui, editing) != BrowserBack.Leave) {
-        when (browserBack(ui, editing)) {
-            BrowserBack.EndPick -> actions.cancelPick()
-            BrowserBack.EndEditing -> editing = false
-            BrowserBack.PageBack -> actions.navigate(AgentBrowser.UserNavigation.BACK)
-            BrowserBack.Leave -> actions.onBack()
-        }
-    }
+    BrowserBackHandler(ui, bar, actions)
 
     LocusScreen(
         stringResource(if (ui.standalone) R.string.browser_screen_title_standalone else R.string.browser_screen_title),
         snackbarHost = snackbarHost,
-        topBar = {
-            BrowserToolbar(
-                onClose = actions.onBack,
-                closeLabel = stringResource(if (ui.standalone) R.string.browser_toolbar_close_standalone else R.string.browser_toolbar_close_chat),
-                editing = editing,
-                // A thin progress line while loading, in place of the bar's hairline edge.
-                progress = if (state.loading && !editing) state.progress / 100f else null,
-                actions = {
-                    // Only once a page opened a second tab (a sign-in pop-up, a link to a new tab).
-                    if (state.tabs.size > 1) TabCount(state.tabs.size) { showTabs = true }
-                    Box {
-                        IconButton(onClick = { menu = true }) { Icon(LocusIcons.More, contentDescription = stringResource(R.string.browser_toolbar_more)) }
-                        BrowserMenu(
-                            expanded = menu,
-                            onDismiss = { menu = false },
-                            ui = ui,
-                            onNavigate = { menu = false; actions.navigate(it) },
-                            onCopy = {
-                                menu = false
-                                scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(clipLabel, state.url))) }
-                                feedback.show(linkCopiedMessage, Tone.Live)
-                            },
-                            onOpenElsewhere = {
-                                menu = false
-                                if (!openElsewhere(context, state.url)) feedback.show(noAppMessage, Tone.Critical)
-                            },
-                            onClear = { menu = false; clearError = null; confirmClear = true },
-                            onSavedLogins = actions.openSavedLogins?.let { open -> { menu = false; open() } },
-                            onPick = { menu = false; editing = false; actions.startPick() },
-                        )
-                    }
-                },
-            ) {
-                AddressField(
-                    address = displayHost(state.url),
-                    query = query,
-                    onQueryChange = { query = it },
-                    editing = editing,
-                    onEditingChange = { editing = it; if (it) query = "" },
-                    onGo = {
-                        val typed = query
-                        editing = false
-                        if (typed.isNotBlank()) actions.go(typed) { message -> feedback.show(message, Tone.Critical) }
-                    },
-                    enabled = ui.userDriving,
-                    security = siteSecurityOf(state.url),
-                    // Reload (Stop while loading) inside the pill, where it acts on the address beside it.
-                    trailing = if (state.hasPage) {
-                        {
-                            if (state.loading) {
-                                IconButton(onClick = { actions.navigate(AgentBrowser.UserNavigation.STOP) }, enabled = canDrive) {
-                                    Icon(LocusIcons.Close, contentDescription = stringResource(R.string.browser_toolbar_stop))
-                                }
-                            } else {
-                                IconButton(onClick = { actions.navigate(AgentBrowser.UserNavigation.RELOAD) }, enabled = canDrive) {
-                                    Icon(LocusIcons.Regenerate, contentDescription = stringResource(R.string.browser_toolbar_reload))
-                                }
-                            }
-                        }
-                    } else {
-                        null
-                    },
-                )
-            }
-        },
+        topBar = { BrowserTopBar(ui, actions, bar, sheets, scope, feedback) },
         bottomBar = {
             Column(Modifier.navigationBarsPadding()) {
                 // What Locus waits on, over the bottom of the page: the chat's own approval and question cards.
-                WaitingDock(ui, actions, onDetails = { detailsFor = it })
+                WaitingDock(ui, actions, onDetails = { sheets.detailsFor = it })
                 val picking = ui.pick
                 if (picking != null) {
-                    PickPanel(picking, onCancel = actions.cancelPick, onAttach = onAttachPick)
+                    PickPanel(picking, onCancel = actions.cancelPick, onAttach = attachPickThenLeave(actions, feedback, stringResource(R.string.browser_pick_attached)))
                 } else {
-                    ControlBanner(ui, onTakeOver = actions.takeOver, onHandBack = { handingBack = true })
+                    ControlBanner(ui, onTakeOver = actions.takeOver, onHandBack = { sheets.handingBack = true })
                 }
             }
         },
@@ -359,179 +236,30 @@ internal fun BrowserScreen(
         Column(Modifier.fillMaxSize().padding(padding)) {
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
-                    !state.hasPage -> EmptyState(
-                        stringResource(if (ui.standalone) R.string.browser_empty_standalone_title else R.string.browser_empty_title),
-                        stringResource(if (ui.standalone) R.string.browser_empty_standalone_message else R.string.browser_empty_message),
-                        icon = LocusIcons.Globe,
-                    )
+                    !state.hasPage -> BrowserEmpty(ui.standalone)
                     else -> {
                         page()
-                        state.error?.let { error ->
-                            // Over the WebView's own error page, which is the browser engine's, not ours.
-                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                                ErrorState(
-                                    stringResource(R.string.browser_error_title),
-                                    error,
-                                    onRetry = if (ui.userDriving) ({ actions.navigate(AgentBrowser.UserNavigation.RELOAD) }) else null,
-                                )
-                            }
-                        }
+                        state.error?.let { error -> PageError(error, ui, actions) }
                         // Pick mode: a tap points at what's under it, a drag scrolls; nothing reaches the page.
                         ui.pick?.let { PickOverlay(it, onTap = actions.pickAt, onScroll = actions.pickScroll) }
-                        // Watching only while Locus drives: a tap would race its clicks. Tapping says how to take over.
-                        // While it waits for an answer the user may scroll to look, but a tap still needs Take over.
-                        if (ui.agentDriving) {
-                            val waiting = ui.waitingForAnswer
-                            val overlayMessage = stringResource(if (waiting) R.string.browser_overlay_waiting else R.string.browser_overlay_using)
-                            val takeOverLabel = stringResource(R.string.browser_overlay_take_over)
-                            Box(
-                                Modifier.fillMaxSize().pointerInput(waiting) {
-                                    val slop = viewConfiguration.touchSlop
-                                    awaitPointerEventScope {
-                                        while (true) {
-                                            val down = awaitPointerEvent(PointerEventPass.Initial)
-                                            down.changes.forEach { it.consume() }
-                                            if (down.type != PointerEventType.Press) continue
-                                            val start = down.changes.first().position.y
-                                            var last = start
-                                            var dragging = false
-                                            var carry = 0f
-                                            while (true) {
-                                                val event = awaitPointerEvent(PointerEventPass.Initial)
-                                                event.changes.forEach { it.consume() }
-                                                val y = event.changes.first().position.y
-                                                if (waiting && !dragging && abs(y - start) > slop) {
-                                                    dragging = true
-                                                    last = y
-                                                }
-                                                if (dragging) {
-                                                    // Finger up, page down, as a scroll does; whole pixels, the remainder kept.
-                                                    carry += last - y
-                                                    last = y
-                                                    val step = carry.roundToInt()
-                                                    if (step != 0) {
-                                                        carry -= step
-                                                        actions.scrollPage(step)
-                                                    }
-                                                }
-                                                if (event.changes.none { it.pressed }) {
-                                                    if (!dragging) {
-                                                        feedback.show(overlayMessage, Tone.Live, action = takeOverLabel, onAction = actions.takeOver)
-                                                    }
-                                                    break
-                                                }
-                                            }
-                                        }
-                                    }
-                                },
-                            )
-                        }
+                        if (ui.agentDriving) AgentDrivingOverlay(ui.waitingForAnswer, actions, feedback)
                     }
                 }
             }
         }
     }
 
-    if (handingBack) {
+    if (sheets.handingBack) {
         var note by rememberSaveable { mutableStateOf(startHandBack.orEmpty()) }
-        ConfirmSheet(
-            title = stringResource(R.string.browser_handback_title),
-            message = stringResource(R.string.browser_handback_message),
-            confirmLabel = stringResource(R.string.browser_handback_confirm),
-            onConfirm = { actions.handBack(note); handingBack = false },
-            onDismiss = { handingBack = false },
-            content = {
-                OutlinedTextField(
-                    note, { note = it }, Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.browser_handback_note)) },
-                    placeholder = { Text(stringResource(R.string.browser_handback_note_placeholder)) },
-                    maxLines = 4,
-                )
-            },
-        )
+        HandBackSheet(note, { note = it }, onConfirm = { actions.handBack(note); sheets.handingBack = false }, onDismiss = { sheets.handingBack = false })
     }
-
-    // The approval card's Details, over the page. Only while that request still waits: answered in the
-    // chat or the notification, it goes from the run state and the sheet goes with it.
-    detailsFor?.let { callId ->
-        val request = ui.approvals.firstOrNull { it.callId == callId }
-        if (request == null) {
-            androidx.compose.runtime.LaunchedEffect(callId) { detailsFor = null }
-        } else {
-            ApprovalDetailsSheet(request, onDismiss = { detailsFor = null })
-        }
-    }
-
-    if (showTabs) {
-        LocusSheet(title = stringResource(R.string.browser_tabs_title), subtitle = stringResource(R.string.browser_tabs_subtitle), onDismiss = { showTabs = false }) {
-            CardGroup {
-                state.tabs.forEachIndexed { i, tab ->
-                    if (i > 0) GroupDivider()
-                    ListRow(
-                        tab.title.ifBlank { stringResource(R.string.browser_tabs_untitled) },
-                        subtitle = displayAddress(tab.url),
-                        onClick = { actions.selectTab(i); showTabs = false },
-                        leading = if (i == state.activeTab) {
-                            { Icon(LocusIcons.Check, contentDescription = stringResource(R.string.browser_tabs_current), tint = Locus.colors.live) }
-                        } else {
-                            null
-                        },
-                        trailing = { IconButton(onClick = { actions.closeTab(i) }) { Icon(LocusIcons.Close, contentDescription = stringResource(R.string.browser_tabs_close)) } },
-                    )
-                }
-            }
-        }
-    }
-
-    // A page's confirm() or prompt(), which pauses it; the agent can answer it too. Swiping the sheet
-    // away answers Cancel, as the page's own dialog would.
+    ApprovalDetails(ui, sheets)
+    if (sheets.showTabs) TabsSheet(state, actions, onDismiss = { sheets.showTabs = false })
     state.dialog?.let { dialog ->
         var answer by remember(dialog) { mutableStateOf(dialog.defaultText) }
-        ConfirmSheet(
-            title = stringResource(
-                R.string.browser_dialog_title,
-                state.url.substringAfter("://").substringBefore('/').ifBlank { stringResource(R.string.browser_dialog_this_page) },
-            ),
-            message = dialog.message,
-            confirmLabel = stringResource(R.string.browser_dialog_ok),
-            onConfirm = { actions.answerDialog(true, answer) },
-            onDismiss = { actions.answerDialog(false, null) },
-            content = if (dialog.type == "prompt") {
-                { OutlinedTextField(answer, { answer = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.browser_dialog_answer)) }) }
-            } else {
-                null
-            },
-        )
+        PageDialogSheet(dialog, state.url, answer, onAnswerChange = { answer = it }, actions)
     }
-
-    if (confirmClear) {
-        ConfirmSheet(
-            title = stringResource(R.string.browser_clear_title),
-            message = stringResource(R.string.browser_clear_message),
-            confirmLabel = stringResource(R.string.browser_clear_confirm),
-            tone = Tone.Critical,
-            busy = clearing,
-            error = clearError,
-            onDismiss = { confirmClear = false },
-            onConfirm = {
-                clearing = true
-                clearError = null
-                actions.clearData { cleared ->
-                    clearing = false
-                    val failed = clearFailedMessage
-                    when {
-                        cleared -> {
-                            confirmClear = false
-                            feedback.show(clearedMessage, Tone.Live)
-                        }
-                        // Still open: say so where the user is looking, next to Try again.
-                        confirmClear -> clearError = failed
-                        else -> feedback.show(failed, Tone.Critical)
-                    }
-                }
-            },
-        )
-    }
+    if (sheets.confirmClear) ClearDataSheet(sheets, actions, feedback)
 }
 
 /**
@@ -643,7 +371,7 @@ private val SENTENCE_ENDS = listOf('.', '?', '!', '。', '？', '！')
  * wait while Locus drives, as the address bar does.
  */
 @Composable
-private fun BrowserMenu(
+internal fun BrowserMenu(
     expanded: Boolean,
     onDismiss: () -> Unit,
     ui: BrowserUi,
@@ -746,7 +474,7 @@ internal fun siteSecurityOf(url: String): SiteSecurity = when {
 private fun isWebAddress(url: String) = url.startsWith("https://", ignoreCase = true) || url.startsWith("http://", ignoreCase = true)
 
 /** Hands the page's address to the person's own browser or app; false when nothing can open it. */
-private fun openElsewhere(context: Context, url: String): Boolean = try {
+internal fun openElsewhere(context: Context, url: String): Boolean = try {
     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     true
 } catch (_: ActivityNotFoundException) {
@@ -759,7 +487,7 @@ internal fun displayAddress(url: String): String =
 
 /** A small boxed number like a mobile browser's tab switcher. */
 @Composable
-private fun TabCount(count: Int, onClick: () -> Unit) {
+internal fun TabCount(count: Int, onClick: () -> Unit) {
     val description = pluralStringResource(R.plurals.browser_toolbar_tabs, count, count)
     IconButton(onClick = onClick) {
         // Sized from the number, at least the icon size, so a large font grows the box instead of spilling out of it.
