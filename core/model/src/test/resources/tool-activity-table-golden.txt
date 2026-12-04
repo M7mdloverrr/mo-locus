@@ -1,0 +1,422 @@
+[] => FILES => Working with files => Working with files
+[ ask_user] => FILES => Working with files => Working with files
+[ calendar_create] => FILES => Working with files => Working with files
+[ calendar_delete] => FILES => Working with files => Working with files
+[ calendar_read] => FILES => Working with files => Working with files
+[ calendar_update] => FILES => Working with files => Working with files
+[ call_tool] => FILES => Working with files => Working with files
+[ code_outline] => FILES => Working with files => Working with files
+[ contacts_pick] => FILES => Working with files => Working with files
+[ device_copy] => FILES => Working with files => Working with files
+[ device_save_file] => FILES => Working with files => Working with files
+[ fetch_url] => FILES => Working with files => Working with files
+[ find_files] => FILES => Working with files => Working with files
+[ find_tools] => FILES => Working with files => Working with files
+[ git_commit] => FILES => Working with files => Working with files
+[ git_inspect] => FILES => Working with files => Working with files
+[ photos_pick] => FILES => Working with files => Working with files
+[ project_info] => FILES => Working with files => Working with files
+[ project_rule] => FILES => Working with files => Working with files
+[ remind_me] => FILES => Working with files => Working with files
+[ reminder_cancel] => FILES => Working with files => Working with files
+[ reminders_list] => FILES => Working with files => Working with files
+[ run_command] => FILES => Working with files => Working with files
+[ search_files] => FILES => Working with files => Working with files
+[ weather] => FILES => Working with files => Working with files
+[ web_read] => FILES => Working with files => Working with files
+[ web_search] => FILES => Working with files => Working with files
+[ wikipedia] => FILES => Working with files => Working with files
+[AGENT_x] => FILES => Working with files => Working with files
+[ASK_USER] => FILES => Working with files => Working with files
+[BROWSER_x] => FILES => Working with files => Working with files
+[CALENDAR_CREATE] => FILES => Working with files => Working with files
+[CALENDAR_DELETE] => FILES => Working with files => Working with files
+[CALENDAR_READ] => FILES => Working with files => Working with files
+[CALENDAR_UPDATE] => FILES => Working with files => Working with files
+[CALL_TOOL] => FILES => Working with files => Working with files
+[CHAT_HISTORY_x] => FILES => Working with files => Working with files
+[CLOUDFLARE_x] => FILES => Working with files => Working with files
+[CODE_OUTLINE] => FILES => Working with files => Working with files
+[CONNECTOR_x] => FILES => Working with files => Working with files
+[CONTACTS_PICK] => FILES => Working with files => Working with files
+[DEVICE_COPY] => FILES => Working with files => Working with files
+[DEVICE_SAVE_FILE] => FILES => Working with files => Working with files
+[DEVICE_x] => FILES => Working with files => Working with files
+[EMAIL_x] => FILES => Working with files => Working with files
+[FETCH_URL] => FILES => Working with files => Working with files
+[FIND_FILES] => FILES => Working with files => Working with files
+[FIND_TOOLS] => FILES => Working with files => Working with files
+[GITHUB_x] => FILES => Working with files => Working with files
+[GIT_COMMIT] => FILES => Working with files => Working with files
+[GIT_INSPECT] => FILES => Working with files => Working with files
+[LINUX_x] => FILES => Working with files => Working with files
+[MCP__x] => FILES => Working with files => Working with files
+[MCP_x] => FILES => Working with files => Working with files
+[MEMORY_x] => FILES => Working with files => Working with files
+[NETLIFY_x] => FILES => Working with files => Working with files
+[PHOTOS_PICK] => FILES => Working with files => Working with files
+[PROJECT_INFO] => FILES => Working with files => Working with files
+[PROJECT_RULE] => FILES => Working with files => Working with files
+[REMINDERS_LIST] => FILES => Working with files => Working with files
+[REMINDER_CANCEL] => FILES => Working with files => Working with files
+[REMIND_ME] => FILES => Working with files => Working with files
+[RENDER_x] => FILES => Working with files => Working with files
+[RUN_COMMAND] => FILES => Working with files => Working with files
+[SEARCH_FILES] => FILES => Working with files => Working with files
+[SFTP_x] => FILES => Working with files => Working with files
+[SKILL_x] => FILES => Working with files => Working with files
+[SSH_x] => FILES => Working with files => Working with files
+[SUPABASE_x] => FILES => Working with files => Working with files
+[VERCEL_x] => FILES => Working with files => Working with files
+[WEATHER] => FILES => Working with files => Working with files
+[WEB_READ] => FILES => Working with files => Working with files
+[WEB_SEARCH] => FILES => Working with files => Working with files
+[WIKIPEDIA] => FILES => Working with files => Working with files
+[Working with files] => FILES => Working with files => Working with files
+[_] => FILES => Working with files => Working with files
+[agent] => FILES => Working with files => Working with files
+[agent_] => HELPERS => Working with helpers => Working with helpers
+[agent_cancel] => HELPERS => Working with helpers => Working with helpers
+[agent_create] => HELPERS => Working with helpers => Working with helpers
+[agent_send] => HELPERS => Working with helpers => Working with helpers
+[agent_some_tool] => HELPERS => Working with helpers => Working with helpers
+[agent_spawn] => HELPERS => Working with helpers => Working with helpers
+[agent_status] => HELPERS => Working with helpers => Working with helpers
+[agent_wait] => HELPERS => Working with helpers => Working with helpers
+[agent_x] => HELPERS => Working with helpers => Working with helpers
+[ask_use] => FILES => Working with files => Working with files
+[ask_user] => WAITING_FOR_ANSWER => Waiting for your answer => Waiting for your answer
+[ask_user ] => FILES => Working with files => Working with files
+[ask_user_x] => FILES => Working with files => Working with files
+[ask_userx] => FILES => Working with files => Working with files
+[browser] => FILES => Working with files => Working with files
+[browser_] => BROWSING => Browsing => Browsing
+[browser_ask_user] => BROWSING => Browsing => Browsing
+[browser_back] => BROWSING => Browsing => Browsing
+[browser_click] => BROWSING => Browsing => Browsing
+[browser_dialog] => BROWSING => Browsing => Browsing
+[browser_fill_form] => BROWSING => Browsing => Browsing
+[browser_login] => BROWSING => Browsing => Browsing
+[browser_logs] => BROWSING => Browsing => Browsing
+[browser_open] => BROWSING => Browsing => Browsing
+[browser_press_key] => BROWSING => Browsing => Browsing
+[browser_read] => BROWSING => Browsing => Browsing
+[browser_save] => BROWSING => Browsing => Browsing
+[browser_scroll] => BROWSING => Browsing => Browsing
+[browser_select] => BROWSING => Browsing => Browsing
+[browser_snapshot] => BROWSING => Browsing => Browsing
+[browser_some_tool] => BROWSING => Browsing => Browsing
+[browser_tabs] => BROWSING => Browsing => Browsing
+[browser_type] => BROWSING => Browsing => Browsing
+[browser_upload] => BROWSING => Browsing => Browsing
+[browser_wait] => BROWSING => Browsing => Browsing
+[browser_x] => BROWSING => Browsing => Browsing
+[calendar_creat] => FILES => Working with files => Working with files
+[calendar_create] => UPDATING_CALENDAR => Updating your calendar => Updating your calendar
+[calendar_create ] => FILES => Working with files => Working with files
+[calendar_create_x] => FILES => Working with files => Working with files
+[calendar_createx] => FILES => Working with files => Working with files
+[calendar_delet] => FILES => Working with files => Working with files
+[calendar_delete] => UPDATING_CALENDAR => Updating your calendar => Updating your calendar
+[calendar_delete ] => FILES => Working with files => Working with files
+[calendar_delete_x] => FILES => Working with files => Working with files
+[calendar_deletex] => FILES => Working with files => Working with files
+[calendar_rea] => FILES => Working with files => Working with files
+[calendar_read] => CHECKING_CALENDAR => Checking your calendar => Checking your calendar
+[calendar_read ] => FILES => Working with files => Working with files
+[calendar_read_x] => FILES => Working with files => Working with files
+[calendar_readx] => FILES => Working with files => Working with files
+[calendar_updat] => FILES => Working with files => Working with files
+[calendar_update] => UPDATING_CALENDAR => Updating your calendar => Updating your calendar
+[calendar_update ] => FILES => Working with files => Working with files
+[calendar_update_x] => FILES => Working with files => Working with files
+[calendar_updatex] => FILES => Working with files => Working with files
+[call_too] => FILES => Working with files => Working with files
+[call_tool] => USING_TOOL => Using a tool => Using a tool
+[call_tool ] => FILES => Working with files => Working with files
+[call_tool_x] => FILES => Working with files => Working with files
+[call_toolx] => FILES => Working with files => Working with files
+[chat_history] => FILES => Working with files => Working with files
+[chat_history_] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[chat_history_read] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[chat_history_search] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[chat_history_some_tool] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[chat_history_x] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[cloudflare] => FILES => Working with files => Working with files
+[cloudflare_] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_deploy_static] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_dns] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_dns_delete] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_dns_set] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_pages] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_pages_deploy] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_some_tool] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_x] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[cloudflare_zones] => CLOUDFLARE => Working on Cloudflare => Working on Cloudflare
+[code_outlin] => FILES => Working with files => Working with files
+[code_outline] => READING_CODE => Looking over the code => Looking over the code
+[code_outline ] => FILES => Working with files => Working with files
+[code_outline_x] => FILES => Working with files => Working with files
+[code_outlinex] => FILES => Working with files => Working with files
+[connector] => FILES => Working with files => Working with files
+[connector_] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[connector_call] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[connector_create] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[connector_some_tool] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[connector_x] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[contacts_pic] => FILES => Working with files => Working with files
+[contacts_pick] => PICKING_CONTACT => Waiting for you to pick a contact => Waiting for you to pick a contact
+[contacts_pick ] => FILES => Working with files => Working with files
+[contacts_pick_x] => FILES => Working with files => Working with files
+[contacts_pickx] => FILES => Working with files => Working with files
+[copy_path] => FILES => Working with files => Working with files
+[delete_path] => FILES => Working with files => Working with files
+[device] => FILES => Working with files => Working with files
+[device_] => OPENING_APP => Opening an app => Opening an app
+[device_alarm] => OPENING_APP => Opening an app => Opening an app
+[device_calendar_event] => OPENING_APP => Opening an app => Opening an app
+[device_contact_add] => OPENING_APP => Opening an app => Opening an app
+[device_cop] => OPENING_APP => Opening an app => Opening an app
+[device_copy] => COPYING => Copying to the clipboard => Copying to the clipboard
+[device_copy ] => OPENING_APP => Opening an app => Opening an app
+[device_copy_x] => OPENING_APP => Opening an app => Opening an app
+[device_copyx] => OPENING_APP => Opening an app => Opening an app
+[device_dial] => OPENING_APP => Opening an app => Opening an app
+[device_directions] => OPENING_APP => Opening an app => Opening an app
+[device_email] => OPENING_APP => Opening an app => Opening an app
+[device_open_app] => OPENING_APP => Opening an app => Opening an app
+[device_open_url] => OPENING_APP => Opening an app => Opening an app
+[device_save_fil] => OPENING_APP => Opening an app => Opening an app
+[device_save_file] => PICKING_SAVE_PLACE => Waiting for you to pick where to save => Waiting for you to pick where to save
+[device_save_file ] => OPENING_APP => Opening an app => Opening an app
+[device_save_file_x] => OPENING_APP => Opening an app => Opening an app
+[device_save_filex] => OPENING_APP => Opening an app => Opening an app
+[device_share] => OPENING_APP => Opening an app => Opening an app
+[device_sms] => OPENING_APP => Opening an app => Opening an app
+[device_some_tool] => OPENING_APP => Opening an app => Opening an app
+[device_timer] => OPENING_APP => Opening an app => Opening an app
+[device_x] => OPENING_APP => Opening an app => Opening an app
+[edit_file] => FILES => Working with files => Working with files
+[email] => FILES => Working with files => Working with files
+[email_] => EMAIL => Checking email => Checking email
+[email_list] => EMAIL => Checking email => Checking email
+[email_read] => EMAIL => Checking email => Checking email
+[email_send] => EMAIL => Checking email => Checking email
+[email_some_tool] => EMAIL => Checking email => Checking email
+[email_x] => EMAIL => Checking email => Checking email
+[fetch_ur] => FILES => Working with files => Working with files
+[fetch_url] => READING_PAGE => Reading a page => Reading a page
+[fetch_url ] => FILES => Working with files => Working with files
+[fetch_url_x] => FILES => Working with files => Working with files
+[fetch_urlx] => FILES => Working with files => Working with files
+[find_file] => FILES => Working with files => Working with files
+[find_files] => SEARCHING_FILES => Searching files => Searching files
+[find_files ] => FILES => Working with files => Working with files
+[find_files_x] => FILES => Working with files => Working with files
+[find_filesx] => FILES => Working with files => Working with files
+[find_tool] => FILES => Working with files => Working with files
+[find_tools] => FINDING_TOOL => Looking for the right tool => Looking for the right tool
+[find_tools ] => FILES => Working with files => Working with files
+[find_tools_x] => FILES => Working with files => Working with files
+[find_toolsx] => FILES => Working with files => Working with files
+[git_commi] => FILES => Working with files => Working with files
+[git_commit] => COMMITTING => Committing the changes => Committing the changes
+[git_commit ] => FILES => Working with files => Working with files
+[git_commit_x] => FILES => Working with files => Working with files
+[git_commitx] => FILES => Working with files => Working with files
+[git_inspec] => FILES => Working with files => Working with files
+[git_inspect] => CHECKING_CHANGES => Checking the code's changes => Checking the code's changes
+[git_inspect ] => FILES => Working with files => Working with files
+[git_inspect_x] => FILES => Working with files => Working with files
+[git_inspectx] => FILES => Working with files => Working with files
+[github] => FILES => Working with files => Working with files
+[github_] => GITHUB => Working on GitHub => Working on GitHub
+[github_comment] => GITHUB => Working on GitHub => Working on GitHub
+[github_create_issue] => GITHUB => Working on GitHub => Working on GitHub
+[github_issues] => GITHUB => Working on GitHub => Working on GitHub
+[github_read] => GITHUB => Working on GitHub => Working on GitHub
+[github_repos] => GITHUB => Working on GitHub => Working on GitHub
+[github_some_tool] => GITHUB => Working on GitHub => Working on GitHub
+[github_x] => GITHUB => Working on GitHub => Working on GitHub
+[linux] => FILES => Working with files => Working with files
+[linux_] => RUNNING_COMMAND => Running a command => Running a command
+[linux_service_list] => RUNNING_COMMAND => Running a command => Running a command
+[linux_service_log] => RUNNING_COMMAND => Running a command => Running a command
+[linux_service_start] => RUNNING_COMMAND => Running a command => Running a command
+[linux_service_stop] => RUNNING_COMMAND => Running a command => Running a command
+[linux_some_tool] => RUNNING_COMMAND => Running a command => Running a command
+[linux_x] => RUNNING_COMMAND => Running a command => Running a command
+[list_files] => FILES => Working with files => Working with files
+[make_directory] => FILES => Working with files => Working with files
+[mcp] => FILES => Working with files => Working with files
+[mcp_] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp__] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp__a] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp__a__b] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp__notion__search] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp__some_tool] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp__x] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp_call] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp_list_tools] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp_some_tool] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[mcp_x] => CALLING_CONNECTOR => Calling a connector => Calling a connector
+[memory] => FILES => Working with files => Working with files
+[memory_] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[memory_forget] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[memory_read] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[memory_save] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[memory_search] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[memory_some_tool] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[memory_x] => CHECKING_MEMORY => Checking its memory => Checking its memory
+[move_path] => FILES => Working with files => Working with files
+[multi_edit] => FILES => Working with files => Working with files
+[netlify] => FILES => Working with files => Working with files
+[netlify_] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_deploy] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_deploys] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_env] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_env_set] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_sites] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_some_tool] => NETLIFY => Working on Netlify => Working on Netlify
+[netlify_x] => NETLIFY => Working on Netlify => Working on Netlify
+[notify_me] => FILES => Working with files => Working with files
+[photos_pic] => FILES => Working with files => Working with files
+[photos_pick] => PICKING_PHOTOS => Waiting for you to pick photos => Waiting for you to pick photos
+[photos_pick ] => FILES => Working with files => Working with files
+[photos_pick_x] => FILES => Working with files => Working with files
+[photos_pickx] => FILES => Working with files => Working with files
+[project_inf] => FILES => Working with files => Working with files
+[project_info] => READING_CODE => Looking over the code => Looking over the code
+[project_info ] => FILES => Working with files => Working with files
+[project_info_x] => FILES => Working with files => Working with files
+[project_infox] => FILES => Working with files => Working with files
+[project_rul] => FILES => Working with files => Working with files
+[project_rule] => RUNNING_COMMAND => Running a command => Running a command
+[project_rule ] => FILES => Working with files => Working with files
+[project_rule_x] => FILES => Working with files => Working with files
+[project_rulex] => FILES => Working with files => Working with files
+[provider_draft] => FILES => Working with files => Working with files
+[read_file] => FILES => Working with files => Working with files
+[remind_m] => FILES => Working with files => Working with files
+[remind_me] => REMINDERS => Setting up reminders => Setting up reminders
+[remind_me ] => FILES => Working with files => Working with files
+[remind_me_x] => FILES => Working with files => Working with files
+[remind_mex] => FILES => Working with files => Working with files
+[reminder_cance] => FILES => Working with files => Working with files
+[reminder_cancel] => REMINDERS => Setting up reminders => Setting up reminders
+[reminder_cancel ] => FILES => Working with files => Working with files
+[reminder_cancel_x] => FILES => Working with files => Working with files
+[reminder_cancelx] => FILES => Working with files => Working with files
+[reminders_lis] => FILES => Working with files => Working with files
+[reminders_list] => REMINDERS => Setting up reminders => Setting up reminders
+[reminders_list ] => FILES => Working with files => Working with files
+[reminders_list_x] => FILES => Working with files => Working with files
+[reminders_listx] => FILES => Working with files => Working with files
+[render] => FILES => Working with files => Working with files
+[render_] => RENDER => Working on Render => Working on Render
+[render_deploy] => RENDER => Working on Render => Working on Render
+[render_deploys] => RENDER => Working on Render => Working on Render
+[render_env] => RENDER => Working on Render => Working on Render
+[render_env_set] => RENDER => Working on Render => Working on Render
+[render_logs] => RENDER => Working on Render => Working on Render
+[render_services] => RENDER => Working on Render => Working on Render
+[render_some_tool] => RENDER => Working on Render => Working on Render
+[render_suspend] => RENDER => Working on Render => Working on Render
+[render_x] => RENDER => Working on Render => Working on Render
+[run_comman] => FILES => Working with files => Working with files
+[run_command] => RUNNING_COMMAND => Running a command => Running a command
+[run_command ] => FILES => Working with files => Working with files
+[run_command_x] => FILES => Working with files => Working with files
+[run_commandx] => FILES => Working with files => Working with files
+[search_file] => FILES => Working with files => Working with files
+[search_files] => SEARCHING_FILES => Searching files => Searching files
+[search_files ] => FILES => Working with files => Working with files
+[search_files_x] => FILES => Working with files => Working with files
+[search_filesx] => FILES => Working with files => Working with files
+[send_file] => FILES => Working with files => Working with files
+[sftp] => FILES => Working with files => Working with files
+[sftp_] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[sftp_download] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[sftp_some_tool] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[sftp_upload] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[sftp_x] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[skill] => FILES => Working with files => Working with files
+[skill_] => USING_SKILL => Using a skill => Using a skill
+[skill_create] => USING_SKILL => Using a skill => Using a skill
+[skill_read_file] => USING_SKILL => Using a skill => Using a skill
+[skill_some_tool] => USING_SKILL => Using a skill => Using a skill
+[skill_use] => USING_SKILL => Using a skill => Using a skill
+[skill_x] => USING_SKILL => Using a skill => Using a skill
+[some_new_tool] => FILES => Working with files => Working with files
+[ssh] => FILES => Working with files => Working with files
+[ssh_] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_exec] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_hosts] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_job_start] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_job_status] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_job_stop] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_some_tool] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[ssh_x] => REMOTE_MACHINE => Working on a remote machine => Working on a remote machine
+[supabase] => FILES => Working with files => Working with files
+[supabase_] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_api_keys] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_branches] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_function_deploy] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_functions] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_projects] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_query] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_some_tool] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_sql] => SUPABASE => Working on Supabase => Working on Supabase
+[supabase_x] => SUPABASE => Working on Supabase => Working on Supabase
+[task_budget] => FILES => Working with files => Working with files
+[vercel] => FILES => Working with files => Working with files
+[vercel_] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_deploy] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_deployments] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_env] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_env_set] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_projects] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_some_tool] => VERCEL => Working on Vercel => Working on Vercel
+[vercel_x] => VERCEL => Working on Vercel => Working on Vercel
+[view_image] => FILES => Working with files => Working with files
+[weathe] => FILES => Working with files => Working with files
+[weather] => CHECKING_WEATHER => Checking the weather => Checking the weather
+[weather ] => FILES => Working with files => Working with files
+[weather_x] => FILES => Working with files => Working with files
+[weatherx] => FILES => Working with files => Working with files
+[web_rea] => FILES => Working with files => Working with files
+[web_read] => READING_PAGE => Reading a page => Reading a page
+[web_read ] => FILES => Working with files => Working with files
+[web_read_x] => FILES => Working with files => Working with files
+[web_readx] => FILES => Working with files => Working with files
+[web_searc] => FILES => Working with files => Working with files
+[web_search] => SEARCHING_WEB => Searching the web => Searching the web
+[web_search ] => FILES => Working with files => Working with files
+[web_search_x] => FILES => Working with files => Working with files
+[web_searchx] => FILES => Working with files => Working with files
+[wikipedi] => FILES => Working with files => Working with files
+[wikipedia] => WIKIPEDIA => Looking it up on Wikipedia => Looking it up on Wikipedia
+[wikipedia ] => FILES => Working with files => Working with files
+[wikipedia_x] => FILES => Working with files => Working with files
+[wikipediax] => FILES => Working with files => Working with files
+[write_file] => FILES => Working with files => Working with files
+[x] => FILES => Working with files => Working with files
+[xagent_] => FILES => Working with files => Working with files
+[xbrowser_] => FILES => Working with files => Working with files
+[xchat_history_] => FILES => Working with files => Working with files
+[xcloudflare_] => FILES => Working with files => Working with files
+[xconnector_] => FILES => Working with files => Working with files
+[xdevice_] => FILES => Working with files => Working with files
+[xemail_] => FILES => Working with files => Working with files
+[xgithub_] => FILES => Working with files => Working with files
+[xlinux_] => FILES => Working with files => Working with files
+[xmcp_] => FILES => Working with files => Working with files
+[xmcp__] => FILES => Working with files => Working with files
+[xmemory_] => FILES => Working with files => Working with files
+[xnetlify_] => FILES => Working with files => Working with files
+[xrender_] => FILES => Working with files => Working with files
+[xsftp_] => FILES => Working with files => Working with files
+[xskill_] => FILES => Working with files => Working with files
+[xssh_] => FILES => Working with files => Working with files
+[xsupabase_] => FILES => Working with files => Working with files
+[xvercel_] => FILES => Working with files => Working with files

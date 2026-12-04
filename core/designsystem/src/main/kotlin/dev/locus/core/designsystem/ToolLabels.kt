@@ -256,39 +256,47 @@ private val phraseRes: Map<ToolPhrase, PhraseRes> = EnumMap<ToolPhrase, PhraseRe
 }
 
 /** The string for [ToolActivity.english]. */
-internal fun ToolActivity.res(): Int = when (this) {
-    ToolActivity.FINDING_TOOL -> R.string.designsystem_tool_activity_finding_tool
-    ToolActivity.USING_TOOL -> R.string.designsystem_tool_activity_using_tool
-    ToolActivity.CALLING_CONNECTOR -> R.string.designsystem_tool_activity_calling_connector
-    ToolActivity.SEARCHING_WEB -> R.string.designsystem_tool_activity_searching_web
-    ToolActivity.READING_PAGE -> R.string.designsystem_tool_activity_reading_page
-    ToolActivity.CHECKING_WEATHER -> R.string.designsystem_tool_activity_checking_weather
-    ToolActivity.WIKIPEDIA -> R.string.designsystem_tool_activity_wikipedia
-    ToolActivity.BROWSING -> R.string.designsystem_tool_activity_browsing
-    ToolActivity.RUNNING_COMMAND -> R.string.designsystem_tool_activity_running_command
-    ToolActivity.CHECKING_CHANGES -> R.string.designsystem_tool_activity_checking_changes
-    ToolActivity.COMMITTING -> R.string.designsystem_tool_activity_committing
-    ToolActivity.SEARCHING_FILES -> R.string.designsystem_tool_activity_searching_files
-    ToolActivity.READING_CODE -> R.string.designsystem_tool_activity_reading_code
-    ToolActivity.REMOTE_MACHINE -> R.string.designsystem_tool_activity_remote_machine
-    ToolActivity.CHECKING_MEMORY -> R.string.designsystem_tool_activity_checking_memory
-    ToolActivity.USING_SKILL -> R.string.designsystem_tool_activity_using_skill
-    ToolActivity.CHECKING_CALENDAR -> R.string.designsystem_tool_activity_checking_calendar
-    ToolActivity.PICKING_CONTACT -> R.string.designsystem_tool_activity_picking_contact
-    ToolActivity.PICKING_PHOTOS -> R.string.designsystem_tool_activity_picking_photos
-    ToolActivity.UPDATING_CALENDAR -> R.string.designsystem_tool_activity_updating_calendar
-    ToolActivity.REMINDERS -> R.string.designsystem_tool_activity_reminders
-    ToolActivity.PICKING_SAVE_PLACE -> R.string.designsystem_tool_activity_picking_save_place
-    ToolActivity.COPYING -> R.string.designsystem_tool_activity_copying
-    ToolActivity.OPENING_APP -> R.string.designsystem_tool_activity_opening_app
-    ToolActivity.GITHUB -> R.string.designsystem_tool_activity_github
-    ToolActivity.EMAIL -> R.string.designsystem_tool_activity_email
-    ToolActivity.VERCEL -> R.string.designsystem_tool_activity_vercel
-    ToolActivity.NETLIFY -> R.string.designsystem_tool_activity_netlify
-    ToolActivity.CLOUDFLARE -> R.string.designsystem_tool_activity_cloudflare
-    ToolActivity.SUPABASE -> R.string.designsystem_tool_activity_supabase
-    ToolActivity.RENDER -> R.string.designsystem_tool_activity_render
-    ToolActivity.WAITING_FOR_ANSWER -> R.string.designsystem_tool_activity_waiting_for_answer
-    ToolActivity.HELPERS -> R.string.designsystem_tool_activity_helpers
-    ToolActivity.FILES -> R.string.designsystem_tool_activity_files
+internal fun ToolActivity.res(): Int = activityRes.getValue(this)
+
+/** Every [ToolActivity]'s string, built once; an activity without its string fails here, on first use. */
+private val activityRes: Map<ToolActivity, Int> = EnumMap<ToolActivity, Int>(ToolActivity::class.java).apply {
+    putAll(
+        listOf(
+            ToolActivity.FINDING_TOOL to R.string.designsystem_tool_activity_finding_tool,
+            ToolActivity.USING_TOOL to R.string.designsystem_tool_activity_using_tool,
+            ToolActivity.CALLING_CONNECTOR to R.string.designsystem_tool_activity_calling_connector,
+            ToolActivity.SEARCHING_WEB to R.string.designsystem_tool_activity_searching_web,
+            ToolActivity.READING_PAGE to R.string.designsystem_tool_activity_reading_page,
+            ToolActivity.CHECKING_WEATHER to R.string.designsystem_tool_activity_checking_weather,
+            ToolActivity.WIKIPEDIA to R.string.designsystem_tool_activity_wikipedia,
+            ToolActivity.BROWSING to R.string.designsystem_tool_activity_browsing,
+            ToolActivity.RUNNING_COMMAND to R.string.designsystem_tool_activity_running_command,
+            ToolActivity.CHECKING_CHANGES to R.string.designsystem_tool_activity_checking_changes,
+            ToolActivity.COMMITTING to R.string.designsystem_tool_activity_committing,
+            ToolActivity.SEARCHING_FILES to R.string.designsystem_tool_activity_searching_files,
+            ToolActivity.READING_CODE to R.string.designsystem_tool_activity_reading_code,
+            ToolActivity.REMOTE_MACHINE to R.string.designsystem_tool_activity_remote_machine,
+            ToolActivity.CHECKING_MEMORY to R.string.designsystem_tool_activity_checking_memory,
+            ToolActivity.USING_SKILL to R.string.designsystem_tool_activity_using_skill,
+            ToolActivity.CHECKING_CALENDAR to R.string.designsystem_tool_activity_checking_calendar,
+            ToolActivity.PICKING_CONTACT to R.string.designsystem_tool_activity_picking_contact,
+            ToolActivity.PICKING_PHOTOS to R.string.designsystem_tool_activity_picking_photos,
+            ToolActivity.UPDATING_CALENDAR to R.string.designsystem_tool_activity_updating_calendar,
+            ToolActivity.REMINDERS to R.string.designsystem_tool_activity_reminders,
+            ToolActivity.PICKING_SAVE_PLACE to R.string.designsystem_tool_activity_picking_save_place,
+            ToolActivity.COPYING to R.string.designsystem_tool_activity_copying,
+            ToolActivity.OPENING_APP to R.string.designsystem_tool_activity_opening_app,
+            ToolActivity.GITHUB to R.string.designsystem_tool_activity_github,
+            ToolActivity.EMAIL to R.string.designsystem_tool_activity_email,
+            ToolActivity.VERCEL to R.string.designsystem_tool_activity_vercel,
+            ToolActivity.NETLIFY to R.string.designsystem_tool_activity_netlify,
+            ToolActivity.CLOUDFLARE to R.string.designsystem_tool_activity_cloudflare,
+            ToolActivity.SUPABASE to R.string.designsystem_tool_activity_supabase,
+            ToolActivity.RENDER to R.string.designsystem_tool_activity_render,
+            ToolActivity.WAITING_FOR_ANSWER to R.string.designsystem_tool_activity_waiting_for_answer,
+            ToolActivity.HELPERS to R.string.designsystem_tool_activity_helpers,
+            ToolActivity.FILES to R.string.designsystem_tool_activity_files,
+        ),
+    )
+    check(size == ToolActivity.entries.size) { "No string for ${ToolActivity.entries - keys}" }
 }

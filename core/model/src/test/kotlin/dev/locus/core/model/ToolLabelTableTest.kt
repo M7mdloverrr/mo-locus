@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
  */
 class ToolLabelTableTest {
     /** Every tool name the table words, taken from its source when it was a `when`. */
-    private val names = listOf(
+    internal val names = listOf(
         "agent_cancel", "agent_create", "agent_send", "agent_spawn", "agent_status", "agent_wait", "ask_user", "browser_ask_user", "browser_back",
         "browser_click", "browser_dialog", "browser_fill_form", "browser_login", "browser_logs", "browser_open", "browser_press_key", "browser_read",
         "browser_save", "browser_scroll", "browser_select", "browser_snapshot", "browser_tabs", "browser_type", "browser_upload", "browser_wait",

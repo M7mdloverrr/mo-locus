@@ -23,7 +23,6 @@
     <ID>CyclomaticComplexMethod:ProviderLogos.kt:fun connectorLogo: BrandLogo?</ID>
     <ID>CyclomaticComplexMethod:ProviderLogos.kt:fun modelLogo: BrandLogo?</ID>
     <ID>CyclomaticComplexMethod:ProviderLogos.kt:fun providerLogo: BrandLogo?</ID>
-    <ID>CyclomaticComplexMethod:ToolLabels.kt:internal fun ToolActivity.res: Int</ID>
     <ID>LambdaParameterInRestartableEffect:Links.kt:now: () -&gt; Long = System::currentTimeMillis</ID>
     <ID>LongMethod:Controls.kt:@Composable fun KeyValueRow</ID>
     <ID>LongMethod:Fields.kt:@Composable fun AddressField</ID>

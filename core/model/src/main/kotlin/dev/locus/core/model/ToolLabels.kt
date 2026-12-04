@@ -302,40 +302,65 @@ internal val labelledToolNames: Set<String> get() = toolLabels.keys
 fun toolActivity(name: String): String = toolActivityOf(name).english
 
 /** [toolActivity] as data, for the app to word in the user's language. */
-fun toolActivityOf(name: String): ToolActivity = when {
-    name == DiscoveryTools.FIND_TOOLS -> ToolActivity.FINDING_TOOL
-    name == DiscoveryTools.CALL_TOOL -> ToolActivity.USING_TOOL
-    name.startsWith(DiscoveryTools.MCP_PREFIX) -> ToolActivity.CALLING_CONNECTOR
-    name == "web_search" -> ToolActivity.SEARCHING_WEB
-    name == "web_read" || name == "fetch_url" -> ToolActivity.READING_PAGE
-    name == "weather" -> ToolActivity.CHECKING_WEATHER
-    name == "wikipedia" -> ToolActivity.WIKIPEDIA
-    name.startsWith("browser_") -> ToolActivity.BROWSING
-    name == "run_command" || name.startsWith("linux_") || name == ProjectRules.ENTRY -> ToolActivity.RUNNING_COMMAND
-    name == "git_inspect" -> ToolActivity.CHECKING_CHANGES
-    name == "git_commit" -> ToolActivity.COMMITTING
-    name == "search_files" || name == "find_files" -> ToolActivity.SEARCHING_FILES
-    name == "code_outline" || name == "project_info" -> ToolActivity.READING_CODE
-    name.startsWith("ssh_") || name.startsWith("sftp_") -> ToolActivity.REMOTE_MACHINE
-    name.startsWith("memory_") || name.startsWith("chat_history_") -> ToolActivity.CHECKING_MEMORY
-    name.startsWith("skill_") -> ToolActivity.USING_SKILL
-    name == DeviceIntegrations.CALENDAR_READ -> ToolActivity.CHECKING_CALENDAR
-    name == DeviceIntegrations.CONTACTS_PICK -> ToolActivity.PICKING_CONTACT
-    name == DeviceIntegrations.PHOTOS_PICK -> ToolActivity.PICKING_PHOTOS
-    name in DeviceIntegrations.CALENDAR_WRITES -> ToolActivity.UPDATING_CALENDAR
-    name == DeviceIntegrations.REMIND_ME || name == DeviceIntegrations.REMINDERS_LIST || name == DeviceIntegrations.REMINDER_CANCEL -> ToolActivity.REMINDERS
-    name == DeviceIntegrations.SAVE_FILE -> ToolActivity.PICKING_SAVE_PLACE
-    name == DeviceIntegrations.COPY -> ToolActivity.COPYING
-    name.startsWith("device_") -> ToolActivity.OPENING_APP
-    name.startsWith("github_") -> ToolActivity.GITHUB
-    name.startsWith("email_") -> ToolActivity.EMAIL
-    name.startsWith("vercel_") -> ToolActivity.VERCEL
-    name.startsWith("netlify_") -> ToolActivity.NETLIFY
-    name.startsWith("cloudflare_") -> ToolActivity.CLOUDFLARE
-    name.startsWith("supabase_") -> ToolActivity.SUPABASE
-    name.startsWith("render_") -> ToolActivity.RENDER
-    name.startsWith("connector_") || name.startsWith("mcp_") -> ToolActivity.CALLING_CONNECTOR
-    name == "ask_user" -> ToolActivity.WAITING_FOR_ANSWER
-    name.startsWith("agent_") -> ToolActivity.HELPERS
-    else -> ToolActivity.FILES
+fun toolActivityOf(name: String): ToolActivity =
+    activityByName[name] ?: activityByPrefix.firstOrNull { (prefix, _) -> name.startsWith(prefix) }?.second ?: ToolActivity.FILES
+
+/** What a tool does while it runs, by its exact name, built once; an exact name wins over [activityByPrefix]. */
+private val activityByName: Map<String, ToolActivity> = buildMap {
+    fun on(activity: ToolActivity, vararg names: String) = names.forEach { check(put(it, activity) == null) { "$it has two activities" } }
+
+    on(ToolActivity.FINDING_TOOL, DiscoveryTools.FIND_TOOLS)
+    on(ToolActivity.USING_TOOL, DiscoveryTools.CALL_TOOL)
+    on(ToolActivity.SEARCHING_WEB, "web_search")
+    on(ToolActivity.READING_PAGE, "web_read", "fetch_url")
+    on(ToolActivity.CHECKING_WEATHER, "weather")
+    on(ToolActivity.WIKIPEDIA, "wikipedia")
+    on(ToolActivity.RUNNING_COMMAND, "run_command", ProjectRules.ENTRY)
+    on(ToolActivity.CHECKING_CHANGES, "git_inspect")
+    on(ToolActivity.COMMITTING, "git_commit")
+    on(ToolActivity.SEARCHING_FILES, "search_files", "find_files")
+    on(ToolActivity.READING_CODE, "code_outline", "project_info")
+    on(ToolActivity.CHECKING_CALENDAR, DeviceIntegrations.CALENDAR_READ)
+    on(ToolActivity.PICKING_CONTACT, DeviceIntegrations.CONTACTS_PICK)
+    on(ToolActivity.PICKING_PHOTOS, DeviceIntegrations.PHOTOS_PICK)
+    on(ToolActivity.UPDATING_CALENDAR, *DeviceIntegrations.CALENDAR_WRITES.toTypedArray())
+    on(ToolActivity.REMINDERS, DeviceIntegrations.REMIND_ME, DeviceIntegrations.REMINDERS_LIST, DeviceIntegrations.REMINDER_CANCEL)
+    on(ToolActivity.PICKING_SAVE_PLACE, DeviceIntegrations.SAVE_FILE)
+    on(ToolActivity.COPYING, DeviceIntegrations.COPY)
+    on(ToolActivity.WAITING_FOR_ANSWER, "ask_user")
+}
+
+/**
+ * What a family of tools does while it runs, by name prefix, built once. A prefix inside another
+ * ("mcp_", "mcp__") must mean the same, so their order never matters; every activity but the fallback
+ * ([ToolActivity.FILES]) is reached by a name or a prefix.
+ */
+private val activityByPrefix: List<Pair<String, ToolActivity>> = listOf(
+    DiscoveryTools.MCP_PREFIX to ToolActivity.CALLING_CONNECTOR,
+    "browser_" to ToolActivity.BROWSING,
+    "linux_" to ToolActivity.RUNNING_COMMAND,
+    "ssh_" to ToolActivity.REMOTE_MACHINE,
+    "sftp_" to ToolActivity.REMOTE_MACHINE,
+    "memory_" to ToolActivity.CHECKING_MEMORY,
+    "chat_history_" to ToolActivity.CHECKING_MEMORY,
+    "skill_" to ToolActivity.USING_SKILL,
+    "device_" to ToolActivity.OPENING_APP,
+    "github_" to ToolActivity.GITHUB,
+    "email_" to ToolActivity.EMAIL,
+    "vercel_" to ToolActivity.VERCEL,
+    "netlify_" to ToolActivity.NETLIFY,
+    "cloudflare_" to ToolActivity.CLOUDFLARE,
+    "supabase_" to ToolActivity.SUPABASE,
+    "render_" to ToolActivity.RENDER,
+    "connector_" to ToolActivity.CALLING_CONNECTOR,
+    "mcp_" to ToolActivity.CALLING_CONNECTOR,
+    "agent_" to ToolActivity.HELPERS,
+).also { rules ->
+    rules.forEach { (prefix, activity) ->
+        val clash = rules.firstOrNull { (other, otherActivity) -> other != prefix && other.startsWith(prefix) && otherActivity != activity }
+        check(clash == null) { "$prefix and ${clash?.first} overlap with different activities" }
+    }
+    check(rules.distinctBy { it.first }.size == rules.size) { "A prefix is listed twice" }
+    val missing = ToolActivity.entries - ToolActivity.FILES - activityByName.values.toSet() - rules.map { it.second }.toSet()
+    check(missing.isEmpty()) { "No tool does $missing" }
 }
