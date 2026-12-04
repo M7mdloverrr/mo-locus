@@ -318,6 +318,16 @@ class AnalyticsReportPathsTest {
     }
 
     @Test
+    fun `tasks with as many runs sort by last run, one that never ran last, without crashing`() {
+        // lastRunAt ?: 0 compared a Long with an Int: ClassCastException once a task that never ran
+        // tied with one that had (here both have no runs in the period).
+        fun task(id: String, title: String, lastRunAt: Long?) = ScheduledTask(id, title, "", 60, true, lastRunAt, null)
+        val tasks = listOf(task("1", "New", null), task("2", "Weekly", today - 20 * day), task("3", "Daily", today - 10 * day))
+        val r = report(tasks = tasks)
+        assertEquals(listOf("Daily", "Weekly", "New"), r.tasks.map { it.title })
+    }
+
+    @Test
     fun `spend by model and source puts the most spent first and unknown ones last by requests`() {
         val messages = listOf(reply("a", today + 1, usage(1_000)))
         val events = listOf(

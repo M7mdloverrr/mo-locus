@@ -640,7 +640,7 @@ class AnalyticsRepository @Inject constructor(
             return (tasks.map { it.title } + runsByTitle.keys).distinct().map { title ->
                 val task = tasks.firstOrNull { it.title == title }
                 TaskRuns(title, runsByTitle[title]?.size ?: 0, task?.lastRunAt ?: runsByTitle[title]?.maxOf { it.createdAt }, task?.enabled)
-            }.sortedWith(compareByDescending<TaskRuns> { it.runs }.thenByDescending { it.lastRunAt ?: 0 })
+            }.sortedWith(compareByDescending<TaskRuns> { it.runs }.thenByDescending { it.lastRunAt ?: 0L })
         }
 
         /** Nearest-rank percentile. */
