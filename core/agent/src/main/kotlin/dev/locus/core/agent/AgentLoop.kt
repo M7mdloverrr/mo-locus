@@ -600,6 +600,21 @@ class AgentLoop(
     }
 
     private fun steps(conversation: Conversation, history: List<Message>, early: EarlySummary): Flow<AgentEvent> = flow {
+        val s = StepRun(conversation, history, early)
+        while (true) {
+            s.step++
+            val outcome = stopBeforeStep(s) ?: step(s) ?: continue
+            emit(AgentEvent.Finished(outcome))
+            return@flow
+        }
+    }
+
+    /**
+     * One run of [steps]: what it fixes when it starts, and what it carries from one step to the next (the step
+     * number, when it last summarised, whether it sent the completion note, the budget's wrap-up). Its phases
+     * read and change it in the order the steps run them.
+     */
+    private inner class StepRun(val conversation: Conversation, history: List<Message>, val early: EarlySummary) {
         val transcript = history.toMutableList()
         val serving = Serving(
             model,
@@ -625,243 +640,281 @@ class AgentLoop(
         // Set once the budget stopped the run and it's finishing from what it has ([AgentConfig.budgetWrapUp]):
         // the limit it reached, and the steps it has left.
         var wrapUp: Pair<BudgetLimit, Int>? = null
+        // This step's request as last sent (rebuilt after a fallback), and its reply.
+        lateinit var sent: ChatRequest
+        lateinit var streamed: Streamed
+    }
+
+    /** How the run ends before this step starts, or null: a stop asked at the boundary, the step limit, the budget. */
+    private suspend fun FlowCollector<AgentEvent>.stopBeforeStep(s: StepRun): Outcome? = when {
+        // A step boundary: everything before it is answered, so stopping here leaves a valid transcript.
+        config.stopAtBoundary?.invoke() == true -> Outcome.Interrupted
+        config.maxSteps != null && s.step > config.maxSteps -> Outcome.StepLimitReached(config.maxSteps)
+        // The only place a budget stops a run: between steps, after every call of the last step has
+        // its result, so nothing is cut off mid-tool and the transcript stays valid to continue.
+        else -> s.budget?.let { b -> budgetStop(s, b) }
+    }
+
+    private suspend fun FlowCollector<AgentEvent>.budgetStop(s: StepRun, b: RunBudget): Outcome? {
+        val finishing = s.wrapUp
+        return if (finishing != null) wrapUpStop(s, b, finishing) else limitStop(s, b)
+    }
+
+    /** Finishing after the budget: no more checks, only the steps it was given. */
+    private fun wrapUpStop(s: StepRun, b: RunBudget, finishing: Pair<BudgetLimit, Int>): Outcome? {
+        val (limit, left) = finishing
+        if (left <= 0) return Outcome.BudgetStopped(limit, b.stopMessage(limit), b.reached(limit, paused = false))
+        s.wrapUp = limit to left - 1
+        return null
+    }
+
+    /** Asks [AgentConfig.budgetGate] about each limit the budget reached; a no stops the run, or starts its wrap-up. */
+    private suspend fun FlowCollector<AgentEvent>.limitStop(s: StepRun, b: RunBudget): Outcome? = with(s) {
         while (true) {
-            step++
-            // A step boundary: everything before it is answered, so stopping here leaves a valid transcript.
-            if (config.stopAtBoundary?.invoke() == true) {
-                emit(AgentEvent.Finished(Outcome.Interrupted))
-                return@flow
-            }
-            config.maxSteps?.let { max ->
-                if (step > max) {
-                    emit(AgentEvent.Finished(Outcome.StepLimitReached(max)))
-                    return@flow
-                }
-            }
-            // The only place a budget stops a run: between steps, after every call of the last step has
-            // its result, so nothing is cut off mid-tool and the transcript stays valid to continue.
-            budget?.let { b ->
-                val finishing = wrapUp
-                if (finishing != null) {
-                    // Finishing after the budget: no more checks, only the steps it was given.
-                    val (limit, left) = finishing
-                    if (left <= 0) {
-                        emit(AgentEvent.Finished(Outcome.BudgetStopped(limit, b.stopMessage(limit), b.reached(limit, paused = false))))
-                        return@flow
-                    }
-                    wrapUp = limit to left - 1
-                } else {
-                    while (true) {
-                        val limit = b.exceeded() ?: break
-                        val goOn = config.budgetGate?.onLimit(b, limit) == true
-                        if (!goOn) {
-                            val note = config.budgetWrapUp?.takeIf { it.isNotBlank() && config.depth == 0 }
-                            if (note != null) {
-                                wrapUp = limit to BUDGET_WRAP_UP_STEPS - 1
-                                // The completion check would spend a step on the open checklist; the note already says what's left.
-                                completionAsked = true
-                                appendAndEmit(Message(ids(), conversation.id, Role.USER, listOf(Part.Text(ModeNote.wrap(note))), clock()), transcript)
-                                break
-                            }
-                            emit(AgentEvent.Finished(Outcome.BudgetStopped(limit, b.stopMessage(limit), b.reached(limit, paused = false))))
-                            return@flow
-                        }
-                        b.extend(limit)
-                    }
-                }
-            }
-            emit(AgentEvent.StepStarted(step))
-            lateinit var request: ChatRequest
-            lateinit var streamed: Streamed
-            var compactedForOverflow = false
-            var summarised = false
-            while (true) {
-                // Display-only parts (kept reasoning) never go back to the provider. Old tool results are
-                // cleared only past a cold-cache boundary, for the model serving it (rebuilt after a fallback).
-                val build = {
-                    ChatRequest(
-                        conversation.systemPrompt, ColdClearing.view(transcript.map { it.forModel() }, clearingFor(serving)), tools.specs, cacheKey,
-                        taskBudget = serverBudget, deferredTools = tools.requestDeferred(), longCache = config.longCache,
-                    ).also { request = it }
-                }
-                try {
-                    streamed = streamWithRetry(build(), serving, rebuild = build)
+            val limit = b.exceeded() ?: break
+            val goOn = config.budgetGate?.onLimit(b, limit) == true
+            if (!goOn) {
+                val note = config.budgetWrapUp?.takeIf { it.isNotBlank() && config.depth == 0 }
+                if (note != null) {
+                    wrapUp = limit to BUDGET_WRAP_UP_STEPS - 1
+                    // The completion check would spend a step on the open checklist; the note already says what's left.
+                    completionAsked = true
+                    appendAndEmit(Message(ids(), conversation.id, Role.USER, listOf(Part.Text(ModeNote.wrap(note))), clock()), transcript)
                     break
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    config.onRequest?.invoke(request, null)
-                    val overflow = ContextOverflow.isOverflow(e)
-                    // Too long for the window: summarise, then send the step once more.
-                    if (overflow && !compactedForOverflow && config.compaction != null) {
-                        compactedForOverflow = true
-                        // A background summary keeps the turns after it, and the request didn't fit: summarise all of it.
-                        unused(early.leftover())
-                        early.tried = false
-                        if (compact(conversation, transcript, serving, cacheKey, serverBudget, budget, config.compaction, taint.sources, overflow = true)) {
-                            summarised = true
-                            continue
-                        }
-                    }
-                    val overflowText = if (overflow) overflowText(e, serving.label, summarised) else null
-                    val message = overflowText?.english ?: e.message ?: e.toString()
-                    emit(AgentEvent.Finished(Outcome.Failed(message, e.llmFailure(), serving.servedBy.first, serving.servedBy.second, overflowText)))
-                    return@flow
                 }
+                return Outcome.BudgetStopped(limit, b.stopMessage(limit), b.reached(limit, paused = false))
             }
-            val (turn, reasoning, timing) = streamed
-            val servedBy = serving.servedBy
-            // The provider may have answered with another model (Anthropic's server-side fallback): each
-            // attempt is priced as the model that ran it, and the reply records the model that answered.
-            val answeredBy = turn.servedModel ?: servedBy.second
-            budget?.record(turn.usage, servedBy.first, answeredBy)
-            turn.declinedAttempts.forEach { budget?.record(it.usage, servedBy.first, it.model) }
+            b.extend(limit)
+        }
+        null
+    }
 
-            val assistant = Message(
-                id = ids(),
-                conversationId = conversation.id,
-                role = Role.ASSISTANT,
-                parts = buildList {
-                    reasoning?.let(::add)
-                    if (turn.text.isNotEmpty()) add(Part.Text(turn.text))
-                    addAll(turn.toolCalls)
-                },
-                createdAt = clock(),
-                format = turn.format,
-                rawPayload = turn.rawPayload,
-                usage = turn.usage,
-                reply = ReplyInfo(
-                    servedBy.first, answeredBy, timing.firstTokenMs, timing.totalMs,
-                    serving.fellBackFrom ?: servedBy.second?.takeIf { turn.servedModel != null && turn.servedModel != it },
-                ),
-            )
-            val replied = assistant.parts.isNotEmpty() || assistant.rawPayload != null
-            // What effort the turn was asked for, for adapters that change it mid-chat per message (hidden).
-            // Where the request put the system prompt, for the Responses adapter on GPT-6.2 and later (hidden).
-            val records = listOfNotNull(turn.turnEffort, Part.SystemInInput.takeIf { turn.systemInInput })
-            val stored = if (replied && records.isNotEmpty()) assistant.copy(parts = assistant.parts + records) else assistant
-            config.onRequest?.invoke(request, assistant.id.takeIf { replied })
-            if (replied) appendAndEmit(stored, transcript)
-            // Everything after the reply is what the next request adds beyond its reported usage (the compaction check).
-            val tailFrom = transcript.size
+    /** One step: its request, the reply, then the end of the task or the reply's calls and the step boundary. Null: another step. */
+    private suspend fun FlowCollector<AgentEvent>.step(s: StepRun): Outcome? = with(s) {
+        emit(AgentEvent.StepStarted(step))
+        send(s)?.let { return it }
+        val turn = streamed.turn
+        val replied = storeReply(s)
+        // Everything after the reply is what the next request adds beyond its reported usage (the compaction check).
+        val tailFrom = transcript.size
 
-            if (turn.toolCalls.isEmpty()) {
-                // The project's before-finishing rules first (docs/design/rules.md): a failing one sends the agent back, a bounded number of times.
-                if (replied && turn.stopReason != StopReason.REFUSAL && beforeFinishApplies(step, transcript)) {
-                    if (runBeforeFinish(conversation.id, transcript, taint)) continue
-                }
-                // The completion check: open items in the transcript get one hidden note, then one more step.
-                if (replied && turn.stopReason != StopReason.REFUSAL && !completionAsked && completionCheckApplies(step, transcript)) {
-                    val open = CompletionCheck.open(transcript)
-                    if (!open.isEmpty) {
-                        completionAsked = true
-                        appendAndEmit(Message(ids(), conversation.id, Role.USER, listOf(Part.Text(ModeNote.wrap(CompletionCheck.note(open)))), clock()), transcript)
-                        continue
-                    }
-                }
-                emit(AgentEvent.Finished(if (turn.stopReason == StopReason.REFUSAL) Outcome.Refused(turn.refusalDetail) else Outcome.Completed))
-                return@flow
-            }
+        if (turn.toolCalls.isEmpty()) return answered(s, turn, replied)
+        val stop = runCalls(s, turn)
+        // The step boundary: what the user added while this step ran goes to the end of the
+        // transcript, and the next request sees it.
+        if (stop == null && (config.maxSteps == null || step < config.maxSteps)) atBoundary(s, turn, tailFrom)
+        stop
+    }
 
-            taint.repaired.clear()
-            taint.repaired += turn.repairedCallIds
-            // Asked to stop while the reply streamed: none of its calls runs, but each is answered.
-            val interrupted = config.stopAtBoundary?.invoke() == true
-            val results = when {
-                interrupted -> turn.toolCalls.map { skipped(it, "Not run: the user took over this chat, so the run stopped here.") }
-                else -> when (turn.stopReason) {
-                // A refusal or truncation can cut a tool call off mid-input: never run that turn's tools,
-                // but still answer every call so the transcript stays valid for the next request.
-                StopReason.REFUSAL -> turn.toolCalls.map { skipped(it, "Not run: the response was declined.") }
-                StopReason.MAX_TOKENS -> turn.toolCalls.map { skipped(it, "Not run: your output hit the token limit mid-call. Retry with smaller arguments, e.g. write the file in parts.") }
-                else -> executeAll(conversation.id, turn.toolCalls, transcript, review, taint)
+    /**
+     * Sends this step's request, summarising once and sending it again if it's too long for the window. Null when
+     * [StepRun.streamed] has the reply; else the failure the run ends with.
+     */
+    private suspend fun FlowCollector<AgentEvent>.send(s: StepRun): Outcome? = with(s) {
+        lateinit var request: ChatRequest
+        var compactedForOverflow = false
+        var summarised = false
+        while (true) {
+            // Display-only parts (kept reasoning) never go back to the provider. Old tool results are
+            // cleared only past a cold-cache boundary, for the model serving it (rebuilt after a fallback).
+            val build = {
+                ChatRequest(
+                    conversation.systemPrompt, ColdClearing.view(transcript.map { it.forModel() }, clearingFor(serving)), tools.specs, cacheKey,
+                    taskBudget = serverBudget, deferredTools = tools.requestDeferred(), longCache = config.longCache,
+                ).also { request = it }
+            }
+            val e = attempt(s, build) { request } ?: break
+            val overflow = ContextOverflow.isOverflow(e)
+            // Too long for the window: summarise, then send the step once more.
+            if (overflow && !compactedForOverflow && config.compaction != null) {
+                compactedForOverflow = true
+                // A background summary keeps the turns after it, and the request didn't fit: summarise all of it.
+                unused(early.leftover())
+                early.tried = false
+                if (compact(conversation, transcript, serving, cacheKey, serverBudget, budget, config.compaction, taint.sources, overflow = true)) {
+                    summarised = true
+                    continue
                 }
             }
-            appendAndEmit(Message(ids(), conversation.id, Role.TOOL, results, clock()), transcript)
-            if (interrupted) {
-                emit(AgentEvent.Finished(Outcome.Interrupted))
-                return@flow
-            }
-            // The project's after-edit rules (docs/design/rules.md): their notes follow this step's results.
-            if (turn.stopReason != StopReason.REFUSAL) runAfterEdits(conversation.id, turn.toolCalls, results, transcript, taint)
+            val overflowText = if (overflow) overflowText(e, serving.label, summarised) else null
+            val message = overflowText?.english ?: e.message ?: e.toString()
+            return Outcome.Failed(message, e.llmFailure(), serving.servedBy.first, serving.servedBy.second, overflowText)
+        }
+        null
+    }
 
-            if (turn.stopReason == StopReason.REFUSAL) {
-                emit(AgentEvent.Finished(Outcome.Refused(turn.refusalDetail)))
-                return@flow
-            }
-            // A proposed plan waits for the user: stop without asking the model for more. A call_tool
-            // counts as the tool it ran.
-            val ran = turn.toolCalls.associate { c -> c.id to tools.resolve(c).call.name }
-            if (results.any { r -> !r.isError && tools[ran[r.callId] ?: r.toolName]?.endsTurn == true }) {
-                emit(AgentEvent.Finished(Outcome.Completed))
-                return@flow
-            }
-            // Every call of this step has its result, so stopping here leaves a transcript the next turn continues.
-            if (turn.stopReason != StopReason.MAX_TOKENS) {
-                loopGuard.afterStep(turn.toolCalls, results)?.let { loop ->
-                    emit(AgentEvent.Finished(Outcome.ToolLoopStopped(loop)))
-                    return@flow
-                }
-            }
-            // The caller's own limit (a helper's token budget): every call of this step has its result, so end here.
-            if (config.endAfterStep?.invoke() == true) {
-                emit(AgentEvent.Finished(Outcome.Interrupted))
-                return@flow
-            }
-            // The step boundary: what the user added while this step ran goes to the end of the
-            // transcript, and the next request sees it.
-            if (config.maxSteps == null || step < config.maxSteps) {
-                // Compaction comes first, with every call of this step answered, so no call is cut off
-                // from its result; the user's messages then follow the summary, mid-task notes and all.
-                config.compaction?.let { setup ->
-                    // This step's results, and what came after them: the after-edit rules' output, images.
-                    val pending = Compaction.estimateTokens(transcript.drop(tailFrom))
-                    val context = (turn.usage?.context ?: 0) + pending
-                    // Not again right after one: if the summary alone is that big, another won't help.
-                    if (step > compactedAtStep + 1 && Compaction.due(turn.usage, setup, pending)) {
-                        // The summary started in the background when there is one (waiting for it if it's still out),
-                        // else the ordinary one.
-                        val compacted = useEarly(conversation, transcript, serving, budget, setup, taint.sources, context, early) ||
-                            compact(conversation, transcript, serving, cacheKey, serverBudget, budget, setup, taint.sources, overflow = false)
-                        if (compacted) compactedAtStep = step
-                        early.tried = false
-                    } else if (setup.background && !early.tried && step > compactedAtStep + 1 && transcript.size >= MIN_COMPACT_MESSAGES &&
-                        Compaction.keepsTurnsAfterSummary(serving.model.format) && Compaction.due(turn.usage, setup, pending, early = true)
-                    ) {
-                        // About 70% of the window: start the summary now, beside the run, so it's ready by the threshold.
-                        // It's exactly the summary request the threshold would send here (the next turn's prefix plus
-                        // the question), so it reads the same cache; the run's own requests don't change.
-                        early.tried = true
-                        val covered = transcript.toList()
-                        val ask = Message(ids(), conversation.id, Role.USER, emptyList(), clock())
-                        val request = Compaction.request(conversation.systemPrompt, covered, tools.specs, cacheKey, serverBudget, setup.prompt, ask, clearingFor(serving))
-                            .copy(deferredTools = tools.requestDeferred())
-                        // If it's cancelled before it comes back, its prompt is counted from this: the context plus the
-                        // question, the part the last request read or wrote in the provider's cache read from it again.
-                        val cached = turn.usage?.takeIf { it.cacheRead > 0 || it.cacheWrite > 0 }?.input ?: 0
-                        val estimate = TokenUsage(input = context + Compaction.estimateTokens(setup.prompt), output = 0, cacheRead = cached)
-                        early.start(request, serving.model, serving.servedBy, covered, context, estimate)
-                    }
-                }
-                // It runs with this step's tool-call context, so a call the user runs here (Run anyway)
-                // belongs to this turn: its workspace changes, budget, project and taint.
-                config.atStepBoundary?.let { boundary ->
-                    withContext(callContext(conversation.id, STEP_BOUNDARY_CALL, transcript, review, taint) + ChatScope.element(limits.project)) { boundary() }
-                }?.forEach { added ->
-                    appendAndEmit(added, transcript)
-                    review?.trust(added)
-                    // A call result Locus added (Run anyway) taints the rest of this run, as it would the next one.
-                    taint.sources += Taint.sourcesIn(listOf(added))
-                    taint.privateReads += Taint.privateReadsIn(listOf(added))
-                    // A helper's notes come from the agent that started it, not from the user.
-                    if (limits.taint == null) {
-                        val typed = trustedUserMessages(listOf(added))
-                        taint.userHosts += Taint.hostsIn(typed)
-                        taint.userText += typed
-                    }
-                }
+    /**
+     * Sends [build]'s request once (with [streamWithRetry]'s retries and fallbacks); [last] is the request as last built.
+     * Null when [StepRun.streamed] has the reply; else why it failed, after telling [AgentConfig.onRequest].
+     */
+    private suspend fun FlowCollector<AgentEvent>.attempt(s: StepRun, build: () -> ChatRequest, last: () -> ChatRequest): Exception? = with(s) {
+        try {
+            streamed = streamWithRetry(build(), serving, rebuild = build)
+            sent = last()
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            config.onRequest?.invoke(last(), null)
+            e
+        }
+    }
+
+    /** Bills the reply and stores it, when there is one. Returns whether the model replied. */
+    private suspend fun FlowCollector<AgentEvent>.storeReply(s: StepRun): Boolean = with(s) {
+        val (turn, reasoning, timing) = streamed
+        val servedBy = serving.servedBy
+        // The provider may have answered with another model (Anthropic's server-side fallback): each
+        // attempt is priced as the model that ran it, and the reply records the model that answered.
+        val answeredBy = turn.servedModel ?: servedBy.second
+        budget?.record(turn.usage, servedBy.first, answeredBy)
+        turn.declinedAttempts.forEach { budget?.record(it.usage, servedBy.first, it.model) }
+
+        val assistant = Message(
+            id = ids(),
+            conversationId = conversation.id,
+            role = Role.ASSISTANT,
+            parts = buildList {
+                reasoning?.let(::add)
+                if (turn.text.isNotEmpty()) add(Part.Text(turn.text))
+                addAll(turn.toolCalls)
+            },
+            createdAt = clock(),
+            format = turn.format,
+            rawPayload = turn.rawPayload,
+            usage = turn.usage,
+            reply = ReplyInfo(
+                servedBy.first, answeredBy, timing.firstTokenMs, timing.totalMs,
+                serving.fellBackFrom ?: servedBy.second?.takeIf { turn.servedModel != null && turn.servedModel != it },
+            ),
+        )
+        val replied = assistant.parts.isNotEmpty() || assistant.rawPayload != null
+        // What effort the turn was asked for, for adapters that change it mid-chat per message (hidden).
+        // Where the request put the system prompt, for the Responses adapter on GPT-6.2 and later (hidden).
+        val records = listOfNotNull(turn.turnEffort, Part.SystemInInput.takeIf { turn.systemInInput })
+        val stored = if (replied && records.isNotEmpty()) assistant.copy(parts = assistant.parts + records) else assistant
+        config.onRequest?.invoke(sent, assistant.id.takeIf { replied })
+        if (replied) appendAndEmit(stored, transcript)
+        replied
+    }
+
+    /** A reply without calls: the before-finishing rules or the completion check may send the agent back (null), else the run ends. */
+    private suspend fun FlowCollector<AgentEvent>.answered(s: StepRun, turn: AssistantTurn, replied: Boolean): Outcome? = with(s) {
+        // The project's before-finishing rules first (docs/design/rules.md): a failing one sends the agent back, a bounded number of times.
+        if (replied && turn.stopReason != StopReason.REFUSAL && beforeFinishApplies(step, transcript)) {
+            if (runBeforeFinish(conversation.id, transcript, taint)) return null
+        }
+        // The completion check: open items in the transcript get one hidden note, then one more step.
+        if (replied && turn.stopReason != StopReason.REFUSAL && !completionAsked && completionCheckApplies(step, transcript)) {
+            val open = CompletionCheck.open(transcript)
+            if (!open.isEmpty) {
+                completionAsked = true
+                appendAndEmit(Message(ids(), conversation.id, Role.USER, listOf(Part.Text(ModeNote.wrap(CompletionCheck.note(open)))), clock()), transcript)
+                return null
             }
         }
+        if (turn.stopReason == StopReason.REFUSAL) Outcome.Refused(turn.refusalDetail) else Outcome.Completed
+    }
+
+    /** Answers every call of the reply (running them, or not) and stores the results. How the run ends after them, or null. */
+    private suspend fun FlowCollector<AgentEvent>.runCalls(s: StepRun, turn: AssistantTurn): Outcome? = with(s) {
+        taint.repaired.clear()
+        taint.repaired += turn.repairedCallIds
+        // Asked to stop while the reply streamed: none of its calls runs, but each is answered.
+        val interrupted = config.stopAtBoundary?.invoke() == true
+        val results = when {
+            interrupted -> turn.toolCalls.map { skipped(it, "Not run: the user took over this chat, so the run stopped here.") }
+            else -> when (turn.stopReason) {
+            // A refusal or truncation can cut a tool call off mid-input: never run that turn's tools,
+            // but still answer every call so the transcript stays valid for the next request.
+            StopReason.REFUSAL -> turn.toolCalls.map { skipped(it, "Not run: the response was declined.") }
+            StopReason.MAX_TOKENS -> turn.toolCalls.map { skipped(it, "Not run: your output hit the token limit mid-call. Retry with smaller arguments, e.g. write the file in parts.") }
+            else -> executeAll(conversation.id, turn.toolCalls, transcript, review, taint)
+            }
+        }
+        appendAndEmit(Message(ids(), conversation.id, Role.TOOL, results, clock()), transcript)
+        if (interrupted) return Outcome.Interrupted
+        // The project's after-edit rules (docs/design/rules.md): their notes follow this step's results.
+        if (turn.stopReason != StopReason.REFUSAL) runAfterEdits(conversation.id, turn.toolCalls, results, transcript, taint)
+        stopAfterCalls(s, turn, results)
+    }
+
+    /** How the run ends once every call of the step has its result, or null: a refusal, a turn-ending tool, a loop, the caller's limit. */
+    private fun stopAfterCalls(s: StepRun, turn: AssistantTurn, results: List<Part.ToolResult>): Outcome? = when {
+        turn.stopReason == StopReason.REFUSAL -> Outcome.Refused(turn.refusalDetail)
+        endsTurn(turn, results) -> Outcome.Completed
+        // Every call of this step has its result, so stopping here leaves a transcript the next turn continues.
+        else -> (if (turn.stopReason != StopReason.MAX_TOKENS) s.loopGuard.afterStep(turn.toolCalls, results)?.let { loop -> Outcome.ToolLoopStopped(loop) } else null)
+            // The caller's own limit (a helper's token budget): every call of this step has its result, so end here.
+            ?: Outcome.Interrupted.takeIf { config.endAfterStep?.invoke() == true }
+    }
+
+    /** A proposed plan waits for the user: stop without asking the model for more. A call_tool counts as the tool it ran. */
+    private fun endsTurn(turn: AssistantTurn, results: List<Part.ToolResult>): Boolean {
+        val ran = turn.toolCalls.associate { c -> c.id to tools.resolve(c).call.name }
+        return results.any { r -> !r.isError && tools[ran[r.callId] ?: r.toolName]?.endsTurn == true }
+    }
+
+    /** The step boundary, while the run can take another step: compaction, then what the user added meanwhile. */
+    private suspend fun FlowCollector<AgentEvent>.atBoundary(s: StepRun, turn: AssistantTurn, tailFrom: Int): Unit = with(s) {
+        // Compaction comes first, with every call of this step answered, so no call is cut off
+        // from its result; the user's messages then follow the summary, mid-task notes and all.
+        config.compaction?.let { setup -> compactAtBoundary(s, turn, tailFrom, setup) }
+        // It runs with this step's tool-call context, so a call the user runs here (Run anyway)
+        // belongs to this turn: its workspace changes, budget, project and taint.
+        config.atStepBoundary?.let { boundary ->
+            withContext(callContext(conversation.id, STEP_BOUNDARY_CALL, transcript, review, taint) + ChatScope.element(limits.project)) { boundary() }
+        }?.forEach { added ->
+            appendAndEmit(added, transcript)
+            review?.trust(added)
+            // A call result Locus added (Run anyway) taints the rest of this run, as it would the next one.
+            taint.sources += Taint.sourcesIn(listOf(added))
+            taint.privateReads += Taint.privateReadsIn(listOf(added))
+            // A helper's notes come from the agent that started it, not from the user.
+            if (limits.taint == null) {
+                val typed = trustedUserMessages(listOf(added))
+                taint.userHosts += Taint.hostsIn(typed)
+                taint.userText += typed
+            }
+        }
+    }
+
+    /** Summarises at the threshold (with the summary started in the background, when there is one), or starts that summary early. */
+    private suspend fun FlowCollector<AgentEvent>.compactAtBoundary(s: StepRun, turn: AssistantTurn, tailFrom: Int, setup: CompactionSetup): Unit = with(s) {
+        // This step's results, and what came after them: the after-edit rules' output, images.
+        val pending = Compaction.estimateTokens(transcript.drop(tailFrom))
+        val context = (turn.usage?.context ?: 0) + pending
+        // Not again right after one: if the summary alone is that big, another won't help.
+        if (step > compactedAtStep + 1 && Compaction.due(turn.usage, setup, pending)) {
+            // The summary started in the background when there is one (waiting for it if it's still out),
+            // else the ordinary one.
+            val compacted = useEarly(conversation, transcript, serving, budget, setup, taint.sources, context, early) ||
+                compact(conversation, transcript, serving, cacheKey, serverBudget, budget, setup, taint.sources, overflow = false)
+            if (compacted) compactedAtStep = step
+            early.tried = false
+        } else if (setup.background && !early.tried && step > compactedAtStep + 1 && transcript.size >= MIN_COMPACT_MESSAGES &&
+            Compaction.keepsTurnsAfterSummary(serving.model.format) && Compaction.due(turn.usage, setup, pending, early = true)
+        ) {
+            startEarly(s, turn, setup, context)
+        }
+    }
+
+    /**
+     * About 70% of the window: start the summary now, beside the run, so it's ready by the threshold.
+     * It's exactly the summary request the threshold would send here (the next turn's prefix plus
+     * the question), so it reads the same cache; the run's own requests don't change.
+     */
+    private fun startEarly(s: StepRun, turn: AssistantTurn, setup: CompactionSetup, context: Int): Unit = with(s) {
+        early.tried = true
+        val covered = transcript.toList()
+        val ask = Message(ids(), conversation.id, Role.USER, emptyList(), clock())
+        val request = Compaction.request(conversation.systemPrompt, covered, tools.specs, cacheKey, serverBudget, setup.prompt, ask, clearingFor(serving))
+            .copy(deferredTools = tools.requestDeferred())
+        // If it's cancelled before it comes back, its prompt is counted from this: the context plus the
+        // question, the part the last request read or wrote in the provider's cache read from it again.
+        val cached = turn.usage?.takeIf { it.cacheRead > 0 || it.cacheWrite > 0 }?.input ?: 0
+        val estimate = TokenUsage(input = context + Compaction.estimateTokens(setup.prompt), output = 0, cacheRead = cached)
+        early.start(request, serving.model, serving.servedBy, covered, context, estimate)
     }
 
     /**

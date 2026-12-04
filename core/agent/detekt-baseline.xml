@@ -28,7 +28,6 @@
     <ID>ComplexCondition:WebTools.kt:FetchGuard$address.isLoopbackAddress || address.isLinkLocalAddress || address.isSiteLocalAddress || address.isAnyLocalAddress || address.isMulticastAddress</ID>
     <ID>CyclomaticComplexMethod:AgentHome.kt:AgentHome$fun snapshot: String</ID>
     <ID>CyclomaticComplexMethod:AgentHome.kt:Connector$fun validate</ID>
-    <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private fun steps: Flow&lt;AgentEvent&gt;</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.compact: Boolean</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.streamWithRetry: Streamed</ID>
     <ID>CyclomaticComplexMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.useEarly: Boolean</ID>
@@ -103,7 +102,6 @@
     <ID>EmptyFunctionBlock:LongOutputTest.kt:LongOutputTest.Store${}</ID>
     <ID>EmptyFunctionBlock:WorkflowsTest.kt:WorkflowsTest.Store${}</ID>
     <ID>LargeClass:AgentLoop.kt:AgentLoop</ID>
-    <ID>LongMethod:AgentLoop.kt:AgentLoop$private fun steps: Flow&lt;AgentEvent&gt;</ID>
     <ID>LongMethod:AgentLoop.kt:AgentLoop$private suspend fun FlowCollector&lt;AgentEvent&gt;.streamWithRetry: Streamed</ID>
     <ID>LongMethod:PromptTemplate.kt:PromptTemplate.Companion$fun parse: PromptTemplate</ID>
     <ID>LongMethod:SqlCheck.kt:SqlCheck$fun strip: String?</ID>
@@ -364,7 +362,6 @@
     <ID>MagicNumber:Render.kt:RenderApi$404</ID>
     <ID>MagicNumber:Render.kt:RenderApi$410</ID>
     <ID>MagicNumber:Render.kt:RenderApi$429</ID>
-    <ID>MagicNumber:Render.kt:RenderDeploy$7</ID>
     <ID>MagicNumber:Render.kt:RenderEnv$10</ID>
     <ID>MagicNumber:Render.kt:RenderEnv$100</ID>
     <ID>MagicNumber:Render.kt:RenderEnvSet$65_536</ID>
@@ -676,8 +673,6 @@
     <ID>ReturnCount:Supabase.kt:private fun sqlParams: JsonArray?</ID>
     <ID>ReturnCount:Taint.kt:Taint$fun isLocalOutput: Boolean</ID>
     <ID>ReturnCount:Taint.kt:Taint$suspend fun disclosureReason: String?</ID>
-    <ID>ReturnCount:Taint.kt:Taint$suspend fun reason: String?</ID>
-    <ID>ReturnCount:Taint.kt:Taint$suspend fun typingReason: String?</ID>
     <ID>ReturnCount:TaskReceipts.kt:TaskReceipts$fun costLabel: String?</ID>
     <ID>ReturnCount:TaskReceipts.kt:TaskReceipts$fun withPlanCost: ReceiptCost?</ID>
     <ID>ReturnCount:TaskReceipts.kt:TaskReceipts$private fun receipt: TaskReceipt?</ID>
