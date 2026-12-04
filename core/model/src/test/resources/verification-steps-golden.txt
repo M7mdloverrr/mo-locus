@@ -124,7 +124,7 @@
 [gradlew run t extra] => null | null | true
 [gradlew -m pytest] => null | null | true
 [gradlew -m unittest] => null | null | true
-[gradlew -m test] => Command(kind=TEST, tool=Gradle) | [] | true
+[gradlew -m test] => Command(kind=TEST, tool=Gradle) | [test] | true
 [gradlew -m ] => null | null | true
 [gradle] => null | null | true
 [gradle test] => Command(kind=TEST, tool=Gradle) | [test] | true
@@ -252,7 +252,7 @@
 [gradle run t extra] => null | null | true
 [gradle -m pytest] => null | null | true
 [gradle -m unittest] => null | null | true
-[gradle -m test] => Command(kind=TEST, tool=Gradle) | [] | true
+[gradle -m test] => Command(kind=TEST, tool=Gradle) | [test] | true
 [gradle -m ] => null | null | true
 [npm] => null | null | true
 [npm test] => Command(kind=TEST, tool=npm) | [test] | true
@@ -380,7 +380,7 @@
 [npm run t extra] => Command(kind=TEST, tool=npm) | [run, t, extra] | true
 [npm -m pytest] => null | null | true
 [npm -m unittest] => null | null | true
-[npm -m test] => Command(kind=TEST, tool=npm) | [] | true
+[npm -m test] => Command(kind=TEST, tool=npm) | [test] | true
 [npm -m ] => null | null | true
 [pnpm] => null | null | true
 [pnpm test] => Command(kind=TEST, tool=pnpm) | [test] | true
@@ -508,7 +508,7 @@
 [pnpm run t extra] => Command(kind=TEST, tool=pnpm) | [run, t, extra] | true
 [pnpm -m pytest] => null | null | true
 [pnpm -m unittest] => null | null | true
-[pnpm -m test] => Command(kind=TEST, tool=pnpm) | [] | true
+[pnpm -m test] => Command(kind=TEST, tool=pnpm) | [test] | true
 [pnpm -m ] => null | null | true
 [yarn] => null | null | true
 [yarn test] => Command(kind=TEST, tool=yarn) | [test] | true
@@ -636,7 +636,7 @@
 [yarn run t extra] => Command(kind=TEST, tool=yarn) | [run, t, extra] | true
 [yarn -m pytest] => null | null | true
 [yarn -m unittest] => null | null | true
-[yarn -m test] => Command(kind=TEST, tool=yarn) | [] | true
+[yarn -m test] => Command(kind=TEST, tool=yarn) | [test] | true
 [yarn -m ] => null | null | true
 [bun] => null | null | true
 [bun test] => Command(kind=TEST, tool=bun) | [test] | true
@@ -764,7 +764,7 @@
 [bun run t extra] => Command(kind=TEST, tool=bun) | [run, t, extra] | true
 [bun -m pytest] => null | null | true
 [bun -m unittest] => null | null | true
-[bun -m test] => Command(kind=TEST, tool=bun) | [] | true
+[bun -m test] => Command(kind=TEST, tool=bun) | [test] | true
 [bun -m ] => null | null | true
 [jest] => Command(kind=TEST, tool=jest) | [] | true
 [jest test] => Command(kind=TEST, tool=jest) | [test] | true
@@ -890,9 +890,9 @@
 [jest run check extra] => Command(kind=TEST, tool=jest) | [run, check, extra] | true
 [jest run typecheck extra] => Command(kind=TEST, tool=jest) | [run, typecheck, extra] | true
 [jest run t extra] => Command(kind=TEST, tool=jest) | [run, t, extra] | true
-[jest -m pytest] => Command(kind=TEST, tool=jest) | [] | true
-[jest -m unittest] => Command(kind=TEST, tool=jest) | [] | true
-[jest -m test] => Command(kind=TEST, tool=jest) | [] | true
+[jest -m pytest] => Command(kind=TEST, tool=jest) | [pytest] | true
+[jest -m unittest] => Command(kind=TEST, tool=jest) | [unittest] | true
+[jest -m test] => Command(kind=TEST, tool=jest) | [test] | true
 [jest -m ] => Command(kind=TEST, tool=jest) | [] | true
 [vitest] => Command(kind=TEST, tool=vitest) | [] | true
 [vitest test] => Command(kind=TEST, tool=vitest) | [test] | true
@@ -1018,9 +1018,9 @@
 [vitest run check extra] => Command(kind=TEST, tool=vitest) | [run, check, extra] | true
 [vitest run typecheck extra] => Command(kind=TEST, tool=vitest) | [run, typecheck, extra] | true
 [vitest run t extra] => Command(kind=TEST, tool=vitest) | [run, t, extra] | true
-[vitest -m pytest] => Command(kind=TEST, tool=vitest) | [] | true
-[vitest -m unittest] => Command(kind=TEST, tool=vitest) | [] | true
-[vitest -m test] => Command(kind=TEST, tool=vitest) | [] | true
+[vitest -m pytest] => Command(kind=TEST, tool=vitest) | [pytest] | true
+[vitest -m unittest] => Command(kind=TEST, tool=vitest) | [unittest] | true
+[vitest -m test] => Command(kind=TEST, tool=vitest) | [test] | true
 [vitest -m ] => Command(kind=TEST, tool=vitest) | [] | true
 [mocha] => Command(kind=TEST, tool=mocha) | [] | true
 [mocha test] => Command(kind=TEST, tool=mocha) | [test] | true
@@ -1146,9 +1146,9 @@
 [mocha run check extra] => Command(kind=TEST, tool=mocha) | [run, check, extra] | true
 [mocha run typecheck extra] => Command(kind=TEST, tool=mocha) | [run, typecheck, extra] | true
 [mocha run t extra] => Command(kind=TEST, tool=mocha) | [run, t, extra] | true
-[mocha -m pytest] => Command(kind=TEST, tool=mocha) | [] | true
-[mocha -m unittest] => Command(kind=TEST, tool=mocha) | [] | true
-[mocha -m test] => Command(kind=TEST, tool=mocha) | [] | true
+[mocha -m pytest] => Command(kind=TEST, tool=mocha) | [pytest] | true
+[mocha -m unittest] => Command(kind=TEST, tool=mocha) | [unittest] | true
+[mocha -m test] => Command(kind=TEST, tool=mocha) | [test] | true
 [mocha -m ] => Command(kind=TEST, tool=mocha) | [] | true
 [tsc] => Command(kind=CHECK, tool=tsc) | [] | true
 [tsc test] => Command(kind=CHECK, tool=tsc) | [test] | true
@@ -1274,9 +1274,9 @@
 [tsc run check extra] => Command(kind=CHECK, tool=tsc) | [run, check, extra] | true
 [tsc run typecheck extra] => Command(kind=CHECK, tool=tsc) | [run, typecheck, extra] | true
 [tsc run t extra] => Command(kind=CHECK, tool=tsc) | [run, t, extra] | true
-[tsc -m pytest] => Command(kind=CHECK, tool=tsc) | [] | true
-[tsc -m unittest] => Command(kind=CHECK, tool=tsc) | [] | true
-[tsc -m test] => Command(kind=CHECK, tool=tsc) | [] | true
+[tsc -m pytest] => Command(kind=CHECK, tool=tsc) | [pytest] | true
+[tsc -m unittest] => Command(kind=CHECK, tool=tsc) | [unittest] | true
+[tsc -m test] => Command(kind=CHECK, tool=tsc) | [test] | true
 [tsc -m ] => Command(kind=CHECK, tool=tsc) | [] | true
 [eslint] => Command(kind=CHECK, tool=ESLint) | [] | true
 [eslint test] => Command(kind=CHECK, tool=ESLint) | [test] | true
@@ -1402,9 +1402,9 @@
 [eslint run check extra] => Command(kind=CHECK, tool=ESLint) | [run, check, extra] | true
 [eslint run typecheck extra] => Command(kind=CHECK, tool=ESLint) | [run, typecheck, extra] | true
 [eslint run t extra] => Command(kind=CHECK, tool=ESLint) | [run, t, extra] | true
-[eslint -m pytest] => Command(kind=CHECK, tool=ESLint) | [] | true
-[eslint -m unittest] => Command(kind=CHECK, tool=ESLint) | [] | true
-[eslint -m test] => Command(kind=CHECK, tool=ESLint) | [] | true
+[eslint -m pytest] => Command(kind=CHECK, tool=ESLint) | [pytest] | true
+[eslint -m unittest] => Command(kind=CHECK, tool=ESLint) | [unittest] | true
+[eslint -m test] => Command(kind=CHECK, tool=ESLint) | [test] | true
 [eslint -m ] => Command(kind=CHECK, tool=ESLint) | [] | true
 [pytest] => Command(kind=TEST, tool=pytest) | [] | true
 [pytest test] => Command(kind=TEST, tool=pytest) | [test] | true
@@ -1530,9 +1530,9 @@
 [pytest run check extra] => Command(kind=TEST, tool=pytest) | [run, check, extra] | true
 [pytest run typecheck extra] => Command(kind=TEST, tool=pytest) | [run, typecheck, extra] | true
 [pytest run t extra] => Command(kind=TEST, tool=pytest) | [run, t, extra] | true
-[pytest -m pytest] => Command(kind=TEST, tool=pytest) | [] | true
-[pytest -m unittest] => Command(kind=TEST, tool=pytest) | [] | true
-[pytest -m test] => Command(kind=TEST, tool=pytest) | [] | true
+[pytest -m pytest] => Command(kind=TEST, tool=pytest) | [-m pytest] | true
+[pytest -m unittest] => Command(kind=TEST, tool=pytest) | [-m unittest] | true
+[pytest -m test] => Command(kind=TEST, tool=pytest) | [-m test] | true
 [pytest -m ] => Command(kind=TEST, tool=pytest) | [] | true
 [py.test] => Command(kind=TEST, tool=pytest) | [] | true
 [py.test test] => Command(kind=TEST, tool=pytest) | [test] | true
@@ -1658,9 +1658,9 @@
 [py.test run check extra] => Command(kind=TEST, tool=pytest) | [run, check, extra] | true
 [py.test run typecheck extra] => Command(kind=TEST, tool=pytest) | [run, typecheck, extra] | true
 [py.test run t extra] => Command(kind=TEST, tool=pytest) | [run, t, extra] | true
-[py.test -m pytest] => Command(kind=TEST, tool=pytest) | [] | true
-[py.test -m unittest] => Command(kind=TEST, tool=pytest) | [] | true
-[py.test -m test] => Command(kind=TEST, tool=pytest) | [] | true
+[py.test -m pytest] => Command(kind=TEST, tool=pytest) | [-m pytest] | true
+[py.test -m unittest] => Command(kind=TEST, tool=pytest) | [-m unittest] | true
+[py.test -m test] => Command(kind=TEST, tool=pytest) | [-m test] | true
 [py.test -m ] => Command(kind=TEST, tool=pytest) | [] | true
 [python] => null | null | true
 [python test] => null | null | true
@@ -2044,7 +2044,7 @@
 [cargo run t extra] => null | null | true
 [cargo -m pytest] => null | null | true
 [cargo -m unittest] => null | null | true
-[cargo -m test] => Command(kind=TEST, tool=cargo) | [] | true
+[cargo -m test] => Command(kind=TEST, tool=cargo) | [test] | true
 [cargo -m ] => null | null | true
 [go] => null | null | true
 [go test] => Command(kind=TEST, tool=go) | [test] | true
@@ -2172,7 +2172,7 @@
 [go run t extra] => null | null | true
 [go -m pytest] => null | null | true
 [go -m unittest] => null | null | true
-[go -m test] => Command(kind=TEST, tool=go) | [] | true
+[go -m test] => Command(kind=TEST, tool=go) | [test] | true
 [go -m ] => null | null | true
 [mvn] => null | null | true
 [mvn test] => Command(kind=TEST, tool=Maven) | [test] | true
@@ -2300,7 +2300,7 @@
 [mvn run t extra] => null | null | true
 [mvn -m pytest] => null | null | true
 [mvn -m unittest] => null | null | true
-[mvn -m test] => Command(kind=TEST, tool=Maven) | [] | true
+[mvn -m test] => Command(kind=TEST, tool=Maven) | [test] | true
 [mvn -m ] => null | null | true
 [mvnw] => null | null | true
 [mvnw test] => Command(kind=TEST, tool=Maven) | [test] | true
@@ -2428,7 +2428,7 @@
 [mvnw run t extra] => null | null | true
 [mvnw -m pytest] => null | null | true
 [mvnw -m unittest] => null | null | true
-[mvnw -m test] => Command(kind=TEST, tool=Maven) | [] | true
+[mvnw -m test] => Command(kind=TEST, tool=Maven) | [test] | true
 [mvnw -m ] => null | null | true
 [make] => Command(kind=BUILD, tool=make) | [] | true
 [make test] => Command(kind=TEST, tool=make) | [test] | true
@@ -2556,7 +2556,7 @@
 [make run t extra] => null | null | true
 [make -m pytest] => null | null | true
 [make -m unittest] => null | null | true
-[make -m test] => Command(kind=TEST, tool=make) | [] | true
+[make -m test] => Command(kind=TEST, tool=make) | [test] | true
 [make -m ] => Command(kind=BUILD, tool=make) | [] | true
 [ctest] => Command(kind=TEST, tool=CTest) | [] | true
 [ctest test] => Command(kind=TEST, tool=CTest) | [test] | true
@@ -2682,9 +2682,9 @@
 [ctest run check extra] => Command(kind=TEST, tool=CTest) | [run, check, extra] | true
 [ctest run typecheck extra] => Command(kind=TEST, tool=CTest) | [run, typecheck, extra] | true
 [ctest run t extra] => Command(kind=TEST, tool=CTest) | [run, t, extra] | true
-[ctest -m pytest] => Command(kind=TEST, tool=CTest) | [] | true
-[ctest -m unittest] => Command(kind=TEST, tool=CTest) | [] | true
-[ctest -m test] => Command(kind=TEST, tool=CTest) | [] | true
+[ctest -m pytest] => Command(kind=TEST, tool=CTest) | [pytest] | true
+[ctest -m unittest] => Command(kind=TEST, tool=CTest) | [unittest] | true
+[ctest -m test] => Command(kind=TEST, tool=CTest) | [test] | true
 [ctest -m ] => Command(kind=TEST, tool=CTest) | [] | true
 [cmake] => null | null | true
 [cmake test] => null | null | true
@@ -2940,7 +2940,7 @@
 [dotnet run t extra] => null | null | true
 [dotnet -m pytest] => null | null | true
 [dotnet -m unittest] => null | null | true
-[dotnet -m test] => Command(kind=TEST, tool=.NET) | [] | true
+[dotnet -m test] => Command(kind=TEST, tool=.NET) | [test] | true
 [dotnet -m ] => null | null | true
 [rspec] => Command(kind=TEST, tool=RSpec) | [] | true
 [rspec test] => Command(kind=TEST, tool=RSpec) | [test] | true
@@ -3066,9 +3066,9 @@
 [rspec run check extra] => Command(kind=TEST, tool=RSpec) | [run, check, extra] | true
 [rspec run typecheck extra] => Command(kind=TEST, tool=RSpec) | [run, typecheck, extra] | true
 [rspec run t extra] => Command(kind=TEST, tool=RSpec) | [run, t, extra] | true
-[rspec -m pytest] => Command(kind=TEST, tool=RSpec) | [] | true
-[rspec -m unittest] => Command(kind=TEST, tool=RSpec) | [] | true
-[rspec -m test] => Command(kind=TEST, tool=RSpec) | [] | true
+[rspec -m pytest] => Command(kind=TEST, tool=RSpec) | [pytest] | true
+[rspec -m unittest] => Command(kind=TEST, tool=RSpec) | [unittest] | true
+[rspec -m test] => Command(kind=TEST, tool=RSpec) | [test] | true
 [rspec -m ] => Command(kind=TEST, tool=RSpec) | [] | true
 [rake] => Command(kind=TEST, tool=rake) | [] | true
 [rake test] => Command(kind=TEST, tool=rake) | [test] | true
@@ -3196,7 +3196,7 @@
 [rake run t extra] => null | null | true
 [rake -m pytest] => null | null | true
 [rake -m unittest] => null | null | true
-[rake -m test] => Command(kind=TEST, tool=rake) | [] | true
+[rake -m test] => Command(kind=TEST, tool=rake) | [test] | true
 [rake -m ] => Command(kind=TEST, tool=rake) | [] | true
 [phpunit] => Command(kind=TEST, tool=PHPUnit) | [] | true
 [phpunit test] => Command(kind=TEST, tool=PHPUnit) | [test] | true
@@ -3322,9 +3322,9 @@
 [phpunit run check extra] => Command(kind=TEST, tool=PHPUnit) | [run, check, extra] | true
 [phpunit run typecheck extra] => Command(kind=TEST, tool=PHPUnit) | [run, typecheck, extra] | true
 [phpunit run t extra] => Command(kind=TEST, tool=PHPUnit) | [run, t, extra] | true
-[phpunit -m pytest] => Command(kind=TEST, tool=PHPUnit) | [] | true
-[phpunit -m unittest] => Command(kind=TEST, tool=PHPUnit) | [] | true
-[phpunit -m test] => Command(kind=TEST, tool=PHPUnit) | [] | true
+[phpunit -m pytest] => Command(kind=TEST, tool=PHPUnit) | [pytest] | true
+[phpunit -m unittest] => Command(kind=TEST, tool=PHPUnit) | [unittest] | true
+[phpunit -m test] => Command(kind=TEST, tool=PHPUnit) | [test] | true
 [phpunit -m ] => Command(kind=TEST, tool=PHPUnit) | [] | true
 [Gradle] => null | null | true
 [Gradle test] => null | null | true
@@ -3374,20 +3374,20 @@
 [Gradle ] => null | null | true
 [Gradle -m pytest] => null | null | true
 [gradlew.bat] => null | null | true
-[gradlew.bat test] => null | null | true
-[gradlew.bat check] => null | null | true
-[gradlew.bat testDebugUnitTest] => null | null | true
-[gradlew.bat testing] => null | null | true
-[gradlew.bat unitTest] => null | null | true
-[gradlew.bat connectedAndroidTest] => null | null | true
-[gradlew.bat build] => null | null | true
-[gradlew.bat assemble] => null | null | true
-[gradlew.bat assembleRelease] => null | null | true
-[gradlew.bat compile] => null | null | true
-[gradlew.bat compileKotlin] => null | null | true
-[gradlew.bat lint] => null | null | true
-[gradlew.bat lintDebug] => null | null | true
-[gradlew.bat linter] => null | null | true
+[gradlew.bat test] => Command(kind=TEST, tool=Gradle) | [test] | true
+[gradlew.bat check] => Command(kind=TEST, tool=Gradle) | [check] | true
+[gradlew.bat testDebugUnitTest] => Command(kind=TEST, tool=Gradle) | [testDebugUnitTest] | true
+[gradlew.bat testing] => Command(kind=TEST, tool=Gradle) | [testing] | true
+[gradlew.bat unitTest] => Command(kind=TEST, tool=Gradle) | [unitTest] | true
+[gradlew.bat connectedAndroidTest] => Command(kind=TEST, tool=Gradle) | [connectedAndroidTest] | true
+[gradlew.bat build] => Command(kind=BUILD, tool=Gradle) | [build] | true
+[gradlew.bat assemble] => Command(kind=BUILD, tool=Gradle) | [assemble] | true
+[gradlew.bat assembleRelease] => Command(kind=BUILD, tool=Gradle) | [assembleRelease] | true
+[gradlew.bat compile] => Command(kind=BUILD, tool=Gradle) | [compile] | true
+[gradlew.bat compileKotlin] => Command(kind=BUILD, tool=Gradle) | [compileKotlin] | true
+[gradlew.bat lint] => Command(kind=CHECK, tool=Gradle) | [lint] | true
+[gradlew.bat lintDebug] => Command(kind=CHECK, tool=Gradle) | [lintDebug] | true
+[gradlew.bat linter] => Command(kind=CHECK, tool=Gradle) | [linter] | true
 [gradlew.bat run] => null | null | true
 [gradlew.bat run-script] => null | null | true
 [gradlew.bat test:unit] => null | null | true
@@ -3405,15 +3405,15 @@
 [gradlew.bat spec] => null | null | true
 [gradlew.bat pytest] => null | null | true
 [gradlew.bat unittest] => null | null | true
-[gradlew.bat :app:test] => null | null | true
-[gradlew.bat :app:assembleDebug] => null | null | true
-[gradlew.bat app:lintDebug] => null | null | true
-[gradlew.bat x:check] => null | null | true
+[gradlew.bat :app:test] => Command(kind=TEST, tool=Gradle) | [:app:test] | true
+[gradlew.bat :app:assembleDebug] => Command(kind=BUILD, tool=Gradle) | [:app:assembleDebug] | true
+[gradlew.bat app:lintDebug] => Command(kind=CHECK, tool=Gradle) | [app:lintDebug] | true
+[gradlew.bat x:check] => Command(kind=TEST, tool=Gradle) | [x:check] | true
 [gradlew.bat clean] => null | null | true
-[gradlew.bat Test] => null | null | true
+[gradlew.bat Test] => Command(kind=TEST, tool=Gradle) | [Test] | true
 [gradlew.bat TEST] => null | null | true
 [gradlew.bat Build] => null | null | true
-[gradlew.bat tests] => null | null | true
+[gradlew.bat tests] => Command(kind=TEST, tool=Gradle) | [tests] | true
 [gradlew.bat builder] => null | null | true
 [gradlew.bat assembl] => null | null | true
 [gradlew.bat checkstyle] => null | null | true
@@ -3811,10 +3811,10 @@
 [../tools/gradlew build] => Command(kind=BUILD, tool=Gradle) | [build] | true
 [a/b/c/pytest] => Command(kind=TEST, tool=pytest) | [] | true
 [vendor/bin/phpunit --filter X] => Command(kind=TEST, tool=PHPUnit) | [X] | true
-[C:\\tools\\gradlew test] => null | null | true
-[gradlew -x test] => Command(kind=TEST, tool=Gradle) | [test] | true
+[C:\\tools\\gradlew test] => Command(kind=TEST, tool=Gradle) | [test] | true
+[gradlew -x test] => null | null | true
 [gradlew --tests Foo] => null | null | true
-[gradlew --tests=Foo test] => Command(kind=TEST, tool=Gradle) | [test] | true
+[gradlew --tests=Foo test] => Command(kind=TEST, tool=Gradle) | [--tests Foo, test] | true
 [gradlew -Pa=b] => null | null | true
 [gradlew :a:b:c:testFooTest] => Command(kind=TEST, tool=Gradle) | [:a:b:c:testFooTest] | true
 [gradlew :] => null | null | true
@@ -3824,7 +3824,7 @@
 [npm run] => null | null | true
 [npm run-script] => null | null | true
 [npm -s test] => Command(kind=TEST, tool=npm) | [test] | true
-[npm --prefix web run build] => null | null | true
+[npm --prefix web run build] => Command(kind=BUILD, tool=npm) | [--prefix web, run, build] | true
 [npm run -- test] => Command(kind=TEST, tool=npm) | [run, test] | true
 [yarn test:] => Command(kind=TEST, tool=yarn) | [test:] | true
 [yarn tests] => null | null | true
@@ -3835,26 +3835,26 @@
 [python -m] => null | null | true
 [python -m pytest] => Command(kind=TEST, tool=pytest) | [] | true
 [python -m unittest] => Command(kind=TEST, tool=unittest) | [] | true
-[python -u -m pytest] => null | null | true
-[python -mpytest] => null | null | true
+[python -u -m pytest] => Command(kind=TEST, tool=pytest) | [] | true
+[python -mpytest] => Command(kind=TEST, tool=pytest) | [] | true
 [python pytest] => null | null | true
-[python3 -m pytest tests/a.py::t -k x] => Command(kind=TEST, tool=pytest) | [tests/a.py::t, x] | true
+[python3 -m pytest tests/a.py::t -k x] => Command(kind=TEST, tool=pytest) | [tests/a.py::t, -k x] | true
 [python -m http.server] => null | null | true
 [cargo] => null | null | true
 [cargo -q test] => Command(kind=TEST, tool=cargo) | [test] | true
-[cargo +nightly test] => null | null | true
+[cargo +nightly test] => Command(kind=TEST, tool=cargo) | [+nightly, test] | true
 [cargo nextest run] => Command(kind=TEST, tool=cargo) | [nextest, run] | true
 [go] => null | null | true
 [go test ./...] => Command(kind=TEST, tool=go) | [test, ./...] | true
-[go -C x test] => null | null | true
+[go -C x test] => Command(kind=TEST, tool=go) | [-C x, test] | true
 [mvn] => null | null | true
-[mvn -pl core clean install] => Command(kind=TEST, tool=Maven) | [core, clean, install] | true
+[mvn -pl core clean install] => Command(kind=TEST, tool=Maven) | [-pl core, clean, install] | true
 [mvn org.apache:plugin:test] => Command(kind=TEST, tool=Maven) | [org.apache:plugin:test] | true
 [mvnw verify] => Command(kind=TEST, tool=Maven) | [verify] | true
 [make] => Command(kind=BUILD, tool=make) | [] | true
 [make -j4] => Command(kind=BUILD, tool=make) | [] | true
-[make -C sub] => null | null | true
-[make -C sub test] => Command(kind=TEST, tool=make) | [sub, test] | true
+[make -C sub] => Command(kind=BUILD, tool=make) | [-C sub] | true
+[make -C sub test] => Command(kind=TEST, tool=make) | [-C sub, test] | true
 [make all test] => Command(kind=BUILD, tool=make) | [all, test] | true
 [make test build] => Command(kind=BUILD, tool=make) | [test, build] | true
 [make clean] => null | null | true
@@ -3904,7 +3904,7 @@
 [npm test | tail -50] => Command(kind=TEST, tool=npm) | [test] | false
 [npm test 2>&1 | tail] => Command(kind=TEST, tool=npm) | [test] | false
 [npm test > out.txt] => Command(kind=TEST, tool=npm) | [test] | true
-[npm test>out.txt] => null | null | true
+[npm test>out.txt] => Command(kind=TEST, tool=npm) | [test] | true
 [pytest; echo done] => Command(kind=TEST, tool=pytest) | [] | false
 [pytest;] => Command(kind=TEST, tool=pytest) | [] | true
 [pytest && echo ok] => Command(kind=TEST, tool=pytest) | [] | true

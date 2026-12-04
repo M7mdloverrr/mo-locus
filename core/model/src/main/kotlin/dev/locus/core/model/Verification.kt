@@ -58,19 +58,16 @@ object Verification {
 
     /**
      * A recognised command with what it runs on: its words after the program that aren't flags (subcommands,
-     * Gradle tasks, test paths and filters), in order. See [covers].
+     * Gradle tasks, test paths and filters), in order. A flag known to take a value is one target with it
+     * ("-k x", "--prefix web", also from `--prefix=web`), so the value is never read as a path or task; a
+     * leading `cargo +nightly` is one too. See [covers].
      */
     data class Scope(val command: Command, val targets: List<String>)
 
     /** [line]'s [Scope], from the same step [detect] picks; null when it isn't a build, test or check. */
     fun scope(line: String): Scope? =
         line.split("&&", "||", ";", "\n").map { normalize(it) }.mapNotNull { step ->
-            Steps.classify(step)?.let { c ->
-                val words = step.split(WHITESPACE).filter { it.isNotEmpty() }
-                // `python -m pytest` runs what `pytest` does.
-                val args = if (words.getOrNull(1) == "-m") words.drop(3) else words.drop(1)
-                Scope(c, args.filterNot { it.startsWith("-") })
-            }
+            Steps.read(step)?.let { s -> Steps.classify(s)?.let { Scope(it, s.targets) } }
         }.lastOrNull()
 
     /**
@@ -86,10 +83,12 @@ object Verification {
         if (later.command != earlier.command) return false
         // A runner given nothing to select (`pytest`, `jest`) runs everything.
         if (later.targets.isEmpty()) return true
-        fun widens(p: String, f: String) = p == f ||
+        // A flag with its value ("-k x", "--prefix web") only ever matches itself.
+        fun widens(p: String, f: String) = p == f || !p.startsWith("-") && !f.startsWith("-") && (
             (f.startsWith(p) && f.getOrNull(p.length) in PATH_BOUNDARY) ||
             (p.endsWith("/...") && f.startsWith(p.removeSuffix("..."))) ||
             (':' !in p && f.endsWith(":$p"))
+            )
         return later.targets.all { p -> earlier.targets.any { f -> widens(p, f) } } &&
             earlier.targets.all { f -> later.targets.any { p -> widens(p, f) } }
     }
@@ -132,7 +131,11 @@ object Verification {
 
     /** Strips what doesn't change which program runs: env assignments, `timeout N`, `uv run`, `poetry run`, `npx`, `bundle exec`. */
     private fun normalize(step: String): String {
-        var s = step.substringBefore('|').substringBefore(" 2>").substringBefore(" >").trim()
+        // Up to the first redirect outside quotes, spaced or not (`npm test>out.txt`, `npm test 2>&1`, `pytest &>log`),
+        // without the redirect's file descriptor.
+        val piped = step.substringBefore('|')
+        val redirect = piped.replace(QUOTED) { "x".repeat(it.value.length) }.indexOf('>')
+        var s = (if (redirect < 0) piped else piped.substring(0, redirect).replace(REDIRECT_FD, "")).trim()
         var changed = true
         while (changed) {
             val before = s
@@ -147,10 +150,48 @@ object Verification {
      * per program the card knows, given the step's words; any other program is none.
      */
     private object Steps {
-        /** A step's words: [program] without its path, and the [args] after it that aren't flags. */
+        /**
+         * A step's words: [program] without its path (`/` or `\`) or Windows extension (`gradlew.bat`), and the
+         * [args] after it that aren't flags or a known flag's value. For `python -m x`, [module] is x and the
+         * words after it are x's own.
+         */
         class Step(val words: List<String>) {
-            val program = words[0].substringAfterLast('/')
-            val args = words.drop(1).filterNot { it.startsWith("-") }
+            val program = WINDOWS_EXTENSION.replace(words[0].substringAfterLast('/').substringAfterLast('\\'), "")
+            private val python = if (program in PYTHONS) pythonModule(words) else null
+            val module = python?.first
+
+            /** The positional words, for classifying. */
+            val args: List<String>
+
+            /** The positional words and each known flag with its value, in order: [Scope.targets]. */
+            val targets: List<String>
+
+            init {
+                val rest = words.drop(python?.second ?: 1)
+                val valueFlags = VALUE_FLAGS[module ?: program].orEmpty()
+                val a = mutableListOf<String>()
+                val t = mutableListOf<String>()
+                var i = 0
+                while (i < rest.size) {
+                    val w = rest[i++]
+                    val flag = w.substringBefore('=')
+                    when {
+                        w in valueFlags -> rest.getOrNull(i++)?.let { t += "$w $it" }
+                        w.startsWith("-") && flag != w && flag in valueFlags -> t += "$flag ${w.substringAfter('=')}"
+                        // Other flags are dropped; a value of theirs stays a word, as before.
+                        w.startsWith("-") -> Unit
+                        // `cargo +nightly test`: a rustup toolchain, not a subcommand.
+                        i == 1 && program == "cargo" && w.startsWith("+") -> t += w
+                        else -> {
+                            a += w
+                            t += w
+                        }
+                    }
+                }
+                args = a
+                targets = t
+            }
+
             val subcommand get() = args.firstOrNull()
 
             /** The package script `npm run build` or `npm test` runs. */
@@ -163,11 +204,77 @@ object Verification {
             fun anyTask(task: (String) -> Boolean) = args.any { task(it.substringAfterLast(':')) }
         }
 
-        fun classify(s: String): Command? {
-            val words = s.split(WHITESPACE).filter { it.isNotEmpty() }
-            if (words.isEmpty()) return null
-            val step = Step(words)
-            return BY_PROGRAM[step.program]?.invoke(step)
+        fun read(s: String): Step? = s.split(WHITESPACE).filter { it.isNotEmpty() }.takeIf { it.isNotEmpty() }?.let(::Step)
+
+        fun classify(s: String): Command? = read(s)?.let(::classify)
+
+        fun classify(step: Step): Command? = BY_PROGRAM[step.program]?.invoke(step)
+
+        private val PYTHONS = setOf("python", "python3")
+
+        /**
+         * `python [options] -m module`: the module and the index of the word after it, or null when the
+         * interpreter runs a script, `-c` or stdin. Python's short options can be clustered (`-um pytest`), and
+         * `-c`, `-m`, `-W` and `-X` take the rest of the word or the next one as their value (`-mpytest`).
+         */
+        private fun pythonModule(words: List<String>): Pair<String, Int>? {
+            var i = 1
+            var module: Pair<String, Int>? = null
+            var done = false
+            while (!done && i < words.size) {
+                val w = words[i++]
+                // The option in a cluster that takes a value, and its value.
+                val at = if (w.matches(SHORT_OPTIONS)) (1 until w.length).firstOrNull { w[it] in "cmWX" } else null
+                val value = at?.let { w.substring(it + 1).ifEmpty { words.getOrNull(i++) } }
+                when {
+                    // A script, `-` (stdin) or `--`: no module.
+                    !w.matches(OPTIONS) -> done = true
+                    w == "--check-hash-based-pycs" -> i++
+                    at == null -> Unit
+                    w[at] == 'm' -> {
+                        module = value?.let { it to i }
+                        done = true
+                    }
+                    w[at] == 'c' || value == null -> done = true
+                }
+            }
+            return module
+        }
+
+        /**
+         * Flags that take a value (`--flag value` or `--flag=value`), per program, from each tool's own
+         * reference: where they come before a subcommand or can be read as a target. Unknown flags are dropped
+         * and their value kept, as before. pnpm's `-w` is `--workspace-root` and takes none.
+         */
+        private val VALUE_FLAGS: Map<String, Set<String>> = buildMap {
+            val gradle = setOf(
+                "-p", "--project-dir", "-x", "--exclude-task", "--tests", "-c", "--settings-file", "-I", "--init-script", "-g",
+                "--gradle-user-home", "--console", "--warning-mode",
+            )
+            for (p in listOf("gradlew", "gradle")) put(p, gradle)
+            put("npm", setOf("--prefix", "-C", "--workspace", "-w"))
+            put("pnpm", setOf("-C", "--dir", "--filter", "-F", "--filter-prod"))
+            put("yarn", setOf("--cwd"))
+            put("bun", setOf("--cwd", "--filter", "-F"))
+            val pytest = setOf(
+                "-k", "-m", "-c", "--config-file", "--rootdir", "-o", "--override-ini", "-p", "--deselect", "--ignore",
+                "--ignore-glob", "--maxfail", "--tb", "-W", "-r", "--junitxml", "--junit-xml", "--durations", "--basetemp",
+            )
+            for (p in listOf("pytest", "py.test")) put(p, pytest)
+            put(
+                "cargo",
+                setOf(
+                    "--manifest-path", "-p", "--package", "--test", "--bin", "--target", "-F", "--features", "-j", "--jobs",
+                    "--profile", "--target-dir", "-Z", "--config",
+                ),
+            )
+            put("go", setOf("-C", "-run", "-skip", "-tags", "-timeout", "-count", "-p"))
+            val maven = setOf(
+                "-f", "--file", "-pl", "--projects", "-P", "--activate-profiles", "-s", "--settings", "-gs", "-T", "--threads",
+                "-rf", "--resume-from", "-l", "-t",
+            )
+            for (p in listOf("mvn", "mvnw")) put(p, maven)
+            put("make", setOf("-C", "--directory", "-f", "--file", "--makefile", "-I", "--include-dir", "-o", "-W", "-E", "--eval"))
         }
 
         /** The first [rules] entry whose test holds for the step, in order. */
@@ -199,8 +306,8 @@ object Verification {
             put("tsc") { Command(Kind.CHECK, "tsc") }
             put("eslint") { Command(Kind.CHECK, "ESLint") }
             for (p in listOf("pytest", "py.test")) put(p) { Command(Kind.TEST, "pytest") }
-            // `python -m pytest`: the module right after `-m`.
-            for (p in listOf("python", "python3")) put(p) { s -> if (s.words.getOrNull(1) == "-m") s.words.getOrNull(2)?.let { PYTHON_MODULES[it] } else null }
+            // `python -m pytest`: the module `-m` names.
+            for (p in PYTHONS) put(p) { s -> s.module?.let { PYTHON_MODULES[it] } }
             put("cargo", bySubcommand("cargo", mapOf("test" to Kind.TEST, "nextest" to Kind.TEST, "build" to Kind.BUILD, "check" to Kind.CHECK, "clippy" to Kind.CHECK)))
             put("go", bySubcommand("go", mapOf("test" to Kind.TEST, "build" to Kind.BUILD, "vet" to Kind.CHECK)))
             val maven = firstOf(
@@ -318,6 +425,10 @@ object Verification {
     const val REMOTE_NOTE = "[Ran on "
 
     private val WHITESPACE = Regex("\\s+")
+    private val OPTIONS = Regex("-[^-].*|--.+")
+    private val SHORT_OPTIONS = Regex("-[^-].*")
+    private val REDIRECT_FD = Regex("(\\s\\d+|&)$")
+    private val WINDOWS_EXTENSION = Regex("\\.(bat|cmd|exe)$", RegexOption.IGNORE_CASE)
     private val LEADING_ENV = Regex("^([A-Za-z_][A-Za-z0-9_]*=\\S*\\s+)+")
     private val LEADING_WRAPPER = Regex("^(timeout\\s+\\S+|uv\\s+run|poetry\\s+run|pipenv\\s+run|npx|pnpm\\s+exec|bundle\\s+exec|exec|time|env)\\s+")
     private val GRADLE_TEST = Regex("test\\w*|\\w*Test|connected\\w*Test")

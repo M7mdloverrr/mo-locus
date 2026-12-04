@@ -210,4 +210,77 @@ class VerificationTest {
         assertFalse(covers("jest", "pytest"), "another runner")
         assertNull(Verification.scope("ls -la"))
     }
+
+    @Test
+    fun `a flag's value is not read as a subcommand, script or target (#449)`() {
+        assertEquals(Kind.BUILD, kind("npm --prefix web run build"))
+        assertEquals(Kind.BUILD, kind("npm -C web run build"))
+        assertEquals(Kind.TEST, kind("npm --prefix=web test"))
+        assertEquals(Kind.TEST, kind("npm -w api test"))
+        assertEquals(Kind.TEST, kind("pnpm --filter web test"))
+        assertEquals(Kind.TEST, kind("pnpm -C web test"))
+        assertEquals(Kind.TEST, kind("pnpm -w test"), "pnpm's -w takes no value")
+        assertEquals(Kind.TEST, kind("yarn --cwd web test"))
+        assertEquals(Kind.BUILD, kind("bun --filter web run build"))
+        assertEquals(Kind.TEST, kind("go -C x test ./..."))
+        assertEquals(Kind.BUILD, kind("make -C sub"))
+        assertEquals(Kind.BUILD, kind("make -f other.mk"))
+        assertEquals(Kind.TEST, kind("make -C sub test"))
+        assertEquals(Kind.TEST, kind("cargo +nightly test"))
+        assertEquals(Kind.CHECK, kind("cargo +stable clippy"))
+        assertEquals(Kind.TEST, kind("cargo --manifest-path a/Cargo.toml test"))
+        assertEquals(Kind.BUILD, kind("./gradlew -p app build"))
+        assertNull(kind("./gradlew -x test"), "an excluded task isn't run")
+        assertEquals(Kind.BUILD, kind("./gradlew build -x test"))
+        assertEquals(Kind.TEST, kind("mvn -f sub/pom.xml test"))
+        assertEquals(listOf("tests/a.py::t", "-k x"), Verification.scope("pytest tests/a.py::t -k x")?.targets)
+        assertEquals(listOf("-k x", "tests"), Verification.scope("python -m pytest -k=x tests")?.targets)
+        assertEquals(listOf("--prefix web", "test"), Verification.scope("npm --prefix web test")?.targets)
+        assertEquals(listOf("+nightly", "test", "-p core"), Verification.scope("cargo +nightly test -p core")?.targets)
+        assertEquals(listOf("--rootdir .", "tests"), Verification.scope("pytest --rootdir=. tests")?.targets)
+    }
+
+    @Test
+    fun `a flag's value doesn't stand in for a path when a run covers another (#449)`() {
+        fun covers(later: String, earlier: String) = Verification.covers(Verification.scope(later)!!, Verification.scope(earlier)!!)
+        assertFalse(covers("pytest x", "pytest tests/a.py::t -k x"), "a path x isn't the filter -k x")
+        assertTrue(covers("pytest tests/a.py -k x", "pytest tests/a.py::t -k x"))
+        assertFalse(covers("pytest tests/a.py -k y", "pytest tests/a.py::t -k x"))
+        assertFalse(covers("npm --prefix api test", "npm --prefix web test"), "another project")
+        assertTrue(covers("npm --prefix web test", "npm --prefix=web test"))
+        assertFalse(covers("npm --prefix web test", "npm --prefix web/sub test"), "a folder of a project isn't the project")
+        assertFalse(covers("cargo test -p a", "cargo test -p b"))
+    }
+
+    @Test
+    fun `python options before -m are skipped (#449)`() {
+        assertEquals(Kind.TEST, kind("python -u -m pytest"))
+        assertEquals(Kind.TEST, kind("python3 -B -X dev -W error -m pytest -x"))
+        assertEquals(Kind.TEST, kind("python -um unittest"))
+        assertEquals(Kind.TEST, kind("python -mpytest"))
+        assertEquals(listOf("tests"), Verification.scope("python -u -m pytest -q tests")?.targets)
+        assertNull(kind("python -c 'import x' -m pytest"), "-c runs its code; -m after it is the code's argument")
+        assertNull(kind("python script.py -m pytest"), "a script's own -m")
+        assertNull(kind("python -W -m pytest"), "-m here is -W's value")
+    }
+
+    @Test
+    fun `redirects without spaces are dropped like spaced ones (#449)`() {
+        assertEquals(Kind.TEST, kind("npm test>out.txt"))
+        assertEquals(Kind.TEST, kind("npm test 2>&1"))
+        assertEquals(Kind.TEST, kind("npm test 2>err.txt"))
+        assertEquals(Kind.TEST, kind("pytest&>log"))
+        assertEquals(Kind.TEST, kind("pytest>>log"))
+        assertEquals(listOf("tests"), Verification.scope("pytest tests>log")?.targets)
+        assertEquals(listOf("-k a>b"), Verification.scope("pytest -k 'a>b'")?.targets?.map { it.replace("'", "") }, "a quoted > isn't a redirect")
+    }
+
+    @Test
+    fun `Windows program paths and extensions are stripped (#449)`() {
+        assertEquals(Kind.TEST, kind("C:\\tools\\gradlew test"))
+        assertEquals(Kind.TEST, kind("gradlew.bat test"))
+        assertEquals(Kind.BUILD, kind(".\\gradlew.bat assembleDebug"))
+        assertEquals(Kind.TEST, kind("npm.cmd test"))
+        assertEquals(Kind.TEST, kind("C:\\Python312\\python.exe -m pytest"))
+    }
 }

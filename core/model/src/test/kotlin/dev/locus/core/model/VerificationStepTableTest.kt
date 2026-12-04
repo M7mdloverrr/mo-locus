@@ -17,7 +17,7 @@ class VerificationStepTableTest {
         "python3", "cargo", "go", "mvn", "mvnw", "make", "ctest", "cmake", "dotnet", "rspec", "rake", "phpunit",
     )
 
-    /** Programs close to known ones that it doesn't know. */
+    /** Programs close to known ones that it doesn't know (and `gradlew.bat`, known since #449: Windows extensions are stripped). */
     private val nearMisses = listOf("Gradle", "gradlew.bat", "NPM", "python3.12", "py", "node", "cargo-test", "gmake", "ruby", "x")
 
     /** Every word any branch compares an argument with, and near misses of them. */
