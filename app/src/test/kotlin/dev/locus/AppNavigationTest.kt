@@ -90,4 +90,17 @@ class AppNavigationTest {
         launch(backStack, "dev.locus.action.SOMETHING_ELSE")
         assertEquals(listOf(ConversationsRoute, ChatRoute("a")), backStack)
     }
+
+    @Test
+    fun `back pops, and closes the app from the last screen`() {
+        var finished = 0
+        val backStack = stack(ConversationsRoute, ChatRoute("a"))
+        AppNavigation.back(backStack) { finished++ }
+        assertEquals(listOf<NavKey>(ConversationsRoute), backStack)
+        assertEquals(0, finished)
+        // The back stack is never emptied (NavDisplay needs an entry).
+        AppNavigation.back(backStack) { finished++ }
+        assertEquals(listOf<NavKey>(ConversationsRoute), backStack)
+        assertEquals(1, finished)
+    }
 }

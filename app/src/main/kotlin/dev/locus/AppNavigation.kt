@@ -55,4 +55,9 @@ internal object AppNavigation {
     /** Where a "Settings → …" link goes: On-device models is a screen of its own, not a page inside Settings. */
     fun settingsLink(page: SettingsDestination): NavKey =
         if (page == SettingsDestination.OnDeviceModels) OnDeviceModelsRoute else SettingsRoute(page)
+
+    /** Back. Never empties the back stack (NavDisplay requires an entry): leaving home calls [finish], which closes the app. */
+    fun back(backStack: MutableList<NavKey>, finish: () -> Unit) {
+        if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) else finish()
+    }
 }

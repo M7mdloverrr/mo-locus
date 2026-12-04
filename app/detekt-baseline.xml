@@ -2,10 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:MainActivity.kt:@Composable private fun LocusNavigation</ID>
     <ID>CyclomaticComplexMethod:MainActivity.kt:@Composable private fun PhoneRequestHost</ID>
     <ID>CyclomaticComplexMethod:ShareViewModel.kt:ShareViewModel$fun handle</ID>
-    <ID>LongMethod:MainActivity.kt:@Composable private fun LocusNavigation</ID>
     <ID>LoopWithTooManyJumpStatements:ChatUi.kt:for</ID>
     <ID>MagicNumber:AutomationActivity.kt:AutomationActivity$200</ID>
     <ID>MagicNumber:AutomationActivity.kt:AutomationActivity$600</ID>
