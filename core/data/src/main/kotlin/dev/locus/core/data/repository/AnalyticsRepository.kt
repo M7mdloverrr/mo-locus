@@ -310,6 +310,9 @@ class AnalyticsRepository @Inject constructor(
         private const val SCHEDULED_PREFIX = "Scheduled: "
         private const val MAX_REPLY_GAP_MS = 15 * 60 * 1000L
 
+        /** Insights lists the chats that used most, this many. */
+        private const val TOP_CHATS = 5
+
         /** The spend's longest window, in days: requests are read back at least this far. */
         const val COST_DAYS = 30
 
@@ -342,36 +345,68 @@ class AnalyticsRepository @Inject constructor(
             val events = eventRows.filter { it.createdAt >= since }
             val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
             val scheduled = conversations.filter { it.title.startsWith(SCHEDULED_PREFIX) && it.createdAt >= since }
-            // The first day with anything in it, for "All".
-            val firstDay = period.days?.let { today.minusDays(it - 1L) }
-                ?: listOfNotNull(messages.minOfOrNull { it.createdAt }, events.minOfOrNull { it.createdAt }, audit.minOfOrNull { it.startedAt }, scheduled.minOfOrNull { it.createdAt })
-                    .minOrNull()?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() } ?: today
-            val spanDays = (today.toEpochDay() - firstDay.toEpochDay() + 1).toInt().coerceAtLeast(1)
+            val bars = Bars(firstDay(period, today, zone, messages, events, audit, scheduled), today, zone)
+            val keys = ReportKeys(settings, conversations)
+            val pricing = Pricing(price)
+            val tally = RequestTally(bars, keys, pricing).apply { countReplies(messages); countEvents(events) }
+            val spend = SpendWindows(today, zone, now).apply { countAll(messageRows, eventRows, keys, pricing) }
+            val tools = ToolTally(bars, audit)
+            return AnalyticsReport(
+                period = period,
+                from = bars.bucketStartMillis.first(),
+                to = now,
+                bucketDays = bars.bucketDays,
+                buckets = (0 until bars.count).map { i ->
+                    UsageBucket(bars.bucketStartMillis[i], tally.bucketTokens[i], tally.bucketRequests[i], tools.bucketTools[i], tools.bucketFailures[i])
+                },
+                tokens = tally.totals,
+                requests = tally.requests,
+                replyMedianMs = tally.replyTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.5) },
+                replyP95Ms = tally.replyTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.95) },
+                firstTokenMedianMs = tally.firstTokenTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.5) },
+                firstTokenP95Ms = tally.firstTokenTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.95) },
+                models = tally.models(),
+                sources = tally.sources(),
+                tools = tools.stats(),
+                chats = topChats(keys, tally, tools),
+                tasks = taskRows(tasks, scheduled),
+                taskRuns = scheduled.size,
+                cost = tally.costReport(pricesOn, spend),
+            )
+        }
+
+        /** The report's first day: the period's, or for "All" the first day with anything in it. */
+        private fun firstDay(
+            period: AnalyticsPeriod,
+            today: LocalDate,
+            zone: ZoneId,
+            messages: List<MessageStatRow>,
+            events: List<UsageEventEntity>,
+            audit: List<AuditStatRow>,
+            scheduled: List<ConversationEntity>,
+        ): LocalDate = period.days?.let { today.minusDays(it - 1L) }
+            ?: listOfNotNull(messages.minOfOrNull { it.createdAt }, events.minOfOrNull { it.createdAt }, audit.minOfOrNull { it.startedAt }, scheduled.minOfOrNull { it.createdAt })
+                .minOrNull()?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() } ?: today
+
+        /** The report's bars, from [firstDay] to [today]: a day each, or a week each past 60 days. */
+        private class Bars(firstDay: LocalDate, today: LocalDate, zone: ZoneId) {
+            private val spanDays = (today.toEpochDay() - firstDay.toEpochDay() + 1).toInt().coerceAtLeast(1)
             val bucketDays = if (spanDays > 60) 7 else 1
             // Buckets end today; weekly buckets are aligned so the last one ends today.
             val count = (spanDays + bucketDays - 1) / bucketDays
-            val starts = (0 until count).map { i -> today.minusDays(((count - 1 - i) * bucketDays + bucketDays - 1).toLong()) }
+            private val starts = (0 until count).map { i -> today.minusDays(((count - 1 - i) * bucketDays + bucketDays - 1).toLong()) }
             val bucketStartMillis = starts.map { it.atStartOfDay(zone).toInstant().toEpochMilli() }
             fun bucketOf(t: Long): Int {
                 val i = bucketStartMillis.indexOfLast { it <= t }
                 return i.coerceAtLeast(0)
             }
+        }
 
-            val bucketTokens = Array(count) { TokenTotals() }
-            val bucketRequests = IntArray(count)
-            val bucketTools = IntArray(count)
-            val bucketFailures = IntArray(count)
-
+        /** What requests and tool calls are filed under: providers and chats by id. */
+        private class ReportKeys(private val settings: AppSettings, conversations: List<ConversationEntity>) {
             val byConversation = conversations.associateBy { it.id }
-            val chatTokens = HashMap<String, Long>()
-            val chatRequests = HashMap<String, Int>()
-            val chatTools = HashMap<String, Int>()
             fun exactProvider(id: String?) = settings.providers.firstOrNull { it.id == id }
-            // Keyed by (provider, model).
-            val providerTokens = HashMap<Pair<String?, String>, Long>()
-            val providerRequests = HashMap<Pair<String?, String>, Int>()
-            val sourceTokens = HashMap<UsageSource, Long>()
-            val sourceRequests = HashMap<UsageSource, Int>()
+
             /**
              * The stored provider and model; for rows from before v9, what the chat would run on now (its
              * provider, or the default one it falls back to, and its override, else the provider's model).
@@ -381,34 +416,54 @@ class AnalyticsRepository @Inject constructor(
                 if (providerId != null || model != null) providerId to (model ?: exactProvider(providerId)?.model.orEmpty())
                 else settings.provider(c?.providerId).let { p -> p?.id to (c?.modelOverride ?: p?.model.orEmpty()) }
 
-            fun usageOf(usageJson: String?) = usageJson?.let { runCatching { json.decodeFromString(TokenUsage.serializer(), it) }.getOrNull() }
-            // Each request's usage is decoded once and each model's price looked up once: a report reads every
-            // request of the last 30 days, often thousands, and is rebuilt as requests land.
-            val usages = java.util.IdentityHashMap<Any, TokenUsage?>()
+            // Helper (sub-agent) chats are hidden; their work counts toward the chat that started them.
+            fun owner(id: String): String = byConversation[id]?.parentConversationId?.takeIf { it in byConversation } ?: id
+        }
+
+        // Each request's usage is decoded once and each model's price looked up once: a report reads every
+        // request of the last 30 days, often thousands, and is rebuilt as requests land.
+        private class Pricing(private val price: PriceLookup) {
+            private val usages = java.util.IdentityHashMap<Any, TokenUsage?>()
+            private val prices = HashMap<Pair<String?, String>, ModelPrice?>()
+            private fun usageOf(usageJson: String?) = usageJson?.let { runCatching { json.decodeFromString(TokenUsage.serializer(), it) }.getOrNull() }
             fun usageFor(row: Any, usageJson: String?): TokenUsage? =
                 if (usages.containsKey(row)) usages[row] else usageOf(usageJson).also { usages[row] = it }
-            val prices = HashMap<Pair<String?, String>, ModelPrice?>()
-            fun priceOf(model: Pair<String?, String>): ModelPrice? =
+            private fun priceOf(model: Pair<String?, String>): ModelPrice? =
                 if (prices.containsKey(model)) prices[model] else price(model.first, model.second.ifBlank { null }).also { prices[model] = it }
             /** One request's estimated cost; null when its model has no known price or it has no token counts. */
             fun costOf(model: Pair<String?, String>, usage: TokenUsage?): Double? =
                 usage?.let { u -> priceOf(model)?.cost(u) }
-            val bucketCost = Array(count) { CostEstimate() }
-            var periodCost = CostEstimate()
-            val modelCost = HashMap<Pair<String?, String>, CostEstimate>()
-            val sourceCost = HashMap<UsageSource, CostEstimate>()
+        }
 
+        /** The period's requests: totals, per bar, chat, model and source, their spend, and reply times. */
+        private class RequestTally(private val bars: Bars, private val keys: ReportKeys, private val pricing: Pricing) {
+            val bucketTokens = Array(bars.count) { TokenTotals() }
+            val bucketRequests = IntArray(bars.count)
+            val chatTokens = HashMap<String, Long>()
+            val chatRequests = HashMap<String, Int>()
+            // Keyed by (provider, model).
+            private val providerTokens = HashMap<Pair<String?, String>, Long>()
+            private val providerRequests = HashMap<Pair<String?, String>, Int>()
+            private val sourceTokens = HashMap<UsageSource, Long>()
+            private val sourceRequests = HashMap<UsageSource, Int>()
+            private val bucketCost = Array(bars.count) { CostEstimate() }
+            private var periodCost = CostEstimate()
+            private val modelCost = HashMap<Pair<String?, String>, CostEstimate>()
+            private val sourceCost = HashMap<UsageSource, CostEstimate>()
             var totals = TokenTotals()
             var requests = 0
+            val replyTimes = ArrayList<Long>()
+            val firstTokenTimes = ArrayList<Long>()
+
             /** One billed request: see [count]. */
-            fun countOne(at: Long, conversationId: String?, model: Pair<String?, String>, source: UsageSource, usage: TokenUsage?) {
+            private fun countOne(at: Long, conversationId: String?, model: Pair<String?, String>, source: UsageSource, usage: TokenUsage?) {
                 requests++
-                val b = bucketOf(at)
+                val b = bars.bucketOf(at)
                 bucketRequests[b]++
                 conversationId?.let { chatRequests.merge(it, 1, Int::plus) }
                 providerRequests.merge(model, 1, Int::plus)
                 sourceRequests.merge(source, 1, Int::plus)
-                val cost = costOf(model, usage)
+                val cost = pricing.costOf(model, usage)
                 periodCost += cost
                 bucketCost[b] = bucketCost[b] + cost
                 modelCost[model] = (modelCost[model] ?: CostEstimate()) + cost
@@ -426,92 +481,40 @@ class AnalyticsRepository @Inject constructor(
              * A summary the provider wrote inside the request ([TokenUsage.serverCompaction]) was billed as one
              * more request: it's counted on its own, under "compaction".
              */
-            fun count(at: Long, conversationId: String?, model: Pair<String?, String>, source: UsageSource, all: TokenUsage?) {
+            private fun count(at: Long, conversationId: String?, model: Pair<String?, String>, source: UsageSource, all: TokenUsage?) {
                 countOne(at, conversationId, model, source, all?.withoutCompaction)
                 all?.serverCompaction?.let { countOne(at, conversationId, model, UsageSource.COMPACTION, it) }
             }
 
-            val replyTimes = ArrayList<Long>()
-            val firstTokenTimes = ArrayList<Long>()
-            val lastAt = HashMap<String, Long>()
-            for (row in messages) {
-                val previous = lastAt.put(row.conversationId, row.createdAt)
-                if (row.role != "ASSISTANT") continue
-                val chat = byConversation[row.conversationId]
-                val source = if (chat?.parentConversationId != null) UsageSource.HELPER else UsageSource.CHAT
-                count(row.createdAt, row.conversationId, modelKey(row.providerId, row.model, chat), source, usageFor(row, row.usageJson))
-                val totalMs = row.totalMs
-                if (totalMs != null) {
-                    replyTimes += totalMs
-                    row.firstTokenMs?.let(firstTokenTimes::add)
-                } else {
-                    // Before v9: timed from the message it answers (its parent), so a regenerated reply isn't timed from another branch.
-                    (row.parentCreatedAt ?: previous)?.let { from -> (row.createdAt - from).takeIf { it in 0..MAX_REPLY_GAP_MS }?.let(replyTimes::add) }
+            /** The period's replies, counted and timed. */
+            fun countReplies(messages: List<MessageStatRow>) {
+                val lastAt = HashMap<String, Long>()
+                for (row in messages) {
+                    val previous = lastAt.put(row.conversationId, row.createdAt)
+                    if (row.role != "ASSISTANT") continue
+                    val chat = keys.byConversation[row.conversationId]
+                    val source = if (chat?.parentConversationId != null) UsageSource.HELPER else UsageSource.CHAT
+                    count(row.createdAt, row.conversationId, keys.modelKey(row.providerId, row.model, chat), source, pricing.usageFor(row, row.usageJson))
+                    val totalMs = row.totalMs
+                    if (totalMs != null) {
+                        replyTimes += totalMs
+                        row.firstTokenMs?.let(firstTokenTimes::add)
+                    } else {
+                        // Before v9: timed from the message it answers (its parent), so a regenerated reply isn't timed from another branch.
+                        (row.parentCreatedAt ?: previous)?.let { from -> (row.createdAt - from).takeIf { it in 0..MAX_REPLY_GAP_MS }?.let(replyTimes::add) }
+                    }
                 }
             }
-            for (e in events) {
-                count(e.createdAt, e.conversationId, modelKey(e.providerId, e.model, null), UsageSource.parse(e.source), usageFor(e, e.usageJson))
-            }
 
-            // The spend's fixed windows (today, 7 and 30 days, ending today), from every request read.
-            fun dayStart(daysBack: Long) = today.minusDays(daysBack).atStartOfDay(zone).toInstant().toEpochMilli()
-            val todayFrom = dayStart(0)
-            val weekFrom = dayStart(6)
-            val monthFrom = dayStart(COST_DAYS - 1L)
-            var todayCost = CostEstimate()
-            var weekCost = CostEstimate()
-            var monthCost = CostEstimate()
-            fun window(at: Long, model: Pair<String?, String>, usage: TokenUsage?) {
-                if (at < monthFrom || at > now) return
-                val cost = costOf(model, usage)
-                monthCost += cost
-                if (at >= weekFrom) weekCost += cost
-                if (at >= todayFrom) todayCost += cost
-            }
-            messageRows.filter { it.role == "ASSISTANT" }.forEach { row -> window(row.createdAt, modelKey(row.providerId, row.model, byConversation[row.conversationId]), usageFor(row, row.usageJson)) }
-            eventRows.forEach { e -> window(e.createdAt, modelKey(e.providerId, e.model, null), usageFor(e, e.usageJson)) }
-            /** Most spent first; unknown ones (nothing priced) last, by how many requests they made. */
-            val byCost = compareByDescending<CostEstimate> { it.priced > 0 }.thenByDescending { it.usd }.thenByDescending { it.requests }
-
-            var failures = 0
-            var auto = 0
-            var approved = 0
-            var denied = 0
-            var invalid = 0
-            val durations = HashMap<String, MutableList<Long>>()
-            val toolCalls = HashMap<String, Int>()
-            val toolFailures = HashMap<String, Int>()
-            // A task's budget entries (a pause, its answer, the total) are in the log but aren't tool calls.
-            val toolRows = audit.filter { it.toolName != TASK_BUDGET_ENTRY }
-            for (row in toolRows) {
-                val decision = runCatching { ApprovalDecision.valueOf(row.decision) }.getOrNull()
-                val failed = decision == ApprovalDecision.INVALID_INPUT ||
-                    (row.isError && (decision == ApprovalDecision.AUTO_ALLOWED || decision == ApprovalDecision.USER_APPROVED || decision == ApprovalDecision.REVIEWER_ALLOWED || decision == ApprovalDecision.REMEMBERED_ALLOWED))
-                when (decision) {
-                    ApprovalDecision.AUTO_ALLOWED, ApprovalDecision.REVIEWER_ALLOWED, ApprovalDecision.REMEMBERED_ALLOWED -> auto++
-                    ApprovalDecision.USER_APPROVED -> approved++
-                    ApprovalDecision.USER_DENIED, ApprovalDecision.POLICY_DENIED, ApprovalDecision.REVIEWER_DENIED -> denied++
-                    ApprovalDecision.INVALID_INPUT -> invalid++
-                    // Not run yet: waiting in Needs you, where the user's answer is counted if it runs.
-                    ApprovalDecision.PROPOSED, null -> Unit
-                }
-                if (failed) failures++
-                val b = bucketOf(row.startedAt)
-                bucketTools[b]++
-                if (failed) bucketFailures[b]++
-                chatTools.merge(row.conversationId, 1, Int::plus)
-                toolCalls.merge(row.toolName, 1, Int::plus)
-                if (failed) toolFailures.merge(row.toolName, 1, Int::plus)
-                if (decision == ApprovalDecision.AUTO_ALLOWED) {
-                    durations.getOrPut(row.toolName) { ArrayList() } += (row.finishedAt - row.startedAt).coerceAtLeast(0)
+            /** The period's side requests. */
+            fun countEvents(events: List<UsageEventEntity>) {
+                for (e in events) {
+                    count(e.createdAt, e.conversationId, keys.modelKey(e.providerId, e.model, null), UsageSource.parse(e.source), pricing.usageFor(e, e.usageJson))
                 }
             }
-            val slowest = durations.map { (name, list) ->
-                ToolTiming(name, toolCalls[name] ?: list.size, toolFailures[name] ?: 0, list.average().toLong(), percentile(list, 0.95))
-            }.sortedByDescending { it.p95Ms }.take(5)
 
-            val models = (providerRequests.keys + providerTokens.keys).map { id ->
-                val p = exactProvider(id.first)
+            fun models(): List<ModelUsage> = (providerRequests.keys + providerTokens.keys).map { id ->
+                val p = keys.exactProvider(id.first)
                 ModelUsage(
                     providerId = id.first,
                     // A provider removed since: the stored model still names what answered.
@@ -525,53 +528,119 @@ class AnalyticsRepository @Inject constructor(
                 )
             }.sortedWith(compareByDescending<ModelUsage> { it.tokens }.thenByDescending { it.requests })
 
-            // Helper (sub-agent) chats are hidden; their work counts toward the chat that started them.
-            fun owner(id: String): String = byConversation[id]?.parentConversationId?.takeIf { it in byConversation } ?: id
-            val chats = (chatRequests.keys + chatTools.keys).groupBy(::owner).mapNotNull { (id, ids) ->
-                val c = byConversation[id]?.takeIf { !it.hidden } ?: return@mapNotNull null
-                ChatUsage(id, c.title, ids.sumOf { chatTokens[it] ?: 0 }, ids.sumOf { chatRequests[it] ?: 0 }, ids.sumOf { chatTools[it] ?: 0 })
-            }.sortedWith(compareByDescending<ChatUsage> { it.tokens }.thenByDescending { it.requests + it.toolCalls }).take(5)
+            fun sources(): List<SourceUsage> = sourceRequests.keys.map { SourceUsage(it, sourceTokens[it] ?: 0, sourceRequests[it] ?: 0) }
+                .sortedWith(compareByDescending<SourceUsage> { it.tokens }.thenByDescending { it.requests })
 
+            fun costReport(pricesOn: Boolean, spend: SpendWindows) = CostReport(
+                pricesOn = pricesOn,
+                today = spend.todayCost,
+                week = spend.weekCost,
+                month = spend.monthCost,
+                period = periodCost,
+                buckets = bucketCost.toList(),
+                models = modelCost.map { (id, c) ->
+                    ModelCost(id.first, keys.exactProvider(id.first)?.name ?: "a removed provider", id.second, c)
+                }.sortedWith(compareBy(byCost) { it.cost }),
+                sources = sourceCost.map { (src, c) -> SourceCost(src, c) }.sortedWith(compareBy(byCost) { it.cost }),
+            )
+        }
+
+        /** Most spent first; unknown ones (nothing priced) last, by how many requests they made. */
+        private val byCost = compareByDescending<CostEstimate> { it.priced > 0 }.thenByDescending { it.usd }.thenByDescending { it.requests }
+
+        // The spend's fixed windows (today, 7 and 30 days, ending today), from every request read.
+        private class SpendWindows(private val today: LocalDate, private val zone: ZoneId, private val now: Long) {
+            private fun dayStart(daysBack: Long) = today.minusDays(daysBack).atStartOfDay(zone).toInstant().toEpochMilli()
+            private val todayFrom = dayStart(0)
+            private val weekFrom = dayStart(6)
+            private val monthFrom = dayStart(COST_DAYS - 1L)
+            var todayCost = CostEstimate()
+            var weekCost = CostEstimate()
+            var monthCost = CostEstimate()
+            private fun window(at: Long, model: Pair<String?, String>, usage: TokenUsage?, pricing: Pricing) {
+                if (at < monthFrom || at > now) return
+                val cost = pricing.costOf(model, usage)
+                monthCost += cost
+                if (at >= weekFrom) weekCost += cost
+                if (at >= todayFrom) todayCost += cost
+            }
+
+            fun countAll(messageRows: List<MessageStatRow>, eventRows: List<UsageEventEntity>, keys: ReportKeys, pricing: Pricing) {
+                messageRows.filter { it.role == "ASSISTANT" }.forEach { row -> window(row.createdAt, keys.modelKey(row.providerId, row.model, keys.byConversation[row.conversationId]), pricing.usageFor(row, row.usageJson), pricing) }
+                eventRows.forEach { e -> window(e.createdAt, keys.modelKey(e.providerId, e.model, null), pricing.usageFor(e, e.usageJson), pricing) }
+            }
+        }
+
+        /** The period's tool calls: by decision, per bar, chat and tool, and the auto-allowed ones' timings. */
+        private class ToolTally(bars: Bars, audit: List<AuditStatRow>) {
+            val bucketTools = IntArray(bars.count)
+            val bucketFailures = IntArray(bars.count)
+            val chatTools = HashMap<String, Int>()
+            private var failures = 0
+            private var auto = 0
+            private var approved = 0
+            private var denied = 0
+            private var invalid = 0
+            private val durations = HashMap<String, MutableList<Long>>()
+            private val toolCalls = HashMap<String, Int>()
+            private val toolFailures = HashMap<String, Int>()
+            // A task's budget entries (a pause, its answer, the total) are in the log but aren't tool calls.
+            private val toolRows = audit.filter { it.toolName != TASK_BUDGET_ENTRY }
+
+            init {
+                for (row in toolRows) {
+                    val decision = runCatching { ApprovalDecision.valueOf(row.decision) }.getOrNull()
+                    val failed = decision == ApprovalDecision.INVALID_INPUT ||
+                        (row.isError && (decision == ApprovalDecision.AUTO_ALLOWED || decision == ApprovalDecision.USER_APPROVED || decision == ApprovalDecision.REVIEWER_ALLOWED || decision == ApprovalDecision.REMEMBERED_ALLOWED))
+                    countDecision(decision)
+                    if (failed) failures++
+                    val b = bars.bucketOf(row.startedAt)
+                    bucketTools[b]++
+                    if (failed) bucketFailures[b]++
+                    chatTools.merge(row.conversationId, 1, Int::plus)
+                    toolCalls.merge(row.toolName, 1, Int::plus)
+                    if (failed) toolFailures.merge(row.toolName, 1, Int::plus)
+                    if (decision == ApprovalDecision.AUTO_ALLOWED) {
+                        durations.getOrPut(row.toolName) { ArrayList() } += (row.finishedAt - row.startedAt).coerceAtLeast(0)
+                    }
+                }
+            }
+
+            private fun countDecision(decision: ApprovalDecision?) {
+                when (decision) {
+                    ApprovalDecision.AUTO_ALLOWED, ApprovalDecision.REVIEWER_ALLOWED, ApprovalDecision.REMEMBERED_ALLOWED -> auto++
+                    ApprovalDecision.USER_APPROVED -> approved++
+                    ApprovalDecision.USER_DENIED, ApprovalDecision.POLICY_DENIED, ApprovalDecision.REVIEWER_DENIED -> denied++
+                    ApprovalDecision.INVALID_INPUT -> invalid++
+                    // Not run yet: waiting in Needs you, where the user's answer is counted if it runs.
+                    ApprovalDecision.PROPOSED, null -> Unit
+                }
+            }
+
+            fun stats(): ToolStats {
+                val slowest = durations.map { (name, list) ->
+                    ToolTiming(name, toolCalls[name] ?: list.size, toolFailures[name] ?: 0, list.average().toLong(), percentile(list, 0.95))
+                }.sortedByDescending { it.p95Ms }.take(5)
+                return ToolStats(toolRows.size,failures, auto, approved, denied, invalid, slowest)
+            }
+        }
+
+        /** The five chats that used most, each with its helpers' requests and tool calls. */
+        private fun topChats(keys: ReportKeys, tally: RequestTally, tools: ToolTally): List<ChatUsage> {
+            val (chatTokens, chatRequests, chatTools) = Triple(tally.chatTokens, tally.chatRequests, tools.chatTools)
+            return (chatRequests.keys + chatTools.keys).groupBy(keys::owner).mapNotNull { (id, ids) ->
+                val c = keys.byConversation[id]?.takeIf { !it.hidden } ?: return@mapNotNull null
+                ChatUsage(id, c.title, ids.sumOf { chatTokens[it] ?: 0 }, ids.sumOf { chatRequests[it] ?: 0 }, ids.sumOf { chatTools[it] ?: 0 })
+            }.sortedWith(compareByDescending<ChatUsage> { it.tokens }.thenByDescending { it.requests + it.toolCalls }).take(TOP_CHATS)
+        }
+
+        /** Every task and every task that ran in the period, most runs first. */
+        private fun taskRows(tasks: List<ScheduledTask>, scheduled: List<ConversationEntity>): List<TaskRuns> {
             val runsByTitle = scheduled.groupBy { it.title.removePrefix(SCHEDULED_PREFIX).substringBeforeLast(" · ") }
-            val taskRows = (tasks.map { it.title } + runsByTitle.keys).distinct().map { title ->
+            return (tasks.map { it.title } + runsByTitle.keys).distinct().map { title ->
                 val task = tasks.firstOrNull { it.title == title }
                 TaskRuns(title, runsByTitle[title]?.size ?: 0, task?.lastRunAt ?: runsByTitle[title]?.maxOf { it.createdAt }, task?.enabled)
             }.sortedWith(compareByDescending<TaskRuns> { it.runs }.thenByDescending { it.lastRunAt ?: 0 })
-
-            return AnalyticsReport(
-                period = period,
-                from = bucketStartMillis.first(),
-                to = now,
-                bucketDays = bucketDays,
-                buckets = (0 until count).map { i ->
-                    UsageBucket(bucketStartMillis[i], bucketTokens[i], bucketRequests[i], bucketTools[i], bucketFailures[i])
-                },
-                tokens = totals,
-                requests = requests,
-                replyMedianMs = replyTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.5) },
-                replyP95Ms = replyTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.95) },
-                firstTokenMedianMs = firstTokenTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.5) },
-                firstTokenP95Ms = firstTokenTimes.takeIf { it.isNotEmpty() }?.let { percentile(it, 0.95) },
-                models = models,
-                sources = sourceRequests.keys.map { SourceUsage(it, sourceTokens[it] ?: 0, sourceRequests[it] ?: 0) }
-                    .sortedWith(compareByDescending<SourceUsage> { it.tokens }.thenByDescending { it.requests }),
-                tools = ToolStats(toolRows.size,failures, auto, approved, denied, invalid, slowest),
-                chats = chats,
-                tasks = taskRows,
-                taskRuns = scheduled.size,
-                cost = CostReport(
-                    pricesOn = pricesOn,
-                    today = todayCost,
-                    week = weekCost,
-                    month = monthCost,
-                    period = periodCost,
-                    buckets = bucketCost.toList(),
-                    models = modelCost.map { (id, c) ->
-                        ModelCost(id.first, exactProvider(id.first)?.name ?: "a removed provider", id.second, c)
-                    }.sortedWith(compareBy(byCost) { it.cost }),
-                    sources = sourceCost.map { (src, c) -> SourceCost(src, c) }.sortedWith(compareBy(byCost) { it.cost }),
-                ),
-            )
         }
 
         /** Nearest-rank percentile. */

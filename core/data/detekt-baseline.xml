@@ -16,7 +16,6 @@
     <ID>ComplexCondition:Updates.kt:Updates$s is UpdateState.Available || s is UpdateState.UpToDate || (s is UpdateState.Failed &amp;&amp; s.release != null &amp;&amp; !hasDownload(s.release))</ID>
     <ID>CyclomaticComplexMethod:AgentService.kt:AgentService$private fun statusNotification: Notification</ID>
     <ID>CyclomaticComplexMethod:AgentStatus.kt:internal fun agentStatus: AgentStatus</ID>
-    <ID>CyclomaticComplexMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
     <ID>CyclomaticComplexMethod:AndroidImagePreparer.kt:AndroidImagePreparer$override fun prepare: PreparedImage</ID>
     <ID>CyclomaticComplexMethod:AutomationRequest.kt:AutomationRequest.Companion$fun parse: Parsed</ID>
     <ID>CyclomaticComplexMethod:AutomationRequest.kt:AutomationRequest.Companion$private fun params: ParamsResult</ID>
@@ -64,7 +63,6 @@
     <ID>DestructuringDeclarationWithTooManyEntries:VaultIsolationTest.kt:VaultIsolationTest$val (anthropicChat, openAiChat, openAiList, anthropicList) = graph.requests</ID>
     <ID>FunctionNaming:CalendarWriteTools.kt:CalendarWriter$fun when_: String</ID>
     <ID>LargeClass:AgentRunner.kt:AgentRunner</ID>
-    <ID>LongMethod:AnalyticsRepository.kt:AnalyticsRepository.Companion$fun buildReport: AnalyticsReport</ID>
     <ID>LongMethod:BackupArchive.kt:BackupArchive$fun extract: ExtractedBackup</ID>
     <ID>LongMethod:ChatGptExport.kt:ChatGptExport$private fun readMessage: Read</ID>
     <ID>LongMethod:ClaudeExport.kt:ClaudeExport$fun parse: ParsedEntry</ID>
