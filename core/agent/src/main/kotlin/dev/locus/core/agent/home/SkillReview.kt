@@ -169,7 +169,7 @@ data class SkillReview(
          */
         fun hiddenNotes(removed: Int, inFiles: Map<String, Int>): List<String> = buildList {
             if (removed > 0) {
-                add("Locus removed $removed hidden ${if (removed == 1) "character" else "characters"} from SKILL.md: text a person can't see but the model would have read.")
+                add("Al-Musaed removed $removed hidden ${if (removed == 1) "character" else "characters"} from SKILL.md: text a person can't see but the model would have read.")
             }
             inFiles.entries.sortedBy { it.key }.forEach { (path, n) ->
                 add("$path has $n hidden ${if (n == 1) "character" else "characters"} (zero-width or direction-changing text). It's kept as it is: read the file closely, since such text can make code run differently from how it reads.")

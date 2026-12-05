@@ -55,7 +55,7 @@ class FailureDetailsTest {
 
     @Test fun copyHoldsTheMessageRowsAndPayloadOnly() {
         val report = failureReport(failure, "ChatGPT ended the response with an error and gave no reason (request id req_42).") { "T" }
-        assertTrue(report.startsWith("Locus model error\nChatGPT ended the response"))
+        assertTrue(report.startsWith("Al-Musaed model error\nChatGPT ended the response"))
         assertTrue("Request id: req_42" in report)
         assertTrue("Provider's response:\n{\"type\":\"response.failed\"" in report)
         assertEquals(failureReport(failure.copy(rawBody = null), "m") { "T" }.contains("Provider's response"), false)

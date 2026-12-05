@@ -72,7 +72,7 @@ class SitePublisherTest {
         // The lookup by name, then the site, the digests (production, so not a draft), the one file, the final state.
         assertEquals(name, seen[0].url.parameters["name"])
         assertEquals("""{"name":"$name"}""", seen[1].text())
-        assertEquals("Published from Locus", seen[2].url.parameters["title"])
+        assertEquals("Published from Al-Musaed", seen[2].url.parameters["title"])
         assertEquals(
             mapOf("/index.html" to sha1(page)),
             Json.parseToJsonElement(seen[2].text()).jsonObject["files"]!!.jsonObject.mapValues { it.value.jsonPrimitive.content },

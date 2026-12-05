@@ -59,7 +59,7 @@ class SitePublisher(http: HttpClient, private val secrets: SecretResolver) {
         val files = collect(folder)
         return when (host) {
             PublishHost.NETLIFY -> {
-                val d = netlifyDeployFolder(netlify, files, site, production = true, createSite = !update, title = "Published from Locus")
+                val d = netlifyDeployFolder(netlify, files, site, production = true, createSite = !update, title = "Published from Al-Musaed")
                 PublishedSite(host, d.siteId, d.url)
             }
             PublishHost.CLOUDFLARE -> {

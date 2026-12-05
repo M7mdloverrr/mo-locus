@@ -53,7 +53,7 @@ internal fun ruleEnglish(info: RuleNote.Info): String = when {
     info.passed && info.trigger == RuleTrigger.AFTER_EDIT -> "Rule “${info.name}” passed after an edit"
     info.passed -> "Rule “${info.name}” passed before finishing"
     info.trigger == RuleTrigger.AFTER_EDIT -> "Rule “${info.name}” failed after an edit (exit code ${info.exitCode})"
-    info.finalRound -> "Rule “${info.name}” still fails (exit code ${info.exitCode}); Locus stopped sending the agent back"
+    info.finalRound -> "Rule “${info.name}” still fails (exit code ${info.exitCode}); Al-Musaed stopped sending the agent back"
     else -> "Rule “${info.name}” failed before finishing (exit code ${info.exitCode})"
 }
 

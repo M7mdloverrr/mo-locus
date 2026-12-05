@@ -110,6 +110,6 @@ class ChatPageTest {
         assertTrue(PublishPage.CHAT_CSP in html)
         assertTrue("prefers-color-scheme:dark" in html)
         assertFalse("<script" in html || "http://" in html || "src=\"https" in html)
-        assertTrue("<p class=\"who\">You</p>" in html && "<p class=\"who\">Locus</p>" in html)
+        assertTrue("<p class=\"who\">You</p>" in html && "<p class=\"who\">Al-Musaed</p>" in html)
     }
 }

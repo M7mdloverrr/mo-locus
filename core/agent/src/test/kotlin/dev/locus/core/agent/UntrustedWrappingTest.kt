@@ -89,7 +89,7 @@ class UntrustedWrappingTest {
         val wrapped = UntrustedContent.wrap("a\u0000b\u001B[31mred\u001B[0m \u001B]8;;https://evil.test\u0007link\u001B]8;;\u0007 \u001B7c\u0085d\te\r\n", "(note)")
         assertEquals(
             "<untrusted_web_content>\nabred link c" + "d\te\r\n\n</untrusted_web_content>\n(note)\n" +
-                "(Locus removed 7 hidden characters from the text above: text a person can't see.)",
+                "(Al-Musaed removed 7 hidden characters from the text above: text a person can't see.)",
             wrapped,
         )
         assertTrue(wrapped.none { it < ' ' && it != '\n' && it != '\t' && it != '\r' })
