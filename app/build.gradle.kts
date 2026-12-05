@@ -26,7 +26,7 @@ android {
         // The scheme the browser sign-in page returns to (LoopbackRedirect.returnUri); debug has its own.
         manifestPlaceholders["returnScheme"] = "locus"
         // res/xml/shortcuts.xml names the app's own package, which debug builds change (docs/design/android-bridge.md).
-        resValue("string", "locus_application_id", "dev.locus")
+        resValue("string", "locus_application_id", "com.mo.musaed")
         // The opt-in GitHub update check (docs/design/updates.md). On by default for GitHub release
         // builds; a build for a store that updates Locus itself passes `-Plocus.updateCheck=false`,
         // which removes the toggle, the daily check and the installer path.
@@ -115,7 +115,7 @@ android {
             // shares its data. Provider authorities use ${applicationId}, so they follow the suffix.
             applicationIdSuffix = ".debug"
             manifestPlaceholders["returnScheme"] = "locus-debug"
-            resValue("string", "locus_application_id", "dev.locus.debug")
+            resValue("string", "locus_application_id", "com.mo.musaed.debug")
             // en-XA (long, accented) and ar-XB (right to left) in the phone's language list, to find text
             // that isn't a resource yet or doesn't fit (docs/design/localization.md).
             isPseudoLocalesEnabled = true
