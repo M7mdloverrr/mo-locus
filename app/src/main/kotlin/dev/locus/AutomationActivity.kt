@@ -36,6 +36,7 @@ import dev.locus.core.data.repository.SettingsRepository
 import dev.locus.core.designsystem.LocusSheet
 import dev.locus.core.designsystem.LocusType
 import dev.locus.core.designsystem.LocusTheme
+import dev.locus.core.designsystem.ThemePrefs
 import dev.locus.core.designsystem.R as DesignR
 import dev.locus.core.designsystem.SectionNote
 import dev.locus.core.designsystem.SupportingText
@@ -78,6 +79,7 @@ class AutomationActivity : ComponentActivity() {
         // A request that needs the user is confirmed only after Locus is unlocked: the sheet can turn
         // automation on and remember an app. One that runs without asking shows nothing, so it keeps
         // working while Locus is locked (docs/design/app-lock.md).
+        ThemePrefs.load(this)
         setContent {
             LocusTheme {
                 dev.locus.core.designsystem.ProvideSecureWindow(window) {

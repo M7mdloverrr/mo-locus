@@ -52,6 +52,7 @@ internal fun SettingsHub(state: SettingsUiState, onBack: () -> Unit, onOpen: (Se
     val context = LocalContext.current
     var languageTags by remember { mutableStateOf(if (AppLocale.supported) AppLocale.get(context) else "") }
     var choosingLanguage by rememberSaveable { mutableStateOf(false) }
+    var choosingTheme by rememberSaveable { mutableStateOf(false) }
 
     SettingsPageScaffold(stringResource(R.string.settings_hub_title), onBack) {
         item { SectionLabel(stringResource(R.string.settings_hub_section_providers), SectionPadding) }
@@ -127,6 +128,17 @@ internal fun SettingsHub(state: SettingsUiState, onBack: () -> Unit, onOpen: (Se
             }
         }
 
+        item { Spacer(Modifier.height(Spacing.xl)) }
+        item {
+            CardGroup {
+                HubRow(
+                    stringResource(R.string.settings_theme_title),
+                    themeModeName(dev.locus.core.designsystem.ThemePrefs.mode) + " · " + themePaletteName(dev.locus.core.designsystem.ThemePrefs.palette),
+                    LocusIcons.Sparkle,
+                ) { choosingTheme = true }
+            }
+        }
+
         if (AppLocale.supported) {
             item { Spacer(Modifier.height(Spacing.xl)) }
             item {
@@ -143,6 +155,15 @@ internal fun SettingsHub(state: SettingsUiState, onBack: () -> Unit, onOpen: (Se
                 HubRow(stringResource(R.string.settings_hub_about_title), stringResource(R.string.settings_hub_about_summary), LocusIcons.Info, meta = version?.let { stringResource(R.string.settings_hub_version, it) }) { onOpen(SettingsPage.About) }
             }
         }
+    }
+
+    if (choosingTheme) {
+        ThemeSheet(
+            mode = dev.locus.core.designsystem.ThemePrefs.mode,
+            palette = dev.locus.core.designsystem.ThemePrefs.palette,
+            onPick = { m, p -> dev.locus.core.designsystem.ThemePrefs.set(context, m, p) },
+            onDismiss = { choosingTheme = false },
+        )
     }
 
     if (choosingLanguage) {

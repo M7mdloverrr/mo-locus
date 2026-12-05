@@ -1468,4 +1468,17 @@
     <string name="settings_storage_budget_note">El máximo de espacio que pueden ocupar los modelos descargados e importados en el dispositivo. Se rechaza una descarga que lo supere. Ajústalo de 1 a 40 GB.</string>
     <string name="settings_storage_budget_used">%1$s de %2$d GB usados por modelos</string>
     <string name="settings_storage_budget_description">Los modelos usan el %1$d%% del presupuesto</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_mode_section">Claro u oscuro</string>
+    <string name="settings_theme_palette_section">Color principal</string>
+    <string name="settings_theme_mode_system">Sistema</string>
+    <string name="settings_theme_mode_light">Claro</string>
+    <string name="settings_theme_mode_dark">Oscuro</string>
+    <string name="settings_theme_mode_black">Negro (ahorra batería en OLED)</string>
+    <string name="settings_theme_palette_moss">Musgo</string>
+    <string name="settings_theme_palette_ocean">Océano</string>
+    <string name="settings_theme_palette_rose">Rosa</string>
+    <string name="settings_theme_palette_violet">Violeta</string>
+    <string name="settings_theme_palette_amber">Ámbar</string>
+    <string name="settings_theme_selected">Seleccionado</string>
 </resources>

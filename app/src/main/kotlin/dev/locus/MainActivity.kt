@@ -60,6 +60,7 @@ import dev.locus.core.designsystem.SettingsLinks
 import dev.locus.core.designsystem.SettingsLinkIn
 import androidx.compose.runtime.remember
 import dev.locus.core.designsystem.LocusTheme
+import dev.locus.core.designsystem.ThemePrefs
 import dev.locus.core.designsystem.ProvideSecureWindow
 import dev.locus.core.designsystem.SecretContent
 import dev.locus.core.data.lock.AppLock
@@ -76,6 +77,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // المساعد is Arabic-first: with no per-app language chosen yet, default to Arabic.
         if (AppLocale.supported && AppLocale.get(this).isEmpty()) AppLocale.set(this, "ar")
+        ThemePrefs.load(this)
         setContent {
             LocusTheme {
                 ProvideSecureWindow(window) {

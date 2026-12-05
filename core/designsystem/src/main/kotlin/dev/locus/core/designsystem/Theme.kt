@@ -121,8 +121,10 @@ private val LocusShapes = Shapes(
  * back as [Locus.isDark], never from `isSystemInDarkTheme()`, so an in-app theme choice is honoured.
  */
 @Composable
-fun LocusTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val colors: ColorScheme = if (darkTheme) Dark else Light
+fun LocusTheme(darkTheme: Boolean = ThemePrefs.resolveDark(isSystemInDarkTheme()), content: @Composable () -> Unit) {
+    val base: ColorScheme = if (darkTheme) Dark else Light
+    val themed = ThemePrefs.palette.apply(base, darkTheme)
+    val colors: ColorScheme = if (darkTheme && ThemePrefs.mode == ThemeMode.Black) themed.onBlack() else themed
     CompositionLocalProvider(
         LocalStatusColors provides if (darkTheme) DarkStatus else LightStatus,
         LocalIsDark provides darkTheme,

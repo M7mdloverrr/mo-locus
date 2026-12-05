@@ -1362,4 +1362,17 @@
     <string name="settings_storage_budget_note">设备端模型(下载和导入的)最多可占用的空间。超出预算的下载会被拒绝。可设为 1 到 40 GB。</string>
     <string name="settings_storage_budget_used">模型已用 %1$s,预算 %2$d GB</string>
     <string name="settings_storage_budget_description">模型占用了预算的 %1$d%%</string>
+    <string name="settings_theme_title">主题</string>
+    <string name="settings_theme_mode_section">浅色或深色</string>
+    <string name="settings_theme_palette_section">主色</string>
+    <string name="settings_theme_mode_system">跟随系统</string>
+    <string name="settings_theme_mode_light">浅色</string>
+    <string name="settings_theme_mode_dark">深色</string>
+    <string name="settings_theme_mode_black">纯黑(OLED 更省电)</string>
+    <string name="settings_theme_palette_moss">苔绿</string>
+    <string name="settings_theme_palette_ocean">海蓝</string>
+    <string name="settings_theme_palette_rose">玫红</string>
+    <string name="settings_theme_palette_violet">紫罗兰</string>
+    <string name="settings_theme_palette_amber">琥珀</string>
+    <string name="settings_theme_selected">已选择</string>
 </resources>

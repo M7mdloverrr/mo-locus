@@ -1435,4 +1435,17 @@
     <string name="settings_storage_budget_note">The most space downloaded and imported on-device models may take. A download that would pass it is refused. Set it from 1 to 40 GB.</string>
     <string name="settings_storage_budget_used">%1$s of %2$d GB used by models</string>
     <string name="settings_storage_budget_description">Models use %1$d%% of the budget</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_mode_section">Light or dark</string>
+    <string name="settings_theme_palette_section">Main colour</string>
+    <string name="settings_theme_mode_system">System</string>
+    <string name="settings_theme_mode_light">Light</string>
+    <string name="settings_theme_mode_dark">Dark</string>
+    <string name="settings_theme_mode_black">Black (saves battery on OLED)</string>
+    <string name="settings_theme_palette_moss">Moss</string>
+    <string name="settings_theme_palette_ocean">Ocean</string>
+    <string name="settings_theme_palette_rose">Rose</string>
+    <string name="settings_theme_palette_violet">Violet</string>
+    <string name="settings_theme_palette_amber">Amber</string>
+    <string name="settings_theme_selected">Selected</string>
 </resources>
