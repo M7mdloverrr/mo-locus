@@ -220,13 +220,13 @@ internal fun StorageRoute(
 @Composable
 internal fun StorageSettings(
     state: StorageUiState,
-    budgetGb: Int = StorageBudget.DEFAULT_GB,
-    onBudgetChange: (Int) -> Unit = {},
     onBack: () -> Unit,
     onRefresh: () -> Unit,
     onAction: (StorageAction) -> Unit,
     onOpenModels: () -> Unit,
     onOpenLinux: () -> Unit,
+    budgetGb: Int = StorageBudget.DEFAULT_GB,
+    onBudgetChange: (Int) -> Unit = {},
 ) {
     val report = state.report
     val error = state.error

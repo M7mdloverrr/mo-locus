@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber", "CyclomaticComplexMethod", "LongMethod", "MatchingDeclarationName", "ThrowsCount")
+
 package dev.locus.core.agent.integrations
 
 import dev.locus.core.agent.ObjectSchema

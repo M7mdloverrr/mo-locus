@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber", "ReturnCount", "ThrowsCount")
+
 package dev.locus.core.agent.tools
 
 import dev.locus.core.agent.ObjectSchema

@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber")
+
 package dev.locus.core.ondevice
 
 import android.content.Context

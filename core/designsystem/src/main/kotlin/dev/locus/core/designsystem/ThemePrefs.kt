@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber")
+
 package dev.locus.core.designsystem
 
 import android.content.Context
@@ -78,9 +80,9 @@ object ThemePrefs {
 }
 
 internal fun ColorScheme.onBlack(): ColorScheme = copy(
-    background = Color.Black,
-    surface = Color.Black,
-    surfaceContainerLowest = Color.Black,
+    background = Color(0xFF000000),
+    surface = Color(0xFF000000),
+    surfaceContainerLowest = Color(0xFF000000),
     surfaceContainerLow = Color(0xFF0B0C0C),
     surfaceContainer = Color(0xFF121413),
     surfaceContainerHigh = Color(0xFF1A1C1B),
