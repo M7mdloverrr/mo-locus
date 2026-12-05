@@ -1,0 +1,13 @@
+<resources>
+  <string name="paste_text">لصق</string>
+  <string name="copy_text">نسخ</string>
+  <string name="text_selection_more">المزيد…</string>
+    <plurals name="terminal_too_many_tabs">
+        <item quantity="zero">لا يمكن فتح أي طرفية. أغلق واحدة أولًا.</item>
+        <item quantity="one">يمكن فتح طرفية واحدة كحد أقصى. أغلقها أولًا.</item>
+        <item quantity="two">يمكن فتح طرفيتين كحد أقصى. أغلق واحدة أولًا.</item>
+        <item quantity="few">يمكن فتح %1$d طرفيات كحد أقصى. أغلق واحدة أولًا.</item>
+        <item quantity="many">يمكن فتح %1$d طرفية كحد أقصى. أغلق واحدة أولًا.</item>
+        <item quantity="other">يمكن فتح %1$d طرفية كحد أقصى. أغلق واحدة أولًا.</item>
+    </plurals>
+</resources>

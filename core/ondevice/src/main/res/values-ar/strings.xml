@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_download_channel">تنزيلات النماذج</string>
+    <string name="ondevice_download_title">تنزيل %1$s</string>
+    <string name="ondevice_download_starting">بدء…</string>
+    <string name="ondevice_download_megabytes">%1$d من %2$d ميجابايت</string>
+    <string name="ondevice_download_left">يتبقى %1$s</string>
+    <string name="ondevice_duration_seconds">%1$d ث</string>
+    <string name="ondevice_duration_minutes">%1$d د</string>
+    <string name="ondevice_duration_hours">%1$d س %2$d د</string>
+</resources>
