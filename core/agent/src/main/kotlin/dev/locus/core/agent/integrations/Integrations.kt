@@ -242,7 +242,8 @@ object Integrations {
 fun integrationTools(http: HttpClient, secrets: SecretResolver, workspace: Workspace? = null): List<Tool> =
     listOf(WebSearch(http, secrets), FirecrawlScrape(http, secrets), NotifyMe(http, secrets)) + gitHubTools(http, secrets, workspace) +
         vercelTools(http, secrets, workspace) + netlifyTools(http, secrets, workspace) + cloudflareTools(http, secrets, workspace) +
-        supabaseTools(http, secrets, workspace) + renderTools(http, secrets)
+        supabaseTools(http, secrets, workspace) + renderTools(http, secrets) +
+        dev.locus.core.agent.tools.knowledgeTools(workspace)
 
 private const val FIRECRAWL = "https://api.firecrawl.dev/v2"
 private val json = Json { ignoreUnknownKeys = true }

@@ -82,7 +82,8 @@ enum class ToolCapability {
             classify(OUTWARD, "connector_call", "mcp_call")
             classify(READ, "mcp_list_tools")
             // Integrations.
-            classify(READ, "github_repos", "github_issues", "github_read")
+            classify(READ, "github_repos", "github_issues", "github_read", "knowledge_search")
+            classify(LOCAL, "knowledge_add")
             classify(OUTWARD, "github_create_issue", "github_comment", "github_push_folder")
             classify(READ, "netlify_sites", "netlify_deploys", "netlify_env")
             classify(OUTWARD, "netlify_deploy", "netlify_env_set")
