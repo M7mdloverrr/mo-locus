@@ -54,6 +54,7 @@ internal fun collectSiteFiles(workspace: Workspace, path: String, maxFiles: Int 
     val cleaned = path.trim().removePrefix("/workspace/").let { if (it == "/workspace") "." else it }
     val root = workspace.existing(cleaned)
     if (!root.isDirectory) throw ToolException("'$path' is not a folder. Deploy the folder that holds the site (e.g. dist or public).")
+    if (workspace.relative(root) == ".") throw ToolException("Won't upload the whole workspace. Give the folder that holds the site (e.g. site, dist or public).")
     val files = mutableListOf<SiteFile>()
     var total = 0L
     root.walkTopDown()
@@ -70,7 +71,29 @@ internal fun collectSiteFiles(workspace: Workspace, path: String, maxFiles: Int 
             files += SiteFile(rel, f, f.length(), sha1(f))
         }
     if (files.isEmpty()) throw ToolException("'$path' has no files to deploy.")
+    refuseSecrets(files)
     return SiteFolder(workspace.relative(root), files.sortedBy { it.path })
+}
+
+private val SECRET_NAMES = Regex(
+    """(?i)^(\.env(\..*)?|\.npmrc|\.netrc|\.pypirc|\.git-credentials|id_(rsa|dsa|ecdsa|ed25519)(\.pub)?|credentials(\.json)?|secrets?(\..*)?|.*\.(pem|key|p12|pfx|jks|keystore|kdbx))$""",
+)
+private const val SCAN_LIMIT = 2L * 1024 * 1024
+
+/** A site folder never carries credentials: refuse by file name and by what a text file holds. Nothing is sent. */
+private fun refuseSecrets(files: List<SiteFile>) {
+    files.firstOrNull { SECRET_NAMES.matches(it.file.name) }?.let {
+        throw ToolException("Refusing to upload '${it.path}': it looks like a secret file. Remove it from the folder, then try again.")
+    }
+    files.forEach { f ->
+        if (f.size > SCAN_LIMIT) return@forEach
+        val bytes = f.bytes()
+        if (bytes.any { it == 0.toByte() }) return@forEach
+        val text = String(bytes, Charsets.UTF_8)
+        if (dev.locus.core.agent.SecretScrubber.TOKEN_SHAPES.any { it.containsMatchIn(text) }) {
+            throw ToolException("Refusing to upload '${f.path}': it contains something that looks like a token or key. Remove it, then try again.")
+        }
+    }
 }
 
 private fun sha1(file: File): String {

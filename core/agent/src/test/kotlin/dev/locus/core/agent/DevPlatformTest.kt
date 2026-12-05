@@ -87,6 +87,54 @@ class DevPlatformTest {
         File(ws.root, "site/node_modules/dep/index.js").writeText("ignored")
     }
 
+    // Publish safety
+
+    private fun githubTools(route: MockRequestHandleScope.(HttpRequestData) -> HttpResponseData) = registry(mapOf("integration-github" to "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), route)
+
+    @Test
+    fun `github push dry run names the destination and sends nothing`() = runBlocking<Unit> {
+        site()
+        val tools = githubTools { req ->
+            when (req.url.encodedPath) {
+                "/user" -> json("""{"login":"mo"}""")
+                "/repos/mo/demo" -> json("{}", HttpStatusCode.NotFound)
+                else -> error("unexpected ${req.method} ${req.url}")
+            }
+        }
+        val r = tools["github_push_folder"]!!.execute(args("repo" to "demo", "path" to "site", "dry_run" to true, "create_repo" to true))
+        assertTrue("https://github.com/mo/demo" in r.content && "Nothing was created" in r.content && "assets/app.js" in r.content, r.content)
+        assertTrue(seen.all { it.method == HttpMethod.Get }, "a dry run only reads")
+    }
+
+    @Test
+    fun `github push never creates a repository unless told to and always confirms`() = runBlocking<Unit> {
+        site()
+        val tools = githubTools { req ->
+            when (req.url.encodedPath) {
+                "/user" -> json("""{"login":"mo"}""")
+                else -> json("{}", HttpStatusCode.NotFound)
+            }
+        }
+        val tool = tools["github_push_folder"]!!
+        assertNotNull(tool.mustConfirm(args("repo" to "demo", "path" to "site")))
+        assertNull(tool.mustConfirm(args("repo" to "demo", "path" to "site", "dry_run" to true)))
+        assertFailsWith<ToolException> { tool.execute(args("repo" to "demo", "path" to "site")) }
+        assertTrue(seen.none { it.method == HttpMethod.Post })
+    }
+
+    @Test
+    fun `deploys refuse secret files, token text and the whole workspace`() = runBlocking<Unit> {
+        site()
+        val tool = githubTools { json("{}") }["github_push_folder"]!!
+        assertFailsWith<ToolException> { tool.execute(args("repo" to "demo", "path" to ".", "dry_run" to true)) }
+        val env = File(ws.root, "site/.env").apply { writeText("A=1") }
+        assertFailsWith<ToolException> { tool.execute(args("repo" to "demo", "path" to "site", "dry_run" to true)) }
+        env.delete()
+        File(ws.root, "site/notes.txt").writeText("key ghp_" + "b".repeat(30))
+        assertFailsWith<ToolException> { tool.execute(args("repo" to "demo", "path" to "site", "dry_run" to true)) }
+        assertTrue(seen.isEmpty(), "nothing is contacted when the folder is refused")
+    }
+
     // Vercel
 
     @Test
