@@ -18,6 +18,7 @@ import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
+import io.ktor.client.request.request
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
@@ -41,12 +42,12 @@ import kotlinx.serialization.json.putJsonArray
  * `integration-github`). Reads are allowed by default; creating issues and comments asks first.
  * Issue and file text is written by other people, so it comes back marked as untrusted.
  */
-internal fun gitHubTools(http: HttpClient, secrets: SecretResolver): List<Tool> {
+internal fun gitHubTools(http: HttpClient, secrets: SecretResolver, workspace: dev.locus.core.agent.tools.Workspace? = null): List<Tool> {
     val api = GitHubApi(http, secrets)
-    return listOf(GitHubRepos(api), GitHubIssues(api), GitHubRead(api), GitHubCreateIssue(api), GitHubComment(api))
+    return listOfNotNull(GitHubRepos(api), GitHubIssues(api), GitHubRead(api), GitHubCreateIssue(api), GitHubComment(api), workspace?.let { GitHubPushFolder(api, it) })
 }
 
-private class GitHubApi(private val http: HttpClient, private val secrets: SecretResolver) {
+internal class GitHubApi(private val http: HttpClient, private val secrets: SecretResolver) {
     private val json = Json { ignoreUnknownKeys = true }
 
     private suspend fun key() = secrets.resolve(Integrations.github.secret)
@@ -75,6 +76,21 @@ private class GitHubApi(private val http: HttpClient, private val secrets: Secre
             setBody(body.toString())
         }
         return parse(response)
+    }
+
+    /** Any call, with the status handed back instead of thrown (a 404 can be part of the flow). Other errors still throw. */
+    suspend fun send(method: io.ktor.http.HttpMethod, path: String, body: JsonObject? = null): Pair<Int, JsonElement?> {
+        val key = key()
+        val response = http.request("$BASE$path") {
+            this.method = method
+            common(key)
+            if (body != null) {
+                contentType(ContentType.Application.Json)
+                setBody(body.toString())
+            }
+        }
+        if (response.status.value == 404) return 404 to null
+        return response.status.value to parse(response)
     }
 
     private suspend fun parse(response: HttpResponse): JsonElement {
