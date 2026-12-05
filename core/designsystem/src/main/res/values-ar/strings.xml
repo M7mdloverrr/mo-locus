@@ -162,14 +162,6 @@
     <string name="designsystem_approval_pick_contact">أن يطلب منك اختيار جهة اتصال</string>
     <string name="designsystem_approval_pick_contact_reason">أن يطلب منك اختيار جهة اتصال: %1$s</string>
     <string name="designsystem_approval_pick_photos">أن يطلب منك اختيار صور</string>
-    <plurals name="designsystem_approval_pick_photos_count">
-        <item quantity="zero">أن يطلب منك اختيار صور: %2$s</item>
-        <item quantity="one">أن يطلب منك اختيار صورة واحدة كحد أقصى: %2$s</item>
-        <item quantity="two">أن يطلب منك اختيار صورتين كحد أقصى: %2$s</item>
-        <item quantity="few">أن يطلب منك اختيار %1$d صور كحد أقصى: %2$s</item>
-        <item quantity="many">أن يطلب منك اختيار %1$d صورة كحد أقصى: %2$s</item>
-        <item quantity="other">أن يطلب منك اختيار %1$d صورة كحد أقصى: %2$s</item>
-    </plurals>
     <string name="designsystem_approval_add_to_calendar">إضافة «%1$s» إلى تقويمك</string>
     <string name="designsystem_approval_change_event">تغيير حدث تقويم</string>
     <string name="designsystem_approval_delete_event">حذف حدث تقويم</string>
