@@ -5,11 +5,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -26,6 +28,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.locus.core.ondevice.StorageBudget
 import dev.locus.core.data.diagnostics.StorageArea
 import dev.locus.core.data.diagnostics.StorageItem
 import dev.locus.core.data.diagnostics.StorageReport
@@ -89,10 +93,21 @@ internal data class StorageUiState(
 internal data class StorageMessage(val text: UiText, val problem: Boolean = false)
 
 @HiltViewModel
-internal class StorageViewModel @Inject constructor(private val storage: StorageUsage) : ViewModel() {
+internal class StorageViewModel @Inject constructor(
+    private val storage: StorageUsage,
+    @param:ApplicationContext private val context: android.content.Context,
+) : ViewModel() {
     private val _state = MutableStateFlow(StorageUiState())
     val state: StateFlow<StorageUiState> = _state.asStateFlow()
     private var measuring: Job? = null
+
+    /** The model-files budget in GB, 1 to 40. */
+    val budgetGb = MutableStateFlow(StorageBudget.gb(context))
+
+    fun setBudget(gb: Int) {
+        StorageBudget.setGb(context, gb)
+        budgetGb.value = StorageBudget.gb(context)
+    }
 
     init {
         refresh()
@@ -155,6 +170,7 @@ internal fun StorageRoute(
     viewModel: StorageViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val budgetGb by viewModel.budgetGb.collectAsStateWithLifecycle()
     val feedback = Locus.feedback
     val resources = LocalResources.current
     LaunchedEffect(state.message) {
@@ -165,6 +181,8 @@ internal fun StorageRoute(
     var confirm by remember { mutableStateOf<StorageAction?>(null) }
     StorageSettings(
         state = state,
+        budgetGb = budgetGb,
+        onBudgetChange = viewModel::setBudget,
         onBack = onBack,
         onRefresh = viewModel::refresh,
         onAction = { confirm = it },
@@ -202,6 +220,8 @@ internal fun StorageRoute(
 @Composable
 internal fun StorageSettings(
     state: StorageUiState,
+    budgetGb: Int = StorageBudget.DEFAULT_GB,
+    onBudgetChange: (Int) -> Unit = {},
     onBack: () -> Unit,
     onRefresh: () -> Unit,
     onAction: (StorageAction) -> Unit,
@@ -228,6 +248,7 @@ internal fun StorageSettings(
         }
         else -> SettingsPageScaffold(stringResource(R.string.settings_storage_title), onBack) {
             item { Summary(report, state.measuring, onRefresh) }
+            item { BudgetCard(report.bytes(StorageArea.Models) ?: 0L, budgetGb, onBudgetChange) }
             item { SectionLabel(stringResource(R.string.settings_storage_uses_section), SectionPadding) }
             item {
                 CardGroup {
@@ -346,4 +367,26 @@ private fun StorageArea.icon() = when (this) {
     StorageArea.Caches -> LocusIcons.Regenerate
     StorageArea.Logs -> LocusIcons.Note
     StorageArea.AgentHome -> LocusIcons.Library
+}
+
+/** The cap on on-device model files: a slider from 1 to 40 GB, with the models' use against it. */
+@Composable
+private fun BudgetCard(modelBytes: Long, budgetGb: Int, onChange: (Int) -> Unit) {
+    var value by remember(budgetGb) { mutableFloatStateOf(budgetGb.toFloat()) }
+    LocusCard {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Text(stringResource(R.string.settings_storage_budget_title, value.roundToInt()), style = LocusType.stateTitle)
+            SupportingText(stringResource(R.string.settings_storage_budget_note))
+            Slider(
+                value = value,
+                onValueChange = { value = it },
+                onValueChangeFinished = { onChange(value.roundToInt()) },
+                valueRange = StorageBudget.MIN_GB.toFloat()..StorageBudget.MAX_GB.toFloat(),
+                steps = StorageBudget.MAX_GB - StorageBudget.MIN_GB - 1,
+            )
+            val fraction = meterFraction(modelBytes, value.roundToInt() * 1_000_000_000L)
+            SupportingText(stringResource(R.string.settings_storage_budget_used, LinuxHealth.bytesText(modelBytes).asString(), value.roundToInt()))
+            Meter(fraction, size = MeterSize.Medium, contentDescription = stringResource(R.string.settings_storage_budget_description, meterPercent(fraction)))
+        }
+    }
 }

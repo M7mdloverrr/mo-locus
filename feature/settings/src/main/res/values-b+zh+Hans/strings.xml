@@ -1358,4 +1358,8 @@
     <plurals name="settings_models_picker_chosen">
         <item quantity="other">已选择 %1$d 个模型</item>
     </plurals>
+    <string name="settings_storage_budget_title">模型存储预算:%1$d GB</string>
+    <string name="settings_storage_budget_note">设备端模型(下载和导入的)最多可占用的空间。超出预算的下载会被拒绝。可设为 1 到 40 GB。</string>
+    <string name="settings_storage_budget_used">模型已用 %1$s,预算 %2$d GB</string>
+    <string name="settings_storage_budget_description">模型占用了预算的 %1$d%%</string>
 </resources>

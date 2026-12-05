@@ -8,6 +8,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.locus.core.ondevice.StorageBudget
 import dev.locus.core.ondevice.downloadNetwork
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -208,7 +209,7 @@ class GgufDownloads @Inject constructor(
 
     private fun enqueue(id: String, unmeteredOnly: Boolean, policy: ExistingWorkPolicy) {
         val d = download(id) ?: return
-        val free = dir.usableSpace
+        val free = minOf(dir.usableSpace, StorageBudget.headroomBytes(context) + partBytes(d))
         val need = (d.offer.sizeBytes ?: 0) - partBytes(d) + GgufTransfer.STORAGE_MARGIN
         if (free < need) {
             fail(id, "Not enough free storage: the download needs ${gb(need)} GB more and ${gb(free)} GB is free.", retryable = true)
@@ -238,7 +239,7 @@ class GgufDownloads @Inject constructor(
             val sha = transfer.download(
                 GgufTransfer.Target(d.offer.url, d.offer.sizeBytes, d.offer.sha256),
                 part,
-                freeBytes = { dir.usableSpace },
+                freeBytes = { minOf(dir.usableSpace, StorageBudget.headroomBytes(context) + part.length()) },
             ) { bytes, total ->
                 val running = rate.sample(System.nanoTime(), bytes, total)
                 setState(id) { running }

@@ -1464,4 +1464,8 @@
         <item quantity="many">%1$d modelos escolhidos</item>
         <item quantity="other">%1$d modelos escolhidos</item>
     </plurals>
+    <string name="settings_storage_budget_title">Orçamento de armazenamento de modelos: %1$d GB</string>
+    <string name="settings_storage_budget_note">O máximo de espaço que os modelos baixados e importados no dispositivo podem ocupar. Um download que o ultrapasse é recusado. Ajuste de 1 a 40 GB.</string>
+    <string name="settings_storage_budget_used">%1$s de %2$d GB usados por modelos</string>
+    <string name="settings_storage_budget_description">Os modelos usam %1$d%% do orçamento</string>
 </resources>

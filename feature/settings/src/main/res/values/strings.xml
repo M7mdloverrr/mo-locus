@@ -1431,4 +1431,8 @@
         <item quantity="one">%1$d model chosen</item>
         <item quantity="other">%1$d models chosen</item>
     </plurals>
+    <string name="settings_storage_budget_title">Model storage budget: %1$d GB</string>
+    <string name="settings_storage_budget_note">The most space downloaded and imported on-device models may take. A download that would pass it is refused. Set it from 1 to 40 GB.</string>
+    <string name="settings_storage_budget_used">%1$s of %2$d GB used by models</string>
+    <string name="settings_storage_budget_description">Models use %1$d%% of the budget</string>
 </resources>
