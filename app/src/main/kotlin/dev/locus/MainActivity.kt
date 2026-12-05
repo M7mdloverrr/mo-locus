@@ -92,11 +92,6 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) intent?.let { shareIntents.tryEmit(it) }
     }
 
-    override fun onResume() {
-        super.onResume()
-        askToRunInBackground()
-    }
-
     /**
      * Background work (long tasks, publishing) must survive the screen turning off: ask once for the
      * system's "always allow in background" exemption, which stops Doze and the OEM battery manager from
@@ -164,6 +159,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         appLock.returned()
+        askToRunInBackground()
     }
 
     /**
