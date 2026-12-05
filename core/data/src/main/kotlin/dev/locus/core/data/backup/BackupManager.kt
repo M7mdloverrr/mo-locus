@@ -40,7 +40,7 @@ data class BackupOptions(val includeWorkspace: Boolean = false, val includeVault
 data class BackupEstimate(val baseBytes: Long, val workspaceBytes: Long)
 
 /**
- * Encrypted backup and restore of everything Locus keeps (docs/design/backup.md). Nothing leaves the
+ * Encrypted backup and restore of everything Al-Musaed keeps (docs/design/backup.md). Nothing leaves the
  * phone except through the file the user picks with the system picker, and only ciphertext is
  * written there. Restoring verifies the whole file first, then stages it in private storage, and
  * swaps it in on the next start ([PendingRestore]).

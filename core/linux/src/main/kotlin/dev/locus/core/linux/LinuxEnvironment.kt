@@ -46,14 +46,14 @@ sealed interface LinuxStatus {
 }
 
 /**
- * A command needed Linux, but it isn't installed (Locus never downloads it without the user asking)
+ * A command needed Linux, but it isn't installed (Al-Musaed never downloads it without the user asking)
  * or can't run on this phone ([unavailableReason]), so a program that needs it can't start.
  */
 class LinuxNotInstalledException(
     val unavailableReason: String? = null,
     /** The message in the app's language, for a screen; the model reads the English message. */
     override val text: EngineText = unavailableReason?.let(EngineText::Plain) ?: EngineText.Res(R.string.linux_error_not_installed),
-) : IllegalStateException(unavailableReason ?: "Locus's Linux system isn't installed. Install it from $LINUX_INSTALL_PATH."), EngineTextError
+) : IllegalStateException(unavailableReason ?: "Al-Musaed's Linux system isn't installed. Install it from $LINUX_INSTALL_PATH."), EngineTextError
 
 /** The downloaded Linux image isn't the one this build expects ([actual] is its SHA-256). */
 class ChecksumException(actual: String) : SecurityException("Downloaded Linux image failed its checksum (got $actual)."), EngineTextError {
@@ -61,7 +61,7 @@ class ChecksumException(actual: String) : SecurityException("Downloaded Linux im
 }
 
 /**
- * The last time Android killed one of Locus's Linux processes while Locus was in the background
+ * The last time Android killed one of Al-Musaed's Linux processes while Al-Musaed was in the background
  * ([AndroidKill]): [what] it was ("A command", "Service web", "A terminal") and [at] when. [kind] and
  * [name] (a service's) say the same for the screen, which words it in the app's language ([whatText]).
  */
@@ -90,7 +90,7 @@ data class CommandResult(
     val savedTo: File? = null,
     val savedBytes: Long = 0,
     val savedCapped: Boolean = false,
-    /** It died from signal 9 while Locus was in the background: most likely Android's phantom process limit ([AndroidKill]). */
+    /** It died from signal 9 while Al-Musaed was in the background: most likely Android's phantom process limit ([AndroidKill]). */
     val killedByAndroid: Boolean = false,
 )
 
@@ -214,7 +214,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
 
     /**
      * Repairs an installed system without touching its packages or the workspace: rewrites the files
-     * Locus manages (DNS servers, hosts, the fake /proc files), re-creates its folders and re-links
+     * Al-Musaed manages (DNS servers, hosts, the fake /proc files), re-creates its folders and re-links
      * proot's libraries, then runs a command to check the system starts. Throws when the system's own files
      * are damaged; only a reinstall fixes that. Returns the release the check printed.
      */
@@ -265,7 +265,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
 
     private val _androidKill = MutableStateFlow<AndroidKillNotice?>(null)
 
-    /** The last Linux process Android killed while Locus was in the background, until [dismissAndroidKill]. */
+    /** The last Linux process Android killed while Al-Musaed was in the background, until [dismissAndroidKill]. */
     val androidKill: StateFlow<AndroidKillNotice?> = _androidKill.asStateFlow()
 
     /** Records that Android killed [what] (see [AndroidKill]); the Workspace's Linux card explains it. */
@@ -294,7 +294,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
             services.keys.toList().forEach { name -> services.remove(name)?.let { stop(it) } }
             piped.toList().forEach { stopPiped(it) }
             records.clear()
-            // Linux programs can leave links to any host path in the rootfs (a link to Locus's own
+            // Linux programs can leave links to any host path in the rootfs (a link to Al-Musaed's own
             // data included); FileTrees removes the links instead of what they point at.
             FileTrees.delete(base)
         }
@@ -320,7 +320,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
             linkSharedLibraries()
             tmp.mkdirs()
             workspace.mkdirs()
-            // The raw copy stays in Locus's private storage (not mounted in Linux) until it is scrubbed.
+            // The raw copy stays in Al-Musaed's private storage (not mounted in Linux) until it is scrubbed.
             val spool = saveFullOutputTo?.let { File(base, "spool").apply { mkdirs() }.let { dir -> File.createTempFile("out", ".log", dir) } }
             try {
                 val process = processFor(command, cwd)
@@ -367,10 +367,10 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
 
     /** A long-running process started with [startService], e.g. a dev server. */
     class Service(val name: String, val command: String, val process: java.lang.Process, val log: File, val startedAt: Long) {
-        /** Locus is stopping it, so its exit (a SIGKILL after the grace period, too) isn't Android's doing. */
+        /** Al-Musaed is stopping it, so its exit (a SIGKILL after the grace period, too) isn't Android's doing. */
         @Volatile internal var stopping = false
 
-        /** It died from signal 9 while Locus was in the background ([AndroidKill]). */
+        /** It died from signal 9 while Al-Musaed was in the background ([AndroidKill]). */
         @Volatile var killedByAndroid = false
             internal set
 
@@ -387,7 +387,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     }
 
     /**
-     * Whether Locus is in the background, read when a process exits to tell an Android kill from others
+     * Whether Al-Musaed is in the background, read when a process exits to tell an Android kill from others
      * ([AndroidKill]). Replaceable for tests.
      */
     @Volatile
@@ -400,7 +400,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     enum class ServiceState {
         Running,
 
-        /** Locus (or the phone) restarted while it ran, which ended it; nothing went wrong with it. */
+        /** Al-Musaed (or the phone) restarted while it ran, which ended it; nothing went wrong with it. */
         StoppedByRestart,
 
         /** It ended on its own with exit code 0. */
@@ -409,14 +409,14 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         /** It ended on its own with an error: a non-zero exit code or a signal. */
         Crashed,
 
-        /** Android's phantom process limit killed it while Locus was in the background ([AndroidKill]). */
+        /** Android's phantom process limit killed it while Al-Musaed was in the background ([AndroidKill]). */
         KilledByAndroid,
     }
 
     /**
      * A service as the agent and the health page see it: running, ended on its own ([exitCode]), or
-     * [lostOnRestart] (started before Locus last restarted, which ended it; see [ServiceRecords]).
-     * [autostart] is the user's "Start when Locus opens".
+     * [lostOnRestart] (started before Al-Musaed last restarted, which ended it; see [ServiceRecords]).
+     * [autostart] is the user's "Start when Al-Musaed opens".
      */
     data class ServiceStatus(
         val name: String,
@@ -424,7 +424,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         val running: Boolean,
         val lostOnRestart: Boolean,
         val startedAt: Long,
-        /** It stopped because Android killed it while Locus was in the background ([AndroidKill]). */
+        /** It stopped because Android killed it while Al-Musaed was in the background ([AndroidKill]). */
         val killedByAndroid: Boolean = false,
         /** How it ended on its own; null while it runs and when a restart ended it. */
         val exitCode: Int? = null,
@@ -440,7 +440,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         }
     }
 
-    /** Every service started since it was last stopped, including ones a restart of Locus ended. */
+    /** Every service started since it was last stopped, including ones a restart of Al-Musaed ended. */
     fun serviceStatuses(): List<ServiceStatus> {
         val saved = records.all().associateBy { it.name }
         val live = services.values.map {
@@ -468,7 +468,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     }
 
     /**
-     * Turns "Start when Locus opens" on or off for service [name] (the health page's switch; the agent
+     * Turns "Start when Al-Musaed opens" on or off for service [name] (the health page's switch; the agent
      * has no tool for it, since it runs a command without asking). False when there's no such service.
      */
     suspend fun setServiceAutostart(name: String, on: Boolean): Boolean =
@@ -476,7 +476,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
 
     /**
      * Starts every service the user set to start automatically that isn't running, once Linux is
-     * ready (core/data's LinuxAutostart calls it when Locus opens). Returns the names that couldn't start, with why;
+     * ready (core/data's LinuxAutostart calls it when Al-Musaed opens). Returns the names that couldn't start, with why;
      * those show on the health page as set to start but not running.
      */
     suspend fun startAutostartServices(): Map<String, String> {
@@ -496,7 +496,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     }
 
     /**
-     * Starts [command] in the background and keeps it running until [stopService] or until Locus
+     * Starts [command] in the background and keeps it running until [stopService] or until Al-Musaed
      * exits. Output goes to a log file; use [serviceLog] to read it.
      */
     suspend fun startService(name: String, command: String, cwd: String = "/workspace"): Service =
@@ -527,7 +527,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
             process.outputStream.close()
             Service(name, command, process, log, System.currentTimeMillis()).also {
                 services[name] = it
-                // "Start when Locus opens" stays only for the same command in the same place: the user
+                // "Start when Al-Musaed opens" stays only for the same command in the same place: the user
                 // turned it on for what they saw, and a new command from the agent needs their say again.
                 val keep = records.all().firstOrNull { r -> r.name == name }
                     ?.takeIf { r -> r.autostart && r.command == command && r.cwd == cwd && r.folder == folder } != null
@@ -538,7 +538,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     }
 
     /**
-     * Notes how [service] ended at the moment it does, since whether Locus was in the background then
+     * Notes how [service] ended at the moment it does, since whether Al-Musaed was in the background then
      * is what tells an Android kill apart ([AndroidKill]). One daemon thread per service, blocked in waitFor.
      */
     private fun watchExit(service: Service) {
@@ -557,7 +557,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         }, "locus-service-${service.name}").apply { isDaemon = true }.start()
     }
 
-    /** Stops [service] as Locus's own doing (see [Service.stopping]). */
+    /** Stops [service] as Al-Musaed's own doing (see [Service.stopping]). */
     private suspend fun stop(service: Service) {
         service.stopping = true
         stop(service.process)
@@ -606,11 +606,11 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     val isInstalled: Boolean get() = _status.value == LinuxStatus.Ready
 
     /**
-     * Starts [command] with `/bin/sh -c` in [cwd] with its standard streams piped to Locus, for a
+     * Starts [command] with `/bin/sh -c` in [cwd] with its standard streams piped to Al-Musaed, for a
      * program that talks over them (a local MCP server). Unlike [run] this never installs Linux: it
      * throws [LinuxNotInstalledException] instead, so the caller can say so. [extraEnv] is added to
      * the usual environment (it can't replace what proot needs); values aren't logged anywhere.
-     * The process sees the distro plus /workspace, like every other command, and ends with Locus.
+     * The process sees the distro plus /workspace, like every other command, and ends with Al-Musaed.
      */
     suspend fun startPiped(command: String, extraEnv: Map<String, String>, cwd: String = "/workspace"): java.lang.Process {
         if (!isInstalled) throw LinuxNotInstalledException((_status.value as? LinuxStatus.Unavailable)?.reason)
@@ -666,15 +666,15 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     }
 
     /**
-     * The workspace with links resolved in Locus's own part of the path (`/data/user/0`), but not in
+     * The workspace with links resolved in Al-Musaed's own part of the path (`/data/user/0`), but not in
      * `workspace` itself, which Linux can replace: `rmdir /workspace; ln -s ... /workspace` acts on it.
      */
     private fun workspaceRoot(): File = File(context.filesDir.canonicalFile, workspace.name)
 
     /**
-     * The proot command lines ([GuestLaunch]), with [mount] at /workspace. Locus's own processes and
+     * The proot command lines ([GuestLaunch]), with [mount] at /workspace. Al-Musaed's own processes and
      * threads, and the binder devices, are hidden from the guest (see [ProcIsolation]). They're
-     * looked up again for every launch, so processes and threads Locus started since the last one
+     * looked up again for every launch, so processes and threads Al-Musaed started since the last one
      * are hidden too.
      */
     private fun guest(mount: File = scopedWorkspace()): GuestLaunch = GuestLaunch(
@@ -685,7 +685,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     )
 
     /**
-     * What a new launch must not see under `/proc`: Locus's own processes and threads, and the process
+     * What a new launch must not see under `/proc`: Al-Musaed's own processes and threads, and the process
      * trees of local MCP servers that hold secrets ([secretHolders]). Looked up again for every launch.
      */
     private fun hiddenProcesses(): Set<Int> {
@@ -701,7 +701,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
      * proot command line and environment as agent commands ([GuestLaunch]), with the whole
      * workspace at /workspace like local MCP servers, since the terminal belongs to no chat or
      * project. The terminal opens the PTY and starts the process itself. Never installs Linux: throws
-     * [LinuxNotInstalledException] instead. Locus processes started after the shell aren't in its
+     * [LinuxNotInstalledException] instead. Al-Musaed processes started after the shell aren't in its
      * hidden list; the non-dumpable flag ([ProcIsolation]) still keeps their files closed to it.
      */
     suspend fun terminalLaunch(cwd: String = "/workspace"): TerminalLaunch {
@@ -719,7 +719,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
      * The folder bound at /workspace, with links resolved, which must be the workspace or inside it.
      * proot resolves links in a binding's host path (`realpath2` in `new_binding`, src/path/binding.c),
      * and Linux can replace the workspace or a project's folder with a link (`rm -rf /workspace/app;
-     * ln -s /data/data/dev.locus /workspace/app`), which would bind Locus's own data at /workspace.
+     * ln -s /data/data/dev.locus /workspace/app`), which would bind Al-Musaed's own data at /workspace.
      * The resolved path is what proot gets, so only a swap in the moment between here and proot's
      * start could still change it.
      */
@@ -806,7 +806,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     }
 
     /**
-     * Writes the files Locus manages in Linux. Linux programs can replace any of them with a link to
+     * Writes the files Al-Musaed manages in Linux. Linux programs can replace any of them with a link to
      * a host path (proot keeps a link's target as written), and the fake /proc files are bound into
      * the guest read-write, so each is replaced through [writeManaged] rather than written through.
      */
@@ -974,7 +974,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
     /** True when commands run on a [CommandHost] (benchmarks), where there is no distro to inspect. */
     internal val runsOnHost: Boolean get() = host != null
 
-    /** Writes Linux's DNS servers back to the ones Locus installs with (the health screen's Reset DNS). */
+    /** Writes Linux's DNS servers back to the ones Al-Musaed installs with (the health screen's Reset DNS). */
     suspend fun resetDns() = withContext(Dispatchers.IO) {
         requireReady()
         writeManaged(rootfs, "etc/resolv.conf", DEFAULT_RESOLV_CONF)

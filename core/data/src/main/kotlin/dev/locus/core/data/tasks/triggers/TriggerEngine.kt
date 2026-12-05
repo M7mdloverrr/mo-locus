@@ -101,7 +101,7 @@ class TriggerEngine(
                     throw e
                 } catch (e: Exception) {
                     decision = TriggerDecision.FAILED
-                    events.setDecision(eventId, TriggerDecision.FAILED.name, "Locus couldn't queue the run: ${e.message?.take(120) ?: e::class.java.simpleName}.")
+                    events.setDecision(eventId, TriggerDecision.FAILED.name, "Al-Musaed couldn't queue the run: ${e.message?.take(120) ?: e::class.java.simpleName}.")
                 }
             }
         }

@@ -116,7 +116,7 @@ class HelperModel @Inject constructor(
 
     companion object {
         /**
-         * The effort for quick side jobs. `low` because every route Locus sends effort on takes it: Anthropic
+         * The effort for quick side jobs. `low` because every route Al-Musaed sends effort on takes it: Anthropic
          * (low / medium / high / xhigh / max), OpenAI (not every model takes `minimal` or `none`: GPT-6.1 Sol
          * takes neither, reasoning guide) and Gemini's compatible endpoint (where 2.5's `low` and `minimal` are
          * the same 1,024-token budget). Models without the setting don't get it (each adapter checks).

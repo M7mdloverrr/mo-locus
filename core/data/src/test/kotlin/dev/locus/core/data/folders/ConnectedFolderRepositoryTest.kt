@@ -60,7 +60,7 @@ class ConnectedFolderRepositoryTest {
     }
 
     @Test
-    fun `undo puts a connected folder's file back from Locus's trash`() = runTest {
+    fun `undo puts a connected folder's file back from Al-Musaed's trash`() = runTest {
         db.conversationDao.upsert(ConversationEntity("c", "Chat", null, "", 0, 0))
         connect()
         File(vault, "daily.md").writeText("one\n")

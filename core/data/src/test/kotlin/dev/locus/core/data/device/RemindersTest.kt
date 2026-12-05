@@ -146,7 +146,7 @@ class RemindersTest {
         assertFailsWith<ToolException> { remind.execute(args("text" to "Both", "at" to "2026-11-06T17:00", "in_minutes" to 5)) }
         assertFailsWith<ToolException> { remind.execute(args("text" to "Past", "at" to "2026-11-05T17:00")) }
         g.reminderNotifier.enabled = false
-        assertTrue("Notifications for Locus are off" in remind.execute(args("text" to "Quiet", "in_minutes" to 1)).content)
+        assertTrue("Notifications for Al-Musaed are off" in remind.execute(args("text" to "Quiet", "in_minutes" to 1)).content)
 
         val list = tools.getValue(DeviceIntegrations.REMINDERS_LIST).execute(JsonObject(emptyMap())).content
         assertTrue("Tea" in list && "Call mum" in list, list)

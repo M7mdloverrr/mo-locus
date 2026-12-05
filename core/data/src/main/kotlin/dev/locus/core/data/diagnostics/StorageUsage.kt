@@ -19,7 +19,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.CoroutineContext
 
-/** A part of Locus's storage the Storage screen lists, in the order shown, with its name and what it holds. */
+/** A part of Al-Musaed's storage the Storage screen lists, in the order shown, with its name and what it holds. */
 enum class StorageArea(@param:StringRes val titleRes: Int, @param:StringRes val noteRes: Int) {
     Database(R.string.data_storage_database_title, R.string.data_storage_database_note),
     Workspace(R.string.data_storage_workspace_title, R.string.data_storage_workspace_note),
@@ -36,17 +36,17 @@ enum class StorageArea(@param:StringRes val titleRes: Int, @param:StringRes val 
 /** One area's size; [bytes] is null when it couldn't be measured. */
 data class StorageItem(val area: StorageArea, val bytes: Long?)
 
-/** What [StorageUsage.measure] found. [freeBytes]/[totalBytes] are the phone storage Locus's files live on, 0 when unknown. */
+/** What [StorageUsage.measure] found. [freeBytes]/[totalBytes] are the phone storage Al-Musaed's files live on, 0 when unknown. */
 data class StorageReport(val items: List<StorageItem>, val freeBytes: Long, val totalBytes: Long, val takenAt: Long) {
     val locusBytes: Long get() = items.sumOf { it.bytes ?: 0 }
     fun bytes(area: StorageArea): Long? = items.firstOrNull { it.area == area }?.bytes
 }
 
 /**
- * Settings → About & privacy → Diagnostics → Storage: how much space each part of Locus uses, and the
+ * Settings → About & privacy → Diagnostics → Storage: how much space each part of Al-Musaed uses, and the
  * safe clean-ups (docs/design/diagnostics.md, "Storage"). Sizes are measured off the main thread with
  * [FileTrees.size], which never follows a link: the workspace and the Linux rootfs are written by
- * programs Locus doesn't control (docs/design/linux-isolation.md).
+ * programs Al-Musaed doesn't control (docs/design/linux-isolation.md).
  */
 @Singleton
 class StorageUsage internal constructor(

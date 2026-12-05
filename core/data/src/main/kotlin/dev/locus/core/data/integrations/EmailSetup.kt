@@ -79,7 +79,7 @@ class EmailSetup @Inject constructor(
 
     /**
      * Asks Thunderbird's settings list about [address]'s domain (only the domain is sent). Only on
-     * the user's tap: Locus makes no network call for setup the user didn't ask for. Null when the
+     * the user's tap: Al-Musaed makes no network call for setup the user didn't ask for. Null when the
      * list has nothing for the domain.
      */
     suspend fun lookUp(address: String): EmailAutoconfig.Found? {

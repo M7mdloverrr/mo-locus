@@ -108,13 +108,13 @@ sealed interface LocalMcpHealth {
  * - A server starts when a chat first lists or calls its tools ([use]); a failed start is retried
  *   once, then reported as [LocalMcpHealth.Failed] with the end of its stderr.
  * - It stops after [idleTimeoutMs] with no calls in flight, when its connector is removed or
- *   changed ([stop]), when Linux is removed, and with Locus itself (its process tree ends then).
+ *   changed ([stop]), when Linux is removed, and with Al-Musaed itself (its process tree ends then).
  * - If it dies during a call, the error says so with its stderr. Only calls marked idempotent
  *   (listing tools, read-only tools) are retried, once, on a fresh process: re-running a write the
  *   server may already have done could do it twice.
  * - Its secrets are registered with [redactor] so they're scrubbed from Linux command output.
  *
- * Health lives in memory: after Locus restarts every server shows as stopped until it's used again,
+ * Health lives in memory: after Al-Musaed restarts every server shows as stopped until it's used again,
  * which is the truth (the processes ended with the app).
  */
 class LocalMcpServers(
@@ -233,7 +233,7 @@ class LocalMcpServers(
             val reason = e.unavailableReason ?: "Linux isn't installed"
             setHealth(id, LocalMcpHealth.Failed(reason, ""))
             throw ToolException(
-                "“$id” is a local MCP server that runs in Locus's Linux system, and $reason. " +
+                "“$id” is a local MCP server that runs in Al-Musaed's Linux system, and $reason. " +
                     "Ask the user to install Linux ($LINUX_INSTALL_PATH), then try again.",
             )
         } catch (e: CancellationException) {
@@ -415,7 +415,7 @@ internal class StderrTail(stream: InputStream, scope: CoroutineScope, private va
     }
 }
 
-/** Starts local MCP servers inside Locus's Linux system (proot), which must already be installed. */
+/** Starts local MCP servers inside Al-Musaed's Linux system (proot), which must already be installed. */
 class LinuxStdioLauncher(private val linux: LinuxEnvironment) : StdioLauncher {
     override suspend fun launch(launch: LocalLaunch): StdioProcess {
         val process = linux.startPiped(launch.command, launch.env)

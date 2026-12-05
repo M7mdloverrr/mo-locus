@@ -52,7 +52,7 @@ class LinuxHealthTest {
         val checks = LinuxHealth.checks(r)
         assertEquals(HealthLevel.Problem, LinuxHealth.overall(checks))
         assertEquals(LinuxFix.Repair, check(r, "roundtrip").fix)
-        assertEquals(LinuxFix.Reinstall, check(r, "files").fix, "repair only rewrites what Locus manages")
+        assertEquals(LinuxFix.Reinstall, check(r, "files").fix, "repair only rewrites what Al-Musaed manages")
         assertEquals(
             EngineText.Res(R.string.linux_health_files_damaged_missing_and_db, EngineText.Plain("/bin/sh, /lib/apk/db/installed")),
             check(r, "files").detail,
@@ -128,7 +128,7 @@ class LinuxHealthTest {
 
     @Test
     fun `a service a restart ended is not a problem unless it was meant to start`() {
-        // Stopped by a restart of Locus or the phone, not set to start: no check, so the verdict stays OK.
+        // Stopped by a restart of Al-Musaed or the phone, not set to start: no check, so the verdict stays OK.
         val lost = healthy().copy(services = listOf(service(lostOnRestart = true)))
         val checks = LinuxHealth.checks(lost)
         assertTrue(checks.none { it.id == "service:api" }, "$checks")
@@ -139,7 +139,7 @@ class LinuxHealthTest {
         assertNull(LinuxHealth.serviceCheck(service(exitCode = 0)))
         assertEquals(LinuxEnvironment.ServiceState.Finished, service(exitCode = 0).state)
 
-        // Set to start when Locus opens but not running: a warning with Start.
+        // Set to start when Al-Musaed opens but not running: a warning with Start.
         val due = check(healthy().copy(services = listOf(service(lostOnRestart = true, autostart = true))), "service:api")
         assertEquals(HealthLevel.Warning, due.level)
         assertEquals(LinuxFix.StartService, due.fix)

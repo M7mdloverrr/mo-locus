@@ -65,7 +65,7 @@ class ChatShortcutPlanTest {
         }
         assertNull(ChatShortcutPlan.shareTarget("recent", plan), "not a chat shortcut id")
         assertNull(ChatShortcutPlan.shareTarget(null, plan))
-        // With Lock Locus on there are no chat shortcuts, so no share names a chat.
+        // With Lock Al-Musaed on there are no chat shortcuts, so no share names a chat.
         val locked = ChatShortcutPlan.plan(chats, lock = dev.locus.core.model.AppLockSettings(enabled = true))
         assertNull(ChatShortcutPlan.shareTarget(ChatShortcutPlan.idOf("recent"), locked))
     }

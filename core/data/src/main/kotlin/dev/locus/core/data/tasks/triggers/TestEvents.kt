@@ -12,7 +12,7 @@ import dev.locus.core.model.TriggerSource
 object TestEvents {
     fun of(trigger: TaskTrigger, text: String, now: Long): IncomingEvent {
         val body = text.ifBlank { "Test event" }
-        val header = "Source: a test event sent from Locus's Tasks screen, shaped as a ${trigger.source.noun}"
+        val header = "Source: a test event sent from Al-Musaed's Tasks screen, shaped as a ${trigger.source.noun}"
         return when (trigger.source) {
             TriggerSource.CALENDAR -> IncomingEvent(
                 TriggerSource.CALENDAR, "test:$now", now, body, body,

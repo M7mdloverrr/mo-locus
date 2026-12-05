@@ -52,10 +52,10 @@ class WidgetWordsTest {
         assertEquals("Done", WidgetWords.runText(res, run.copy(text = null)))
         assertEquals("Failed", WidgetWords.runText(res, run.copy(result = WidgetRunResult.FAILED, text = null)))
         assertEquals("Stopped", WidgetWords.runText(res, run.copy(result = WidgetRunResult.STOPPED, text = null)))
-        // With Lock Locus on: no title, no answer.
+        // With Lock Al-Musaed on: no title, no answer.
         val hidden = WidgetRun(null, WidgetRunResult.DONE, null, 1, hidden = true)
         assertEquals("Scheduled task · 7:02", WidgetWords.runLabel(res, hidden, "7:02"))
-        assertEquals("Open Locus to read it.", WidgetWords.runText(res, hidden))
+        assertEquals("Open Al-Musaed to read it.", WidgetWords.runText(res, hidden))
         assertEquals("Next: Evening recap · 18:00", WidgetWords.next(res, WidgetNext("Evening recap", 1), "18:00"))
         assertEquals("Next task: 18:00", WidgetWords.next(res, WidgetNext(null, 1), "18:00"))
         assertEquals("Next: Morning digest · tomorrow 2:46 PM or later", WidgetWords.next(res, WidgetNext("Morning digest", 1, earliest = true), "tomorrow 2:46 PM"))

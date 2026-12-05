@@ -6,11 +6,11 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 
 /**
- * Checks for the host folders and files Locus binds into Linux (`/tmp`, `/workspace`, the fake /proc
+ * Checks for the host folders and files Al-Musaed binds into Linux (`/tmp`, `/workspace`, the fake /proc
  * files, the shadow folder). proot resolves links in a binding's host path (`realpath2` in
  * `new_binding`, src/path/binding.c), and each of these is writable from inside Linux at its bind
  * point, so a program can delete one and leave a link to any host path in its place
- * (`rmdir /tmp; ln -s /data/data/dev.locus /tmp`). The next proot would then bind Locus's own data
+ * (`rmdir /tmp; ln -s /data/data/dev.locus /tmp`). The next proot would then bind Al-Musaed's own data
  * into Linux. See docs/design/linux-isolation.md, "Bind points".
  */
 internal object BindSources {
@@ -33,17 +33,17 @@ internal object BindSources {
      * when it leads outside, or through a link that leads nowhere. [root] itself must not be a link.
      */
     fun inside(root: File, dir: File): File {
-        if (FileTrees.isLink(root)) throw IllegalStateException("The workspace folder is a link Linux made; Locus won't give it to Linux.")
+        if (FileTrees.isLink(root)) throw IllegalStateException("The workspace folder is a link Linux made; Al-Musaed won't give it to Linux.")
         val realRoot = root.canonicalFile
         val real = dir.canonicalFile
         if (real != realRoot && !real.path.startsWith(realRoot.path + File.separator)) {
-            throw IllegalStateException("This project's folder leads outside the workspace (a link Linux made?), so Locus won't give it to Linux.")
+            throw IllegalStateException("This project's folder leads outside the workspace (a link Linux made?), so Al-Musaed won't give it to Linux.")
         }
         // Whatever canonicalisation couldn't resolve and is still a link is a dangling one: mkdirs and
         // proot would follow it to wherever it points once that exists.
         var at: File? = real
         while (at != null && at != realRoot) {
-            if (FileTrees.isLink(at)) throw IllegalStateException("This project's folder goes through a broken link, so Locus won't give it to Linux.")
+            if (FileTrees.isLink(at)) throw IllegalStateException("This project's folder goes through a broken link, so Al-Musaed won't give it to Linux.")
             at = at.parentFile
         }
         return real

@@ -28,7 +28,7 @@ class RestoredDatabaseCheckTest {
     private val check = RestoredDatabaseCheck(driver)
 
     /**
-     * A database shaped like Locus's (a table with an index, and an external-content FTS5 index over it
+     * A database shaped like Al-Musaed's (a table with an index, and an external-content FTS5 index over it
      * like `message_fts`), in WAL mode like Room's, copied out with `VACUUM INTO` as a backup does.
      * [damage] runs on the live database before the copy.
      */
@@ -113,7 +113,7 @@ class RestoredDatabaseCheckTest {
         assertFalse(db.exists())
     }
 
-    /** A phone with Locus's restore layout, holding a sound database of its own. */
+    /** A phone with Al-Musaed's restore layout, holding a sound database of its own. */
     private class Phone(val root: File) {
         val db = File(root, "databases/locus.db")
         val settings = File(root, "files/datastore/settings.json")

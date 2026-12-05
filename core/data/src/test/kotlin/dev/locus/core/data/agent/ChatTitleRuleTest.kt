@@ -11,7 +11,7 @@ class ChatTitleRuleTest {
 
     @Test
     fun `small talk is recognised, requests aren't`() {
-        listOf("hi", "Hi!", "hey there 👋", "Good morning, Locus", "thanks", "how are you?", "hello").forEach { assertTrue(HelperModel.isSmallTalk(it), it) }
+        listOf("hi", "Hi!", "hey there 👋", "Good morning, Al-Musaed", "thanks", "how are you?", "hello").forEach { assertTrue(HelperModel.isSmallTalk(it), it) }
         listOf("hi, redesign my portfolio", "fix the test", "hello world in rust", "(attachment)", "").forEach { assertFalse(HelperModel.isSmallTalk(it), it) }
     }
 

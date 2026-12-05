@@ -98,7 +98,7 @@ class PublishedPagesFile(private val file: File, private val clock: () -> Long =
 /**
  * Publish to your own host: which deploy integrations are set up, the vault values to keep out of a
  * page, a fresh folder to build a page in, the deploy itself ([SitePublisher], the same code the
- * deploy tools run) and the list of published pages. No Locus server is involved.
+ * deploy tools run) and the list of published pages. No Al-Musaed server is involved.
  */
 @Singleton
 class PublishService(

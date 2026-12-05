@@ -130,7 +130,7 @@ class RunResultTest {
         val run = runner.awaitRun(id)!!
         assertEquals(TaskOutcome.STOPPED, run.outcome)
         assertNull(run.answer)
-        assertEquals("The task stopped. Stopped in Locus.", TelegramRemoteHub.remoteReply(run))
+        assertEquals("The task stopped. Stopped in Al-Musaed.", TelegramRemoteHub.remoteReply(run))
     }
 
     @Test

@@ -106,7 +106,7 @@ class AndroidImagePreparer @Inject constructor() : ImagePreparer {
     }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
 
     private fun undecodable(mimeType: String) =
-        ToolException("Locus couldn't decode this ${mimeType.removePrefix("image/").uppercase()} image; it may be damaged, or in a variant this phone can't read.")
+        ToolException("Al-Musaed couldn't decode this ${mimeType.removePrefix("image/").uppercase()} image; it may be damaged, or in a variant this phone can't read.")
 
     private companion object {
         /** Scaling down to fit [ImageFiles.MAX_BYTES] stops here. */

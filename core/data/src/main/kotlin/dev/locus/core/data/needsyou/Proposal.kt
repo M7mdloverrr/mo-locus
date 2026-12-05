@@ -28,13 +28,13 @@ enum class ProposalStatus {
     /** Approved and ran. */
     DONE,
 
-    /** Approved, but it failed, or Locus's checks stopped it when it was about to run. */
+    /** Approved, but it failed, or Al-Musaed's checks stopped it when it was about to run. */
     FAILED,
 
     /** The user declined it. */
     DECLINED,
 
-    /** Locus was closed while it ran: it may or may not have happened, and it never runs again. */
+    /** Al-Musaed was closed while it ran: it may or may not have happened, and it never runs again. */
     INTERRUPTED,
 
     /** It came back with a restored backup: shown, never run (it may have run after the backup was made). */

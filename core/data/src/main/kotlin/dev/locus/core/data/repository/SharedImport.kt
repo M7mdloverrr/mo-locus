@@ -1,20 +1,20 @@
 package dev.locus.core.data.repository
 
 /**
- * What another app may hand Locus through "Share". Shared files are copied with Locus's own
- * permissions, so a `file://` URI would let any app make Locus copy its private files (the database,
+ * What another app may hand Al-Musaed through "Share". Shared files are copied with Al-Musaed's own
+ * permissions, so a `file://` URI would let any app make Al-Musaed copy its private files (the database,
  * the vault's keyset) into the workspace, where the agent and the Files app can read them. Only
- * `content://` URIs from other apps' providers are taken; Locus's own providers are refused too.
+ * `content://` URIs from other apps' providers are taken; Al-Musaed's own providers are refused too.
  */
 object SharedImport {
     /** The largest file a share may copy into the workspace. */
     const val MAX_BYTES: Long = 200L * 1024 * 1024
 
-    /** Why [scheme]/[authority] can't be imported, or null when it can. [ownPackage] is Locus's application id. */
+    /** Why [scheme]/[authority] can't be imported, or null when it can. [ownPackage] is Al-Musaed's application id. */
     fun refusal(scheme: String?, authority: String?, ownPackage: String): String? = when {
         !scheme.equals("content", ignoreCase = true) -> "only files shared from another app can be imported"
         authority.isNullOrBlank() -> "the link has no source app"
-        authority.split(';').any { isOwn(it.trim(), ownPackage) } -> "it points into Locus itself"
+        authority.split(';').any { isOwn(it.trim(), ownPackage) } -> "it points into Al-Musaed itself"
         else -> null
     }
 

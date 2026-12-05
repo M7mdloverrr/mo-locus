@@ -6,7 +6,7 @@ import dev.locus.core.model.Role
 
 /**
  * What search indexes for a message: what a person would look for, as plain text. A user message gives
- * the names of the files attached to it and the text they typed (without the notes Locus adds for the
+ * the names of the files attached to it and the text they typed (without the notes Al-Musaed adds for the
  * model); an assistant reply gives its text. Reasoning, tool calls, tool results and compaction
  * checkpoints give nothing: they are long, mostly machine-made, and would make every search noisy.
  *

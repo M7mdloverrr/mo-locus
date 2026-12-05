@@ -3,28 +3,28 @@ package dev.locus.core.linux
 import java.io.File
 
 /**
- * Keeps Linux programs away from Locus's own processes (docs/design/linux-isolation.md).
+ * Keeps Linux programs away from Al-Musaed's own processes (docs/design/linux-isolation.md).
  *
- * Linux runs as the app's own uid, so the kernel lets it open `/proc/<pid>/fd/<n>` of Locus's main
- * process, which reaches the files Locus has open (the database, settings) whatever proot's path
+ * Linux runs as the app's own uid, so the kernel lets it open `/proc/<pid>/fd/<n>` of Al-Musaed's main
+ * process, which reaches the files Al-Musaed has open (the database, settings) whatever proot's path
  * translation says: proot leaves `/proc/<pid>/fd/<n>` unresolved on purpose (`readlink_proc` in its
  * `src/path/proc.c` returns `DONT_CANONICALIZE`) and hands it to the kernel. Two layers stop that:
  *
- * 1. [makeNotDumpable], in every Locus process at startup. The kernel then refuses ptrace-mode
+ * 1. [makeNotDumpable], in every Al-Musaed process at startup. The kernel then refuses ptrace-mode
  *    access from same-uid processes without CAP_SYS_PTRACE: `fd`, `cwd`, `root`, `exe`, `environ`,
  *    `mem`, `maps` and `map_files` under `/proc/<pid>` and `/proc/<pid>/task/<tid>`, plus `ptrace`
  *    and `process_vm_readv`, for every thread, including ones started later.
- * 2. [ProotArgs.build] binds an empty directory over `/proc/<pid>` of each Locus process and thread
+ * 2. [ProotArgs.build] binds an empty directory over `/proc/<pid>` of each Al-Musaed process and thread
  *    that exists when a command starts ([AppProcesses.find]), so even path lookups never reach the
  *    kernel; and over the binder devices, so Linux programs can't call Android services (Keystore
- *    among them) as Locus.
+ *    among them) as Al-Musaed.
  */
 object ProcIsolation {
     /** `PR_SET_DUMPABLE` from `<linux/prctl.h>`; also android.system.OsConstants.PR_SET_DUMPABLE. */
     private const val PR_SET_DUMPABLE = 4
 
     /**
-     * Makes this process non-dumpable. Children Locus starts (proot) are dumpable again after
+     * Makes this process non-dumpable. Children Al-Musaed starts (proot) are dumpable again after
      * `execve`, so proot can still trace the programs it runs. Native crash reports still work:
      * Android's crash handler sets the flag back while it dumps. Returns false if the call failed.
      */
@@ -32,12 +32,12 @@ object ProcIsolation {
 
     /**
      * Binder device nodes. Linux programs have no use for them, and through them a program running
-     * as Locus's uid could ask Android services, the Keystore included, for anything Locus may ask.
+     * as Al-Musaed's uid could ask Android services, the Keystore included, for anything Al-Musaed may ask.
      */
     internal val BINDER_DEVICES = listOf("/dev/binder", "/dev/hwbinder", "/dev/vndbinder", "/dev/binderfs")
 }
 
-/** Finds Locus's own processes and their threads, the ones Linux programs must not see. */
+/** Finds Al-Musaed's own processes and their threads, the ones Linux programs must not see. */
 internal object AppProcesses {
     /**
      * Process and thread ids under [procRoot] (normally `/proc`) owned by [uid] whose command line
@@ -71,13 +71,13 @@ internal object AppProcesses {
 
 /**
  * Finds the processes that hold a local MCP server's secrets, to hide them from every other Linux
- * launch the way [AppProcesses] hides Locus's own (docs/design/linux-isolation.md, "Local MCP
+ * launch the way [AppProcesses] hides Al-Musaed's own (docs/design/linux-isolation.md, "Local MCP
  * server secrets"). A server gets its secrets as environment variables, which any same-uid process
  * can read through `/proc/<pid>/environ`; with `/proc/<pid>` shadowed, a later command can't name it.
  */
 internal object SecretProcesses {
     /**
-     * [roots] (the proot processes Locus started with secrets) and every process below them, by the
+     * [roots] (the proot processes Al-Musaed started with secrets) and every process below them, by the
      * parent ids in `/proc/<pid>/stat`, with their threads. proot passes the environment on to the
      * program it starts, and `npx`, `uvx` and shells pass it on to theirs, so the whole tree has it.
      */

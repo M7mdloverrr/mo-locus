@@ -75,7 +75,7 @@ class McpClients @Inject constructor(
     private val _health = MutableStateFlow(RemoteMcpHealth())
 
     /**
-     * What Locus last saw of each remote server in this run: whether connecting and listing tools
+     * What Al-Musaed last saw of each remote server in this run: whether connecting and listing tools
      * worked. Used to pick, when a chat is created, whether to rely on a vendor's server (see
      * [McpPreference]). Local servers report through [LocalMcpServers.health] instead.
      */
@@ -107,7 +107,7 @@ class McpClients @Inject constructor(
             // call signs in afresh, and the agent decides whether to call again.
             if (!idempotent && connector.auth.type == "oauth" && isAuthFailure(e)) {
                 forget(id)
-                throw ToolException("“$id” refused the sign-in, so Locus renewed it. The call may not have run: check before calling it again.")
+                throw ToolException("“$id” refused the sign-in, so Al-Musaed renewed it. The call may not have run: check before calling it again.")
             }
             if (e is kotlinx.coroutines.CancellationException || connector.auth.type != "oauth" || !isAuthFailure(e)) throw e
             forget(id)
@@ -150,7 +150,7 @@ class McpClients @Inject constructor(
         // A session issued for another server (RFC 8707 resource) is never sent here.
         val resource = runCatching { signIn.sessionResource(connector.auth.secret) }.getOrNull()
         if (resource != null && !McpOAuth.covers(resource, connector.baseUrl)) {
-            throw ToolException("“${connector.id}”'s saved sign-in is for $resource, not ${connector.host}, so Locus didn't send it. Ask the user to sign in again under Library → Connectors.")
+            throw ToolException("“${connector.id}”'s saved sign-in is for $resource, not ${connector.host}, so Al-Musaed didn't send it. Ask the user to sign in again under Library → Connectors.")
         }
         throw ToolException("“${connector.id}” needs the user to sign in. Ask them to tap Sign in under Library → Connectors.")
     }
@@ -195,7 +195,7 @@ class McpClients @Inject constructor(
     /** Why [tool] of [id] can't be called in this chat (held back by its pin), or null when it can. */
     suspend fun refusal(id: String, tool: String): String? = toolLists[id]?.let { pins.refusal(id, it, tool) }
 
-    /** [id]'s approved tools if Locus has already fetched its list, without asking the server; null otherwise. */
+    /** [id]'s approved tools if Al-Musaed has already fetched its list, without asking the server; null otherwise. */
     fun cachedTools(id: String): List<McpTool>? = toolLists[id]?.let { pins.cachedFilter(id, it) }
 
     /** Lists [id]'s tools afresh to see whether it works now; the outcome lands in [health]. */
@@ -231,7 +231,7 @@ class McpClients @Inject constructor(
 
 /**
  * Remote MCP servers that answered (listed their tools) and ones whose last attempt failed, with why,
- * since Locus started. [generation] moves when a connector changes, so screens re-read it.
+ * since Al-Musaed started. [generation] moves when a connector changes, so screens re-read it.
  */
 data class RemoteMcpHealth(
     val working: Set<String> = emptySet(),

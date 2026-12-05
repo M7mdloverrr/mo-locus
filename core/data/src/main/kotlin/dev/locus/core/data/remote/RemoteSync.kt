@@ -82,7 +82,7 @@ data class SyncReport(
 /**
  * Incremental two-way sync of one project folder over SFTP (docs/design/remote-execution.md):
  * - **up**, before each command: files changed on the phone since the last agreed state are uploaded,
- *   and files deleted on the phone are deleted on the machine (only ones Locus had copied there).
+ *   and files deleted on the phone are deleted on the machine (only ones Al-Musaed had copied there).
  * - **down**, after it: files the command created, changed or deleted on the machine come back.
  *
  * A file changed on both sides (rare: the phone's side is synced right before each command) keeps the
@@ -99,7 +99,7 @@ class RemoteSync(
     private val rules: SyncRules,
     private val secrets: Collection<String>,
     /**
-     * Locus's private storage, outside the workspace, where each [down] makes its own folder for downloads
+     * Al-Musaed's private storage, outside the workspace, where each [down] makes its own folder for downloads
      * to wait in before they're checked and put in place.
      */
     private val tmpParent: File,

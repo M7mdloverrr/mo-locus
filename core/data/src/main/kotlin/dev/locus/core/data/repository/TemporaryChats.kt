@@ -147,7 +147,7 @@ class TemporaryChats @Inject constructor(
         return true
     }
 
-    /** One saved long output (`.locus/out/<name>`), only if it's a plain file of Locus's own naming. */
+    /** One saved long output (`.locus/out/<name>`), only if it's a plain file of Al-Musaed's own naming. */
     private fun deleteSpill(name: String) {
         runCatching {
             val dir = File(workspace.base, SavedOutput.DIR)

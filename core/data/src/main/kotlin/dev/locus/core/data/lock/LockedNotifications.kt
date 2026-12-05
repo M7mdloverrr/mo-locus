@@ -6,20 +6,20 @@ import dev.locus.core.data.R
 import dev.locus.core.model.AppLockSettings
 
 /**
- * How Locus's notifications change with the lock on (docs/design/app-lock.md, "Notifications").
+ * How Al-Musaed's notifications change with the lock on (docs/design/app-lock.md, "Notifications").
  * Pure apart from the builder calls, so the rules are tested on the JVM.
  *
- * - With Lock Locus on, a notification is VISIBILITY_PRIVATE with a public version that says only
- *   "Locus" and "Unlock to see details": a secure lock screen shows that instead of the content
+ * - With Lock Al-Musaed on, a notification is VISIBILITY_PRIVATE with a public version that says only
+ *   "Al-Musaed" and "Unlock to see details": a secure lock screen shows that instead of the content
  *   (developer.android.com/reference/android/app/Notification#VISIBILITY_PRIVATE).
- * - With Lock Locus on, every action needs the phone unlocked: `setAuthenticationRequired(true)` on
+ * - With Lock Al-Musaed on, every action needs the phone unlocked: `setAuthenticationRequired(true)` on
  *   Android 12+ (API 31), where the system shows the keyguard first. Below 31 that call does nothing,
- *   so the actions are left off and a tap opens Locus, which shows its own lock.
+ *   so the actions are left off and a tap opens Al-Musaed, which shows its own lock.
  * - Allow and Continue need the phone unlocked whatever the lock setting. Below Android 12 nothing can
  *   enforce that, so they are never offered there: Deny, Stop and the question's answers stay, and a tap
- *   opens Locus to allow or continue ([actionOffered]).
+ *   opens Al-Musaed to allow or continue ([actionOffered]).
  * - A locked chat's text never goes into a notification, lock on or off: [lockedChatText] replaces it,
- *   and its approval or question offers no actions, only a tap that opens Locus.
+ *   and its approval or question offers no actions, only a tap that opens Al-Musaed.
  */
 object LockedNotifications {
     /** Actions may be offered: always with the lock off; with it on, only where Android can ask for the unlock first. */

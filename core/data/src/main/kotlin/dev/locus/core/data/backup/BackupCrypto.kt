@@ -191,11 +191,11 @@ enum class BackupError {
      * was already damaged when the backup was made.
      */
     DatabaseDamaged,
-    /** Made by a newer Locus whose file format this one doesn't know. */
+    /** Made by a newer Al-Musaed whose file format this one doesn't know. */
     NewerFormat,
-    /** Its database is newer than this app's; update Locus first. */
+    /** Its database is newer than this app's; update Al-Musaed first. */
     NewerSchema,
-    /** Same database version, but its settings or agent-home layout is newer than this app's; update Locus first. */
+    /** Same database version, but its settings or agent-home layout is newer than this app's; update Al-Musaed first. */
     NewerContent,
     /** A task is running; restoring would pull its data from under it. */
     RunActive,

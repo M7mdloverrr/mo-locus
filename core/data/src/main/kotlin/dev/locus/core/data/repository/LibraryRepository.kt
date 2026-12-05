@@ -83,7 +83,7 @@ sealed interface KeyState {
     /** Saved for, or signed in to, this connector's own address (or it needs no auth). */
     data object Ready : KeyState
 
-    /** Saved before Locus recorded addresses, and shared or ambiguous: the user confirms where it goes. */
+    /** Saved before Al-Musaed recorded addresses, and shared or ambiguous: the user confirms where it goes. */
     data object Unconfirmed : KeyState
 
     /** Saved for other addresses (or a sign-in issued for another server); never sent here. */
@@ -107,7 +107,7 @@ data class Library(
     val connectors: List<ConnectorEntry>,
     /** Helper (sub-agent) definitions: drafts waiting for review first, then active ones. */
     val agents: List<AgentHome.AgentDefinition> = emptyList(),
-    /** Local MCP servers need Locus's Linux system; Library says so when it's missing. */
+    /** Local MCP servers need Al-Musaed's Linux system; Library says so when it's missing. */
     val linuxInstalled: Boolean = true,
     /** Built-in integrations (ids) with a key saved in Settings → Integrations; names only, never values. */
     val savedIntegrationKeys: Set<String> = emptySet(),
@@ -297,7 +297,7 @@ class LibraryRepository @Inject constructor(
     suspend fun approveTools(id: String, names: Set<String>? = null) = mcp.pins.approve(id, names)
 
     /**
-     * A server the user adds themselves is trusted and active right away. Without a token, Locus
+     * A server the user adds themselves is trusted and active right away. Without a token, Al-Musaed
      * asks the server whether it needs OAuth and, if so, starts the browser sign-in.
      */
     suspend fun addMcpServer(name: String, url: String, token: String?) {
@@ -614,7 +614,7 @@ class LibraryRepository @Inject constructor(
 
     private suspend fun <T> io(block: () -> T): T = withContext(ioDispatcher) { block() }.also { refresh() }
 
-    /** The descriptions Locus writes for connectors the user adds; saved in English (the model reads them), worded by Library. */
+    /** The descriptions Al-Musaed writes for connectors the user adds; saved in English (the model reads them), worded by Library. */
     companion object {
         /** A remote MCP server's, followed by its host. */
         const val REMOTE_DESCRIPTION = "MCP server at "

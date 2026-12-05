@@ -70,12 +70,12 @@ class ProviderDraftsTest {
     @Test
     fun `approval seals the provider and its address exactly as one the user added, and takes the draft away`() = runTest {
         val g = TestGraph(backgroundScope, quiet)
-        g.settingsRepository.addProviderDraft(draft(url = "https://api.groq.com/openai/v1", headers = mapOf("X-Title" to "Locus")))
+        g.settingsRepository.addProviderDraft(draft(url = "https://api.groq.com/openai/v1", headers = mapOf("X-Title" to "Al-Musaed")))
         val approved = ProviderDrafts.approved(
             g.settingsRepository.current().providerDrafts.single(), "groq-1", "Groq", ProviderDraftApi.OPENAI_CHAT,
             "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", requiresKey = true, headerNames = listOf("X-Title"),
         )
-        assertTrue(g.settingsRepository.approveProviderDraft("draft-1", approved, " gsk_typed_by_the_user ", mapOf("X-Title" to "Locus")))
+        assertTrue(g.settingsRepository.approveProviderDraft("draft-1", approved, " gsk_typed_by_the_user ", mapOf("X-Title" to "Al-Musaed")))
         val s = g.settingsRepository.current()
         assertTrue(s.providerDrafts.isEmpty())
         val p = s.providers.single { it.id == "groq-1" }
@@ -85,11 +85,11 @@ class ProviderDraftsTest {
         // Not made the default: the user already has one, as when they add a provider themselves.
         assertEquals(ScriptedProvider.config.id, s.defaultProviderId)
         assertEquals("gsk_typed_by_the_user", g.secrets.get(SecretStore.providerKey("groq-1")))
-        assertEquals("Locus", g.secrets.get(SecretStore.providerHeader("groq-1", "X-Title")))
+        assertEquals("Al-Musaed", g.secrets.get(SecretStore.providerHeader("groq-1", "X-Title")))
         // Exactly what the provider editor saves for the same provider typed in by the user: same settings, same
         // endpoint-seal payload (the app's settings store seals every write), same vault entries.
         val byHand = TestGraph(backgroundScope, quiet)
-        byHand.settingsRepository.saveProvider(approved, "gsk_typed_by_the_user", dev.locus.core.data.network.NetworkSecretEdits(mapOf("X-Title" to "Locus")))
+        byHand.settingsRepository.saveProvider(approved, "gsk_typed_by_the_user", dev.locus.core.data.network.NetworkSecretEdits(mapOf("X-Title" to "Al-Musaed")))
         val manual = byHand.settingsRepository.current()
         assertEquals(manual.providers, s.providers)
         assertEquals(manual.defaultProviderId, s.defaultProviderId)

@@ -35,7 +35,7 @@ class ProposalRepository(
         val now = clock()
         dao.pendingDuplicate(draft.conversationId, draft.toolName, draft.argumentsJson, now)?.let { return ProposalReceipt.Recorded(it, duplicate = true) }
         if (dao.pendingCount(now) >= Proposals.MAX_PENDING) {
-            return ProposalReceipt.Refused("${Proposals.MAX_PENDING} proposals are already waiting for the user, the most Locus keeps.")
+            return ProposalReceipt.Refused("${Proposals.MAX_PENDING} proposals are already waiting for the user, the most Al-Musaed keeps.")
         }
         val id = ids()
         dao.insert(Proposal.entity(id, draft, origin, now, now + Proposals.EXPIRY_MS))
@@ -71,6 +71,6 @@ class ProposalRepository(
 
     /** At startup: a proposal a dead process was running is never run again. */
     suspend fun recoverInterrupted() {
-        dao.interruptRunning("Locus was closed while it ran, so it may or may not have happened.")
+        dao.interruptRunning("Al-Musaed was closed while it ran, so it may or may not have happened.")
     }
 }

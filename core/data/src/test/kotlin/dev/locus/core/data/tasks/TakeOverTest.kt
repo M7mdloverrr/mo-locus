@@ -150,7 +150,7 @@ class TakeOverTest {
         val task = f.task()
         assertEquals(TaskRunOutcome.STOPPED.name, task.lastOutcome)
         assertNull(task.runWorkId)
-        // Locus wasn't on screen any more: the notification says so.
+        // Al-Musaed wasn't on screen any more: the notification says so.
         assertEquals("Weather: stopped", f.notified.single().first)
         assertTrue(f.notified.single().second.startsWith(ScheduledRun.TAKEN_OVER_SUMMARY))
         val state = f.graph.runner.states.value.getValue(chat)

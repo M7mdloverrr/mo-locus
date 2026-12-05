@@ -33,7 +33,7 @@ class WorkspaceDocumentsProvider : DocumentsProvider() {
         newRow().apply {
             add(Root.COLUMN_ROOT_ID, ROOT_ID)
             add(Root.COLUMN_DOCUMENT_ID, ROOT_DOC)
-            add(Root.COLUMN_TITLE, "Locus workspace")
+            add(Root.COLUMN_TITLE, "Al-Musaed workspace")
             add(Root.COLUMN_FLAGS, Root.FLAG_SUPPORTS_CREATE or Root.FLAG_SUPPORTS_IS_CHILD or Root.FLAG_LOCAL_ONLY)
             add(Root.COLUMN_ICON, context!!.applicationInfo.icon)
             add(Root.COLUMN_AVAILABLE_BYTES, workspace.root.freeSpace)
@@ -82,7 +82,7 @@ class WorkspaceDocumentsProvider : DocumentsProvider() {
         flags = if (file.isDirectory) flags or Document.FLAG_DIR_SUPPORTS_CREATE else flags or Document.FLAG_SUPPORTS_WRITE
         cursor.newRow().apply {
             add(Document.COLUMN_DOCUMENT_ID, id)
-            add(Document.COLUMN_DISPLAY_NAME, if (id == ROOT_DOC) "Locus workspace" else file.name)
+            add(Document.COLUMN_DISPLAY_NAME, if (id == ROOT_DOC) "Al-Musaed workspace" else file.name)
             add(Document.COLUMN_SIZE, if (file.isFile) file.length() else null)
             add(Document.COLUMN_MIME_TYPE, mimeType(file))
             add(Document.COLUMN_LAST_MODIFIED, file.lastModified())

@@ -46,7 +46,7 @@ class CrashRecorder internal constructor(
         /** The app version, Android version and device, for the top of every report. */
         fun environment(context: Context): String {
             val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
-            return "Locus ${version ?: "?"} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}"
+            return "Al-Musaed ${version ?: "?"} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}"
         }
 
         /** The report for [error] on [threadName]: environment, thread, and the full stack trace with causes, scrubbed. */

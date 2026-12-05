@@ -154,7 +154,7 @@ class ChatImporterTest {
         val readKyoto = read.execute(buildJsonObject { put("id", kyotoId) }).content
         assertTrue(UntrustedContent.OPEN in readKyoto && "Arashiyama" in readKyoto.substringAfter(UntrustedContent.OPEN), readKyoto)
         assertTrue(Taint.isSource("chat_history_read", readKyoto))
-        // A Locus chat reads as before: not outside content.
+        // A Al-Musaed chat reads as before: not outside content.
         assertFalse(Taint.isSource("chat_history_read", read.execute(buildJsonObject { put("id", own) }).content))
 
         // Search: the user's own chat stays unmarked, the imported one is inside the markers.

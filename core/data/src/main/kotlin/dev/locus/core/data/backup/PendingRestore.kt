@@ -103,7 +103,7 @@ class PendingRestore internal constructor(
                 // A process died mid-swap. Rolling back is the one unambiguous direction: a part may
                 // have been half-copied, and the stage may be part-moved. Without a journal nothing
                 // was touched yet; the attempt is still reported, not repeated.
-                fail("Locus stopped while the backup was being put in place.")
+                fail("Al-Musaed stopped while the backup was being put in place.")
                 false
             }
             confirmed.exists() -> swap()

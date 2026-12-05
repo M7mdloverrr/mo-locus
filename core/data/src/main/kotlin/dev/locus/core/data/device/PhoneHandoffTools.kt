@@ -22,7 +22,7 @@ import java.io.File
 fun phoneHandoffTools(phone: PhoneIntegrations, workspace: Workspace, scrubber: suspend () -> SecretScrubber): List<Tool> =
     listOf(ContactAdd(phone), SaveFile(phone, workspace), Copy(phone, scrubber))
 
-private const val NOT_ON_SCREEN = "Locus isn't on screen, so it can't open that now. Ask the user to open Locus and try again."
+private const val NOT_ON_SCREEN = "Al-Musaed isn't on screen, so it can't open that now. Ask the user to open Al-Musaed and try again."
 
 internal class ContactAdd(private val phone: PhoneIntegrations) : Tool {
     override val risk = ToolRisk.WRITE
@@ -33,7 +33,7 @@ internal class ContactAdd(private val phone: PhoneIntegrations) : Tool {
     override val spec = ToolSpec(
         DeviceIntegrations.CONTACT_ADD,
         "Open the phone's Contacts app on a new contact filled in with these details, for the user to check and save. " +
-            "Nothing is saved unless they do; Locus can't read contacts.",
+            "Nothing is saved unless they do; Al-Musaed can't read contacts.",
         ObjectSchema()
             .string("name", "Full name.")
             .string("phones", "Phone numbers, comma-separated (at most 3).", required = false)
@@ -73,7 +73,7 @@ internal class ContactAdd(private val phone: PhoneIntegrations) : Tool {
 }
 
 internal class SaveFile(private val phone: PhoneIntegrations, private val workspace: Workspace) : Tool {
-    // The file leaves Locus's sandbox, but only to where the user picks in the system picker, which is the confirmation.
+    // The file leaves Al-Musaed's sandbox, but only to where the user picks in the system picker, which is the confirmation.
     override val risk = ToolRisk.WRITE
     override val defaultPolicy = ToolPolicy.ALLOW
     override val runsAlone = true
@@ -156,8 +156,8 @@ internal class Copy(private val phone: PhoneIntegrations, private val scrubber: 
 
     override val spec = ToolSpec(
         DeviceIntegrations.COPY,
-        "Copy text to the phone's clipboard for the user to paste elsewhere. Secrets from Locus's vault and credential-like " +
-            "tokens are removed first. Locus can't read the clipboard.",
+        "Copy text to the phone's clipboard for the user to paste elsewhere. Secrets from Al-Musaed's vault and credential-like " +
+            "tokens are removed first. Al-Musaed can't read the clipboard.",
         ObjectSchema().string("text", "The text to copy (at most ${MAX_CHARS / 1000}k characters).").build(),
     )
 
@@ -168,7 +168,7 @@ internal class Copy(private val phone: PhoneIntegrations, private val scrubber: 
         if (text.isBlank()) throw ToolException("Give the text to copy.")
         if (text.length > MAX_CHARS) throw ToolException("At most $MAX_CHARS characters.")
         val clean = scrubber().scrub(text)
-        if (!phone.copy(clean, "Locus")) return ToolResult.error("Couldn't copy to the clipboard.")
+        if (!phone.copy(clean, "Al-Musaed")) return ToolResult.error("Couldn't copy to the clipboard.")
         val removed = clean != text
         return ToolResult(
             "Copied ${clean.length} characters to the clipboard (marked sensitive, so Android doesn't show it in its preview)." +

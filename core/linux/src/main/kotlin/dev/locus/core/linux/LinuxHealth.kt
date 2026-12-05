@@ -38,7 +38,7 @@ data class LinuxReport(
     /** Files without which Linux or apk can't work. [missing] are paths inside Linux (`/bin/sh`). */
     data class Integrity(val missing: List<String> = emptyList(), val apkDbReadable: Boolean = true, val resolvConfOk: Boolean = true)
 
-    /** Bytes. [phoneFree]/[phoneTotal] are the storage Locus's files live on. */
+    /** Bytes. [phoneFree]/[phoneTotal] are the storage Al-Musaed's files live on. */
     data class Storage(
         val linuxBytes: Long,
         val phoneFreeBytes: Long,
@@ -47,7 +47,7 @@ data class LinuxReport(
         val biggest: List<Usage> = emptyList(),
         /** Caches that are safe to delete (re-downloaded when needed), largest first. */
         val caches: List<Usage> = emptyList(),
-        /** Linux's `/tmp`, kept outside the distro by Locus. */
+        /** Linux's `/tmp`, kept outside the distro by Al-Musaed. */
         val tmpBytes: Long = 0,
     ) {
         val cacheBytes: Long get() = caches.sumOf { it.bytes }
@@ -58,7 +58,7 @@ data class LinuxReport(
     /** The phone's memory, and what Linux's processes hold of it. */
     data class Memory(val totalBytes: Long, val availableBytes: Long, val lowMemory: Boolean = false, val thresholdBytes: Long = 0)
 
-    /** A process Locus started in Linux (proot or a program under it), from the host's /proc. */
+    /** A process Al-Musaed started in Linux (proot or a program under it), from the host's /proc. */
     data class GuestProcess(val pid: Int, val name: String, val rssBytes: Long)
 
     /**
@@ -77,10 +77,10 @@ enum class HealthLevel { Ok, Warning, Problem }
 
 /** What a check's button does; the health screen runs each one. [labelRes] is its button's text. */
 enum class LinuxFix(@param:StringRes val labelRes: Int) {
-    /** LinuxSetup's repair: rewrites the files Locus manages and checks Linux starts; packages stay. */
+    /** LinuxSetup's repair: rewrites the files Al-Musaed manages and checks Linux starts; packages stay. */
     Repair(R.string.linux_fix_repair),
 
-    /** LinuxSetup's reinstall: Alpine from scratch, with Locus's offered tools put back; the workspace stays. */
+    /** LinuxSetup's reinstall: Alpine from scratch, with Al-Musaed's offered tools put back; the workspace stays. */
     Reinstall(R.string.linux_fix_reinstall),
     CleanCaches(R.string.linux_fix_clean_caches),
     PhantomHelp(R.string.linux_fix_phantom_help),
@@ -122,7 +122,7 @@ object LinuxHealth {
     /** A command that takes longer than this to start makes every tool call slow. */
     const val SLOW_ROUND_TRIP_MS = 3_000L
 
-    /** Android 12+ kills phantom processes past 32 across all apps; Locus alone this close is a warning. */
+    /** Android 12+ kills phantom processes past 32 across all apps; Al-Musaed alone this close is a warning. */
     const val PROCESS_WARNING = 20
 
     /** How many missing files a damaged-files check names before "and N more". */
@@ -254,7 +254,7 @@ object LinuxHealth {
         return out.sortedByDescending { it.level }
     }
 
-    /** "Android stopped a command while Locus was in the background." */
+    /** "Android stopped a command while Al-Musaed was in the background." */
     private fun AndroidKillNotice.stoppedSentence(): EngineText = when (kind) {
         AndroidKillNotice.Kind.Command -> res(R.string.linux_health_phantom_killed_command)
         AndroidKillNotice.Kind.Service -> res(R.string.linux_health_phantom_killed_service, name.orEmpty())
@@ -263,9 +263,9 @@ object LinuxHealth {
     }
 
     /**
-     * A service's check, or null when it needs nothing: running, or stopped by a restart of Locus or
+     * A service's check, or null when it needs nothing: running, or stopped by a restart of Al-Musaed or
      * the phone (or finished cleanly) without being set to start automatically. Those show on the
-     * Services list with a Start button, but they aren't problems: services end with Locus.
+     * Services list with a Start button, but they aren't problems: services end with Al-Musaed.
      */
     fun serviceCheck(s: LinuxEnvironment.ServiceStatus): HealthCheck? {
         val id = "service:${s.name}"

@@ -48,7 +48,7 @@ class CostAccountingReportTest {
     }
 
     @Test
-    fun `Locus compacts below a price step itself, except where the server does it`() {
+    fun `Al-Musaed compacts below a price step itself, except where the server does it`() {
         // Haiku 5.5 on Anthropic compacts on the server, whose request carries the same 90,000 as its trigger.
         val server = compactionSetup(haiku, settings, haikuPrice)!!
         assertNull(server.contextWindow)

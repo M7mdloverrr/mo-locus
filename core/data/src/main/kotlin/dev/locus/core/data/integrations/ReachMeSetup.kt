@@ -38,7 +38,7 @@ enum class ReachMeChannel(val integration: Integration) {
  *
  * Matrix also needs a room, and is checked against the homeserver before it's saved ([checkMatrix]):
  * the token, the room (an alias is resolved to its ID), that the bot has joined it, and that it isn't
- * end-to-end encrypted, which Locus can't send into.
+ * end-to-end encrypted, which Al-Musaed can't send into.
  *
  * A blank secret means "the one already saved", but only for the same origin: a saved token is never
  * sent to an address the user didn't save it for. Redirects aren't followed. Every failure is a
@@ -166,7 +166,7 @@ class ReachMeSetup @Inject constructor(http: HttpClient, private val secrets: Se
             val check = checkMatrix(url, secret, room)
             val target = Matrix.parse(check.value)!!
             matrixCall(hostOf(target.url), target.token, room.orEmpty().trim()) {
-                Matrix.send(http, target, "Locus", "Matrix is connected. Notifications and scheduled task results will be posted in this room.")
+                Matrix.send(http, target, "Al-Musaed", "Matrix is connected. Notifications and scheduled task results will be posted in this room.")
             }
             return check.userId
         }
@@ -176,11 +176,11 @@ class ReachMeSetup @Inject constructor(http: HttpClient, private val secrets: Se
         try {
             when (channel) {
                 ReachMeChannel.GOTIFY -> Gotify.publish(
-                    http, Gotify.parse(value)!!, "Locus",
+                    http, Gotify.parse(value)!!, "Al-Musaed",
                     "Gotify is connected. Notifications and scheduled task results will arrive here.",
                 )
                 ReachMeChannel.WEBHOOK -> Webhook.send(
-                    http, Webhook.parse(value)!!, "Locus",
+                    http, Webhook.parse(value)!!, "Al-Musaed",
                     "The webhook is connected. Notifications and scheduled task results will be posted here.",
                 )
                 ReachMeChannel.MATRIX -> Unit

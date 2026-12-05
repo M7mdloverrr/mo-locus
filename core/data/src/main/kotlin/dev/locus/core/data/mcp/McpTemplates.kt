@@ -27,7 +27,7 @@ data class McpTemplate(
     val signIn: Boolean = false,
     /** How a pasted key or token is sent, or null when the server takes none. */
     val key: Key? = null,
-    /** A local (stdio) server Locus runs in its Linux system, instead of [url]. */
+    /** A local (stdio) server Al-Musaed runs in its Linux system, instead of [url]. */
     val local: Local? = null,
     /** Extra guidance shown before adding (URL options, plan limits). */
     val note: String? = null,
@@ -167,7 +167,7 @@ object McpTemplates {
                 url = "https://github.com/settings/personal-access-tokens/new",
                 scopes = "access to the repositories you want; classic tokens need repo and read:org",
             ),
-            note = "GitHub's sign-in only works with apps GitHub has registered, so Locus uses a token. " +
+            note = "GitHub's sign-in only works with apps GitHub has registered, so Al-Musaed uses a token. " +
                 "For read-only access, end the URL with /mcp/readonly.",
             replaces = "github",
         ),
@@ -281,7 +281,7 @@ object McpTemplates {
             docsUrl = "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
             url = "https://mcp.cloudflare.com/mcp",
             signIn = true,
-            key = McpTemplate.Key("API token", url = "https://dash.cloudflare.com/profile/api-tokens", scopes = "only the permissions you want Locus to use"),
+            key = McpTemplate.Key("API token", url = "https://dash.cloudflare.com/profile/api-tokens", scopes = "only the permissions you want Al-Musaed to use"),
             replaces = "cloudflare",
         ),
         McpTemplate(
@@ -365,7 +365,7 @@ object McpTemplates {
                 env = listOf("MDB_MCP_CONNECTION_STRING"),
                 labels = mapOf("MDB_MCP_CONNECTION_STRING" to "your database's connection string"),
             ),
-            note = "MongoDB's hosted server needs a sign-in Locus can't do, so this one runs in Linux. Remove --readOnly to allow writes.",
+            note = "MongoDB's hosted server needs a sign-in Al-Musaed can't do, so this one runs in Linux. Remove --readOnly to allow writes.",
         ),
 
         // ---- Design -------------------------------------------------------------------------------
@@ -545,11 +545,11 @@ object McpTemplates {
             category = McpTemplate.Category.HOME,
             // Checked 2026-11-06: the server's protected-resource metadata names https://todoist.com, whose
             // RFC 8414 metadata advertises a registration_endpoint, and registering a native client with
-            // Locus's loopback redirect returned 201.
+            // Al-Musaed's loopback redirect returned 201.
             docsUrl = "https://github.com/Doist/todoist-ai",
             url = "https://ai.todoist.net/mcp",
             signIn = true,
-            note = "Locus opens Todoist's sign-in page in your browser. The server asks for read and write access to your tasks.",
+            note = "Al-Musaed opens Todoist's sign-in page in your browser. The server asks for read and write access to your tasks.",
         ),
         McpTemplate(
             id = "nextcloud",
@@ -621,12 +621,12 @@ object McpTemplates {
 
     /**
      * The template [connector] was made from, when it reaches the vendor's own server: the same
-     * https host, or the same local command. Locus trusts tool annotations from these servers.
+     * https host, or the same local command. Al-Musaed trusts tool annotations from these servers.
      */
     /**
      * The id to draw [connector]'s logo by (`ConnectorIcon` in core/designsystem), the same ids the
      * template picker uses: the template it was made from (by its server, or by the id it was saved
-     * under, possibly with a `-mcp` suffix), else, for a connector Locus drafted for a service, its
+     * under, possibly with a `-mcp` suffix), else, for a connector Al-Musaed drafted for a service, its
      * own id (a built-in integration's logo, when it has one). Null for a custom MCP server: it
      * gets a monogram.
      */

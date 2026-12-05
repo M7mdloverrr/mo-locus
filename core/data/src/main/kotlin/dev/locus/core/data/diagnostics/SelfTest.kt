@@ -45,7 +45,7 @@ enum class SelfTestFix(@param:StringRes val labelRes: Int) {
     /** The vault's confirmed reset (a copy of the old keys is kept): asks in a confirmation sheet first. */
     ResetSavedKeys(R.string.data_selftest_fix_reset_keys),
 
-    /** Android's notification settings for Locus. */
+    /** Android's notification settings for Al-Musaed. */
     NotificationSettings(R.string.data_selftest_fix_notifications),
 
     /** Settings → About & privacy → Diagnostics → Storage. */
@@ -71,7 +71,7 @@ data class SelfTestResult(
 class SelfTestCheck(val id: String, val title: EngineText, val run: suspend () -> SelfTestResult)
 
 /**
- * Locus's self-test (docs/design/diagnostics.md, "Self-test"): local checks of what Locus needs to work,
+ * Al-Musaed's self-test (docs/design/diagnostics.md, "Self-test"): local checks of what Al-Musaed needs to work,
  * each a pass, warning or failure with a fix where one exists. Every check but the providers' stays on
  * the phone. The provider check is opt-in: it sends one request to each configured provider's own
  * address with its own key (the model list), and nothing else, and its results are scrubbed of the
@@ -160,7 +160,7 @@ class SelfTest @Inject constructor(
     }
 }
 
-/** A provider check's failure, already scrubbed of secrets: the server's own words, or Locus's. */
+/** A provider check's failure, already scrubbed of secrets: the server's own words, or Al-Musaed's. */
 data class ProviderError(val message: EngineText, val httpStatus: Int?)
 
 /** How each check's facts become a result: no Android here, so it's tested on plain values. */

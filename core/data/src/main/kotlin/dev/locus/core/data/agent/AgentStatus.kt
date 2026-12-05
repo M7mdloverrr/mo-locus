@@ -25,7 +25,7 @@ internal sealed interface StatusSays {
 }
 
 /**
- * What the "Locus is working" notification shows, and whether it may ask to be a Live Update
+ * What the "Al-Musaed is working" notification shows, and whether it may ask to be a Live Update
  * (Android 16+: a promoted ongoing notification with a chip in the status bar). The words are [EngineText]
  * in the app's language (docs/design/localization.md, "Notifications"); the tool and budget phrases come
  * from the caller ([NotificationPhrases]).
@@ -61,7 +61,7 @@ internal data class AgentStatus(
     /** An approval, a question or a budget pause is waiting for the user. */
     val needsUser: Boolean get() = approval != null || question != null || pausedChat != null
 
-    /** The notification's title: "Locus needs you", "Locus is working". */
+    /** The notification's title: "Al-Musaed needs you", "Al-Musaed is working". */
     val title: EngineText get() = EngineText.Res(if (needsUser) R.string.data_notif_title_needs_you else R.string.data_notif_title_working)
 
     /** One line: "Browsing", "Waiting for your approval", "Working · 2 helpers"; [activity] words a tool's activity. */
@@ -149,7 +149,7 @@ internal fun questionBody(question: UserQuestion): EngineText {
     }
 }
 
-/** The question notification's title: "Researcher #2 asks", or "Locus asks" for the chat's own agent. */
+/** The question notification's title: "Researcher #2 asks", or "Al-Musaed asks" for the chat's own agent. */
 internal fun questionTitle(question: UserQuestion): EngineText =
     question.origin?.let { EngineText.Res(R.string.data_notif_question_title, it.label) } ?: EngineText.Res(R.string.data_notif_question_title_locus)
 

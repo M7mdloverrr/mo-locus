@@ -78,7 +78,7 @@ class CustomTrustTest {
         val der = Certificates.parse(pem.encoded).single()
         assertEquals(pem, der)
         val trusted = Certificates.toTrusted(pem)
-        assertEquals("Locus Test CA", trusted.subject)
+        assertEquals("Al-Musaed Test CA", trusted.subject)
         assertEquals(95, trusted.sha256.length)
         assertEquals(pem, Certificates.decode(trusted))
         assertFailsWith<IllegalArgumentException> { Certificates.parse("hello".toByteArray()) }

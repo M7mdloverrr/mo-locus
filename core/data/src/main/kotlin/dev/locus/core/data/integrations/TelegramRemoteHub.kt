@@ -33,8 +33,8 @@ import javax.inject.Singleton
 
 /**
  * Runs the Telegram remote channel (docs/design/telegram-remote.md) inside the app:
- * - approvals of tasks running while Locus is in the background go to the bot chat (with buttons,
- *   unless they need a tap in Locus), and are withdrawn when they end there;
+ * - approvals of tasks running while Al-Musaed is in the background go to the bot chat (with buttons,
+ *   unless they need a tap in Al-Musaed), and are withdrawn when they end there;
  * - remote mode: [TelegramRemoteService] keeps the process in the foreground with a notification, and
  *   switches off at its time limit;
  * - getUpdates long polling runs only while buttons wait for a press or remote mode is on. Either way a
@@ -100,13 +100,13 @@ class TelegramRemoteHub @Inject constructor(
     }
 
     /**
-     * While approvals by button are on: offers each new approval to the chat when Locus is in the
+     * While approvals by button are on: offers each new approval to the chat when Al-Musaed is in the
      * background, and withdraws the ones that ended. Switched off: withdraws them all.
      */
     private suspend fun offerApprovals() {
         settings.settings.map { it.telegramRemote.approvals }.distinctUntilChanged().collectLatest { on ->
             if (!on) {
-                target()?.let { t -> channel.offered().forEach { runCatchingCancellable { channel.withdraw(t, it, "Approvals from Telegram were switched off. Answer in Locus.") } } }
+                target()?.let { t -> channel.offered().forEach { runCatchingCancellable { channel.withdraw(t, it, "Approvals from Telegram were switched off. Answer in Al-Musaed.") } } }
                 offeredTick.value++
                 return@collectLatest
             }
@@ -120,7 +120,7 @@ class TelegramRemoteHub @Inject constructor(
                     if (target != null) {
                         val waiting = pending.map { it.callId }.toSet()
                         channel.offered().filter { it !in waiting }.forEach { callId ->
-                            runCatchingCancellable { channel.withdraw(target, callId, "No longer waiting: answered in Locus, timed out, or the task ended.") }
+                            runCatchingCancellable { channel.withdraw(target, callId, "No longer waiting: answered in Al-Musaed, timed out, or the task ended.") }
                         }
                         if (!visible) {
                             pending.filter { it.callId !in channel.offered() }.forEach { request ->
@@ -172,14 +172,14 @@ class TelegramRemoteHub @Inject constructor(
             if (!remote.inbound) return@collectLatest
             val now = System.currentTimeMillis()
             if (remote.inboundOn(now) && !TelegramRemoteService.running && !TelegramRemoteService.start(context)) {
-                // Android refused the service (Locus is in the background): no remote mode without it.
+                // Android refused the service (Al-Musaed is in the background): no remote mode without it.
                 settings.updateTelegramRemote { it.copy(inbound = false) }
                 return@collectLatest
             }
             delay((remote.until - now).coerceAtLeast(0))
             settings.updateTelegramRemote { if (it.inbound && it.until <= System.currentTimeMillis()) it.copy(inbound = false) else it }
             target()?.let { t ->
-                runCatchingCancellable { Telegram.send(http, t.target, null, "Remote mode switched itself off at its time limit. Turn it on again in Locus when you need it.") }
+                runCatchingCancellable { Telegram.send(http, t.target, null, "Remote mode switched itself off at its time limit. Turn it on again in Al-Musaed when you need it.") }
             }
         }
     }
@@ -191,10 +191,10 @@ class TelegramRemoteHub @Inject constructor(
         return when (val sent = runner.get().sendRemote(chatId, text, ModeNote.telegram())) {
             is AgentRunner.RemoteSend.Started -> {
                 follow(sent.run)
-                "Working on it in Locus (the Telegram chat" + (if (locked) ", read-only" else "") + "). The answer comes here."
+                "Working on it in Al-Musaed (the Telegram chat" + (if (locked) ", read-only" else "") + "). The answer comes here."
             }
-            AgentRunner.RemoteSend.Queued -> "Added to the task that's running; Locus reads it at its next step."
-            AgentRunner.RemoteSend.Failed -> "Locus couldn't start a task. Open Locus to check."
+            AgentRunner.RemoteSend.Queued -> "Added to the task that's running; Al-Musaed reads it at its next step."
+            AgentRunner.RemoteSend.Failed -> "Al-Musaed couldn't start a task. Open Al-Musaed to check."
         }
     }
 
@@ -207,7 +207,7 @@ class TelegramRemoteHub @Inject constructor(
         scope.launch {
             val run = runner.get().awaitRun(runId) ?: return@launch
             val target = target() ?: return@launch
-            runCatchingCancellable { Telegram.send(http, target.target, "Locus", remoteReply(run)) }
+            runCatchingCancellable { Telegram.send(http, target.target, "Al-Musaed", remoteReply(run)) }
         }
     }
 

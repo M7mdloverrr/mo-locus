@@ -56,7 +56,7 @@ interface FolderGrants {
 
     fun release(uri: String)
 
-    /** Whether Locus still holds a read grant for [uri]. */
+    /** Whether Al-Musaed still holds a read grant for [uri]. */
     fun holds(uri: String): Boolean
 
     fun describe(uri: String): PickedFolder

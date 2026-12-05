@@ -71,7 +71,7 @@ internal fun stopReasonText(reason: Int): String = when (reason) {
     WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY -> "network lost"
     WorkInfo.STOP_REASON_DEVICE_STATE -> "device state changed"
     WorkInfo.STOP_REASON_PREEMPT -> "preempted by other work"
-    WorkInfo.STOP_REASON_BACKGROUND_RESTRICTION -> "background use restricted for Locus"
+    WorkInfo.STOP_REASON_BACKGROUND_RESTRICTION -> "background use restricted for Al-Musaed"
     WorkInfo.STOP_REASON_APP_STANDBY -> "app standby"
     WorkInfo.STOP_REASON_USER -> "stopped from system settings"
     WorkInfo.STOP_REASON_SYSTEM_PROCESSING -> "system busy"
@@ -113,7 +113,7 @@ class ScheduledRun @Inject constructor(
     internal var afterClaim: suspend () -> Unit = {}
 
     /**
-     * Whether Locus is on screen. A run the user took over (they sent a message or tapped Stop in its chat) is
+     * Whether Al-Musaed is on screen. A run the user took over (they sent a message or tapped Stop in its chat) is
      * then told about in the chat, not in a notification. Replaced in tests.
      */
     internal var onScreen: () -> Boolean = {
@@ -209,7 +209,7 @@ class ScheduledRun @Inject constructor(
             }
             tasks.recordRun(taskId, conversation.id, summary, outcome)
             eventId?.let { tasks.recordEventRun(it, conversation.id, outcome, plain(summary)) }
-            // Taken over: the user is in the chat, which says so; a notification only if they've left Locus since.
+            // Taken over: the user is in the chat, which says so; a notification only if they've left Al-Musaed since.
             val takenOver = run?.takenOver == true
             if (!takenOver || !onScreen()) notify(titleText(task.title, outcome), withReceipt(plain(summary), conversation.id), conversation.id)
             // Also to the user's reach-me channels (ntfy, Telegram, Gotify, a webhook) when any is set up, so the answer reaches their other devices.
@@ -252,7 +252,7 @@ class ScheduledRun @Inject constructor(
     private suspend fun closeInterrupted(taskId: String, title: String, marker: RunMarker, notify: ((EngineText, String, String) -> Unit)?) {
         val task = tasks.get(taskId) ?: return
         if (task.lastConversationId == marker.conversationId) return // Its stop was recorded already.
-        val summary = "Stopped: Locus was closed before the run finished. It runs again at its next time; the chat has what it found so far."
+        val summary = "Stopped: Al-Musaed was closed before the run finished. It runs again at its next time; the chat has what it found so far."
         tasks.recordRun(taskId, marker.conversationId, summary, TaskRunOutcome.STOPPED)
         notify?.invoke(titleText(title, TaskRunOutcome.STOPPED), summary, marker.conversationId)
     }
@@ -273,7 +273,7 @@ class ScheduledRun @Inject constructor(
         "$text\n\n(This is a scheduled task running in the background" +
             (if (fromEvent) ", started by the event described in the note below" else "") +
             ". You can open and read web pages, files and connectors, but not click or type. Sending an email, adding a calendar event " +
-            "or writing a file isn't done now: Locus records it as a proposal the user approves later. Reply with a short plain-text " +
+            "or writing a file isn't done now: Al-Musaed records it as a proposal the user approves later. Reply with a short plain-text " +
             "summary the user will see in a notification, including anything you proposed.)"
 
     /** The title the reach-me channels get, in English: "Weather: failed". */
@@ -300,7 +300,7 @@ class ScheduledRun @Inject constructor(
          */
         val RUN_BUDGET: Duration = 8.minutes
 
-        /** What a run the user took over records and, if they left Locus, notifies. */
+        /** What a run the user took over records and, if they left Al-Musaed, notifies. */
         const val TAKEN_OVER_SUMMARY = "Stopped: you took over in the chat, so the run stopped after its last step. It runs again at its next time."
 
         /** A marker older than this was left by a run that died: no worker lives past ten minutes. */

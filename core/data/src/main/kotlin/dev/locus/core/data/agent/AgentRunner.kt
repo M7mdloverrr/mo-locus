@@ -186,11 +186,11 @@ data class BackgroundRun(
     val endLine: String? get() = when (outcome) {
         dev.locus.core.model.TaskOutcome.DONE -> null
         dev.locus.core.model.TaskOutcome.FAILED -> "Failed: ${error ?: detail ?: "unknown error"}"
-        dev.locus.core.model.TaskOutcome.STOPPED -> "Stopped" + (detail?.let { ": $it" } ?: " in Locus.")
+        dev.locus.core.model.TaskOutcome.STOPPED -> "Stopped" + (detail?.let { ": $it" } ?: " in Al-Musaed.")
         dev.locus.core.model.TaskOutcome.BUDGET -> "Stopped: " + (detail ?: "the task reached its budget.")
         dev.locus.core.model.TaskOutcome.REFUSED -> "The model declined this request" + (detail?.let { " ($it)" }.orEmpty()) + "."
         dev.locus.core.model.TaskOutcome.STEP_LIMIT -> "Stopped at the step limit" + (detail?.let { " ($it)" }.orEmpty()) + "."
-        dev.locus.core.model.TaskOutcome.INTERRUPTED -> "Stopped: Locus was closed before the task ended."
+        dev.locus.core.model.TaskOutcome.INTERRUPTED -> "Stopped: Al-Musaed was closed before the task ended."
         dev.locus.core.model.TaskOutcome.TOOL_LOOP -> detail ?: "Stopped: the model kept calling tools it can't use."
     }
 
@@ -200,10 +200,10 @@ data class BackgroundRun(
     }
 }
 
-/** Why Locus starts a turn on its own, without the user's tap; what to say if Android won't let it run. */
+/** Why Al-Musaed starts a turn on its own, without the user's tap; what to say if Android won't let it run. */
 internal enum class BackgroundStart(@param:androidx.annotation.StringRes val titleRes: Int, val notice: String) {
-    HELPER(R.string.data_notif_continue_helper, "A helper finished while Locus was in the background. Continue with its report?"),
-    QUEUED(R.string.data_notif_continue_queued, "Locus couldn't send your queued message while it was in the background. Continue?"),
+    HELPER(R.string.data_notif_continue_helper, "A helper finished while Al-Musaed was in the background. Continue with its report?"),
+    QUEUED(R.string.data_notif_continue_queued, "Al-Musaed couldn't send your queued message while it was in the background. Continue?"),
 }
 
 /** A task paused at a budget limit: "Paused: reached the 200k-token budget for this task." ([reached] as data). */
@@ -464,7 +464,7 @@ class AgentRunner @Inject constructor(
     /** Adds finished helpers' reports to the chat as a note for the agent (append-only). */
     private suspend fun appendHelperReports(conversationId: String, reports: List<String>) {
         val labels = reports.mapNotNull { Regex("<subagent_report agent=\"([^\"]*)\"").find(it)?.groupValues?.get(1) }
-        val note = "[From Locus, not typed by the user] " +
+        val note = "[From Al-Musaed, not typed by the user] " +
             (if (reports.size == 1) "A helper you started in the background finished. Its report:" else "Helpers you started in the background finished. Their reports:") +
             "\n\n${reports.joinToString("\n\n")}\n\nContinue the task with this."
         conversations.append(
@@ -952,7 +952,7 @@ class AgentRunner @Inject constructor(
     }
 
     /**
-     * Called when Android refused to start [AgentService] for a turn Locus started on its own, with the
+     * Called when Android refused to start [AgentService] for a turn Al-Musaed started on its own, with the
      * chat and what to tell the user; posts "tap to continue". Replaced in tests.
      */
     internal var onBackgroundStartRefused: (conversationId: String, title: EngineText, text: EngineText) -> Unit = { id, title, text ->
@@ -960,7 +960,7 @@ class AgentRunner @Inject constructor(
     }
 
     /**
-     * Tells the user a research run ended while Locus wasn't on screen: a notification that opens the chat.
+     * Tells the user a research run ended while Al-Musaed wasn't on screen: a notification that opens the chat.
      * Not after Stop (they were there to tap it); scheduled runs have their own notification (TaskWorker).
      * Replaced in tests.
      */
@@ -985,7 +985,7 @@ class AgentRunner @Inject constructor(
     }
 
     /**
-     * False when the chat already has a turn going, or when Locus started it on its own ([auto]: a
+     * False when the chat already has a turn going, or when Al-Musaed started it on its own ([auto]: a
      * helper's report, a queued message) and Android refused the foreground service (nothing started).
      */
     private fun start(conversationId: String, auto: BackgroundStart? = null, task: Boolean = true, block: suspend () -> Unit): Boolean =
@@ -1067,7 +1067,7 @@ class AgentRunner @Inject constructor(
                 // Said where the user looks next, unless the run ended with a notice of its own.
                 .let { s -> if (ranPlan != null && s.notice == null) s.withNotice(RunNote.PlanRunDone(ranPlan.label, ranPlan.chatLabel)) else s }
         }
-        // A research run that finished while Locus was in the background says so (docs/design/deep-research.md).
+        // A research run that finished while Al-Musaed was in the background says so (docs/design/deep-research.md).
         scope.launch { notifyIfResearch(conversationId, end) }
         // A helper that finished just as this turn ended.
         scope.launch { continueWithHelperReports(conversationId) }
@@ -1096,7 +1096,7 @@ class AgentRunner @Inject constructor(
         return won
     }
 
-    /** Starts [job], which holds the chat's slot; false (the slot freed) when Android refused the service for a run Locus started on its own. */
+    /** Starts [job], which holds the chat's slot; false (the slot freed) when Android refused the service for a run Al-Musaed started on its own. */
     private fun startHeld(conversationId: String, auto: BackgroundStart?, record: RunRecord, job: Job): Boolean {
         // Only the slot's holder is the chat's current run, so only its replies are recorded as this run's.
         runRecords[conversationId] = record
@@ -1108,7 +1108,7 @@ class AgentRunner @Inject constructor(
             // (freed first, a newer run could take the chat and then be shown as stopped).
             job.cancel()
             update(conversationId) { it.copy(running = false, interrupted = true).withNotice(RunNote.BackgroundRefused(helper = auto == BackgroundStart.HELPER)) }
-            finishRecord(conversationId, record, TaskEnd(dev.locus.core.model.TaskOutcome.STOPPED, "Android didn't let Locus start in the background"))
+            finishRecord(conversationId, record, TaskEnd(dev.locus.core.model.TaskOutcome.STOPPED, "Android didn't let Al-Musaed start in the background"))
             jobs.remove(conversationId, job)
             runCatching { onBackgroundStartRefused(conversationId, EngineText.Res(auto.titleRes), EngineText.Res(R.string.data_notif_continue_text)) }
             return false
@@ -1156,7 +1156,7 @@ class AgentRunner @Inject constructor(
      * Starts [AgentService]. False when Android refused: on Android 12+ a foreground service can't be
      * started while the app is in the background (ForegroundServiceStartNotAllowedException, an
      * IllegalStateException), unless an exemption applies. A turn the user started from the screen
-     * still runs; one Locus started on its own waits for the user (see [start]).
+     * still runs; one Al-Musaed started on its own waits for the user (see [start]).
      */
     private fun startService(): Boolean = try {
         ContextCompat.startForegroundService(context, AgentService.intent(context))
@@ -1943,7 +1943,7 @@ internal fun modelContext(all: List<Message>): List<Message> = dev.locus.core.ag
 
 /**
  * How [provider]'s runs compact (see docs/design/compaction.md), or null when they don't: on-device
- * models. A window and a ceiling are only given where Locus compacts at a threshold itself: not an
+ * models. A window and a ceiling are only given where Al-Musaed compacts at a threshold itself: not an
  * Anthropic model that compacts on the server (whose request carries the same ceiling as its `trigger`);
  * the rest still recover from an overflow error. The ceiling sits below the model's long-context price
  * step, from the catalogue's [price] when it has one, else the documented table ([dev.locus.core.model.PriceSteps]).

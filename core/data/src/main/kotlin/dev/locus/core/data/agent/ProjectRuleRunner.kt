@@ -10,7 +10,7 @@ import dev.locus.core.model.ProjectRules
 
 /**
  * A project's rules for one run (docs/design/rules.md): read fresh from the sealed settings at each hook,
- * and run in Linux on the phone, never on a linked machine and never over the network by Locus. The
+ * and run in Linux on the phone, never on a linked machine and never over the network by Al-Musaed. The
  * caller (the agent loop) runs [run] with the chat's [dev.locus.core.agent.ChatScope], so the project's
  * folder is `/workspace`.
  */

@@ -32,7 +32,7 @@ class McpDiscovery(
     )
 
     /**
-     * The tools of servers Locus has already listed, as real tools with their own names and schemas for
+     * The tools of servers Al-Musaed has already listed, as real tools with their own names and schemas for
      * provider-native search. Servers not listed yet are still found through find_tools.
      */
     override fun cached(): List<ToolSpec> = runCatching { servers() }.getOrDefault(emptyList()).flatMap { server ->

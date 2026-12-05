@@ -1,7 +1,7 @@
 package dev.locus.core.linux
 
 /**
- * Every way Locus starts a program in Linux, built from one proot command line, so the agent's
+ * Every way Al-Musaed starts a program in Linux, built from one proot command line, so the agent's
  * commands, local MCP servers and the interactive terminal get exactly the same isolation flags
  * ([ProotArgs.build]: `/proc` hiding and the binder shadows from docs/design/linux-isolation.md).
  * Kept free of Android so the parity can be unit tested.

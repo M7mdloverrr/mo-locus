@@ -133,7 +133,7 @@ class WorkflowRepository @Inject constructor(
     }
 
     companion object {
-        /** The workflows that ship with Locus, listed before the saved ones. */
+        /** The workflows that ship with Al-Musaed, listed before the saved ones. */
         val BUILT_IN: List<SavedWorkflow> = listOf(SavedWorkflow(ResearchWorkflow.workflow, projectId = null, builtIn = true))
     }
 }

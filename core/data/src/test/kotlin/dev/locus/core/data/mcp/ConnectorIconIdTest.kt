@@ -38,7 +38,7 @@ class ConnectorIconIdTest {
     }
 
     @Test
-    fun `a connector Locus drafted for a service is drawn by its own id`() {
+    fun `a connector Al-Musaed drafted for a service is drawn by its own id`() {
         val drafted = Connector(id = "github", name = "GitHub", description = "d", baseUrl = "https://api.github.com")
         assertEquals("github", McpTemplates.iconId(drafted))
     }

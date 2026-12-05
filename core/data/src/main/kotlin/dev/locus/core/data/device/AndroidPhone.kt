@@ -23,7 +23,7 @@ import javax.inject.Singleton
  * The phone integrations on a real phone (docs/design/android-bridge.md):
  * - the calendar through `CalendarContract.Instances`, with READ_CALENDAR asked for on first use;
  * - a contact through the system contact picker (Android 17's `ACTION_PICK_CONTACTS`, or `ACTION_PICK`
- *   on a data type before it), which shares only what the user picks; Locus holds no contacts permission;
+ *   on a data type before it), which shares only what the user picks; Al-Musaed holds no contacts permission;
  * - photos through the Photo Picker, copied into the workspace.
  */
 @Singleton
@@ -192,10 +192,10 @@ class AndroidPhone @Inject constructor(
     }
 }
 
-/** What Locus says before Android's calendar prompt (docs/design/phone-integrations.md). */
+/** What Al-Musaed says before Android's calendar prompt (docs/design/phone-integrations.md). */
 internal val CALENDAR_RATIONALE = PermissionRationale(
-    title = "Let Locus change your calendar?",
-    message = "Locus needs calendar access to add, change or delete events when you ask. It only writes to the one calendar " +
+    title = "Let Al-Musaed change your calendar?",
+    message = "Al-Musaed needs calendar access to add, change or delete events when you ask. It only writes to the one calendar " +
         "you pick in Settings → Phone, and each change shows you the event first. Events sync to that calendar's account.",
-    blockedHint = "Calendar access is turned off for Locus. Allow it in App info → Permissions → Calendar.",
+    blockedHint = "Calendar access is turned off for Al-Musaed. Allow it in App info → Permissions → Calendar.",
 )

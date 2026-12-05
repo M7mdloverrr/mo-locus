@@ -5,9 +5,9 @@ package dev.locus.core.data.remote
  * relative to the project folder, with `/` separators.
  *
  * - **Secrets** never leave the phone: key and credential files by name, folders that hold them, and
- *   any file containing a value from Locus's vault ([containsSecret]).
+ *   any file containing a value from Al-Musaed's vault ([containsSecret]).
  * - **Folders that stay where they are**: git's own folder (git stays on the phone, as Mutagen
- *   recommends for synced trees), dependency and build folders each side makes for itself, Locus's own
+ *   recommends for synced trees), dependency and build folders each side makes for itself, Al-Musaed's own
  *   `.locus/`, and whatever the project's `.locusignore` names.
  */
 class SyncRules(ignoreFile: String? = null) {
@@ -70,7 +70,7 @@ class SyncRules(ignoreFile: String? = null) {
         }
 
         /**
-         * Whether [bytes] hold one of the vault's [secrets] (API keys, passwords, tokens Locus keeps). A
+         * Whether [bytes] hold one of the vault's [secrets] (API keys, passwords, tokens Al-Musaed keeps). A
          * value the agent wrote into a config file must not leave the phone either. Values shorter than
          * 8 characters are ignored: they'd match ordinary text.
          */

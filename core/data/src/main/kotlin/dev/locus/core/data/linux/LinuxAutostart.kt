@@ -16,11 +16,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Starts the services the user set to "Start when Locus opens" (docs/design/linux-health.md,
- * "Services"), once per app process: the first time Locus is on screen with Linux ready. Services
- * end with Locus's process, so after the app or the phone restarts this is what brings them back.
+ * Starts the services the user set to "Start when Al-Musaed opens" (docs/design/linux-health.md,
+ * "Services"), once per app process: the first time Al-Musaed is on screen with Linux ready. Services
+ * end with Al-Musaed's process, so after the app or the phone restarts this is what brings them back.
  *
- * It waits for Locus to be opened rather than starting them when the process starts for something in
+ * It waits for Al-Musaed to be opened rather than starting them when the process starts for something in
  * the background (a scheduled task, the boot receiver): Android freezes or kills an app's extra
  * processes in the background, so a server started then wouldn't stay up.
  */
@@ -28,7 +28,7 @@ import javax.inject.Singleton
 class LinuxAutostart internal constructor(
     private val linux: LinuxEnvironment,
     private val scope: CoroutineScope,
-    /** True while Locus has a visible activity; replaced in tests. */
+    /** True while Al-Musaed has a visible activity; replaced in tests. */
     private val visible: () -> Flow<Boolean>,
 ) {
     @Inject constructor(linux: LinuxEnvironment, @ApplicationScope scope: CoroutineScope) : this(
@@ -47,7 +47,7 @@ class LinuxAutostart internal constructor(
             linux.status.first { it == LinuxStatus.Ready }
             val failed = linux.startAutostartServices()
             // The health page shows each one as set to start but not running; this is for the log.
-            failed.forEach { (name, why) -> runCatching { Log.w("Locus", "Service $name didn't start automatically: $why") } }
+            failed.forEach { (name, why) -> runCatching { Log.w("Al-Musaed", "Service $name didn't start automatically: $why") } }
         }
     }
 }

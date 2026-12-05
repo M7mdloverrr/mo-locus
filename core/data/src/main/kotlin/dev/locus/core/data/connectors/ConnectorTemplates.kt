@@ -58,7 +58,7 @@ data class ConnectorTemplate(
 
         /** How the key travels, for the sheet. */
         val sentAs: String get() = when {
-            login != null -> "a sign-in token Locus gets once from your server; the password itself isn't kept"
+            login != null -> "a sign-in token Al-Musaed gets once from your server; the password itself isn't kept"
             type == "basic" -> "HTTP Basic authentication"
             type == "bearer" -> "a bearer token (Authorization: Bearer …)"
             suffix.isNotEmpty() -> "the $header header ($header: $prefix…$suffix)"
@@ -160,7 +160,7 @@ object ConnectorTemplates {
                 login = ConnectorTemplate.Login.GOOGLE_READER,
             ),
             testPath = "/reader/api/0/user-info",
-            note = "Read-only: marking articles read needs a second token FreshRSS derives from the same secret, which Locus doesn't hand to the AI.",
+            note = "Read-only: marking articles read needs a second token FreshRSS derives from the same secret, which Al-Musaed doesn't hand to the AI.",
             operations = listOf(
                 Operation(
                     "unread", "Unread articles from all feeds, newest first. Pass c (from the last reply's continuation) for more.", "GET",
@@ -181,7 +181,7 @@ object ConnectorTemplates {
             hostHint = "paperless.example.com",
             auth = ConnectorTemplate.AuthSpec(type = "header", header = "Authorization", prefix = "Token ", label = "API token", where = "My Profile → API Auth Token"),
             testPath = "/documents/?page_size=1",
-            note = "Read-only. Consider a Paperless user that can only view the documents Locus should see.",
+            note = "Read-only. Consider a Paperless user that can only view the documents Al-Musaed should see.",
             operations = listOf(
                 Operation(
                     "search", "Full-text search of documents (title, content, tags…).", "GET", "/documents/",
@@ -202,7 +202,7 @@ object ConnectorTemplates {
             hostHint = "photos.example.com",
             auth = ConnectorTemplate.AuthSpec(type = "header", header = "x-api-key", label = "API key", where = "Account settings → API keys"),
             testPath = "/users/me",
-            note = "Give the key only the asset.read, album.read and user.read permissions. Photo details go to your AI provider when Locus reads them.",
+            note = "Give the key only the asset.read, album.read and user.read permissions. Photo details go to your AI provider when Al-Musaed reads them.",
             operations = listOf(
                 Operation(
                     "smart_search", "Search photos by what's in them (CLIP).", "POST", "/search/smart",
@@ -288,7 +288,7 @@ object ConnectorTemplates {
                 label = "API key", where = "Dashboard → API Keys (under Advanced) → +",
             ),
             testPath = "/Items?limit=1&enableImages=false",
-            note = "Read-only. A Jellyfin API key has administrator access, so keep it for Locus alone and remove it in Jellyfin if you stop using it.",
+            note = "Read-only. A Jellyfin API key has administrator access, so keep it for Al-Musaed alone and remove it in Jellyfin if you stop using it.",
             operations = listOf(
                 Operation(
                     "search", "Search the library by name across all libraries.", "GET", "/Items?recursive=true&enableImages=false",

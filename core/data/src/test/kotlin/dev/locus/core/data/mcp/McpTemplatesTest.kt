@@ -54,7 +54,7 @@ class McpTemplatesTest {
                 // The user's own server: the address comes from them, the path from the template.
                 assertEquals("", t.url, t.id)
                 assertTrue(t.selfHosted.path.startsWith("/") && t.selfHosted.testPath.startsWith("/"), t.id)
-                assertFalse(t.signIn, "${t.id}: Locus has no client id a self-hosted server would know")
+                assertFalse(t.signIn, "${t.id}: Al-Musaed has no client id a self-hosted server would know")
                 assertNotNull(t.key, "${t.id}: a self-hosted server needs a token")
             } else {
                 assertTrue(isHttps(t.url), "${t.id}: ${t.url}")

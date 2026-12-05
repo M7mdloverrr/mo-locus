@@ -27,7 +27,7 @@ import javax.inject.Singleton
  * Tool permissions, reviewer settings, connector approvals and what instructs the agent (skills,
  * helpers, persona) are sealed with Keystore keys
  * (docs/design/linux-isolation.md, "Sealed permissions"). This checks them at startup, tells the
- * user when something was changed outside Locus, and seals a restored backup's copies.
+ * user when something was changed outside Al-Musaed, and seals a restored backup's copies.
  */
 @Singleton
 class PolicyIntegrity @Inject constructor(
@@ -42,7 +42,7 @@ class PolicyIntegrity @Inject constructor(
     @param:ApplicationScope private val scope: CoroutineScope,
 ) {
     /**
-     * Checks both seals now, so a change made while Locus wasn't running is caught (and reported)
+     * Checks both seals now, so a change made while Al-Musaed wasn't running is caught (and reported)
      * before anything uses it, and state from before seals is sealed in the run that creates the key.
      */
     fun checkAtStart() {
@@ -54,7 +54,7 @@ class PolicyIntegrity @Inject constructor(
             runCatching { instructionKey.createdThisRun() }
             runCatching { settings.data.first() }
             runCatching { home.connectors() }
-            // What instructs the agent: a change made while Locus wasn't running is held for review now.
+            // What instructs the agent: a change made while Al-Musaed wasn't running is held for review now.
             runCatching { home.skills() }
             runCatching { home.agents() }
             runCatching { home.personaChanges() }
@@ -80,7 +80,7 @@ class PolicyIntegrity @Inject constructor(
     companion object {
         private fun names(names: List<String>) = names.joinToString()
 
-        /** What happened for each alert and what Locus did about it, in the app's language. Only shown, never stored. */
+        /** What happened for each alert and what Al-Musaed did about it, in the app's language. Only shown, never stored. */
         fun describe(alerts: List<IntegrityAlert>): List<EngineText> = alerts.map { alert ->
             when (alert) {
                 IntegrityAlert.ToolPermissions -> EngineText.Res(R.string.data_integrity_tool_permissions)

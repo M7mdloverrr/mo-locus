@@ -308,7 +308,7 @@ class TaskRepository(
                 title = "$name · ${shown.take(60)}",
                 text = listOfNotNull(name, text).joinToString("\n"),
                 details = buildString {
-                    appendLine("Source: an event another app sent to Locus")
+                    appendLine("Source: an event another app sent to Al-Musaed")
                     appendLine("App: $shown")
                     appendLine("Event: $name")
                     text?.takeIf { it.isNotBlank() }?.let { appendLine("Text: $it") }

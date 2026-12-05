@@ -37,14 +37,14 @@ class NotificationEnglishTest {
         assertEquals("Waiting to continue", en(R.string.data_notif_channel_continue))
         assertEquals("When Android won't let a task continue in the background, tap to pick it up.", en(R.string.data_notif_channel_continue_description))
         assertEquals("Finished research", en(R.string.data_notif_channel_finished))
-        assertEquals("When a research run you started finishes while Locus is in the background.", en(R.string.data_notif_channel_finished_description))
+        assertEquals("When a research run you started finishes while Al-Musaed is in the background.", en(R.string.data_notif_channel_finished_description))
         assertEquals("Scheduled task results", en(R.string.data_notif_channel_tasks))
         assertEquals("Reminders", en(R.string.data_notif_channel_reminders))
-        assertEquals("Reminders you asked Locus to set", en(R.string.data_notif_channel_reminders_description))
+        assertEquals("Reminders you asked Al-Musaed to set", en(R.string.data_notif_channel_reminders_description))
         assertEquals("Telegram remote mode", en(R.string.data_notif_channel_telegram))
         assertEquals("Shown while messages to your Telegram bot can start tasks.", en(R.string.data_notif_channel_telegram_description))
         assertEquals("App updates", en(R.string.data_notif_channel_updates))
-        assertEquals("A newer Locus is on GitHub (only when the update check is on)", en(R.string.data_notif_channel_updates_description))
+        assertEquals("A newer Al-Musaed is on GitHub (only when the update check is on)", en(R.string.data_notif_channel_updates_description))
     }
 
     @Test
@@ -65,7 +65,7 @@ class NotificationEnglishTest {
         assertEquals("Run `ls`?", approvalTitle(request, label).en())
         assertEquals("Researcher #2: Run `ls`?", approvalTitle(request.copy(origin = ApprovalOrigin("h", "Researcher #2")), label).en())
         val question = UserQuestion("a", "q1", "Which branch?", emptyList(), multi = false, allowOther = true)
-        assertEquals("Locus asks", questionTitle(question).en())
+        assertEquals("Al-Musaed asks", questionTitle(question).en())
         assertEquals("Researcher #2 asks", questionTitle(question.copy(origin = ApprovalOrigin("h", "Researcher #2"))).en())
     }
 
@@ -90,7 +90,7 @@ class NotificationEnglishTest {
 
     @Test
     fun `a reminder's line reads as before, its time in the phone's way`() {
-        assertEquals("Reminder from Locus · 17:00", reminderLine(late = false, time = "17:00").en())
+        assertEquals("Reminder from Al-Musaed · 17:00", reminderLine(late = false, time = "17:00").en())
         assertEquals("Late: it was due at 17:00 (the phone was off or asleep)", reminderLine(late = true, time = "17:00").en())
         val zone = ZoneId.of("Europe/Lisbon")
         fun at(day: Int, hour: Int) = LocalDateTime.of(2026, 11, day, hour, 0).atZone(zone).toInstant().toEpochMilli()

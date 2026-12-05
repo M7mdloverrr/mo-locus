@@ -77,9 +77,9 @@ internal object DataModule {
     ): AgentHome =
         AgentHome(
             File(context.filesDir, "agent-home"),
-            // Connectors added or changed outside Locus go back to drafts, and the user is told.
+            // Connectors added or changed outside Al-Musaed go back to drafts, and the user is told.
             connectorSeal = ConnectorSeal(key) { ids -> alerts.report(IntegrityAlert.Connectors(ids)) },
-            // Skills, helpers and persona files changed outside Locus are held for review, the approved
+            // Skills, helpers and persona files changed outside Al-Musaed are held for review, the approved
             // version is put back, and the user is told (docs/design/linux-isolation.md, "Sealed instructions").
             instructionSeal = InstructionSeal(instructionKey) { set, names ->
                 alerts.report(
@@ -217,7 +217,7 @@ object NetworkModule {
  * is over either way; everything else keeps running (the scope has a SupervisorJob).
  */
 internal fun appScopeErrors(record: (Throwable) -> Unit) = kotlinx.coroutines.CoroutineExceptionHandler { _, error ->
-    runCatching { android.util.Log.e("Locus", "Uncaught error in the app scope", error) }
+    runCatching { android.util.Log.e("Al-Musaed", "Uncaught error in the app scope", error) }
     runCatching { record(error) }
 }
 

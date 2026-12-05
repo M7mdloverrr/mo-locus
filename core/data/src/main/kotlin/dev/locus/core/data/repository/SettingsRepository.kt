@@ -136,7 +136,7 @@ class SettingsRepository @Inject constructor(
      * with the user's edits, [dev.locus.core.model.ProviderDrafts.approved]) is saved exactly as the provider
      * editor saves one the user added, its address confirmed and sealed, and the draft goes in the same
      * write. [apiKey] and [headerValues] go to the vault. False when the draft is gone (discarded, or dropped
-     * because the settings were changed outside Locus): nothing is saved then.
+     * because the settings were changed outside Al-Musaed): nothing is saved then.
      */
     suspend fun approveProviderDraft(draftId: String, provider: ProviderConfig, apiKey: String?, headerValues: Map<String, String> = emptyMap()): Boolean {
         val cleaned = provider.copy(network = NetworkSecretEdits.sanitize(provider.network), addressUnconfirmed = false)
@@ -193,7 +193,7 @@ class SettingsRepository @Inject constructor(
         it.copy(shellSnapshotProjects = if (enabled) it.shellSnapshotProjects + projectId else it.shellSnapshotProjects - projectId)
     }
 
-    /** Lets other apps ask Locus to start tasks (docs/design/android-bridge.md). */
+    /** Lets other apps ask Al-Musaed to start tasks (docs/design/android-bridge.md). */
     suspend fun setAutomationEnabled(enabled: Boolean) = store.updateData { it.copy(automationEnabled = enabled) }
 
     /** Remembers the user's answer for app [packageName]: true always allow, false never, null ask each time. */
@@ -230,7 +230,7 @@ class SettingsRepository @Inject constructor(
         )
     }
 
-    /** Settings → Phone: the calendar Locus may change (docs/design/phone-integrations.md). */
+    /** Settings → Phone: the calendar Al-Musaed may change (docs/design/phone-integrations.md). */
     suspend fun setPhone(transform: (dev.locus.core.model.PhoneSettings) -> dev.locus.core.model.PhoneSettings) =
         store.updateData { it.copy(phone = transform(it.phone)) }
 
@@ -349,7 +349,7 @@ class SettingsRepository @Inject constructor(
     suspend fun setPower(transform: (dev.locus.core.model.PowerSettings) -> dev.locus.core.model.PowerSettings) =
         store.updateData { it.copy(power = transform(it.power)) }
 
-    /** Settings → About & privacy → Lock Locus, and locked chats (docs/design/app-lock.md). */
+    /** Settings → About & privacy → Lock Al-Musaed, and locked chats (docs/design/app-lock.md). */
     suspend fun setAppLock(transform: (dev.locus.core.model.AppLockSettings) -> dev.locus.core.model.AppLockSettings) =
         store.updateData { it.copy(appLock = transform(it.appLock)) }
 

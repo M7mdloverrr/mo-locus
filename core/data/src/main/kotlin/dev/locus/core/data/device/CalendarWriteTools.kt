@@ -28,7 +28,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.util.Locale
 
-/** A calendar on the phone that Locus could write to: synced, visible, with at least contributor access. */
+/** A calendar on the phone that Al-Musaed could write to: synced, visible, with at least contributor access. */
 data class WritableCalendar(val id: Long, val name: String, val account: String, val primary: Boolean = false)
 
 /** An event as stored (the Events row, not one occurrence). Times are epoch ms; [rrule] is empty for a one-off. */
@@ -83,7 +83,7 @@ data class EventTimes(val start: Long, val end: Long, val allDay: Boolean, val z
  * the real one). Every method is blocking and assumes READ_CALENDAR and WRITE_CALENDAR are held.
  */
 interface CalendarData {
-    /** Whether Locus holds both calendar permissions now (no prompt). */
+    /** Whether Al-Musaed holds both calendar permissions now (no prompt). */
     fun hasWriteAccess(): Boolean
 
     fun writableCalendars(): List<WritableCalendar>
@@ -120,7 +120,7 @@ fun calendarWriteTools(
     return listOf(CalendarCreate(writer), CalendarUpdate(writer), CalendarDelete(writer))
 }
 
-/** What the three tools share: access, the one calendar Locus may change, parsing and wording. */
+/** What the three tools share: access, the one calendar Al-Musaed may change, parsing and wording. */
 internal class CalendarWriter(
     val phone: PhoneIntegrations,
     val data: CalendarData,
@@ -128,19 +128,19 @@ internal class CalendarWriter(
     val zone: () -> ZoneId,
     val now: () -> Long,
 ) {
-    /** Asks for calendar access when it isn't held (only with Locus on screen); why it can't go on, or null. */
+    /** Asks for calendar access when it isn't held (only with Al-Musaed on screen); why it can't go on, or null. */
     suspend fun access(): String? {
         if (data.hasWriteAccess()) return null
         return when (phone.calendarWriteAccess()) {
             is UserPick.Picked -> null
-            UserPick.Cancelled -> "The user didn't allow Locus to change the calendar. Don't ask again unless they bring it up; " +
+            UserPick.Cancelled -> "The user didn't allow Al-Musaed to change the calendar. Don't ask again unless they bring it up; " +
                 "they can allow it in Settings → Phone."
             UserPick.NotOnScreen -> NOT_ON_SCREEN_WRITE
         }
     }
 
     /**
-     * The calendar Locus may change: the one picked in Settings → Phone, else the phone's primary writable
+     * The calendar Al-Musaed may change: the one picked in Settings → Phone, else the phone's primary writable
      * calendar, which is then saved as the choice. Throws with the reason when there's none.
      */
     suspend fun target(): WritableCalendar {
@@ -163,8 +163,8 @@ internal class CalendarWriter(
         val event = data.event(id) ?: throw ToolException("There's no event with id $id. Use calendar_read to find its id.")
         if (event.calendarId != calendar.id) {
             throw ToolException(
-                "That event isn't in “${calendar.name}”, the only calendar Locus may change (Settings → Phone). " +
-                    "Locus can't change it; the user can, in their calendar app.",
+                "That event isn't in “${calendar.name}”, the only calendar Al-Musaed may change (Settings → Phone). " +
+                    "Al-Musaed can't change it; the user can, in their calendar app.",
             )
         }
         return event
@@ -175,16 +175,16 @@ internal class CalendarWriter(
         if (!event.recurring) return
         if (series == true) return
         throw ToolException(
-            "“${event.title}” repeats (${describeRule(event.rrule)}). Locus can only $verb the whole series: call again with " +
+            "“${event.title}” repeats (${describeRule(event.rrule)}). Al-Musaed can only $verb the whole series: call again with " +
                 "series: true if the user means every occurrence. To $verb just one occurrence, ask the user to do it in their " +
-                "calendar app; Locus doesn't make single-occurrence exceptions.",
+                "calendar app; Al-Musaed doesn't make single-occurrence exceptions.",
         )
     }
 
     fun when_(start: Long, end: Long, allDay: Boolean): String = formatWhen(start, end, allDay, zone())
 
     companion object {
-        const val NOT_ON_SCREEN_WRITE = "Locus isn't on screen, so it can't ask the user for calendar access now. Ask them to open Locus and try again."
+        const val NOT_ON_SCREEN_WRITE = "Al-Musaed isn't on screen, so it can't ask the user for calendar access now. Ask them to open Al-Musaed and try again."
     }
 }
 
@@ -195,7 +195,7 @@ internal class CalendarCreate(private val w: CalendarWriter) : Tool {
 
     override val spec = ToolSpec(
         DeviceIntegrations.CALENDAR_CREATE,
-        "Add an event to the user's calendar on the phone (the calendar they picked for Locus in Settings → Phone; it syncs " +
+        "Add an event to the user's calendar on the phone (the calendar they picked for Al-Musaed in Settings → Phone; it syncs " +
             "to that calendar's account). Times are in the phone's time zone as ISO local date-times (2026-11-10T15:30), or " +
             "with an offset (2026-11-10T15:30+01:00); an all-day event takes dates (2026-11-10). Adding guests makes the " +
             "calendar's server email them invitations, so only add guests the user asked for.",
@@ -267,8 +267,8 @@ internal class CalendarUpdate(private val w: CalendarWriter) : Tool {
 
     override val spec = ToolSpec(
         DeviceIntegrations.CALENDAR_UPDATE,
-        "Change an event in the calendar Locus may change (Settings → Phone). Find its id with calendar_read. Only the " +
-            "fields given change. A repeating event can only be changed as a whole series (series: true); Locus doesn't " +
+        "Change an event in the calendar Al-Musaed may change (Settings → Phone). Find its id with calendar_read. Only the " +
+            "fields given change. A repeating event can only be changed as a whole series (series: true); Al-Musaed doesn't " +
             "change single occurrences. New guests get invitations by email.",
         ObjectSchema()
             .integer("event_id", "The event's id from calendar_read.", required = true)
@@ -345,7 +345,7 @@ internal class CalendarUpdate(private val w: CalendarWriter) : Tool {
             throw ToolException("Give start with end, even when only the end changes.")
         } else null
         val rrule = args.str("recurrence")?.let { if (it.isBlank()) throw ToolException("recurrence can't be emptied here; ask the user to change it in their calendar app.") else Recurrence.normalize(it) }
-        if (rrule != null && !event.recurring) throw ToolException("Locus doesn't turn a one-off event into a repeating one; create a new repeating event instead.")
+        if (rrule != null && !event.recurring) throw ToolException("Al-Musaed doesn't turn a one-off event into a repeating one; create a new repeating event instead.")
         return EventChange(
             title = args.str("title")?.trim()?.takeIf { it.isNotEmpty() }?.take(MAX_TITLE),
             times = times,
@@ -363,7 +363,7 @@ internal class CalendarDelete(private val w: CalendarWriter) : Tool {
 
     override val spec = ToolSpec(
         DeviceIntegrations.CALENDAR_DELETE,
-        "Delete an event from the calendar Locus may change (Settings → Phone). Find its id with calendar_read. The user " +
+        "Delete an event from the calendar Al-Musaed may change (Settings → Phone). Find its id with calendar_read. The user " +
             "always confirms. A repeating event can only be deleted as a whole series (series: true).",
         ObjectSchema()
             .integer("event_id", "The event's id from calendar_read.", required = true)
@@ -426,7 +426,7 @@ private fun eventId(args: JsonObject): Long = args.str("event_id")?.trim()?.toLo
 private fun guestsReason(guests: List<String>) = ApprovalLineText(ApprovalPhrase.REASON_CALENDAR_INVITES, guests.joinToString())
 
 /**
- * A field row in English for the audit log and proposals, with its label (and, for words Locus writes, its value)
+ * A field row in English for the audit log and proposals, with its label (and, for words Al-Musaed writes, its value)
  * as data for the card ([ApprovalPreview.Row.labelText]).
  */
 private fun row(label: ApprovalPhrase, value: String, outward: Boolean = false) =
@@ -435,13 +435,13 @@ private fun row(label: ApprovalPhrase, value: String, outward: Boolean = false) 
 private fun row(label: ApprovalPhrase, value: ApprovalLineText) =
     ApprovalPreview.Row(label.english, value.english, labelText = ApprovalLineText(label), valueText = value)
 
-/** An event's title, or "(no title)", as data when it's Locus's words. */
+/** An event's title, or "(no title)", as data when it's Al-Musaed's words. */
 private fun titleOf(title: String): Any = title.ifBlank { null } ?: ApprovalLineText(ApprovalPhrase.ROW_VALUE_NO_TITLE)
 
 /** A changed place or notes: what it becomes, or "(cleared)" as data. */
 private fun cleared(value: String): Any = value.ifEmpty { null } ?: ApprovalLineText(ApprovalPhrase.ROW_VALUE_CLEARED)
 
-/** A row whose value may be Locus's own words ([titleOf], [cleared]). */
+/** A row whose value may be Al-Musaed's own words ([titleOf], [cleared]). */
 private fun row(label: ApprovalPhrase, value: Any) = if (value is ApprovalLineText) row(label, value) else row(label, value.toString())
 
 /** "This calendar", for a call without guests in the calendar Settings → Phone names. */

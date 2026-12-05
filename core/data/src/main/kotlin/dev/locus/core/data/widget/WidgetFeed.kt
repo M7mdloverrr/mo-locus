@@ -39,7 +39,7 @@ enum class WidgetTone { IDLE, WORKING, WAITING }
 
 /**
  * What the status line says, as data: the widget words it from its strings in the app's language
- * (docs/design/android-bridge.md, "The widget"). Only counts and Locus's own labels, never a tool's
+ * (docs/design/android-bridge.md, "The widget"). Only counts and Al-Musaed's own labels, never a tool's
  * arguments, an approval's summary, a question's text or anything a model wrote.
  */
 sealed interface WidgetSays {
@@ -64,7 +64,7 @@ sealed interface WidgetSays {
 
 /**
  * The home-screen widget's status line: what it [says] and its [tone]. [chatId] is the chat a tap opens:
- * the one waiting for the user, else the one working. A tap only opens Locus; nothing is ever answered
+ * the one waiting for the user, else the one working. A tap only opens Al-Musaed; nothing is ever answered
  * from the widget.
  */
 data class WidgetStatus(val says: WidgetSays, val tone: WidgetTone, val chatId: String? = null) {
@@ -79,12 +79,12 @@ enum class WidgetRunResult { DONE, FAILED, STOPPED }
 /**
  * The latest scheduled run on the widget: its [title] (cleaned; null when it has none left), how it
  * ended, its answer's [text] (cleaned, several lines; null when it failed, stopped or said nothing), and
- * when it ran. [hidden] with Lock Locus on: no title and no text, only that a task ran and when.
+ * when it ran. [hidden] with Lock Al-Musaed on: no title and no text, only that a task ran and when.
  */
 data class WidgetRun(val title: String?, val result: WidgetRunResult, val text: String?, val at: Long, val hidden: Boolean = false)
 
 /**
- * The next scheduled run while Locus is idle: its [title] (null with Lock Locus on, or when it has none left)
+ * The next scheduled run while Al-Musaed is idle: its [title] (null with Lock Al-Musaed on, or when it has none left)
  * and when. [earliest] when [at] is only the soonest Android may run it (a task on a plain period), so the
  * widget says "or later".
  */
@@ -98,7 +98,7 @@ data class WidgetNext(val title: String?, val at: Long, val earliest: Boolean = 
 data class WidgetModel(val status: WidgetStatus = WidgetStatus.IDLE, val run: WidgetRun? = null, val next: WidgetNext? = null, val day: Long = 0)
 
 /**
- * The widget's model. The next run shows only while idle (otherwise the status says more). With Lock Locus
+ * The widget's model. The next run shows only while idle (otherwise the status says more). With Lock Al-Musaed
  * on ([appLocked]) the run keeps only its outcome and time and the next run only its time: an answer is a
  * model's words, and a task's title is the user's own words ("Check the bank balance"), and the home screen
  * is visible to anyone holding the phone (docs/design/app-lock.md).
@@ -116,7 +116,7 @@ data class LatestTaskRun(val title: String, val summary: String?, val outcome: T
 /**
  * The widget's status from every chat's [RunState]. Pure, so the choice is unit-tested.
  *
- * Only what Locus itself knows goes in: counts, and a tool's name for its fixed activity phrase. Never a
+ * Only what Al-Musaed itself knows goes in: counts, and a tool's name for its fixed activity phrase. Never a
  * tool's arguments, an approval's summary, a question's text or anything a model wrote, since the
  * home screen is visible to anyone holding the phone.
  */
@@ -173,8 +173,8 @@ data class TaskBudgetFigures(
  * the app's language: one big [figure] (today's spend, or its tokens when no request had a price) under
  * its [note]; [tokens] under the spend (null when the figure already is the tokens); today's [requests];
  * the last seven days as [bars] (0..1, oldest first, today last; empty when the week had no use) with
- * their total [week] in the same measure; and the running [task]'s budget. Numbers and Locus's own words
- * only: no chat's name, no model's words, so it shows the same with Lock Locus on.
+ * their total [week] in the same measure; and the running [task]'s budget. Numbers and Al-Musaed's own words
+ * only: no chat's name, no model's words, so it shows the same with Lock Al-Musaed on.
  */
 data class UsageWidgetModel(
     val figure: UsageFigure,
@@ -302,7 +302,7 @@ private fun dailyNext(task: ScheduledTask, slot: DailySlot, now: Long, zone: Zon
 
 /**
  * Cleans text from a model or a user for a home-screen widget, where anyone holding the phone can read
- * it and nothing from a web page should look like Locus talking. Pure; tested on the JVM.
+ * it and nothing from a web page should look like Al-Musaed talking. Pure; tested on the JVM.
  */
 object WidgetText {
     /** One line, in characters: one line on a 3-cell-wide widget, near enough. */
@@ -404,7 +404,7 @@ object WidgetText {
  * What the home-screen widget shows, as it changes: from [AgentRunner.states] (the same source as the
  * status notification), the tasks table and each task's planned run. No polling: it emits only when one of
  * them changes (and once at local midnight) and the widget would differ. The vault is read for scrubbing
- * only when the latest or next task run changes. With Lock Locus on, no answer and no task title is shown
+ * only when the latest or next task run changes. With Lock Al-Musaed on, no answer and no task title is shown
  * on the home screen ([widgetModel], docs/design/app-lock.md); the status is counts and fixed phrases only.
  */
 @Singleton
@@ -441,7 +441,7 @@ class WidgetFeed @Inject constructor(
 
     /**
      * The usage widget's figures: today's and the week's from Insights ([AnalyticsRepository.today]) and the
-     * running task's budget from the run states. Emits only when they change. Not affected by Lock Locus:
+     * running task's budget from the run states. Emits only when they change. Not affected by Lock Al-Musaed:
      * amounts and token counts name no chat and quote no one (docs/design/app-lock.md).
      */
     val usage: SharedFlow<UsageWidgetModel> = combine(

@@ -132,7 +132,7 @@ class AgentService : LifecycleService() {
      * a Live Update: promoted to the top of the shade and the lock screen, with a short chip in the status
      * bar ("Working", "Step 4", "Asks"). It then also carries the waiting approval's Deny / Allow, or the
      * waiting question's answers, so the user can act without opening the app. Below Android 16, for a
-     * scheduled task, or when the user turned Live Updates off for Locus, it stays the plain notification.
+     * scheduled task, or when the user turned Live Updates off for Al-Musaed, it stays the plain notification.
      */
     /**
      * On Android 17+, a Live Update's status line ("Waiting for your approval") is styled CAUTION while it
@@ -193,7 +193,7 @@ class AgentService : LifecycleService() {
         return builder.build()
     }
 
-    /** Android 16+, a user-started run, and the user hasn't turned Live Updates off for Locus. */
+    /** Android 16+, a user-started run, and the user hasn't turned Live Updates off for Al-Musaed. */
     private fun canPromote(status: AgentStatus): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
             status.promotable &&
@@ -220,10 +220,10 @@ class AgentService : LifecycleService() {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             ),
         )
-            // Approving from a locked phone must not be possible; with Lock Locus on, denying isn't either.
+            // Approving from a locked phone must not be possible; with Lock Al-Musaed on, denying isn't either.
             .setAuthenticationRequired(LockedNotifications.authenticationRequired(lock, approve))
             .build()
-        // Below Android 12 Allow couldn't ask for the unlock, so it isn't offered: the tap opens Locus.
+        // Below Android 12 Allow couldn't ask for the unlock, so it isn't offered: the tap opens Al-Musaed.
         return listOf(false to getString(R.string.data_notif_action_deny), true to getString(R.string.data_notif_action_allow))
             .filter { (approve, _) -> LockedNotifications.actionOffered(lock, Build.VERSION.SDK_INT, approve) }
             .map { (approve, label) -> action(approve, label) }
@@ -243,7 +243,7 @@ class AgentService : LifecycleService() {
         )
             .setAuthenticationRequired(LockedNotifications.authenticationRequired(lock, continueTask))
             .build()
-        // Below Android 12 Continue couldn't ask for the unlock, so it isn't offered: the tap opens Locus.
+        // Below Android 12 Continue couldn't ask for the unlock, so it isn't offered: the tap opens Al-Musaed.
         return listOf(false to getString(R.string.data_notif_action_stop), true to getString(R.string.data_notif_action_continue))
             .filter { (continueTask, _) -> LockedNotifications.actionOffered(lock, Build.VERSION.SDK_INT, continueTask) }
             .map { (continueTask, label) -> action(continueTask, label) }
@@ -337,7 +337,7 @@ class AgentService : LifecycleService() {
     /** What [request] would do, in the chat's words ("Run `ls`"). */
     private fun label(request: dev.locus.core.agent.ApprovalRequest): String = phrases.toolLabel(resources, request.toolName, request.argumentsJson)
 
-    /** Opens Locus on [conversationId]'s chat; one request code per chat, so each notification keeps its own chat. */
+    /** Opens Al-Musaed on [conversationId]'s chat; one request code per chat, so each notification keeps its own chat. */
     private fun openAppIntent(conversationId: String?): PendingIntent? = packageManager.getLaunchIntentForPackage(packageName)?.let {
         // Without a chat every notification opens the same thing, so they share request code 0 and one intent.
         if (conversationId != null) OpenChatLink.attach(this, NotificationIntents.forActivity(it, "open", conversationId), conversationId)
@@ -363,9 +363,9 @@ class AgentService : LifecycleService() {
         private const val CONTINUE_CHANNEL = "agent_continue"
 
         /**
-         * "Helper finished: tap to continue", when Android refused to start this service for a turn Locus
+         * "Helper finished: tap to continue", when Android refused to start this service for a turn Al-Musaed
          * began on its own while in the background (AgentRunner.start). Tapping opens the chat, which
-         * offers Continue; a notification tap also lets Locus start a foreground service again.
+         * offers Continue; a notification tap also lets Al-Musaed start a foreground service again.
          */
         fun postTapToContinue(context: Context, conversationId: String, title: EngineText, text: EngineText) {
             val manager = NotificationManagerCompat.from(context)
@@ -396,7 +396,7 @@ class AgentService : LifecycleService() {
 
         /**
          * "Research finished", when a long run (the research workflow, docs/design/deep-research.md) ends
-         * while Locus isn't on screen. Tapping opens the chat with the report. One per chat; a newer one replaces it.
+         * while Al-Musaed isn't on screen. Tapping opens the chat with the report. One per chat; a newer one replaces it.
          */
         fun postRunFinished(context: Context, conversationId: String, title: EngineText, text: EngineText) {
             val manager = NotificationManagerCompat.from(context)

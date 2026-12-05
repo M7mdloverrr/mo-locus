@@ -279,7 +279,7 @@ class AnalyticsRepository @Inject constructor(
      *
      * The prices come from [ModelDirectory.catalog], which holds the catalogue only once something in this
      * process has loaded it (a chat screen, Insights, a run with a budget). A process started for the widget
-     * alone had none, so every request was unpriced and the widget said "cost unknown" until Locus was
+     * alone had none, so every request was unpriced and the widget said "cost unknown" until Al-Musaed was
      * opened; collecting this loads the saved copy first ([ModelDirectory.index], no network wait).
      */
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)

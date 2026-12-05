@@ -30,7 +30,7 @@ class NetworkSettingsRepositoryTest {
         assertFailsWith<IllegalArgumentException> { repo.importCertificates("not a cert".toByteArray()) }
 
         val certs = repo.defaults.first().certificates
-        assertEquals(listOf("Locus Test CA", "Other CA", "Locus Test CA"), certs.map { it.subject })
+        assertEquals(listOf("Al-Musaed Test CA", "Other CA", "Al-Musaed Test CA"), certs.map { it.subject })
         val id = certs.first().id
         graph.settingsRepository.saveProvider(ProviderConfig("p", "P", ApiFormat.OPENAI_CHAT, "https://x", "m", network = ProviderNetwork(certificateIds = listOf(id))), null)
         assertEquals(mapOf(id to listOf("P")), repo.providersByCertificate.first().filterValues { it.isNotEmpty() })

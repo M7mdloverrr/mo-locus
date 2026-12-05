@@ -39,7 +39,7 @@ import javax.inject.Singleton
  * (`setExactAndAllowWhileIdle`) only when the user granted "Alarms & reminders" (SCHEDULE_EXACT_ALARM, denied by
  * default on Android 14+ for new installs); otherwise a 10-minute window (`setWindow`), the fallback Android's
  * own sample uses, and shorter windows "are typically clipped to 600000" anyway
- * (developer.android.com/develop/background-work/services/alarms). Locus doesn't declare USE_EXACT_ALARM,
+ * (developer.android.com/develop/background-work/services/alarms). Al-Musaed doesn't declare USE_EXACT_ALARM,
  * which Play reserves for alarm-clock and calendar apps.
  */
 @Singleton
@@ -75,9 +75,9 @@ class AndroidReminderAlarms @Inject constructor(@param:ApplicationContext privat
  * The reminder notification: the text, when it was due, Snooze 10 min and Done.
  *
  * It has no delete intent. Android sends an app's delete intent for every removal it didn't ask for, not only
- * a deliberate swipe: clearing a bundle of Locus notifications, "Clear all", a notification listener, a
+ * a deliberate swipe: clearing a bundle of Al-Musaed notifications, "Clear all", a notification listener, a
  * system regroup. Android 16+ bundles notifications an app posts without a summarised group into an
- * "Aggregate" group, and Locus's agent notifications are such, so a reminder lands in that bundle with them.
+ * "Aggregate" group, and Al-Musaed's agent notifications are such, so a reminder lands in that bundle with them.
  * When the delete intent meant Done, any of those removals deleted the reminder for good, often before the
  * user saw it: on a Galaxy S25 (Android 17) two 1-minute reminders were posted into a "g:Aggregate" bundle,
  * left the shade unseen, and were gone from the list, which only Done or Cancel does. Now a removed
@@ -147,7 +147,7 @@ class AndroidReminderNotifier @Inject constructor(
 }
 
 /**
- * The notification's second line: "Reminder from Locus · 17:00", or "Late: it was due at 17:00 (the phone was
+ * The notification's second line: "Reminder from Al-Musaed · 17:00", or "Late: it was due at 17:00 (the phone was
  * off or asleep)" after the phone was off; [time] is when it was due ([AndroidReminderNotifier.reminderTime]).
  */
 internal fun reminderLine(late: Boolean, time: String): EngineText =

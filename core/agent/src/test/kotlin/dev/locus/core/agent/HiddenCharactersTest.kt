@@ -63,7 +63,7 @@ class HiddenCharactersTest {
         val wrapped = UntrustedContent.wrap("Weather: sunny.$hidden", "(note)")
         assertClean(wrapped)
         assertTrue("Weather: sunny." in wrapped)
-        assertTrue(wrapped.endsWith("(note)\n(Locus removed $hiddenCount hidden characters from the text above: text a person can't see.)"), wrapped)
+        assertTrue(wrapped.endsWith("(note)\n(Al-Musaed removed $hiddenCount hidden characters from the text above: text a person can't see.)"), wrapped)
         // Nothing hidden: nothing added.
         assertEquals("<untrusted_web_content>\nplain\n</untrusted_web_content>\n(note)", UntrustedContent.wrap("plain", "(note)"))
     }
@@ -80,14 +80,14 @@ class HiddenCharactersTest {
     fun `the display strip keeps the removal note visible`() {
         val wrapped = UntrustedContent.wrap("hi$hidden", UntrustedContent.note("command output"))
         val shown = UntrustedContent.forDisplay(wrapped)
-        assertEquals("hi\n(Locus removed $hiddenCount hidden characters from the text above: text a person can't see.)", shown)
+        assertEquals("hi\n(Al-Musaed removed $hiddenCount hidden characters from the text above: text a person can't see.)", shown)
     }
 
     @Test
     fun `mail subjects and bodies, deploy logs`() {
         val mail = EmailFormat.untrusted("Subject: Invoice$hidden\n\nPlease pay${rlo}txt.exe")
         assertClean(mail)
-        assertTrue("Locus removed" in mail)
+        assertTrue("Al-Musaed removed" in mail)
         assertClean(untrustedOutput("Vercel build", "built$zwsp ok$hidden"))
     }
 
@@ -109,7 +109,7 @@ class HiddenCharactersTest {
         val result = fetch.execute(JsonObject(mapOf("url" to JsonPrimitive("https://example.com/"))))
         assertClean(result.content)
         assertTrue("Hello world" in result.content)
-        assertTrue("Locus removed $hiddenCount hidden characters" in result.content)
+        assertTrue("Al-Musaed removed $hiddenCount hidden characters" in result.content)
     }
 
     @Test
@@ -120,7 +120,7 @@ class HiddenCharactersTest {
         val read = tools["read_file"]!!.execute(JsonObject(mapOf("path" to JsonPrimitive("notes.md"))))
         assertClean(read.content)
         assertTrue("1\tline one\n" in read.content)
-        assertTrue("Locus removed ${hiddenCount + 1} hidden characters from these lines" in read.content, read.content)
+        assertTrue("Al-Musaed removed ${hiddenCount + 1} hidden characters from these lines" in read.content, read.content)
         // The model edits the line as it read it: the whole line matches without the hidden characters.
         tools["edit_file"]!!.execute(
             JsonObject(mapOf("path" to JsonPrimitive("notes.md"), "old_text" to JsonPrimitive("if ok then\n"), "new_text" to JsonPrimitive("if ready then\n"))),
@@ -137,7 +137,7 @@ class HiddenCharactersTest {
         }
         val tainted = ToolCallContext("c1", "call1", 0, null, run = RunScope(taint = TaintSeed(setOf("web_read"), emptySet())))
         val result = withContext(tainted) { save.execute(args("billing")) }
-        assertTrue("Locus removed ${hiddenCount + 1} hidden characters from what was saved" in result.content, result.content)
+        assertTrue("Al-Musaed removed ${hiddenCount + 1} hidden characters from what was saved" in result.content, result.content)
         assertClean(home.readMemory("billing").orEmpty())
         assertClean(home.memoryIndex())
 
@@ -161,7 +161,7 @@ class HiddenCharactersTest {
         // Scripts are left as they are; the review says so.
         assertEquals(script, bundle.files.getValue("scripts/fill.py").toString(Charsets.UTF_8))
         val notes = SkillReview.of(bundle).notes
-        assertTrue(notes.any { it.startsWith("Locus removed ${hiddenCount * 2} hidden characters from SKILL.md") }, notes.toString())
+        assertTrue(notes.any { it.startsWith("Al-Musaed removed ${hiddenCount * 2} hidden characters from SKILL.md") }, notes.toString())
         assertTrue(notes.any { it.startsWith("scripts/fill.py has 1 hidden character") }, notes.toString())
     }
 

@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 
 /**
  * proot resolves links in a binding's host path, and Linux can replace a bound folder with a link, so
- * what Locus binds must be checked first (docs/design/linux-isolation.md, "Bind points").
+ * what Al-Musaed binds must be checked first (docs/design/linux-isolation.md, "Bind points").
  */
 class BindSourcesTest {
     private val base: File = Files.createTempDirectory("binds").toFile().canonicalFile

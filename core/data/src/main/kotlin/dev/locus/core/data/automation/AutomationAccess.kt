@@ -12,12 +12,12 @@ data class Caller(val packageName: String?, val label: String?) {
     val shown: String get() = label?.takeIf { it.isNotBlank() }?.let { l -> packageName?.let { "$l ($it)" } ?: l } ?: packageName ?: "an app Android didn't name"
 }
 
-/** What Locus does with a request (docs/design/android-bridge.md, "Who may ask"). */
+/** What Al-Musaed does with a request (docs/design/android-bridge.md, "Who may ask"). */
 sealed interface AccessDecision {
     /** Runs without asking: a named app the user allowed. */
     data object Run : AccessDecision
 
-    /** The user confirms this request in Locus first (with "always allow" when the app is named). */
+    /** The user confirms this request in Al-Musaed first (with "always allow" when the app is named). */
     data object Confirm : AccessDecision
 
     /** Automation is off in Settings; the sheet offers to turn it on, then confirms the request. */
@@ -46,7 +46,7 @@ object AutomationAccess {
 
     /**
      * The decision for one request.
-     * - [permissionIsOurs]: Locus defined [AutomationContract.PERMISSION] (another app that defined it
+     * - [permissionIsOurs]: Al-Musaed defined [AutomationContract.PERMISSION] (another app that defined it
      *   first could have made it a normal permission anyone gets, so then nothing runs).
      * - [holdsPermission]: the named caller was granted the permission (the user did that in Android's settings).
      * - [remembered]: the user's saved answer for the caller ([dev.locus.core.model.AppSettings.automationCallers]).
@@ -59,9 +59,9 @@ object AutomationAccess {
         remembered: Boolean?,
         ownPackage: String,
     ): AccessDecision = when {
-        !permissionIsOurs -> AccessDecision.Refuse("Another app has defined Locus's automation permission, so Locus won't take requests until that app is removed.")
-        caller.packageName == ownPackage -> AccessDecision.Refuse("Locus doesn't take automation requests from itself.")
-        remembered == false -> AccessDecision.Refuse("You chose never to let ${caller.shown} start Locus tasks (Settings → Automation).")
+        !permissionIsOurs -> AccessDecision.Refuse("Another app has defined Al-Musaed's automation permission, so Al-Musaed won't take requests until that app is removed.")
+        caller.packageName == ownPackage -> AccessDecision.Refuse("Al-Musaed doesn't take automation requests from itself.")
+        remembered == false -> AccessDecision.Refuse("You chose never to let ${caller.shown} start Al-Musaed tasks (Settings → Automation).")
         !enabled -> AccessDecision.Off
         caller.verified && (remembered == true || holdsPermission) -> AccessDecision.Run
         else -> AccessDecision.Confirm

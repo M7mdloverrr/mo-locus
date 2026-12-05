@@ -74,9 +74,9 @@ sealed interface RunNote {
         override val english get() = "This branch stopped before the agent finished. Continue where it left off?"
     }
 
-    /** "This task stopped when Locus was closed. Continue where it left off?" */
+    /** "This task stopped when Al-Musaed was closed. Continue where it left off?" */
     data object ClosedMidTask : RunNote {
-        override val english get() = "This task stopped when Locus was closed. Continue where it left off?"
+        override val english get() = "This task stopped when Al-Musaed was closed. Continue where it left off?"
     }
 
     /** Android didn't let a turn start in the background: after a helper finished, else for a queued message. */
@@ -86,7 +86,7 @@ sealed interface RunNote {
 
     /** An edit or a retry asked for while the chat was busy: nothing was sent (#339). */
     data object BusyNotStarted : RunNote {
-        override val english get() = "Locus is still working in this chat, so that wasn't sent. Try again when it's done."
+        override val english get() = "Al-Musaed is still working in this chat, so that wasn't sent. Try again when it's done."
     }
 
     /** "Couldn't run it: that tool is no longer available." */

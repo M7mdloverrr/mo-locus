@@ -19,7 +19,7 @@ import javax.inject.Singleton
 
 /**
  * Signs in to an MCP server in the user's browser. The MCP spec requires a localhost or HTTPS
- * redirect, so for the length of one sign-in Locus listens on 127.0.0.1 for the browser's redirect
+ * redirect, so for the length of one sign-in Al-Musaed listens on 127.0.0.1 for the browser's redirect
  * ([LoopbackRedirect]), checks it, and keeps the tokens in the encrypted vault under a name the
  * agent's connectors can't reach ([SecretStore.mcpOAuthSession]).
  */

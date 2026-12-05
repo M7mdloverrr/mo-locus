@@ -45,7 +45,7 @@ object ChatShortcutPlan {
     fun chatOf(shortcutId: String?): String? = shortcutId?.takeIf { it.startsWith(PREFIX) }?.removePrefix(PREFIX)?.takeIf { it.isNotBlank() }
 
     /**
-     * [lock]: with Lock Locus on there are no chat shortcuts (the launcher and the share sheet would show
+     * [lock]: with Lock Al-Musaed on there are no chat shortcuts (the launcher and the share sheet would show
      * chat titles to anyone holding the phone), and a locked chat is never one (docs/design/app-lock.md).
      * Imported archives are read-only: a shortcut or share target into one would have nowhere to type.
      */
@@ -62,11 +62,11 @@ object ChatShortcutPlan {
     }
 
     /**
-     * The chat a share's EXTRA_SHORTCUT_ID names, only when that chat is one of Locus's Direct Share
+     * The chat a share's EXTRA_SHORTCUT_ID names, only when that chat is one of Al-Musaed's Direct Share
      * targets right now ([plan]); null otherwise. Any app can put any shortcut id on a share, and Android
-     * doesn't say who sent it (the share sheet starts Locus on the sharing app's behalf), so an id is
+     * doesn't say who sent it (the share sheet starts Al-Musaed on the sharing app's behalf), so an id is
      * trusted only as far as it names a target the share sheet could have offered: never a locked,
-     * hidden, imported, helper or older chat, and nothing with Lock Locus on.
+     * hidden, imported, helper or older chat, and nothing with Lock Al-Musaed on.
      */
     fun shareTarget(shortcutId: String?, plan: List<ChatShortcut>): String? =
         chatOf(shortcutId)?.takeIf { id -> plan.any { it.conversationId == id } }
@@ -112,8 +112,8 @@ class ChatShortcuts @Inject constructor(
     }
 
     /**
-     * The chat a share to Locus lands in from Direct Share ([ChatShortcutPlan.shareTarget]): checked
-     * against the plan as it stands now, not the last one published, so a share that starts Locus works
+     * The chat a share to Al-Musaed lands in from Direct Share ([ChatShortcutPlan.shareTarget]): checked
+     * against the plan as it stands now, not the last one published, so a share that starts Al-Musaed works
      * before the first publish.
      */
     suspend fun shareTarget(shortcutId: String?): String? {

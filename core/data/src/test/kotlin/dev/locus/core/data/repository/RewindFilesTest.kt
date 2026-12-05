@@ -83,7 +83,7 @@ class RewindFilesTest {
     }
 
     @Test
-    fun `a file changed outside Locus since is reported and never overwritten`() = runTest {
+    fun `a file changed outside Al-Musaed since is reported and never overwritten`() = runTest {
         chat()
         ws.resolve("a.txt").writeText("v0\n")
         ws.resolve("b.txt").writeText("b0\n")

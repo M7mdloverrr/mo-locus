@@ -19,7 +19,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.minutes
 
-/** Something only Locus's screen can do for a tool: a permission prompt or a system picker. */
+/** Something only Al-Musaed's screen can do for a tool: a permission prompt or a system picker. */
 sealed interface PhoneRequest {
     val id: Long
 
@@ -33,21 +33,21 @@ sealed interface PhoneRequest {
     data class Photos(override val id: Long, val max: Int) : PhoneRequest
 
     /**
-     * Locus's own [rationale] first, then Android's prompt for [permissions] together; answered with a
+     * Al-Musaed's own [rationale] first, then Android's prompt for [permissions] together; answered with a
      * Boolean (all granted). Declining the rationale answers false without Android's prompt.
      */
     data class Permissions(override val id: Long, val permissions: List<String>, val rationale: PermissionRationale) : PhoneRequest
 }
 
 /**
- * Why Locus asks for a permission, shown before Android's prompt (developer.android.com/training/permissions/requesting:
+ * Why Al-Musaed asks for a permission, shown before Android's prompt (developer.android.com/training/permissions/requesting:
  * "show an educational UI to the user"). [blockedHint] is shown instead when Android won't show its prompt
  * again (denied twice), with a way to App info.
  */
 data class PermissionRationale(val title: String, val message: String, val blockedHint: String)
 
 /**
- * Hands requests from tools (which run in a coroutine, maybe in the service) to Locus's screen, one at
+ * Hands requests from tools (which run in a coroutine, maybe in the service) to Al-Musaed's screen, one at
  * a time, and waits for the answer. Only while the screen is in front: from the background nothing is
  * asked, and the tool says so instead (docs/design/android-bridge.md).
  */
@@ -80,7 +80,7 @@ class PhoneRequests @Inject constructor() {
         if (w.first == id) w.second.complete(value)
     }
 
-    /** Shows the request [make] builds and waits for its answer; [NotShown] when Locus isn't in front or nobody answered in time. */
+    /** Shows the request [make] builds and waits for its answer; [NotShown] when Al-Musaed isn't in front or nobody answered in time. */
     suspend fun ask(make: (Long) -> PhoneRequest): Any? = one.withLock {
         if (!withContext(Dispatchers.Main) { onScreen() }) return@withLock NotShown
         val request = make(ids.incrementAndGet())

@@ -123,7 +123,7 @@ class RunAnywayOverrideTest {
         assertEquals(ReviewAudit(verdict = "deny", reason = block.reason, overridden = true), record)
         assertEquals(
             ModeNote.result(
-                "[From Locus, not typed by the user] The user overrode the safety reviewer and ran your blocked write_file call " +
+                "[From Al-Musaed, not typed by the user] The user overrode the safety reviewer and ran your blocked write_file call " +
                     "(c1) themselves, with the same arguments. Its result:\n$output\nContinue the task from here.",
             ),
             note,

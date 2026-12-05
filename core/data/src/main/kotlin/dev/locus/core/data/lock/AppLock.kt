@@ -52,12 +52,12 @@ internal abstract class AppLockModule {
 }
 
 /**
- * Lock Locus and locked chats (docs/design/app-lock.md): the settings, whether the phone can
+ * Lock Al-Musaed and locked chats (docs/design/app-lock.md): the settings, whether the phone can
  * authenticate the user, and the in-memory session. The session follows the whole app's lifecycle
  * (`ProcessLifecycleOwner`): leaving the screen starts the "Lock after" clock, coming back checks it.
  * The clock is elapsed realtime, so changing the phone's time doesn't move it.
  *
- * It protects what Locus shows on the phone. Runs, scheduled tasks and automation that runs without
+ * It protects what Al-Musaed shows on the phone. Runs, scheduled tasks and automation that runs without
  * a screen keep going while it's locked.
  */
 @Singleton
@@ -112,20 +112,20 @@ class AppLock internal constructor(
     }
 
     /**
-     * Locus is about to open a system screen it expects back from: the credential prompt, the photo or
-     * contact picker. A short trip there doesn't lock Locus even when "Lock after" is immediately.
+     * Al-Musaed is about to open a system screen it expects back from: the credential prompt, the photo or
+     * contact picker. A short trip there doesn't lock Al-Musaed even when "Lock after" is immediately.
      */
     fun expectReturn() = session.update(LockSessions::expectReturn)
 
     /** The trip [expectReturn] announced is over (its result arrived). */
     fun returned() = session.update { it.copy(expectingReturn = false) }
 
-    /** The user authenticated: Locus and its locked chats are open until the session locks again. */
+    /** The user authenticated: Al-Musaed and its locked chats are open until the session locks again. */
     fun unlocked() = session.update { LockSessions.unlock(it.copy(expectingReturn = false)) }
 
     /**
      * Turns the lock on or off. Turning it on counts as this session's authentication (the user is
-     * here, in Settings), so it locks the next time Locus is away; Settings asks for authentication
+     * here, in Settings), so it locks the next time Al-Musaed is away; Settings asks for authentication
      * before turning it off.
      */
     suspend fun setEnabled(enabled: Boolean) {

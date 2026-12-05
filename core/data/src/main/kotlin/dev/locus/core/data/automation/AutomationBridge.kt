@@ -43,7 +43,7 @@ object AutomationLookup {
 }
 
 /**
- * Runs what another app asked for, once Locus has decided it may ([AutomationAccess]): each in a new
+ * Runs what another app asked for, once Al-Musaed has decided it may ([AutomationAccess]): each in a new
  * chat, tainted as untrusted input from that app ([ModeNote.external]), with the chat's normal
  * approvals. [reply] gets the outcome when the task ends (docs/design/android-bridge.md).
  */
@@ -67,7 +67,7 @@ class AutomationBridge @Inject constructor(
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        AutomationStart.Failed(e.message ?: "Locus couldn't start it.")
+        AutomationStart.Failed(e.message ?: "Al-Musaed couldn't start it.")
     }
 
     private suspend fun startChat(request: AutomationRequest.StartChat, caller: Caller, reply: (AutomationResult) -> Unit): AutomationStart {
@@ -77,7 +77,7 @@ class AutomationBridge @Inject constructor(
         }
         val chat = conversations.create(settings.current().defaultProviderId, projectId)
         val run = runner.sendFromApp(chat.id, request.prompt, ModeNote.external(caller.shown, textFromApp = true))
-            ?: return AutomationStart.Failed("Locus couldn't start the chat.")
+            ?: return AutomationStart.Failed("Al-Musaed couldn't start the chat.")
         follow(chat.id, run, request.requestId, reply)
         return AutomationStart.Started(chat.id)
     }
@@ -94,7 +94,7 @@ class AutomationBridge @Inject constructor(
         val chat = conversations.create(null, saved.projectId)
         // The inputs came from the app, so the message's text counts as the app's, not the user's.
         val run = runner.sendWorkflow(chat.id, rendered, listOf(ModeNote.external(caller.shown, textFromApp = true)))
-            ?: return AutomationStart.Failed("Locus couldn't start the workflow.")
+            ?: return AutomationStart.Failed("Al-Musaed couldn't start the workflow.")
         follow(chat.id, run, request.requestId, reply)
         return AutomationStart.Started(chat.id)
     }
@@ -148,7 +148,7 @@ class AutomationBridge @Inject constructor(
     private fun follow(chatId: String, runId: String, requestId: String?, reply: (AutomationResult) -> Unit) {
         scope.launch {
             val run = runner.awaitRun(runId)
-            val end = if (run == null) "Locus lost track of the task." else run.endLine
+            val end = if (run == null) "Al-Musaed lost track of the task." else run.endLine
             reply(
                 if (end != null) {
                     AutomationResult(AutomationContract.Status.FAILED, error = end, chatId = chatId, requestId = requestId)

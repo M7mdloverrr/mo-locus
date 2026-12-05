@@ -39,7 +39,7 @@ class ProviderHeadersTest {
         network = ProviderNetwork(headerNames = listOf("HTTP-Referer", "X-Title")),
     )
     private val referer = "https://locus.example/app-referer"
-    private val title = "Locus-Title-Value"
+    private val title = "Al-Musaed-Title-Value"
 
     private class Fixture(val clients: ProviderHttpClients, val sent: MutableList<HttpRequestData>, val shared: HttpClient, val secrets: SecretStore)
 
