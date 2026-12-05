@@ -1,3 +1,97 @@
 <resources>
     <string name="locale_name">Deutsch</string>
+    <string name="shortcut_new_chat">Neuer Chat</string>
+    <string name="shortcut_voice">Sprache</string>
+    <string name="shortcut_voice_long">Mit Al-Musaed sprechen (Sprachmodus)</string>
+    <string name="shortcut_workspace">Workspace</string>
+    <string name="tile_ask">Al-Musaed fragen</string>
+    <string name="process_text_label">Al-Musaed fragen</string>
+    <string name="automation_label">Al-Musaed-Automatisierung</string>
+    <string name="permission_run_task_label">Al-Musaed-Aufgaben starten</string>
+    <string name="permission_run_task_description">Erlaubt der App, Al-Musaed zu bitten, Chats, Workflows und geplante Aufgaben zu starten. Sie laufen mit deinen üblichen Genehmigungen, und Al-Musaed behandelt das Gesendete der App als nicht vertrauenswürdig.</string>
+    <string name="widget_label">Al-Musaed-Status</string>
+    <string name="widget_description">Was Al-Musaed tut, wartende Genehmigungen, die neueste geplante Aufgabe und Al-Musaed fragen</string>
+    <string name="widget_ask">Al-Musaed fragen</string>
+    <string name="widget_usage_label">Al-Musaed-Nutzung</string>
+    <string name="widget_usage_description">Heutige Ausgaben und Tokens über deine Anbieter, und das Budget der laufenden Aufgabe</string>
+    <string name="widget_idle">Inaktiv</string>
+    <string name="widget_working">Arbeitet</string>
+    <string name="widget_working_on">Arbeitet: %1$s</string>
+    <string name="widget_scheduled">Führt eine geplante Aufgabe aus</string>
+    <string name="widget_budget_paused">Am Aufgabenbudget pausiert</string>
+    <plurals name="widget_approvals">
+        <item quantity="one">%d Genehmigung</item>
+        <item quantity="other">%d Genehmigungen</item>
+    </plurals>
+    <plurals name="widget_questions">
+        <item quantity="one">%d Frage</item>
+        <item quantity="other">%d Fragen</item>
+    </plurals>
+    <plurals name="widget_helpers">
+        <item quantity="one">%d Helfer</item>
+        <item quantity="other">%d Helfer</item>
+    </plurals>
+    <string name="widget_waiting">%1$s wartet</string>
+    <string name="widget_waiting_both">%1$s, %2$s warten</string>
+    <string name="widget_run_label">%1$s · %2$s</string>
+    <string name="widget_run_untitled">Geplante Aufgabe</string>
+    <string name="widget_run_done">Fertig</string>
+    <string name="widget_run_failed">Fehlgeschlagen</string>
+    <string name="widget_run_stopped">Gestoppt</string>
+    <string name="widget_run_hidden">Öffne Al-Musaed, um es zu lesen.</string>
+    <string name="widget_next">Nächste: %1$s · %2$s</string>
+    <string name="widget_next_untitled">Nächste Aufgabe: %1$s</string>
+    <string name="widget_time_tomorrow">morgen %1$s</string>
+    <string name="widget_time_yesterday">gestern %1$s</string>
+    <string name="widget_time_or_later">%1$s oder später</string>
+    <string name="widget_usage_today">Heute</string>
+    <string name="widget_usage_cost_unknown">Heute · Kosten unbekannt</string>
+    <string name="widget_usage_prices_off">Heute · Preise aus</string>
+    <string name="widget_usage_nothing">Noch keine Nutzung</string>
+    <plurals name="widget_usage_tokens">
+        <item quantity="one">%1$s Token</item>
+        <item quantity="other">%1$s Tokens</item>
+    </plurals>
+    <plurals name="widget_usage_requests">
+        <item quantity="one">%d Anfrage</item>
+        <item quantity="other">%d Anfragen</item>
+    </plurals>
+    <string name="widget_usage_week">7 Tage · %1$s</string>
+    <string name="widget_usage_week_description">Nutzung der letzten 7 Tage, heute zuletzt</string>
+    <string name="widget_usage_task">Aufgabe: %1$s</string>
+    <string name="widget_usage_task_paused">Aufgabe pausiert: %1$s</string>
+    <string name="widget_usage_of_tokens">%1$s von %2$s Tokens</string>
+    <string name="widget_usage_of">%1$s von %2$s</string>
+    <string name="widget_usage_parts">%1$s · %2$s</string>
+    <string name="assist_label">Al-Musaed</string>
+    <string name="app_restore_unfinished_title">Wiederherstellung nicht abgeschlossen</string>
+    <string name="app_restore_tasks_off_title">Geplante Aufgaben sind aus</string>
+    <string name="app_integrity_title">Einstellungen wurden außerhalb von Al-Musaed geändert</string>
+    <string name="app_storage_keys_locked_title">Gib deine gespeicherten Schlüssel erneut ein</string>
+    <string name="app_storage_keys_restored_title">Gespeicherte Schlüssel wiederhergestellt</string>
+    <string name="app_storage_reset_title">Einstellungen wurden zurückgesetzt</string>
+    <string name="app_keys_reset_title">Gespeicherte Schlüssel lassen sich nicht öffnen</string>
+    <string name="app_keys_reset_action">Zurücksetzen</string>
+    <string name="app_keys_reset_message">Al-Musaed kann deine gespeicherten Schlüssel nicht öffnen. Das kann nach einer Änderung des Sperrbildschirms oder einer Telefonwiederherstellung passieren. Zurücksetzen und Schlüssel neu eingeben? (Eine Kopie wird aufbewahrt, falls sie wiederherstellbar ist.)</string>
+    <string name="app_keys_reset_failed">Das Zurücksetzen hat keine neuen Schlüssel geöffnet. Details in Einstellungen → Info &amp; Datenschutz → Diagnose.</string>
+    <string name="app_restore_rolled_back">Die Wiederherstellung des Backups wurde nicht abgeschlossen; deine Daten und gespeicherten Schlüssel sind wie zuvor. Versuche es erneut in Einstellungen → Sichern &amp; Wiederherstellen.</string>
+    <string name="app_restore_retrying">Die Wiederherstellung des Backups wurde nicht abgeschlossen, und einige Daten konnten noch nicht zurückgespielt werden. Al-Musaed versucht es beim nächsten Start erneut. Starte Al-Musaed neu, bevor du erneut wiederherstellst.</string>
+    <string name="app_restore_tasks_failed">Deine geplanten Aufgaben konnten nach der Wiederherstellung nicht wieder eingerichtet werden (%1$s). Sie laufen nicht, bis das gelingt; Al-Musaed versucht es beim nächsten Start erneut.</string>
+    <plurals name="app_share_failures_title">
+        <item quantity="one">Eine geteilte Datei wurde nicht importiert</item>
+        <item quantity="other">%1$d geteilte Dateien wurden nicht importiert</item>
+    </plurals>
+    <string name="app_automation_off_title">Anderen Apps erlauben, Al-Musaed-Aufgaben zu starten?</string>
+    <string name="app_automation_turn_on">Einschalten</string>
+    <string name="app_automation_off_message">%1$s hat Al-Musaed gebeten, %2$s. Die Automatisierung ist aus, daher können Apps keine Al-Musaed-Aufgaben starten. Schalte sie ein, um diese Anfrage zu prüfen; du kannst sie in Einstellungen → Automatisierung wieder ausschalten.</string>
+    <string name="app_automation_request_title">Diese Anfrage erlauben?</string>
+    <string name="app_automation_from">Von %1$s</string>
+    <string name="app_automation_run_once">Einmal ausführen</string>
+    <string name="app_automation_asked">%1$s hat Al-Musaed gebeten, %2$s.</string>
+    <string name="app_automation_note">Sie läuft in einem neuen Chat mit deinen üblichen Genehmigungen. Al-Musaed behandelt das Gesendete der App als nicht vertrauenswürdig, daher fragt dich alles, was etwas außerhalb des Telefons senden oder ändern würde, zuerst.</string>
+    <string name="app_automation_deny">Nicht erlauben</string>
+    <string name="app_automation_never">Nie</string>
+    <string name="app_automation_always">Immer erlauben</string>
+    <string name="app_automation_unknown_caller">Android hat nicht gesagt, welche App das ist, daher fragt Al-Musaed jedes Mal. Apps, die Al-Musaed für ein Ergebnis starten oder ihre Identität beim Start teilen (Android 14+), können immer erlaubt werden.</string>
+    <string name="app_activity_this_task">Diese Aufgabe</string>
 </resources>

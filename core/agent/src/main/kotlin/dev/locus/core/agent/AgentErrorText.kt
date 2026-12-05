@@ -21,7 +21,7 @@ data class AgentErrorText(val phrase: AgentErrorPhrase, val args: List<Any> = em
 
 /**
  * An exception whose message the user reads: [text] is it as data, for the screen to word in the app's
- * language; null when the message isn't Locus's own words (a server's or a library's), which shows as it is.
+ * language; null when the message isn't Al-Musaed's own words (a server's or a library's), which shows as it is.
  */
 interface AgentTextError {
     val text: AgentErrorText?
@@ -99,7 +99,7 @@ enum class AgentErrorPhrase(val english: String) {
     GITHUB_TOO_LARGE("The skill is larger than %1\$s, the limit for one skill."),
     GITHUB_TOO_MANY_FILES("The skill has more than %1\$d files."),
     GITHUB_SYMLINK("%1\$s is a symbolic link. Skills with links can't be imported."),
-    GITHUB_UNKNOWN_TYPE("%1\$s has a type Locus can't import."),
+    GITHUB_UNKNOWN_TYPE("%1\$s has a type Al-Musaed can't import."),
     GITHUB_NO_SKILL_MD_TOP("There is no SKILL.md in the repository's top folder. Link to the folder that holds the skill's SKILL.md."),
     GITHUB_NO_SKILL_MD_IN("There is no SKILL.md in %1\$s. Link to the folder that holds the skill's SKILL.md."),
     GITHUB_LINK_IS_FILE("That link points to a file. Link to the skill's folder instead."),
@@ -115,7 +115,7 @@ enum class AgentErrorPhrase(val english: String) {
     GITHUB_TOKEN_REJECTED("GitHub rejected the token saved in Settings → Integrations → GitHub. Replace it, or remove it to import public skills without one."),
     GITHUB_ANSWERED("GitHub answered %1\$s."),
     GITHUB_ANSWERED_MESSAGE("GitHub answered %1\$s: %2\$s."),
-    GITHUB_UNREADABLE("GitHub sent an answer Locus couldn't read."),
+    GITHUB_UNREADABLE("GitHub sent an answer Al-Musaed couldn't read."),
 
     // ---- MCP sign-in (McpOAuth, core/data McpSignIn) ----
     MCP_NO_METADATA("This server asks for sign-in but doesn't publish how (no protected resource metadata)."),
@@ -127,7 +127,7 @@ enum class AgentErrorPhrase(val english: String) {
     MCP_ENDPOINT_NOT_HTTPS("The authorization server's %1\$s isn't HTTPS, so signing in isn't safe."),
     MCP_NO_AUTHORIZATION_ENDPOINT("No authorization endpoint."),
     MCP_NO_TOKEN_ENDPOINT("No token endpoint."),
-    MCP_NEEDS_PREREGISTERED_CLIENT("This authorization server needs a pre-registered client, which Locus doesn't have yet."),
+    MCP_NEEDS_PREREGISTERED_CLIENT("This authorization server needs a pre-registered client, which Al-Musaed doesn't have yet."),
     MCP_NO_CLIENT_ID("Registration returned no client id."),
     MCP_RESPONSE_MISMATCH("Sign-in response didn't match this request; ignored it."),
     MCP_RESPONSE_UNEXPECTED_SERVER("Sign-in response came from an unexpected server; ignored it."),
@@ -145,7 +145,7 @@ enum class AgentErrorPhrase(val english: String) {
 
     // ---- Both sign-ins' browser redirect (core/data LoopbackRedirect) ----
     SIGN_IN_TIMED_OUT("Sign-in timed out. Try again."),
-    SIGN_IN_NOT_REOPENED("Sign-in wasn't finished: Locus wasn't reopened. Try again."),
+    SIGN_IN_NOT_REOPENED("Sign-in wasn't finished: Al-Musaed wasn't reopened. Try again."),
 
     // ---- ChatGPT sign-in (ChatGptOAuth, core/data ChatGptSignIn) ----
     CHATGPT_UNREACHABLE("Couldn't reach OpenAI's sign-in service. Check the connection and try again."),
@@ -154,14 +154,14 @@ enum class AgentErrorPhrase(val english: String) {
     CHATGPT_RESPONSE_MISMATCH("The sign-in response didn't match this request; ignored it."),
     CHATGPT_CANCELLED("Sign-in was cancelled in the browser."),
     CHATGPT_NOT_COMPLETED("Sign-in was not completed: %1\$s."),
-    CHATGPT_NOT_REGISTERED("OpenAI didn't finish registering Locus. Try again."),
+    CHATGPT_NOT_REGISTERED("OpenAI didn't finish registering Al-Musaed. Try again."),
     CHATGPT_OTHER_REGISTRATION("The sign-in came back for a different registration; ignored it."),
     CHATGPT_NO_CODE("Sign-in returned no authorization code."),
     CHATGPT_NO_ID_TOKEN("OpenAI returned no ID token."),
     CHATGPT_NO_ACCOUNT("The ID token names no account."),
     CHATGPT_OTHER_ACCOUNT("That's a different ChatGPT account from the one this provider uses. Add another ChatGPT provider for it."),
     CHATGPT_EXPIRED("The ChatGPT sign-in expired. Continue with ChatGPT again in Settings → Models."),
-    CHATGPT_CLIENT_INVALID("OpenAI no longer knows this Locus registration. Continue with ChatGPT again in Settings → Models."),
+    CHATGPT_CLIENT_INVALID("OpenAI no longer knows this Al-Musaed registration. Continue with ChatGPT again in Settings → Models."),
     CHATGPT_EXPIRED_OR_DISCONNECTED("The ChatGPT sign-in expired or was disconnected. Continue with ChatGPT again in Settings → Models."),
     CHATGPT_NO_ACCESS_TOKEN("OpenAI returned no access token."),
     CHATGPT_NO_SIGNING_KEYS("Couldn't load OpenAI's signing keys to check the sign-in."),
@@ -179,10 +179,10 @@ enum class AgentErrorPhrase(val english: String) {
     CHATGPT_REFRESH_CODE_USED("Refreshing the ChatGPT sign-in failed: the code was already used or expired. Try again."),
     CHATGPT_REFRESH_FAILED("Refreshing the ChatGPT sign-in failed (%1\$s): %2\$s"),
     CHATGPT_NOT_SIGNED_IN("Not signed in to ChatGPT. Continue with ChatGPT in Settings → Models."),
-    CHATGPT_PLAN_NOT_ALLOWED("This sign-in doesn't allow Locus to use your ChatGPT plan. Continue with ChatGPT again and allow it."),
+    CHATGPT_PLAN_NOT_ALLOWED("This sign-in doesn't allow Al-Musaed to use your ChatGPT plan. Continue with ChatGPT again and allow it."),
     CHATGPT_COULDNT_REFRESH("Couldn't refresh the ChatGPT sign-in: %1\$s"),
     CHATGPT_NO_PORT("Couldn't open a port for the sign-in. Try again."),
-    CHATGPT_PLAN_REFUSED("ChatGPT didn't allow Locus to use your plan. Continue with ChatGPT again and allow plan use, or use an API key provider."),
+    CHATGPT_PLAN_REFUSED("ChatGPT didn't allow Al-Musaed to use your plan. Continue with ChatGPT again and allow plan use, or use an API key provider."),
 
     // ---- The email setting (EmailConfig.parse) ----
     EMAIL_EMPTY("The email setting is empty."),
@@ -194,7 +194,7 @@ enum class AgentErrorPhrase(val english: String) {
     EMAIL_JSON_NEEDS_SMTP("JSON form needs \"smtp\", e.g. \"smtps://smtp.example.com:465\"."),
     EMAIL_JSON_NEEDS_USERNAME("JSON form needs \"username\"."),
     EMAIL_JSON_NEEDS_PASSWORD("JSON form needs \"password\"."),
-    EMAIL_NEEDS_FROM("The username isn't an email address, so add the From address at the end, e.g. Locus Agent <agent@example.com>."),
+    EMAIL_NEEDS_FROM("The username isn't an email address, so add the From address at the end, e.g. Al-Musaed Agent <agent@example.com>."),
     EMAIL_BAD_ADDRESS("“%1\$s” isn't a valid email address."),
     EMAIL_NAME_LINE_BREAKS("The From name can't contain line breaks."),
     EMAIL_BAD_SCHEME("%1\$s URL must start with %2\$s or %3\$s."),
