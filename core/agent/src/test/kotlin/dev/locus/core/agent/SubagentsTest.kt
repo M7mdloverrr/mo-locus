@@ -258,7 +258,7 @@ class SubagentsTest {
         val r = recoverTranscript(history) { call -> if (call.name == "agent_spawn") SubagentReport.interruptedResult("agent-9", "Researcher #1") else null }
         assertEquals(2, r.missingResults.size)
         assertTrue("agent-9" in r.missingResults[0].content && "Researcher #1" in r.missingResults[0].content)
-        assertEquals("Not run: Locus was closed before this ran.", r.missingResults[1].content)
+        assertEquals("Not run: Al-Musaed was closed before this ran.", r.missingResults[1].content)
         assertTrue(r.unfinished)
     }
 

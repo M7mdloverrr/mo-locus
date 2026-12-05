@@ -64,9 +64,9 @@ class RecoveryTest {
         val r = recoverTranscript(history, audited = mapOf("c1" to dev.locus.core.model.ApprovalDecision.AUTO_ALLOWED))
         val byCall = r.missingResults.associate { it.callId to it.content }
         assertEquals(RAN_BEFORE_CLOSE, byCall["c1"])
-        assertEquals("Locus was closed while this was running; it may have completed. Check before running it again.", byCall["c2"])
-        assertEquals("Not run: Locus was closed before this ran.", byCall["c3"])
-        assertEquals("Not run: Locus was closed before this ran.", byCall["c4"])
+        assertEquals("Al-Musaed was closed while this was running; it may have completed. Check before running it again.", byCall["c2"])
+        assertEquals("Not run: Al-Musaed was closed before this ran.", byCall["c3"])
+        assertEquals("Not run: Al-Musaed was closed before this ran.", byCall["c4"])
         assertTrue(r.missingResults.all { it.isError })
         assertTrue(r.unfinished)
     }
@@ -77,12 +77,12 @@ class RecoveryTest {
             msg(Role.ASSISTANT, Part.ToolCall("c1", "email_send", "{}"), Part.ToolCall("c2", "run_command", "{}")),
         )
         val refused = recoverTranscript(history, audited = mapOf("c1" to dev.locus.core.model.ApprovalDecision.USER_DENIED))
-        assertEquals("Not run: Locus was closed before this ran.", refused.missingResults[0].content)
+        assertEquals("Not run: Al-Musaed was closed before this ran.", refused.missingResults[0].content)
         assertEquals(CLOSED_WHILE_RUNNING, refused.missingResults[1].content)
 
         val none = recoverTranscript(history, audited = emptyMap())
-        assertEquals(listOf(CLOSED_WHILE_RUNNING, "Not run: Locus was closed before this ran."), none.missingResults.map { it.content })
+        assertEquals(listOf(CLOSED_WHILE_RUNNING, "Not run: Al-Musaed was closed before this ran."), none.missingResults.map { it.content })
         // Without the audit log (a branch switch, a fork) every call reads as before.
-        assertTrue(recoverTranscript(history).missingResults.all { it.content == "Not run: Locus was closed before this ran." })
+        assertTrue(recoverTranscript(history).missingResults.all { it.content == "Not run: Al-Musaed was closed before this ran." })
     }
 }
