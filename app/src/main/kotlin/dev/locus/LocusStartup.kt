@@ -24,7 +24,7 @@ object LocusStartup {
      */
     fun beforeProviders(base: Context): Boolean {
         val pending = PendingRestore.forApp(base)
-        runCatching { pending.apply() }.onFailure { Log.e("Al-Musaed", "Restoring a backup failed", it) }
+        runCatching { pending.apply() }.onFailure { Log.e("Zoor AI", "Restoring a backup failed", it) }
         // A restore cancelled scheduled tasks; they come back from whichever database is now in place.
         return runCatching { pending.rescheduleOwed() }.getOrDefault(false)
     }

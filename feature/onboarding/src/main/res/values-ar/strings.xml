@@ -24,7 +24,7 @@
     <string name="onboarding_action_quick_start">بدء سريع</string>
     <string name="onboarding_action_continue_full_setup">متابعة الإعداد الكامل</string>
     <string name="onboarding_intro_title">وكيلك على هاتفك</string>
-    <string name="onboarding_intro_body">المساعد وكيل ذكاء اصطناعي يعمل لأجلك: يقرأ ويكتب ويتصفح ويشغّل الشيفرة لإنجاز المهام.</string>
+    <string name="onboarding_intro_body">زور AI وكيل ذكاء اصطناعي يعمل لأجلك: يقرأ ويكتب ويتصفح ويشغّل الشيفرة لإنجاز المهام.</string>
     <string name="onboarding_intro_local_title">يعمل هنا</string>
     <string name="onboarding_intro_local_body">الوكيل وأدواته وملفاتك وذاكرته كلها موجودة على هذا الهاتف.</string>
     <string name="onboarding_intro_keys_title">مفاتيحك</string>
@@ -51,7 +51,7 @@
     <string name="onboarding_privacy_deny_body">لا يعمل أبدًا.</string>
     <string name="onboarding_privacy_profile_label">نقطة البداية</string>
     <string name="onboarding_privacy_profile_note">يمكنك تغيير أي أداة على حدة لاحقًا في الإعدادات ← الأذونات.</string>
-    <string name="onboarding_privacy_consent">أدرك أن ما أطلب من المساعد العمل عليه يُرسَل إلى مزود الذكاء الاصطناعي الذي أختاره، وأن الوكيل يتصرف ضمن الموافقات أعلاه.</string>
+    <string name="onboarding_privacy_consent">أدرك أن ما أطلب من زور AI العمل عليه يُرسَل إلى مزود الذكاء الاصطناعي الذي أختاره، وأن الوكيل يتصرف ضمن الموافقات أعلاه.</string>
     <string name="onboarding_profile_careful_title">حذِر</string>
     <string name="onboarding_profile_careful_summary">يسأل قبل أي شيء يكتب أو يشغّل أمرًا أو يتصل بالإنترنت. قراءة مساحة عملك وذاكرتك فقط تتم تلقائيًا.</string>
     <string name="onboarding_profile_balanced_title">متوازن</string>
@@ -59,11 +59,11 @@
     <string name="onboarding_profile_autonomous_title">مستقل</string>
     <string name="onboarding_profile_autonomous_summary">ينفذ كل شيء تقريبًا دون سؤال. المدفوعات وتسجيلات الدخول والنقرات الحساسة والأجهزة البعيدة (SSH) تستأذن دائمًا، والملفات المحذوفة تذهب إلى سلة المهملات.</string>
     <string name="onboarding_provider_title">اختر نموذجًا</string>
-    <string name="onboarding_provider_body">يتحدث المساعد مع نموذج الذكاء الاصطناعي الذي تختاره بمفتاحك الخاص. أو شغّل Gemma على هذا الهاتف دون اتصال.</string>
+    <string name="onboarding_provider_body">يتحدث زور AI مع نموذج الذكاء الاصطناعي الذي تختاره بمفتاحك الخاص. أو شغّل Gemma على هذا الهاتف دون اتصال.</string>
     <string name="onboarding_provider_your_models">نماذجك</string>
     <string name="onboarding_provider_no_model">لم يُختر نموذج</string>
     <string name="onboarding_provider_default">الافتراضي</string>
-    <string name="onboarding_provider_quick_start_note">هذا كل ما يحتاجه المساعد. البدء السريع يفتح الرئيسية الآن؛ أما تسمية وكيلك وLinux وأجهزة SSH والموصِّلات فتنتظرك هناك كبطاقات يمكنك إتمامها أو إهمالها. متابعة الإعداد الكامل تمر عليها الآن.</string>
+    <string name="onboarding_provider_quick_start_note">هذا كل ما يحتاجه زور AI. البدء السريع يفتح الرئيسية الآن؛ أما تسمية وكيلك وLinux وأجهزة SSH والموصِّلات فتنتظرك هناك كبطاقات يمكنك إتمامها أو إهمالها. متابعة الإعداد الكامل تمر عليها الآن.</string>
     <string name="onboarding_provider_where_to_run">أين يعمل؟</string>
     <string name="onboarding_provider_add_another">إضافة آخر</string>
     <string name="onboarding_provider_change">تغيير</string>
@@ -81,7 +81,7 @@
     <string name="onboarding_provider_chatgpt_note">استخدم خطة ChatGPT Plus أو Pro بدلًا من مفتاح API. يُحتسب الاستخدام ضمن حدود خطتك.</string>
     <string name="onboarding_provider_chatgpt_finish_sign_in">أكمل تسجيل الدخول عبر المتصفح…</string>
     <string name="onboarding_provider_chatgpt_welcome_title">أنت تستخدم خطة ChatGPT الآن</string>
-    <string name="onboarding_provider_chatgpt_welcome_body">طلبات المساعد إلى هذا النموذج تستخدم خطتك في ChatGPT. يمكنك مراجعة هذا الاستخدام وإدارته في إعدادات ChatGPT.</string>
+    <string name="onboarding_provider_chatgpt_welcome_body">طلبات زور AI إلى هذا النموذج تستخدم خطتك في ChatGPT. يمكنك مراجعة هذا الاستخدام وإدارته في إعدادات ChatGPT.</string>
     <string name="onboarding_provider_chatgpt_welcome_action">حسنًا</string>
     <string name="onboarding_provider_device_note">يعمل كليًا على هذا الهاتف: بلا إنترنت وبلا مفتاح ولا يغادر الجهاز شيء. أصغر من نماذج السحابة، لذا يناسب المهام اليومية. يمكنك متابعة الإعداد أثناء تنزيله.</string>
     <string name="onboarding_provider_device_model_size">%1$s · %2$.1f جيجابايت</string>
@@ -94,7 +94,7 @@
     <string name="onboarding_provider_device_verifying">التحقق من التنزيل</string>
     <string name="onboarding_provider_device_retry">إعادة المحاولة</string>
     <string name="onboarding_identity_title">اجعله لك</string>
-    <string name="onboarding_identity_body">بضعة أسئلة سريعة. يحوّل المساعد إجاباتك إلى ملاحظات قصيرة يقرؤها وكيلك في بداية كل محادثة.</string>
+    <string name="onboarding_identity_body">بضعة أسئلة سريعة. يحوّل زور AI إجاباتك إلى ملاحظات قصيرة يقرؤها وكيلك في بداية كل محادثة.</string>
     <string name="onboarding_identity_agent_label">وكيلك</string>
     <string name="onboarding_identity_agent_name">اسمه</string>
     <string name="onboarding_identity_style_question">كيف يتحدث؟</string>
@@ -144,11 +144,11 @@
     <string name="onboarding_identity_polish">صياغته بنموذجي</string>
     <string name="onboarding_identity_polish_running">جارٍ سؤال نموذجك…</string>
     <string name="onboarding_identity_files_hint">تُحفظ كملفات نصية عادية على هذا الهاتف وتُرسَل إلى نموذجك مع كل محادثة جديدة. لا تضع أسرارًا فيها.</string>
-    <string name="onboarding_identity_changed_title">تغيّر %1$s خارج المساعد</string>
-    <string name="onboarding_identity_changed_body">غيّر %1$s شيءٌ آخر غير المساعد، مثل برنامج في Linux. المساعد لا يستخدم هذا التغيير: المحادثات الجديدة تحصل على النسخة التي حفظتها.</string>
+    <string name="onboarding_identity_changed_title">تغيّر %1$s خارج زور AI</string>
+    <string name="onboarding_identity_changed_body">غيّر %1$s شيءٌ آخر غير زور AI، مثل برنامج في Linux. زور AI لا يستخدم هذا التغيير: المحادثات الجديدة تحصل على النسخة التي حفظتها.</string>
     <string name="onboarding_identity_changed_review">مراجعة</string>
     <string name="onboarding_identity_review_title">التغيير على %1$s</string>
-    <string name="onboarding_identity_review_body">حصل خارج المساعد. احتفظ به فقط إن كنت من أجراه: وكيلك يقرأ هذا الملف في بداية كل محادثة.</string>
+    <string name="onboarding_identity_review_body">حصل خارج زور AI. احتفظ به فقط إن كنت من أجراه: وكيلك يقرأ هذا الملف في بداية كل محادثة.</string>
     <string name="onboarding_identity_review_keep">الاحتفاظ بهذه النسخة</string>
     <string name="onboarding_identity_review_empty">(فارغ: أُفرغ الملف)</string>
     <string name="onboarding_identity_review_discard">تجاهل التغيير</string>
@@ -178,8 +178,8 @@
     <string name="onboarding_linux_package_installed">مثبَّتة</string>
     <string name="onboarding_linux_package_waiting">في الانتظار</string>
     <string name="onboarding_linux_downloads_title">تنزيل برامج خارجية</string>
-    <string name="onboarding_linux_downloads_body">التثبيت ينزّل Alpine Linux (نحو 4 ميجابايت) وأي أدوات تختارها من alpinelinux.org. هذه البرامج ليست من F-Droid ولا من إصدار هذا التطبيق، ولم يفحصها F-Droid. يتحقق المساعد من بصمة صورة Alpine قبل فك ضغطها.</string>
-    <string name="onboarding_linux_later_hint">ليس الآن؟ تابع دون Linux. المساعد لا يثبّته من تلقاء نفسه أبدًا؛ يمكنك فعل ذلك لاحقًا بضغط %1$s على بطاقة Linux في</string>
+    <string name="onboarding_linux_downloads_body">التثبيت ينزّل Alpine Linux (نحو 4 ميجابايت) وأي أدوات تختارها من alpinelinux.org. هذه البرامج ليست من F-Droid ولا من إصدار هذا التطبيق، ولم يفحصها F-Droid. يتحقق زور AI من بصمة صورة Alpine قبل فك ضغطها.</string>
+    <string name="onboarding_linux_later_hint">ليس الآن؟ تابع دون Linux. زور AI لا يثبّته من تلقاء نفسه أبدًا؛ يمكنك فعل ذلك لاحقًا بضغط %1$s على بطاقة Linux في</string>
     <string name="onboarding_linux_workspace_link">مساحة العمل</string>
     <string name="onboarding_linux_install_busy">جارٍ التثبيت…</string>
     <plurals name="onboarding_linux_install_with_tools">
@@ -209,7 +209,7 @@
     <string name="onboarding_ssh_check_host_key">فحص مفتاح المضيف</string>
     <string name="onboarding_ssh_connecting">جارٍ الاتصال…</string>
     <string name="onboarding_ssh_fingerprint_label">بصمة مفتاح المضيف</string>
-    <string name="onboarding_ssh_fingerprint_note">تحقق من مطابقتها للخادم، مثلًا بتشغيل ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub عليه. سيرفض المساعد أي مفتاح آخر.</string>
+    <string name="onboarding_ssh_fingerprint_note">تحقق من مطابقتها للخادم، مثلًا بتشغيل ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub عليه. سيرفض زور AI أي مفتاح آخر.</string>
     <string name="onboarding_ssh_trust_add">ثقة وإضافة</string>
     <string name="onboarding_connectors_title">الموصِّلات</string>
     <string name="onboarding_connectors_body">امنح الوكيل بحث الويب وخدمات أخرى بمفاتيحك الخاصة، أو اتصل بخادم MCP. كلها اختيارية.</string>
@@ -220,7 +220,7 @@
     <string name="onboarding_connectors_mcp_name">الاسم</string>
     <string name="onboarding_connectors_mcp_url">رابط الخادم</string>
     <string name="onboarding_connectors_mcp_token">الرمز (اختياري)</string>
-    <string name="onboarding_connectors_mcp_token_note">اتركه فارغًا للخوادم التي تسجّل الدخول إليها؛ يفتح المساعد صفحة تسجيل الدخول عند الحاجة.</string>
+    <string name="onboarding_connectors_mcp_token_note">اتركه فارغًا للخوادم التي تسجّل الدخول إليها؛ يفتح زور AI صفحة تسجيل الدخول عند الحاجة.</string>
     <string name="onboarding_connectors_mcp_connecting">جارٍ الاتصال…</string>
     <string name="onboarding_connectors_mcp_add">إضافة الخادم</string>
     <string name="onboarding_connectors_mcp_sign_in">جارٍ الاتصال. إن فتحت صفحة تسجيل دخول، أكمل منها.</string>

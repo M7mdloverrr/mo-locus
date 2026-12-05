@@ -70,7 +70,7 @@ object ReviewerTrouble {
     fun of(e: Throwable): Pair<String, ReviewerFix?> = when (e) {
         is ReviewerUnavailable ->
             if (e.refused) "Reviewer's model declined to check this, so you decide." to OTHER_MODEL
-            else "Reviewer's reply wasn't a verdict Al-Musaed could read, so you decide." to OTHER_MODEL
+            else "Reviewer's reply wasn't a verdict Zoor AI could read, so you decide." to OTHER_MODEL
         is LlmException -> {
             val status = e.httpStatus?.let { " (HTTP $it)" }.orEmpty()
             when (e.kind) {

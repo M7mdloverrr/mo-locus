@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher icon's mark (app/src/main/res/drawable/ic_launcher_foreground.xml) on the same 108
-     viewport, so it sits in its tile as it does on the home screen. Tinted where it's drawn. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M54,32a22,22 0,1 1,0 44a22,22 0,1 1,0 -44zM54,41a13,13 0,1 0,0 26a13,13 0,1 0,0 -26zM54,49a5,5 0,1 1,0 10a5,5 0,1 1,0 -10z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M37.8,33h4.4v38h-4.4z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M37,33h6v2h-6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M37.8,44h4.4v1.8h-4.4z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M65.8,33h4.4v38h-4.4z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M65,33h6v2h-6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M65.8,44h4.4v1.8h-4.4z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M20,61h68v3H20z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M40,35Q54,58,68,35" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M40,35Q31,55 22,60" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:pathData="M68,35Q77,55 86,60" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="0.8" android:strokeLineCap="round" android:pathData="M44.0,40.6V61M48.0,44.4V61M52.0,46.3V61M56.0,46.3V61M60.0,44.4V61M64.0,40.6V61" />
 </vector>

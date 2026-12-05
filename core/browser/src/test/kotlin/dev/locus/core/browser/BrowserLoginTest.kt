@@ -253,7 +253,7 @@ class BrowserLoginTest {
         assertTrue(card.reviewerNote!!.startsWith("Reviewer: you asked to sign in"))
         assertEquals(ApprovalDecision.USER_APPROVED, first.decision(1))
         assertEquals(site, card.remember?.scope?.value)
-        assertTrue("[Al-Musaed: the user approved this call.]" in first.sentResult(1))
+        assertTrue("[Zoor AI: the user approved this call.]" in first.sentResult(1))
         // "Always for this site", which the user chose, still lets the next fill run without a card.
         assertEquals(listOf(site), memory.rules.map { it.value })
         val again = run("Log me in to accounts.example.com", listOf(open("$site/login"), fill()), memory = memory, reviewer = permissiveReviewer())

@@ -23,38 +23,38 @@
 
     <!-- Empty, error and placeholder -->
     <string name="browser_empty_standalone_title">Browse on your own</string>
-    <string name="browser_empty_standalone_message">Type an address above. Sites you sign in to here stay signed in for Al-Musaed\'s browser in every chat, until you clear browsing data.</string>
+    <string name="browser_empty_standalone_message">Type an address above. Sites you sign in to here stay signed in for Zoor AI\'s browser in every chat, until you clear browsing data.</string>
     <string name="browser_empty_title">Nothing open yet</string>
-    <string name="browser_empty_message">Type an address above, or ask Al-Musaed to browse. Its page shows here live, and you can take over whenever you like.</string>
+    <string name="browser_empty_message">Type an address above, or ask Zoor AI to browse. Its page shows here live, and you can take over whenever you like.</string>
     <string name="browser_error_title">Couldn\'t open this page</string>
     <string name="browser_page_placeholder">The page shows here</string>
 
-    <!-- Watching Al-Musaed browse -->
-    <string name="browser_overlay_waiting">Al-Musaed is waiting for your answer below.</string>
-    <string name="browser_overlay_using">Al-Musaed is using this page.</string>
+    <!-- Watching Zoor AI browse -->
+    <string name="browser_overlay_waiting">Zoor AI is waiting for your answer below.</string>
+    <string name="browser_overlay_using">Zoor AI is using this page.</string>
     <string name="browser_overlay_take_over">Take over</string>
 
     <!-- Who is driving -->
     <string name="browser_control_turn_title">Your turn</string>
     <string name="browser_control_turn_done">Done</string>
     <string name="browser_control_user_title">You have control</string>
-    <string name="browser_control_user_waiting">Al-Musaed is waiting for you. It sees nothing of this page until you hand it back, and never what you type.</string>
-    <string name="browser_control_user_paused">Al-Musaed is paused on this page. It sees nothing of it until you hand it back, and never what you type.</string>
+    <string name="browser_control_user_waiting">Zoor AI is waiting for you. It sees nothing of this page until you hand it back, and never what you type.</string>
+    <string name="browser_control_user_paused">Zoor AI is paused on this page. It sees nothing of it until you hand it back, and never what you type.</string>
     <string name="browser_control_user_hand_back">Hand back</string>
-    <string name="browser_control_agent_title">Al-Musaed is browsing</string>
-    <string name="browser_control_agent_message">Take over to scroll, type or sign in yourself. Al-Musaed waits until you hand back.</string>
+    <string name="browser_control_agent_title">Zoor AI is browsing</string>
+    <string name="browser_control_agent_message">Take over to scroll, type or sign in yourself. Zoor AI waits until you hand back.</string>
     <string name="browser_control_agent_take_over">Take over</string>
 
     <!-- Hand back sheet -->
-    <string name="browser_handback_title">Hand back to Al-Musaed?</string>
-    <string name="browser_handback_message">Al-Musaed carries on from this page. What you typed into the page stays hidden from it.</string>
+    <string name="browser_handback_title">Hand back to Zoor AI?</string>
+    <string name="browser_handback_message">Zoor AI carries on from this page. What you typed into the page stays hidden from it.</string>
     <string name="browser_handback_confirm">Hand back</string>
     <string name="browser_handback_note">Note (optional)</string>
     <string name="browser_handback_note_placeholder">e.g. Signed in. Book the 9:40 train.</string>
 
     <!-- Tabs sheet -->
     <string name="browser_tabs_title">Tabs</string>
-    <string name="browser_tabs_subtitle">Pages Al-Musaed\'s browser has open. Al-Musaed works in the selected one.</string>
+    <string name="browser_tabs_subtitle">Pages Zoor AI\'s browser has open. Zoor AI works in the selected one.</string>
     <string name="browser_tabs_untitled">Untitled</string>
     <string name="browser_tabs_current">Current tab</string>
     <string name="browser_tabs_close">Close tab</string>
@@ -67,13 +67,13 @@
 
     <!-- Clearing browsing data -->
     <string name="browser_clear_title">Clear browsing data?</string>
-    <string name="browser_clear_message">Signs Al-Musaed\'s browser out of every site and deletes its cookies, storage and history. Your own browser is not affected.</string>
+    <string name="browser_clear_message">Signs Zoor AI\'s browser out of every site and deletes its cookies, storage and history. Your own browser is not affected.</string>
     <string name="browser_clear_confirm">Clear</string>
     <string name="browser_clear_failed">Couldn\'t clear all browsing data. Try again.</string>
 
-    <!-- What Al-Musaed waits on -->
-    <string name="browser_dock_approval">Al-Musaed is waiting for your approval</string>
-    <string name="browser_dock_question">Al-Musaed is waiting for your answer</string>
+    <!-- What Zoor AI waits on -->
+    <string name="browser_dock_approval">Zoor AI is waiting for your approval</string>
+    <string name="browser_dock_question">Zoor AI is waiting for your answer</string>
     <string name="browser_dock_queue">1 of %1$d</string>
     <string name="browser_dock_origin_wants">%1$s wants to: %2$s</string>
 
@@ -86,13 +86,13 @@
     <string name="browser_menu_clear_data">Clear browsing data</string>
 
     <!-- Browser: what TalkBack hears when something waits -->
-    <string name="browser_dock_announce_approval">Al-Musaed needs your approval. %1$s</string>
-    <string name="browser_dock_announce_question">Al-Musaed asks: %1$s</string>
+    <string name="browser_dock_announce_approval">Zoor AI needs your approval. %1$s</string>
+    <string name="browser_dock_announce_question">Zoor AI asks: %1$s</string>
     <string name="browser_dock_announce_end">.</string>
     <string name="browser_dock_announce_queue">%1$s %2$s waiting.</string>
     <string name="browser_menu_pick">Pick an element</string>
     <string name="browser_pick_title">Pick an element</string>
-    <string name="browser_pick_hint">Tap the part of the page you want to point Al-Musaed at. Drag to scroll.</string>
+    <string name="browser_pick_hint">Tap the part of the page you want to point Zoor AI at. Drag to scroll.</string>
     <string name="browser_pick_checking">Checking what\'s there…</string>
     <string name="browser_pick_selected">%1$s\n%2$s</string>
     <string name="browser_pick_again">Tap something else to pick it instead.</string>

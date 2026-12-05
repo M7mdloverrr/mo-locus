@@ -17,14 +17,14 @@ class SettingsDestinationTest {
         opens(SettingsDestination.Integrations, "GitHub rejected the token. Ask the user to check it in Settings → Integrations → GitHub.")
         opens(SettingsDestination.Ssh, "build's host key hasn't been confirmed yet. Ask the user to confirm it in Settings → SSH machines.")
         opens(SettingsDestination.Permissions, "Deny settings were kept. Check Settings → Permissions.")
-        opens(SettingsDestination.Automation, "You chose never to let Tasker start Al-Musaed tasks (Settings → Automation).")
-        opens(SettingsDestination.Battery, "Al-Musaed holds a run while the phone is hot (Settings → Battery & heat).")
+        opens(SettingsDestination.Automation, "You chose never to let Tasker start Zoor AI tasks (Settings → Automation).")
+        opens(SettingsDestination.Battery, "Zoor AI holds a run while the phone is hot (Settings → Battery & heat).")
     }
 
     @Test
     fun `only English text is read, so translated text passes its page`() {
         // The design-system links take an explicit destination for these (docs/design/localization.md).
-        opensNothing("Al-Musaed espera mientras el teléfono está caliente (en Ajustes → Batería y calor).")
+        opensNothing("Zoor AI espera mientras el teléfono está caliente (en Ajustes → Batería y calor).")
         opensNothing("Adicione uma chave em Configurações → Modelos.")
         opensNothing("在设置 → 模型中添加密钥。")
     }
@@ -37,7 +37,7 @@ class SettingsDestinationTest {
         opens(SettingsDestination.Storage, "Free some space in Settings → About & privacy → Diagnostics → Storage.")
         opens(SettingsDestination.Diagnostics, "See Settings → About & privacy → Diagnostics → Something else.")
         opens(SettingsDestination.About, "Run it again from Settings → About & privacy.")
-        opens(SettingsDestination.Integrations, "Turn it on again in Al-Musaed → Settings → Integrations → Telegram.")
+        opens(SettingsDestination.Integrations, "Turn it on again in Zoor AI → Settings → Integrations → Telegram.")
         opens(SettingsDestination.Backup, "Try again from Settings → Backup & restore.")
     }
 
@@ -47,7 +47,7 @@ class SettingsDestinationTest {
         opensNothing("")
         opensNothing("The model didn't answer.")
         opensNothing("Everything can be changed later in Settings.")
-        opensNothing("Allow it in Settings → Apps → Al-Musaed → Permissions → Nearby devices, then try again.")
+        opensNothing("Allow it in Settings → Apps → Zoor AI → Permissions → Nearby devices, then try again.")
         opensNothing("Review it or raise the limit in ChatGPT Settings → Usage (https://chatgpt.com).")
         opensNothing("Create one in Stitch → Settings → API Keys")
         opensNothing("Turn on Settings → System → Developer options → Disable child process restrictions.")

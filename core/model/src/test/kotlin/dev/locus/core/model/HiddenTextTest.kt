@@ -197,8 +197,8 @@ class HiddenTextTest {
     @Test
     fun `the note counts what was removed`() {
         assertNull(HiddenText.note(0))
-        assertEquals("(Al-Musaed removed 1 hidden character from the text above: text a person can't see.)", HiddenText.note(1))
-        assertEquals("(Al-Musaed removed 12 hidden characters from SKILL.md: text a person can't see.)", HiddenText.note(12, "SKILL.md"))
+        assertEquals("(Zoor AI removed 1 hidden character from the text above: text a person can't see.)", HiddenText.note(1))
+        assertEquals("(Zoor AI removed 12 hidden characters from SKILL.md: text a person can't see.)", HiddenText.note(12, "SKILL.md"))
     }
 
     @Test

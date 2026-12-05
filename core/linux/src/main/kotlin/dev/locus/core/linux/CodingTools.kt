@@ -131,7 +131,7 @@ internal const val GIT_PRELUDE =
         "if git -c safe.directory='*' config --local --includes --name-only --get-regexp '^filter\\..*\\.(clean|smudge|process)$' >/dev/null 2>&1; then " +
         "echo \"This repository's own config (.git/config) names a filter program, which git would run on its files:\"; " +
         "git -c safe.directory='*' config --local --includes --get-regexp '^filter\\.'; " +
-        "echo \"Al-Musaed's git tools don't run programs a repository names. If the user trusts this repository, use run_command instead.\"; exit 3; fi; "
+        "echo \"Zoor AI's git tools don't run programs a repository names. If the user trusts this repository, use run_command instead.\"; exit 3; fi; "
 
 /**
  * The shell command for one [GitInspect] action. Every value the model gives is checked or quoted, and

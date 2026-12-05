@@ -193,7 +193,7 @@ internal fun ChatPartsPreview() {
                 }
                 FloatingIconButton(LocusIcons.Send, "Jump to latest", {}, rotation = 180f)
                 BottomDock {
-                    Text("Message Al-Musaed", Modifier.padding(Spacing.lg).floatingSurface().padding(Spacing.lg), style = LocusType.body)
+                    Text("Message Zoor AI", Modifier.padding(Spacing.lg).floatingSurface().padding(Spacing.lg), style = LocusType.body)
                 }
             }
         }

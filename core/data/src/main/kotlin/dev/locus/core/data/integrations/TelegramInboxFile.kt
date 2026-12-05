@@ -16,7 +16,7 @@ import java.io.FileOutputStream
  * the process.
  *
  * It is sealed with the same Keystore HMAC key as the permissions ([IntegrityKey]). The file is reachable
- * from Al-Musaed's Linux, which runs as the same user, and a forged "accepted" entry would otherwise be run as
+ * from Zoor AI's Linux, which runs as the same user, and a forged "accepted" entry would otherwise be run as
  * a message from the user's Telegram. A file whose seal fails is ignored (treated as empty), so nothing in
  * it runs; an unreadable key fails the same way.
  */

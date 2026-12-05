@@ -14,7 +14,7 @@ import javax.inject.Singleton
 /** What a chat is waiting for the user to do, most pressing first. */
 enum class WaitingKind { APPROVAL, QUESTION, BUDGET }
 
-/** A chat waiting for the user: what for, and since when (the first time Al-Musaed saw it waiting). */
+/** A chat waiting for the user: what for, and since when (the first time Zoor AI saw it waiting). */
 data class WaitingChat(val chatId: String, val kind: WaitingKind, val since: Long)
 
 /**

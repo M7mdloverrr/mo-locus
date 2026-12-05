@@ -15,12 +15,12 @@ import java.io.File
 
 /**
  * The background services the agent started, kept on disk so they outlive the app process. A
- * service's proot process dies with Al-Musaed (`--kill-on-exit`, and Android ends an app's children), so
+ * service's proot process dies with Zoor AI (`--kill-on-exit`, and Android ends an app's children), so
  * after a restart the in-memory list is empty while the agent may still think its server is up. With
  * these records, `linux_service_list` reports such a service as stopped, with how to start it again,
  * instead of silently saying there are none.
  *
- * A record also keeps how the service ended while Al-Musaed was still running ([exitCode],
+ * A record also keeps how the service ended while Zoor AI was still running ([exitCode],
  * [killedByAndroid]), so after a restart a crash still reads as a crash rather than as "a restart
  * ended it". Services start again on their own only when the user turned on [Record.autostart] for
  * one on the health page (docs/design/linux-health.md); the agent can't set it.
@@ -28,9 +28,9 @@ import java.io.File
 internal class ServiceRecords(private val file: File) {
     /**
      * [folder] is the project folder mounted at /workspace for it, or null for the whole workspace.
-     * [exitCode] is set when it ended on its own while Al-Musaed ran (null: still running, or a restart
+     * [exitCode] is set when it ended on its own while Zoor AI ran (null: still running, or a restart
      * ended it); [killedByAndroid] when that end was Android's phantom process limit ([AndroidKill]).
-     * [autostart]: the user asked for it to start again whenever Al-Musaed opens.
+     * [autostart]: the user asked for it to start again whenever Zoor AI opens.
      */
     data class Record(
         val name: String,

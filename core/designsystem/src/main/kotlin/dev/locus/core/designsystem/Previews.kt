@@ -71,7 +71,7 @@ internal fun RowsPreview() = PreviewSurface {
         GroupDivider(Insets.iconRow)
         SwitchRow("Sync memory", checked = true, onCheckedChange = {}, icon = LocusIcons.Library, busy = true)
         GroupDivider(Insets.iconRow)
-        SwitchRow("Notifications", checked = false, onCheckedChange = {}, icon = LocusIcons.Note, error = "Android blocked notifications for Al-Musaed.")
+        SwitchRow("Notifications", checked = false, onCheckedChange = {}, icon = LocusIcons.Note, error = "Android blocked notifications for Zoor AI.")
         GroupDivider(Insets.iconRow)
         ListRow("A disabled row", subtitle = "Can't be opened right now", leading = { IconTile(LocusIcons.Folder) }, onClick = {}, enabled = false)
         GroupDivider(Insets.iconRow)
@@ -133,7 +133,7 @@ internal fun ErrorStateRetryingPreview() = PreviewSurface {
 @Composable
 internal fun ConfirmSheetPreview() = PreviewSurface {
     Text("Clear browsing data?", style = LocusType.screenTitle)
-    SupportingText("Signs Al-Musaed's browser out of every site.", style = LocusType.rowSupporting)
+    SupportingText("Signs Zoor AI's browser out of every site.", style = LocusType.rowSupporting)
     ConfirmSheetBody("Clear", {}, {}, Tone.Critical, "Cancel", confirmEnabled = true, busy = false, error = null, content = null)
     ConfirmSheetBody(
         "OK", {}, {}, Tone.Brand, "Cancel", confirmEnabled = true, busy = true,

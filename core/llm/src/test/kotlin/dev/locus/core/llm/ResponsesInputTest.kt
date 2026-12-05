@@ -37,7 +37,7 @@ class ResponsesInputTest {
 
     private val user = Message("u", "c", Role.USER, listOf(Part.Text("Build the app")), 0)
 
-    private fun input(history: List<Message>) = model.buildBody(ChatRequest("You are Al-Musaed.", history, tools, "locus-chat-c")) ["input"]!!.jsonArray.map { it.jsonObject }
+    private fun input(history: List<Message>) = model.buildBody(ChatRequest("You are Zoor AI.", history, tools, "locus-chat-c")) ["input"]!!.jsonArray.map { it.jsonObject }
 
     @Test
     fun `a long sound run goes out exactly as stored, every reasoning item replayed`() {
@@ -102,7 +102,7 @@ class ResponsesInputTest {
 
     @Test
     fun `the body asks for encrypted reasoning, keeps one cache key and no system item`() {
-        val body = model.buildBody(ChatRequest("You are Al-Musaed.", listOf(user), tools, "locus-chat-c"))
+        val body = model.buildBody(ChatRequest("You are Zoor AI.", listOf(user), tools, "locus-chat-c"))
         assertEquals("reasoning.encrypted_content", body["include"]!!.jsonArray.single().jsonPrimitive.content)
         assertEquals("locus-chat-c", body["prompt_cache_key"]!!.jsonPrimitive.content)
         assertTrue(body["input"]!!.jsonArray.none { it.jsonObject["role"]?.jsonPrimitive?.content == "system" })

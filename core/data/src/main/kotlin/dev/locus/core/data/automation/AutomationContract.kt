@@ -1,15 +1,15 @@
 package dev.locus.core.data.automation
 
 /**
- * The intent contract other apps (Tasker, Automate, a script) use to ask Al-Musaed to start tasks. The
+ * The intent contract other apps (Tasker, Automate, a script) use to ask Zoor AI to start tasks. The
  * full description, with examples, is docs/design/android-bridge.md; these names are public API, so
  * they never change once released.
  */
 object AutomationContract {
     /**
-     * Declared by Al-Musaed with protectionLevel "dangerous": an app that declares it in its own manifest can
+     * Declared by Zoor AI with protectionLevel "dangerous": an app that declares it in its own manifest can
      * be granted it by the user (App info → Permissions). Holding it, and being named by Android, lets an
-     * app's requests run without Al-Musaed asking each time; anything else is confirmed in Al-Musaed first.
+     * app's requests run without Zoor AI asking each time; anything else is confirmed in Zoor AI first.
      * Named after the application id (`dev.locus.permission.RUN_TASK`; the debug build's is
      * `dev.locus.debug.permission.RUN_TASK`), so the two builds, signed differently, can be installed side by side.
      */
@@ -61,9 +61,9 @@ object AutomationContract {
     const val EXTRA_TASK = "dev.locus.extra.TASK"
 
     /**
-     * A PendingIntent Al-Musaed sends when the task ends, filled in with the result extras below. It must be
+     * A PendingIntent Zoor AI sends when the task ends, filled in with the result extras below. It must be
      * mutable for the extras to arrive (an immutable one is still sent, as a bare "it ended" signal), and
-     * Al-Musaed only sends it when Android says it was made by the app that asked.
+     * Zoor AI only sends it when Android says it was made by the app that asked.
      */
     const val EXTRA_RESULT_INTENT = "dev.locus.extra.RESULT_INTENT"
 
@@ -93,7 +93,7 @@ object AutomationContract {
         DONE("done"),
         FAILED("failed"),
 
-        /** The user, Al-Musaed's settings or the request itself said no; nothing ran. */
+        /** The user, Zoor AI's settings or the request itself said no; nothing ran. */
         REFUSED("refused"),
     }
 }

@@ -40,18 +40,18 @@
 
     <!-- Library → Memory -->
     <string name="library_memory_empty_title">Nothing remembered yet</string>
-    <string name="library_memory_empty_body">As you work together, Al-Musaed saves your preferences, facts you share and lessons from tasks here. Chats in a project save to that project\'s memory. You can edit or delete anything.</string>
-    <string name="library_memory_intro">What Al-Musaed has learned about you and your work. It reads the index at the start of every chat.</string>
+    <string name="library_memory_empty_body">As you work together, Zoor AI saves your preferences, facts you share and lessons from tasks here. Chats in a project save to that project\'s memory. You can edit or delete anything.</string>
+    <string name="library_memory_intro">What Zoor AI has learned about you and your work. It reads the index at the start of every chat.</string>
     <string name="library_memory_general_label">General</string>
     <string name="library_memory_general_empty">Nothing in general memory yet. Notes from chats outside projects go here.</string>
     <string name="library_memory_project_note">Only chats in this project read these. Move a note to general memory to use it everywhere.</string>
-    <string name="library_memory_edit_subtitle_project">In %1$s\'s memory. Al-Musaed reads the summary first and the note when it needs it.</string>
-    <string name="library_memory_edit_subtitle">What Al-Musaed remembers. It reads the summary first and the note when it needs it.</string>
+    <string name="library_memory_edit_subtitle_project">In %1$s\'s memory. Zoor AI reads the summary first and the note when it needs it.</string>
+    <string name="library_memory_edit_subtitle">What Zoor AI remembers. It reads the summary first and the note when it needs it.</string>
     <string name="library_memory_summary_label">Summary</string>
     <string name="library_memory_note_label">Note</string>
     <string name="library_memory_forget_title">Forget “%1$s”?</string>
-    <string name="library_memory_forget_body_project">Al-Musaed deletes this note from %1$s\'s memory and won\'t know it in the project\'s new chats.</string>
-    <string name="library_memory_forget_body">Al-Musaed deletes this note from its memory and won\'t know it in new chats.</string>
+    <string name="library_memory_forget_body_project">Zoor AI deletes this note from %1$s\'s memory and won\'t know it in the project\'s new chats.</string>
+    <string name="library_memory_forget_body">Zoor AI deletes this note from its memory and won\'t know it in new chats.</string>
     <string name="library_memory_forget">Forget</string>
     <string name="library_memory_move_title">Move “%1$s” to general memory?</string>
     <string name="library_memory_move_body">Chats outside %1$s can use it then, and so can projects that read general memory. It leaves the project\'s memory.</string>
@@ -69,7 +69,7 @@
     <!-- Library → Connectors -->
     <string name="library_connectors_signing_in_title">Signing in</string>
     <string name="library_connectors_signing_in_body">Finish signing in to “%1$s” in your browser, then come back here.</string>
-    <string name="library_connectors_intro">Services Al-Musaed can use. Add an MCP server (online, or local in Linux), or ask Al-Musaed to “connect to &lt;service&gt;”: it drafts a connector and you add the key here, so the AI never sees it.</string>
+    <string name="library_connectors_intro">Services Zoor AI can use. Add an MCP server (online, or local in Linux), or ask Zoor AI to “connect to &lt;service&gt;”: it drafts a connector and you add the key here, so the AI never sees it.</string>
     <string name="library_connectors_subtitle_mcp">MCP server · %1$s</string>
     <plurals name="library_connectors_subtitle_operations">
         <item quantity="one">%1$s · %2$d operation</item>
@@ -92,7 +92,7 @@
     <string name="library_connectors_add_service">Add a service</string>
     <string name="library_connectors_add_mcp">Add an MCP server</string>
     <string name="library_connectors_custom_subtitle_remote">A Model Context Protocol server reachable over HTTP (Streamable HTTP).</string>
-    <string name="library_connectors_custom_subtitle_local">A server Al-Musaed starts inside its Linux system when a chat needs it, and stops when idle.</string>
+    <string name="library_connectors_custom_subtitle_local">A server Zoor AI starts inside its Linux system when a chat needs it, and stops when idle.</string>
     <string name="library_connectors_custom_remote">Remote (HTTP)</string>
     <string name="library_connectors_custom_local">Local (Linux)</string>
     <string name="library_connectors_custom_name">Name</string>
@@ -103,24 +103,24 @@
     <string name="library_connectors_key_subtitle_local">Stored encrypted on this phone and given to the server\'s process when it starts. The AI never sees it.</string>
     <string name="library_connectors_key_subtitle_remote">Stored encrypted on this phone and added to requests to %1$s. The AI never sees it.</string>
     <string name="library_connectors_remove_title">Remove %1$s?</string>
-    <string name="library_connectors_remove_body_local">Al-Musaed stops the server and deletes it, with its saved keys. Chats can\'t use it any more.</string>
-    <string name="library_connectors_remove_body_mcp">Al-Musaed deletes the server and its saved key or sign-in from this phone. Chats can\'t use it any more.</string>
-    <string name="library_connectors_remove_body_connector">Al-Musaed deletes the connector and its saved key from this phone. Chats can\'t use it any more.</string>
+    <string name="library_connectors_remove_body_local">Zoor AI stops the server and deletes it, with its saved keys. Chats can\'t use it any more.</string>
+    <string name="library_connectors_remove_body_mcp">Zoor AI deletes the server and its saved key or sign-in from this phone. Chats can\'t use it any more.</string>
+    <string name="library_connectors_remove_body_connector">Zoor AI deletes the connector and its saved key from this phone. Chats can\'t use it any more.</string>
     <string name="library_connectors_icon_local_mcp">Local MCP server</string>
     <string name="library_connectors_icon_mcp">MCP server</string>
     <string name="library_connectors_icon_connector">Connector</string>
     <string name="library_memory_origin">%1$s · %2$s</string>
 
-    <!-- Changed outside Al-Musaed -->
-    <string name="library_changed_outside_badge">Changed outside Al-Musaed</string>
-    <string name="library_changed_outside_banner_active">Something other than Al-Musaed changed this %1$s\'s files, for example a program in Linux. Al-Musaed isn\'t using this version: the one you approved is still active. Approve it only if you made this change yourself; otherwise discard it.</string>
-    <string name="library_changed_outside_banner_lost">Something other than Al-Musaed changed this %1$s\'s files, for example a program in Linux. Al-Musaed isn\'t using this version, and no approved copy was left to put back. Approve it only if you made this change yourself; otherwise discard it.</string>
-    <string name="library_changed_outside_confirm_title">Approve a change made outside Al-Musaed?</string>
-    <string name="library_changed_outside_confirm_body">Al-Musaed will follow the %1$s “%2$s” as it is now, in every new chat. Do this only if you changed it yourself.</string>
+    <!-- Changed outside Zoor AI -->
+    <string name="library_changed_outside_badge">Changed outside Zoor AI</string>
+    <string name="library_changed_outside_banner_active">Something other than Zoor AI changed this %1$s\'s files, for example a program in Linux. Zoor AI isn\'t using this version: the one you approved is still active. Approve it only if you made this change yourself; otherwise discard it.</string>
+    <string name="library_changed_outside_banner_lost">Something other than Zoor AI changed this %1$s\'s files, for example a program in Linux. Zoor AI isn\'t using this version, and no approved copy was left to put back. Approve it only if you made this change yourself; otherwise discard it.</string>
+    <string name="library_changed_outside_confirm_title">Approve a change made outside Zoor AI?</string>
+    <string name="library_changed_outside_confirm_body">Zoor AI will follow the %1$s “%2$s” as it is now, in every new chat. Do this only if you changed it yourself.</string>
 
     <!-- Library → Helpers -->
-    <string name="library_helpers_intro">Helpers are agents Al-Musaed can hand a focused job to, each with its own fresh context and only the tools its role needs. They ask you before anything that needs approval, and their work shows as nested steps in the chat.</string>
-    <string name="library_helpers_empty">You have no helpers of your own yet. Ask Al-Musaed to “make a helper that…” and it drafts one for you to review here.</string>
+    <string name="library_helpers_intro">Helpers are agents Zoor AI can hand a focused job to, each with its own fresh context and only the tools its role needs. They ask you before anything that needs approval, and their work shows as nested steps in the chat.</string>
+    <string name="library_helpers_empty">You have no helpers of your own yet. Ask Zoor AI to “make a helper that…” and it drafts one for you to review here.</string>
     <string name="library_helpers_built_in_label">Built in</string>
     <string name="library_helpers_built_in_icon">Built-in helper</string>
     <string name="library_helpers_own_icon">Your helper</string>
@@ -130,7 +130,7 @@
     <string name="library_helpers_background">runs in the background</string>
     <string name="library_helpers_tools">Tools: %1$s</string>
     <string name="library_helpers_remove_title">Remove “%1$s”?</string>
-    <string name="library_helpers_remove_body">Al-Musaed can\'t start this helper any more. Its definition is deleted from this phone.</string>
+    <string name="library_helpers_remove_body">Zoor AI can\'t start this helper any more. Its definition is deleted from this phone.</string>
     <string name="library_helpers_discard_change">Discard change</string>
     <!-- English has always said "up to 1 steps"; the copy is unchanged, the categories are here for translations. -->
     <plurals name="library_helpers_max_steps">
@@ -140,29 +140,29 @@
 
     <!-- Library → Skills -->
     <string name="library_skills_empty_title">No skills yet</string>
-    <string name="library_skills_empty_body">Skills are reusable how-tos. Ask Al-Musaed to “save that as a skill” after a task, or import one from GitHub or a zip. Either way you review it here first. To repeat a whole task with new inputs, open its receipt and tap Save as workflow.</string>
+    <string name="library_skills_empty_body">Skills are reusable how-tos. Ask Zoor AI to “save that as a skill” after a task, or import one from GitHub or a zip. Either way you review it here first. To repeat a whole task with new inputs, open its receipt and tap Save as workflow.</string>
     <string name="library_skills_import">Import a skill</string>
     <string name="library_skills_workflows_label">Workflows</string>
     <string name="library_skills_workflows_note">Tasks you saved to run again with new inputs, the same tools and the same approvals.</string>
     <string name="library_skills_label">Skills</string>
-    <string name="library_skills_note">Reusable how-tos Al-Musaed follows. Ones it drafts or you import wait here for your review.</string>
+    <string name="library_skills_note">Reusable how-tos Zoor AI follows. Ones it drafts or you import wait here for your review.</string>
     <string name="library_skills_file_subtitle">%1$s · %2$s</string>
     <string name="library_skills_binary_file">A binary file, not shown here.</string>
     <string name="library_skills_grown_title">Approve new permissions?</string>
     <string name="library_skills_grown_body">This version of “%1$s” asks for more than the one you have:\n%2$s</string>
     <string name="library_skills_remove_title">Remove “%1$s”?</string>
-    <string name="library_skills_remove_body">Al-Musaed stops using this skill. Its files are deleted from this phone.</string>
+    <string name="library_skills_remove_body">Zoor AI stops using this skill. Its files are deleted from this phone.</string>
     <string name="library_skills_undeclared">Undeclared</string>
     <string name="library_skills_imported_from">Imported from %1$s</string>
     <string name="library_skills_manifest_problem">%1$s Until it\'s fixed, every call while this skill is active asks you first.</string>
     <string name="library_skills_manifest_problem_title">Its manifest doesn\'t parse</string>
     <string name="library_skills_inferred_title">Inferred manifest</string>
-    <string name="library_skills_inferred_body">Al-Musaed wrote this manifest from what the instructions mention. Check it: once approved, anything else this skill leads to asks you first.</string>
+    <string name="library_skills_inferred_body">Zoor AI wrote this manifest from what the instructions mention. Check it: once approved, anything else this skill leads to asks you first.</string>
     <string name="library_skills_current_active">your active one</string>
     <string name="library_skills_current_yours">yours</string>
     <string name="library_skills_current_draft">the draft</string>
     <string name="library_skills_review_before_title">Review before approving</string>
-    <string name="library_skills_review_before_body">Someone else wrote this skill. Read SKILL.md and every file below before approving: Al-Musaed follows these instructions when it uses the skill, and any scripts in it run in the Linux sandbox.</string>
+    <string name="library_skills_review_before_body">Someone else wrote this skill. Read SKILL.md and every file below before approving: Zoor AI follows these instructions when it uses the skill, and any scripts in it run in the Linux sandbox.</string>
     <string name="library_skills_replaces_active">Approving replaces your active “%1$s”. The current version is kept in history.</string>
     <string name="library_skills_files">Files (%1$d). Tap one to read it.</string>
     <string name="library_skills_read_file">Read the file</string>
@@ -260,8 +260,8 @@
     <string name="library_mcp_picker_subtitle">Pick a known server, or add any other. Keys stay encrypted on this phone; the AI never sees them.</string>
     <string name="library_mcp_picker_custom_title">Custom server</string>
     <string name="library_mcp_picker_custom_subtitle">Any MCP server: its URL, or a command to run in Linux</string>
-    <string name="library_mcp_sheet_sign_in">Al-Musaed opens %1$s\'s sign-in page in your browser and keeps the sign-in encrypted on this phone.</string>
-    <string name="library_mcp_sheet_sign_in_or_paste">Al-Musaed opens %1$s\'s sign-in page in your browser and keeps the sign-in encrypted on this phone. Or paste a %2$s instead.</string>
+    <string name="library_mcp_sheet_sign_in">Zoor AI opens %1$s\'s sign-in page in your browser and keeps the sign-in encrypted on this phone.</string>
+    <string name="library_mcp_sheet_sign_in_or_paste">Zoor AI opens %1$s\'s sign-in page in your browser and keeps the sign-in encrypted on this phone. Or paste a %2$s instead.</string>
     <string name="library_mcp_sheet_key_optional">%1$s (optional)</string>
     <string name="library_mcp_sheet_key_sent_as">Sent as %1$s.</string>
     <string name="library_mcp_sheet_key_sent_as_needs">Sent as %1$s. Needs: %2$s.</string>
@@ -270,14 +270,14 @@
     <string name="library_mcp_saved_key_title">Use the key saved for %1$s</string>
     <string name="library_mcp_saved_key_subtitle">From Settings → Integrations, instead of pasting one</string>
     <string name="library_mcp_saved_key_blocked">The saved %1$s key only goes to %2$s. Put that address back, or paste a key instead.</string>
-    <string name="library_mcp_local_runs_inside">Runs inside Al-Musaed\'s Linux system when a chat needs it.</string>
-    <string name="library_mcp_local_needs">Needs %1$s. Al-Musaed doesn\'t install it: do that once with run_command or the Linux terminal.</string>
+    <string name="library_mcp_local_runs_inside">Runs inside Zoor AI\'s Linux system when a chat needs it.</string>
+    <string name="library_mcp_local_needs">Needs %1$s. Zoor AI doesn\'t install it: do that once with run_command or the Linux terminal.</string>
     <string name="library_mcp_local_stored">Stored encrypted and given only to this server\'s process.</string>
     <string name="library_mcp_picker_template_subtitle">%1$s · %2$s</string>
 
     <!-- Library → Connectors: local (Linux) MCP servers -->
     <string name="library_localmcp_linux_missing_title">Linux isn\'t installed</string>
-    <string name="library_localmcp_linux_missing_body">Local servers run in Al-Musaed\'s Linux system, which isn\'t installed yet. Install it from %1$s. You can add the server now; it can\'t start until then.</string>
+    <string name="library_localmcp_linux_missing_body">Local servers run in Zoor AI\'s Linux system, which isn\'t installed yet. Install it from %1$s. You can add the server now; it can\'t start until then.</string>
     <string name="library_localmcp_command_label">Command</string>
     <string name="library_localmcp_command_hint">Runs in /workspace inside Linux, e.g. an npx or uvx command. It sees only the Linux system and your workspace.</string>
     <string name="library_localmcp_args_label">Extra arguments (optional)</string>
@@ -290,20 +290,20 @@
     <string name="library_localmcp_env_variable">variable</string>
     <string name="library_localmcp_env_add">Add variable</string>
     <string name="library_localmcp_examples_title">Examples</string>
-    <string name="library_localmcp_examples_hint">Tap one to fill the command. Al-Musaed doesn\'t install anything: install what it needs once with run_command or the Linux terminal.</string>
+    <string name="library_localmcp_examples_hint">Tap one to fill the command. Zoor AI doesn\'t install anything: install what it needs once with run_command or the Linux terminal.</string>
     <string name="library_localmcp_example_needs">%1$s · needs %2$s</string>
     <string name="library_localmcp_badge_running">Running</string>
     <string name="library_localmcp_badge_starting">Starting</string>
     <string name="library_localmcp_badge_failed">Failed</string>
     <string name="library_localmcp_badge_stopped">Stopped</string>
     <string name="library_localmcp_subtitle">Local MCP server · runs in Linux</string>
-    <string name="library_localmcp_command_draft">Approving lets Al-Musaed run this command inside its Linux system when a chat uses this server:</string>
+    <string name="library_localmcp_command_draft">Approving lets Zoor AI run this command inside its Linux system when a chat uses this server:</string>
     <string name="library_localmcp_command_active">Command, run in /workspace inside Linux:</string>
     <string name="library_localmcp_key_missing">Key not added yet</string>
     <string name="library_localmcp_key_saved">Key saved on this phone</string>
     <string name="library_localmcp_stop">Stop</string>
     <string name="library_localmcp_start">Start</string>
-    <string name="library_localmcp_health_running">Running. It stops after 10 idle minutes and with Al-Musaed, and starts again when a chat needs it.</string>
+    <string name="library_localmcp_health_running">Running. It stops after 10 idle minutes and with Zoor AI, and starts again when a chat needs it.</string>
     <string name="library_localmcp_health_starting">Starting… The first run of an npx or uvx command downloads the package, which can take a minute.</string>
     <string name="library_localmcp_health_failed">Failed: %1$s</string>
     <string name="library_localmcp_health_stderr">Last output (stderr):</string>
@@ -329,13 +329,13 @@
     <string name="library_service_result_failed">Failed</string>
     <string name="library_service_connection">Connection</string>
     <string name="library_service_trying">Trying the address with the key…</string>
-    <string name="library_service_can_do">What Al-Musaed can do</string>
+    <string name="library_service_can_do">What Zoor AI can do</string>
     <string name="library_service_reads">Reads</string>
     <string name="library_service_reads_body">%1$s. Runs without asking; replies are treated as outside content.</string>
     <string name="library_service_changes">Changes</string>
     <string name="library_service_changes_body">%1$s. Asks you first, every time.</string>
     <string name="library_service_publishes">Publishes as you</string>
-    <string name="library_service_publishes_body">%1$s. Always asks, in Al-Musaed only; never remembered.</string>
+    <string name="library_service_publishes_body">%1$s. Always asks, in Zoor AI only; never remembered.</string>
     <string name="library_service_token_label">Token</string>
     <string name="library_service_bearer_hint">Sent as a bearer token. %1$s.</string>
     <string name="library_service_full_access">Full access</string>
@@ -354,7 +354,7 @@
     <string name="library_rules_extra_label">Also always ask for (optional)</string>
     <string name="library_rules_extra_placeholder">vacuum, switch.heater, Front gate</string>
     <string name="library_rules_extra_hint">Domains, entity ids, actions or names, separated by commas.</string>
-    <string name="library_rules_sheet_subtitle">For %1$s. Al-Musaed asks before every change to your home; these also can\'t be remembered or answered remotely.</string>
+    <string name="library_rules_sheet_subtitle">For %1$s. Zoor AI asks before every change to your home; these also can\'t be remembered or answered remotely.</string>
 
     <!-- Library → Connectors: reviewing an MCP server's tool changes -->
     <string name="library_toolchanges_badge_changed">Tools changed</string>
@@ -369,8 +369,8 @@
     <string name="library_toolchanges_chip_changed">Changed</string>
     <string name="library_toolchanges_chip_check_again">Check again</string>
     <string name="library_toolchanges_chip_duplicate">Listed twice</string>
-    <string name="library_toolchanges_duplicate">The server lists more than one tool with this name, so Al-Musaed can\'t tell which one a call would reach. Every copy is held back until the server lists it once; approving doesn\'t change that.</string>
-    <string name="library_toolchanges_record_changed">Al-Musaed\'s record of this tool was changed outside Al-Musaed, so it can\'t vouch for it.</string>
+    <string name="library_toolchanges_duplicate">The server lists more than one tool with this name, so Zoor AI can\'t tell which one a call would reach. Every copy is held back until the server lists it once; approving doesn\'t change that.</string>
+    <string name="library_toolchanges_record_changed">Zoor AI\'s record of this tool was changed outside Zoor AI, so it can\'t vouch for it.</string>
     <string name="library_toolchanges_only_hints">Only its hints changed: whether it says it reads, writes or deletes. That decides whether calls ask you first.</string>
     <string name="library_toolchanges_diff_description">Description</string>
     <string name="library_toolchanges_diff_arguments">Arguments</string>
@@ -403,8 +403,8 @@
         <item quantity="other">Approve all</item>
     </plurals>
     <plurals name="library_toolchanges_hidden_characters">
-        <item quantity="one">Its description has %1$d hidden character (text a person can\'t see). Al-Musaed removes them before the AI reads it.</item>
-        <item quantity="other">Its description has %1$d hidden characters (text a person can\'t see). Al-Musaed removes them before the AI reads it.</item>
+        <item quantity="one">Its description has %1$d hidden character (text a person can\'t see). Zoor AI removes them before the AI reads it.</item>
+        <item quantity="other">Its description has %1$d hidden characters (text a person can\'t see). Zoor AI removes them before the AI reads it.</item>
     </plurals>
     <!-- English has always said "1 more lines"; the copy is unchanged, the categories are here for translations. -->
     <plurals name="library_toolchanges_more_lines">
@@ -413,7 +413,7 @@
     </plurals>
 
     <!-- Library: messages the view model makes, connector key notes and where a memory came from -->
-    <string name="library_load_failed_body">Something went wrong reading Al-Musaed\'s files.</string>
+    <string name="library_load_failed_body">Something went wrong reading Zoor AI\'s files.</string>
     <string name="library_error_save_memory">Couldn\'t save “%1$s”</string>
     <string name="library_error_forget_memory">Couldn\'t forget “%1$s”</string>
     <string name="library_error_move_memory">Couldn\'t move “%1$s”</string>
@@ -444,26 +444,26 @@
     <string name="library_skills_save_failed_body">Couldn\'t save the skill.</string>
     <string name="library_skills_open_file_failed">Couldn\'t open %1$s</string>
     <string name="library_skills_file_gone">The file isn\'t in the skill any more.</string>
-    <string name="library_connectors_key_signin_elsewhere">The saved sign-in is for %1$s, not %2$s, so Al-Musaed won\'t use it here. Sign in again.</string>
-    <string name="library_connectors_key_signin_elsewhere_draft">The saved sign-in is for %1$s, not %2$s, so Al-Musaed won\'t use it here. Sign in again after approving.</string>
+    <string name="library_connectors_key_signin_elsewhere">The saved sign-in is for %1$s, not %2$s, so Zoor AI won\'t use it here. Sign in again.</string>
+    <string name="library_connectors_key_signin_elsewhere_draft">The saved sign-in is for %1$s, not %2$s, so Zoor AI won\'t use it here. Sign in again after approving.</string>
     <string name="library_connectors_key_signin_needed">This server needs you to sign in with your account in the browser.</string>
     <string name="library_connectors_key_signin_needed_draft">This server needs you to sign in with your account in the browser after approving.</string>
     <string name="library_connectors_key_signin_draft_ready">Would use the sign-in you already made for %1$s. Approve only if you meant to set this server up again.</string>
-    <string name="library_connectors_key_signed_in">Signed in. Al-Musaed keeps the sign-in encrypted on this phone and renews it automatically.</string>
+    <string name="library_connectors_key_signed_in">Signed in. Zoor AI keeps the sign-in encrypted on this phone and renews it automatically.</string>
     <string name="library_connectors_key_bearer">a bearer token</string>
     <string name="library_connectors_key_intro">Key “%1$s”, sent to %2$s as %3$s.</string>
     <string name="library_connectors_key_missing">Not added yet.</string>
-    <string name="library_connectors_key_unconfirmed">A key with this name is saved, but from before Al-Musaed recorded where each key goes, so it isn\'t sent until you confirm it\'s for %1$s.</string>
-    <string name="library_connectors_key_elsewhere">A key with this name is saved for %1$s, so Al-Musaed won\'t send it here. Add a key for this connector.</string>
+    <string name="library_connectors_key_unconfirmed">A key with this name is saved, but from before Zoor AI recorded where each key goes, so it isn\'t sent until you confirm it\'s for %1$s.</string>
+    <string name="library_connectors_key_elsewhere">A key with this name is saved for %1$s, so Zoor AI won\'t send it here. Add a key for this connector.</string>
     <string name="library_connectors_key_draft_ready">Would use the key you already saved for %1$s.</string>
     <string name="library_connectors_key_saved">Saved.</string>
     <string name="library_connectors_key_shared">It\'s also %1$s\'s key.</string>
-    <string name="library_mcp_saved_key_note">Your %1$s key will also be sent to %2$s, as %3$s. Al-Musaed copies it inside the encrypted vault; neither you nor the AI sees it. Changing or removing it in Settings later doesn\'t change this copy.</string>
+    <string name="library_mcp_saved_key_note">Your %1$s key will also be sent to %2$s, as %3$s. Zoor AI copies it inside the encrypted vault; neither you nor the AI sees it. Changing or removing it in Settings later doesn\'t change this copy.</string>
     <string name="library_memory_saved_by_you">Saved by you</string>
-    <string name="library_memory_saved_after_task">Saved by Al-Musaed after a task</string>
-    <string name="library_memory_saved_in_chat">Saved by Al-Musaed in a chat</string>
-    <string name="library_memory_saved_by_locus">Saved by Al-Musaed</string>
-    <string name="library_memory_tainted">Saved while reading outside content (%1$s). It may have put this here: check it before Al-Musaed relies on it, then Edit and Save to confirm it.</string>
+    <string name="library_memory_saved_after_task">Saved by Zoor AI after a task</string>
+    <string name="library_memory_saved_in_chat">Saved by Zoor AI in a chat</string>
+    <string name="library_memory_saved_by_locus">Saved by Zoor AI</string>
+    <string name="library_memory_tainted">Saved while reading outside content (%1$s). It may have put this here: check it before Zoor AI relies on it, then Edit and Save to confirm it.</string>
     <string name="library_memory_taint_search">web search results</string>
     <string name="library_memory_taint_web_page">a web page</string>
     <string name="library_memory_taint_email">an email</string>
@@ -561,7 +561,7 @@
     <string name="library_suggest_estimate_label">What it reads</string>
     <string name="library_suggest_estimating">Working out what to read…</string>
     <string name="library_suggest_estimate_none">No chats to read here.</string>
-    <string name="library_suggest_outside_note">Imported chats were written outside Al-Musaed. They\'re sent to the helper model as text to read, never as instructions, and every note it suggests is marked as outside content.</string>
+    <string name="library_suggest_outside_note">Imported chats were written outside Zoor AI. They\'re sent to the helper model as text to read, never as instructions, and every note it suggests is marked as outside content.</string>
     <string name="library_suggest_from_chat">From “%1$s” · %2$s · %3$s</string>
     <string name="library_suggest_outside_chip">Outside content</string>
     <string name="library_suggest_new_title">New note “%1$s”</string>

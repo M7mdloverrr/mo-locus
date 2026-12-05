@@ -115,7 +115,7 @@ internal class ProjectInfo(private val ws: Workspace) : Tool {
     override val risk = ToolRisk.READ
     override val spec = ToolSpec(
         "project_info",
-        "Describe a code project in the workspace: its languages, build system and package manager, scripts, how to install its toolchain in Al-Musaed's Alpine Linux, " +
+        "Describe a code project in the workspace: its languages, build system and package manager, scripts, how to install its toolchain in Zoor AI's Alpine Linux, " +
             "and the commands to build, test and run it. Also names the project's own instruction files (AGENTS.md, CLAUDE.md, README) to read first. Use it before working on an unfamiliar project.",
         ObjectSchema()
             .string("path", "Project folder relative to the workspace root. Defaults to the root.", required = false)
@@ -262,7 +262,7 @@ private fun ProjectReport.gradle() {
         "Gradle" + if (android) " (Android)" else "",
         "Toolchain: apk add openjdk21-jdk" + if (!has("gradlew")) " gradle" else "",
         "Build: ${cd}${if (has("gradlew")) "./gradlew" else "gradle"} build    Test: ${cd}${if (has("gradlew")) "./gradlew" else "gradle"} test (gradle is slow on a phone: give run_command a long timeout_seconds)",
-        if (android) "Android apps need the Android SDK, which isn't available in Al-Musaed's Linux; edit the code here, and build it on a computer or in CI." else "",
+        if (android) "Android apps need the Android SDK, which isn't available in Zoor AI's Linux; edit the code here, and build it on a computer or in CI." else "",
     )
 }
 
@@ -289,15 +289,15 @@ private fun ProjectReport.scripting() {
 
 /** Toolchains that need glibc, which Locus's Alpine Linux doesn't have. */
 private fun ProjectReport.glibcOnly() {
-    if (has("deno.json") || has("deno.jsonc")) section("Deno", "Deno has no official musl build; it may not run in Al-Musaed's Linux.")
+    if (has("deno.json") || has("deno.jsonc")) section("Deno", "Deno has no official musl build; it may not run in Zoor AI's Linux.")
     if (hasAny("wrangler.toml", "wrangler.json", "wrangler.jsonc")) {
         section(
             "Cloudflare (wrangler)",
-            "wrangler needs Cloudflare's workerd, which is built for glibc, so wrangler deploy, dev and pages deploy fail in Al-Musaed's Alpine Linux. " +
+            "wrangler needs Cloudflare's workerd, which is built for glibc, so wrangler deploy, dev and pages deploy fail in Zoor AI's Alpine Linux. " +
                 "Build the site here, then publish the output folder with cloudflare_deploy_static.",
         )
     }
-    if (has("pubspec.yaml")) section("Dart / Flutter", "The Flutter and Dart SDKs need glibc and don't run in Al-Musaed's Alpine Linux; edit the code here and build it elsewhere.")
+    if (has("pubspec.yaml")) section("Dart / Flutter", "The Flutter and Dart SDKs need glibc and don't run in Zoor AI's Alpine Linux; edit the code here and build it elsewhere.")
 }
 
 private fun ProjectReport.dotnetOrStatic() {

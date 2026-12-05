@@ -79,7 +79,7 @@ class PhoneAndroidTest {
 
     @Test
     fun `a copied clip is marked sensitive`() {
-        val clip = PhoneIntents.sensitiveClip("Al-Musaed", "1234")
+        val clip = PhoneIntents.sensitiveClip("Zoor AI", "1234")
         assertEquals("1234", clip.getItemAt(0).text)
         assertTrue(clip.description.extras.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE))
     }

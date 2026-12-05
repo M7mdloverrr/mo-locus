@@ -16,7 +16,7 @@
     <string name="tasks_list_morning_subtitle">每天 7:00：今天的日历和需要准备的事项</string>
     <string name="tasks_list_news_title">新闻摘要</string>
     <string name="tasks_list_news_subtitle">每天 7:00：你的 Miniflux 中未读的文章</string>
-    <string name="tasks_list_battery_hint">任务以只读方式运行，需要网络连接。Android 可能会推迟运行和事件检查以节省电量，手机过热或电量低时 Al-Musaed 会暂缓运行。等待中的内容可在以下位置设置：</string>
+    <string name="tasks_list_battery_hint">任务以只读方式运行，需要网络连接。Android 可能会推迟运行和事件检查以节省电量，手机过热或电量低时 Zoor AI 会暂缓运行。等待中的内容可在以下位置设置：</string>
     <string name="tasks_feedback_open_chat">打开对话</string>
     <string name="tasks_row_delete_title">删除“%1$s”？</string>
     <string name="tasks_row_delete_message_event">它将停止监听事件，其历史记录也会删除。之前运行产生的对话会保留。</string>
@@ -39,7 +39,7 @@
     <string name="tasks_sheet_save">保存</string>
     <string name="tasks_sheet_create">创建</string>
     <string name="tasks_sheet_name">名称</string>
-    <string name="tasks_sheet_prompt">让 Al-Musaed 做什么？</string>
+    <string name="tasks_sheet_prompt">让 Zoor AI 做什么？</string>
     <string name="tasks_sheet_starts">开始时间</string>
     <string name="tasks_sheet_mode_schedule">按计划</string>
     <string name="tasks_sheet_mode_event">当…</string>
@@ -66,16 +66,16 @@
     <string name="tasks_trigger_source_calendar">日历</string>
     <string name="tasks_trigger_source_mail">邮件</string>
     <string name="tasks_trigger_source_app">应用</string>
-    <string name="tasks_trigger_help_calendar">在手机日历中的事件开始前运行。Al-Musaed 每 15 分钟读取一次日历，并安排在合适的时间运行；手机空闲时，Android 可能会将其推迟几分钟。</string>
-    <string name="tasks_trigger_help_ntfy">当 ntfy 主题收到消息时运行。任何能发送网络请求的东西（服务器、脚本、Webhook）都可以向主题发布消息，可使用 ntfy.sh 或你自己的服务器。Al-Musaed 每 15 分钟检查一次，手机空闲时会更晚；它不会保持连接。</string>
-    <string name="tasks_trigger_help_mail">当智能体自己的邮箱收到邮件时运行（可将邮件转发或过滤到该邮箱）。Al-Musaed 每 15 分钟检查一次新邮件，手机空闲时会更晚，且只读取发件人和主题。</string>
-    <string name="tasks_trigger_help_app">当其他应用（Tasker、Automate、脚本）向 Al-Musaed 发送下方的事件时运行。事件会立即到达；由 Al-Musaed 的自动化设置和下方的列表决定谁可以发送。</string>
+    <string name="tasks_trigger_help_calendar">在手机日历中的事件开始前运行。Zoor AI 每 15 分钟读取一次日历，并安排在合适的时间运行；手机空闲时，Android 可能会将其推迟几分钟。</string>
+    <string name="tasks_trigger_help_ntfy">当 ntfy 主题收到消息时运行。任何能发送网络请求的东西（服务器、脚本、Webhook）都可以向主题发布消息，可使用 ntfy.sh 或你自己的服务器。Zoor AI 每 15 分钟检查一次，手机空闲时会更晚；它不会保持连接。</string>
+    <string name="tasks_trigger_help_mail">当智能体自己的邮箱收到邮件时运行（可将邮件转发或过滤到该邮箱）。Zoor AI 每 15 分钟检查一次新邮件，手机空闲时会更晚，且只读取发件人和主题。</string>
+    <string name="tasks_trigger_help_app">当其他应用（Tasker、Automate、脚本）向 Zoor AI 发送下方的事件时运行。事件会立即到达；由 Zoor AI 的自动化设置和下方的列表决定谁可以发送。</string>
     <string name="tasks_trigger_when">触发条件</string>
     <string name="tasks_trigger_calendar_banner_title">需要日历权限</string>
-    <string name="tasks_trigger_calendar_denied">%1$s Android 已拒绝；请在应用设置中为 Al-Musaed 允许日历权限。</string>
+    <string name="tasks_trigger_calendar_denied">%1$s Android 已拒绝；请在应用设置中为 Zoor AI 允许日历权限。</string>
     <string name="tasks_trigger_open_app_settings">打开应用设置</string>
     <string name="tasks_trigger_allow_calendar">允许访问日历</string>
-    <string name="tasks_trigger_calendar_reason">Al-Musaed 需要读取你的日历，才能看到即将发生的事件。</string>
+    <string name="tasks_trigger_calendar_reason">Zoor AI 需要读取你的日历，才能看到即将发生的事件。</string>
     <string name="tasks_trigger_calendar_lead">提前多久</string>
     <string name="tasks_trigger_calendar_lead_start">开始时</string>
     <string name="tasks_trigger_calendar_lead_10m">10 分钟</string>
@@ -90,7 +90,7 @@
     <string name="tasks_trigger_ntfy_token_saved">访问令牌（已保存）</string>
     <string name="tasks_trigger_ntfy_token_optional">访问令牌（可选）</string>
     <string name="tasks_trigger_ntfy_token_keep">留空则保持不变</string>
-    <string name="tasks_trigger_ntfy_token_help">保存在 Al-Musaed 的加密保险库中，仅发送给此服务器。</string>
+    <string name="tasks_trigger_ntfy_token_help">保存在 Zoor AI 的加密保险库中，仅发送给此服务器。</string>
     <string name="tasks_trigger_ntfy_token_remove">移除已保存的令牌</string>
     <string name="tasks_trigger_ntfy_priority">最低优先级</string>
     <string name="tasks_trigger_ntfy_priority_any">任意</string>
@@ -139,7 +139,7 @@
         <item quantity="other">到达“%1$s”的事件及其处理结果。保留最近 %2$d 个事件。</item>
     </plurals>
     <string name="tasks_history_empty_app">暂无内容。其他应用发送的事件会显示在这里，无论是否触发了运行。</string>
-    <string name="tasks_history_empty">暂无内容。Al-Musaed 发现的事件会显示在这里，无论是否触发了运行。</string>
+    <string name="tasks_history_empty">暂无内容。Zoor AI 发现的事件会显示在这里，无论是否触发了运行。</string>
     <string name="tasks_history_event_done">%1$s · 已完成</string>
     <string name="tasks_history_event_failed">%1$s · 失败</string>
     <string name="tasks_history_event_stopped">%1$s · 已停止</string>
@@ -153,8 +153,8 @@
     <string name="tasks_reminders_title">提醒</string>
     <string name="tasks_reminders_cancel">取消提醒：%1$s</string>
     <string name="tasks_reminders_clear">清除提醒：%1$s</string>
-    <string name="tasks_reminders_note">提醒是 Al-Musaed 发出的通知；提醒显示时不会运行任何内容。</string>
-    <string name="tasks_reminders_note_inexact">提醒是 Al-Musaed 发出的通知；提醒显示时不会运行任何内容。未开启精确定时（设置 → 手机）时，提醒最多可能延迟 10 分钟。</string>
+    <string name="tasks_reminders_note">提醒是 Zoor AI 发出的通知；提醒显示时不会运行任何内容。</string>
+    <string name="tasks_reminders_note_inexact">提醒是 Zoor AI 发出的通知；提醒显示时不会运行任何内容。未开启精确定时（设置 → 手机）时，提醒最多可能延迟 10 分钟。</string>
     <string name="tasks_reminders_shown">已于 %1$s 显示</string>
     <string name="tasks_reminders_today">今天 %1$s</string>
     <string name="tasks_reminders_tomorrow">明天 %1$s</string>
@@ -206,6 +206,6 @@
     <string name="tasks_test_unmatched">测试未匹配“%1$s”。</string>
     <string name="tasks_test_unmatched_reason">测试未匹配“%1$s”：%2$s。</string>
     <string name="tasks_test_matched">测试已匹配：“%1$s”正在开始。</string>
-    <string name="tasks_test_matched_failed">测试已匹配，但 Al-Musaed 无法启动运行。</string>
+    <string name="tasks_test_matched_failed">测试已匹配，但 Zoor AI 无法启动运行。</string>
     <string name="tasks_test_recorded">测试已记录：%1$s。</string>
 </resources>

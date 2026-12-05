@@ -27,9 +27,9 @@
     </plurals>
     <string name="linux_health_two_sentences">%1$s %2$s</string>
     <string name="linux_health_runtime_title">بيئة تشغيل Linux مفقودة</string>
-    <string name="linux_health_runtime_missing_proot">هذه النسخة من المساعد لا تستطيع تشغيل بيئة Linux (proot غير موجود). أعد تثبيت المساعد من المصدر نفسه.</string>
-    <string name="linux_health_runtime_missing_loader">هذه النسخة من المساعد لا تستطيع تشغيل بيئة Linux (محمّل proot غير موجود). أعد تثبيت المساعد من المصدر نفسه.</string>
-    <string name="linux_health_runtime_not_executable">هذه النسخة من المساعد لا تستطيع تشغيل بيئة Linux (لا يمكن تنفيذ proot). أعد تثبيت المساعد من المصدر نفسه.</string>
+    <string name="linux_health_runtime_missing_proot">هذه النسخة من زور AI لا تستطيع تشغيل بيئة Linux (proot غير موجود). أعد تثبيت زور AI من المصدر نفسه.</string>
+    <string name="linux_health_runtime_missing_loader">هذه النسخة من زور AI لا تستطيع تشغيل بيئة Linux (محمّل proot غير موجود). أعد تثبيت زور AI من المصدر نفسه.</string>
+    <string name="linux_health_runtime_not_executable">هذه النسخة من زور AI لا تستطيع تشغيل بيئة Linux (لا يمكن تنفيذ proot). أعد تثبيت زور AI من المصدر نفسه.</string>
     <string name="linux_health_roundtrip_timeout_title">Linux لا يستجيب</string>
     <string name="linux_health_roundtrip_timeout_detail">أمر اختبار لم ينتهِ خلال %1$d ثانية. الإصلاح يعيد كتابة إعدادات Linux دون المساس بحزمك.</string>
     <string name="linux_health_roundtrip_failed_title">Linux لا يستطيع تشغيل الأوامر</string>
@@ -64,7 +64,7 @@
     <string name="linux_health_storage_ok_title">تخزين كافٍ</string>
     <string name="linux_health_storage_ok_detail">Linux يستخدم %1$s؛ %2$s متاح على الهاتف.</string>
     <string name="linux_health_memory_low_title">ذاكرة الهاتف منخفضة</string>
-    <string name="linux_health_memory_low_detail">%1$s متاح. قد يوقف Android برامج Linux، خاصة عندما يكون المساعد في الخلفية.</string>
+    <string name="linux_health_memory_low_detail">%1$s متاح. قد يوقف Android برامج Linux، خاصة عندما يكون زور AI في الخلفية.</string>
     <string name="linux_health_memory_ok_title">ذاكرة كافية</string>
     <string name="linux_health_memory_ok_detail">%1$s من %2$s متاح؛ برامج Linux تستخدم %3$s.</string>
     <string name="linux_health_phantom_off_title">حد الخلفية مغلق</string>
@@ -78,13 +78,13 @@
         <item quantity="many">Android 12+ يوقف العمليات الإضافية للتطبيقات (%1$d عملية تعمل للمساعد الآن). يمكنك إغلاق هذا.</item>
         <item quantity="other">Android 12+ يوقف العمليات الإضافية للتطبيقات (%1$d عملية تعمل للمساعد الآن). يمكنك إغلاق هذا.</item>
     </plurals>
-    <string name="linux_health_phantom_killed_command">أوقف Android أمرًا بينما كان المساعد في الخلفية.</string>
-    <string name="linux_health_phantom_killed_service">أوقف Android الخدمة %1$s بينما كان المساعد في الخلفية.</string>
-    <string name="linux_health_phantom_killed_terminal">أوقف Android طرفية بينما كان المساعد في الخلفية.</string>
-    <string name="linux_health_phantom_killed_other">أوقف Android %1$s بينما كان المساعد في الخلفية.</string>
+    <string name="linux_health_phantom_killed_command">أوقف Android أمرًا بينما كان زور AI في الخلفية.</string>
+    <string name="linux_health_phantom_killed_service">أوقف Android الخدمة %1$s بينما كان زور AI في الخلفية.</string>
+    <string name="linux_health_phantom_killed_terminal">أوقف Android طرفية بينما كان زور AI في الخلفية.</string>
+    <string name="linux_health_phantom_killed_other">أوقف Android %1$s بينما كان زور AI في الخلفية.</string>
     <string name="linux_health_phantom_on_title">حد الخلفية مفعّل</string>
-    <string name="linux_health_phantom_on_detail">قد يوقف Android 12+ برامج Linux بينما المساعد في الخلفية.</string>
-    <string name="linux_health_phantom_on_detail_unknown">قد يوقف Android 12+ برامج Linux بينما المساعد في الخلفية (هذا الهاتف لا يسمح للمساعد بفحص الإعداد).</string>
+    <string name="linux_health_phantom_on_detail">قد يوقف Android 12+ برامج Linux بينما زور AI في الخلفية.</string>
+    <string name="linux_health_phantom_on_detail_unknown">قد يوقف Android 12+ برامج Linux بينما زور AI في الخلفية (هذا الهاتف لا يسمح للمساعد بفحص الإعداد).</string>
     <string name="linux_health_dns_config_title">لا خادم DNS محدد</string>
     <string name="linux_health_dns_config_detail">ملف /etc/resolv.conf في Linux لا يسمي خادم أسماء، فلا يستطيع الوصول إلى الإنترنت.</string>
     <string name="linux_health_network_dns_title">Linux لا يستطيع حل الأسماء</string>
@@ -105,11 +105,11 @@
     </plurals>
     <string name="linux_health_upgrades_detail">نفّذ `apk upgrade` في الطرفية لتثبيتها.</string>
     <string name="linux_health_service_crashed_title">«%1$s» تعطل</string>
-    <string name="linux_health_service_crashed_detail">خرج بـ %1$s. سجله قد يوضح السبب؛ اطلب من المساعد فحصه.</string>
+    <string name="linux_health_service_crashed_detail">خرج بـ %1$s. سجله قد يوضح السبب؛ اطلب من زور AI فحصه.</string>
     <string name="linux_health_service_killed_title">أوقف Android «%1$s»</string>
-    <string name="linux_health_service_killed_detail">أُنهي بينما كان المساعد في الخلفية (حد العمليات الوهمية).</string>
+    <string name="linux_health_service_killed_detail">أُنهي بينما كان زور AI في الخلفية (حد العمليات الوهمية).</string>
     <string name="linux_health_service_not_running_title">«%1$s» لا يعمل</string>
-    <string name="linux_health_service_not_running_detail">مضبوط على البدء عند فتح المساعد، لكنه لا يعمل. ابدأه، أو أغلق «البدء عند فتح المساعد» تحت الخدمات.</string>
+    <string name="linux_health_service_not_running_detail">مضبوط على البدء عند فتح زور AI، لكنه لا يعمل. ابدأه، أو أغلق «البدء عند فتح زور AI» تحت الخدمات.</string>
     <string name="linux_exit_error">خطأ</string>
     <string name="linux_exit_signal">إشارة %1$d</string>
     <string name="linux_exit_signal_named">إشارة %1$d (%2$s)</string>
@@ -123,7 +123,7 @@
     <string name="linux_kill_what_command">أمر</string>
     <string name="linux_kill_what_service">الخدمة %1$s</string>
     <string name="linux_kill_what_terminal">طرفية</string>
-    <string name="linux_error_not_installed">نظام Linux الخاص بالمساعد غير مثبت. ثبّته من الرئيسية ← الملفات ← Linux.</string>
+    <string name="linux_error_not_installed">نظام Linux الخاص بزور AI غير مثبت. ثبّته من الرئيسية ← الملفات ← Linux.</string>
     <string name="linux_error_not_installed_short">Linux غير مثبت.</string>
     <string name="linux_error_still_installing">Linux لا يزال قيد التثبيت.</string>
     <string name="linux_error_unsupported_cpu">معالج غير مدعوم: %1$s</string>

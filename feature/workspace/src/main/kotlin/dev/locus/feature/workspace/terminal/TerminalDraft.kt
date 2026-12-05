@@ -20,6 +20,6 @@ object TerminalDraft {
         // A fence longer than any backtick run in the text, so the block can't end early.
         val longestRun = Regex("`+").findAll(kept).maxOfOrNull { it.value.length } ?: 0
         val fence = "`".repeat(maxOf(3, longestRun + 1))
-        return "From my Al-Musaed terminal:\n$fence\n$kept\n$fence\n"
+        return "From my Zoor AI terminal:\n$fence\n$kept\n$fence\n"
     }
 }

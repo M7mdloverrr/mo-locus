@@ -130,7 +130,7 @@ private class Open(browser: AgentBrowser) : BrowserTool(browser) {
     override val defaultPolicy = ToolPolicy.ALLOW
     override val spec = ToolSpec(
         "browser_open",
-        "Open a URL in Al-Musaed's browser (the user can watch it live). Returns a snapshot of the page: headings and interactive elements with refs like [e12] to use with the other browser tools. " +
+        "Open a URL in Zoor AI's browser (the user can watch it live). Returns a snapshot of the page: headings and interactive elements with refs like [e12] to use with the other browser tools. " +
             "Open the current URL again to reload. Files (PDF, ZIP…) are saved to the workspace's downloads/ folder.",
         ObjectSchema()
             .string("url", "Absolute http(s) URL. Search with e.g. https://duckduckgo.com/html/?q=your+query")

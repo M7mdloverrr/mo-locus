@@ -32,7 +32,7 @@ class MemoryOriginTest {
     @Test
     fun `saved by the agent in a chat links to that chat`() {
         val v = view(MemoryProvenance(MemoryAuthor.AGENT, at, chatId = "c1"))
-        assertEquals("Saved by Al-Musaed in a chat", v.who)
+        assertEquals("Saved by Zoor AI in a chat", v.who)
         assertEquals("2 Nov 2026, 14:05", v.date)
         assertEquals(chat, v.chat)
         assertFalse(v.chatGone)
@@ -50,7 +50,7 @@ class MemoryOriginTest {
     @Test
     fun `saved by the after-task reflection`() {
         val v = view(MemoryProvenance(MemoryAuthor.REFLECTION, at, chatId = "c1"))
-        assertEquals("Saved by Al-Musaed after a task", v.who)
+        assertEquals("Saved by Zoor AI after a task", v.who)
         assertEquals(chat, v.chat)
     }
 

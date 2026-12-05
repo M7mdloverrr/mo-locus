@@ -208,10 +208,10 @@ object RuleNote {
                 append(" The user set this rule for the project; fix what it reports about your change.")
             rule.trigger == RuleTrigger.AFTER_EDIT -> Unit
             final -> append(
-                " The user set this check to pass before a task is finished, and it still fails after ${ProjectRules.MAX_FINISH_ROUNDS} more tries. Al-Musaed won't send you back again in this task; the user can see it failed.",
+                " The user set this check to pass before a task is finished, and it still fails after ${ProjectRules.MAX_FINISH_ROUNDS} more tries. Zoor AI won't send you back again in this task; the user can see it failed.",
             )
             else -> append(
-                " The user set this check to pass before a task is finished. Fix what it reports, then finish; Al-Musaed runs it again when you end your turn " +
+                " The user set this check to pass before a task is finished. Fix what it reports, then finish; Zoor AI runs it again when you end your turn " +
                     "(extra try $round of ${ProjectRules.MAX_FINISH_ROUNDS}). If it can't pass, say so plainly in your reply.",
             )
         }
@@ -232,7 +232,7 @@ object RuleNote {
             trigger = trigger,
             exitCode = exit,
             passed = exit == 0,
-            finalRound = "Al-Musaed won't send you back again" in body,
+            finalRound = "Zoor AI won't send you back again" in body,
             nowPasses = m.groupValues[3].isNotEmpty(),
         )
     }

@@ -27,7 +27,7 @@ class ProviderErrorLog internal constructor(
     private val clock: () -> Long,
     private val logcat: (String) -> Unit,
 ) {
-    @Inject constructor(log: DiagnosticsLog) : this(log, System::currentTimeMillis, { text -> runCatching { android.util.Log.w("Al-Musaed", text) } })
+    @Inject constructor(log: DiagnosticsLog) : this(log, System::currentTimeMillis, { text -> runCatching { android.util.Log.w("Zoor AI", text) } })
 
     private val lastSeen = ConcurrentHashMap<String, Long>()
 

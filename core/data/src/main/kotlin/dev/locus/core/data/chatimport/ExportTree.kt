@@ -4,7 +4,7 @@ import dev.locus.core.model.Role
 
 /**
  * A message of an export before it's placed: [parentId] is its parent in the export (which may be a
- * hidden message), and [shown] says whether Al-Musaed shows it at all.
+ * hidden message), and [shown] says whether Zoor AI shows it at all.
  */
 internal data class RawNode(
     val id: String,
@@ -18,12 +18,12 @@ internal data class RawNode(
 )
 
 /**
- * Turns an export's messages (ChatGPT's mapping, or Claude's list) into the tree Al-Musaed stores:
+ * Turns an export's messages (ChatGPT's mapping, or Claude's list) into the tree Zoor AI stores:
  *
  * - hidden messages are skipped and their children hang off the nearest shown message above them;
  * - a reply split by hidden tool steps (assistant, tool, assistant) becomes one reply, when nothing
  *   branches in between;
- * - the result lists parents before children, siblings oldest first (the order Al-Musaed's [dev.locus.core.model.MessageTree]
+ * - the result lists parents before children, siblings oldest first (the order Zoor AI's [dev.locus.core.model.MessageTree]
  *   reads as "written");
  * - [activeLeaf] is where the export says the conversation ends, moved to the nearest shown message,
  *   or the newest leaf when it says nothing usable.

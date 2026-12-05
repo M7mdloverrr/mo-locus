@@ -227,7 +227,7 @@ class SubagentRunner @Inject constructor(
             providerName = previous.providerName
             providerBaseUrl = previous.providerBaseUrl
         } else {
-            if (request.helper.fork) throw ToolException("A forked helper can't be continued after Al-Musaed restarted.")
+            if (request.helper.fork) throw ToolException("A forked helper can't be continued after Zoor AI restarted.")
             val provider = savedProvider(helperChat, request)
             model = access.chatModel(provider)
             modelName = provider.model
@@ -237,7 +237,7 @@ class SubagentRunner @Inject constructor(
             compaction = compactionSetup(provider, current, price)
         }
         // The follow-up becomes the new leaf of the helper's own chat: its transcript only grows. Marked
-        // running first, so Recovery marks it interrupted if Al-Musaed is killed mid-run.
+        // running first, so Recovery marks it interrupted if Zoor AI is killed mid-run.
         conversations.setHelperStatus(helperChat.id, SubagentStatus.RUNNING)
         conversations.append(Message(UUID.randomUUID().toString(), helperChat.id, Role.USER, request.parts, System.currentTimeMillis()))
         val saved = conversations.history(helperChat.id)

@@ -249,7 +249,7 @@ class RemoteExecution @Inject constructor(
         val note = "[On ${target.alias} in ${target.folder}, not on the phone. ${upNote(up)}]"
         if (probe.running) {
             RemoteText(
-                "Service “$name” is running on ${target.alias} as job $id. It keeps running there until stopped, also while the phone sleeps or Al-Musaed is closed. " +
+                "Service “$name” is running on ${target.alias} as job $id. It keeps running there until stopped, also while the phone sleeps or Zoor AI is closed. " +
                     "It listens on ${target.alias}, not on the phone, so http://localhost in the browser won't reach it; check it with run_command (e.g. curl), " +
                     "and read its output with linux_service_log.\n$note\n" + untrusted(tail),
             )
@@ -401,7 +401,7 @@ class RemoteExecution @Inject constructor(
         // A folder under ~ is given as "$HOME"/'rest', since a quoted ~ isn't expanded.
         val cdTo = if (dir == "~" || dir.startsWith("~/")) "\"\$HOME\"" + dir.removePrefix("~").let { if (it.isEmpty()) "" else RemoteJobs.quote(it) } else RemoteJobs.quote(dir)
         return "[ -f \"\$HOME/.profile\" ] && . \"\$HOME/.profile\" </dev/null >/dev/null 2>&1\n" +
-            "cd $cdTo || { echo \"Al-Musaed: the folder $dir doesn't exist on ${target.alias}.\"; exit 97; }\n" +
+            "cd $cdTo || { echo \"Zoor AI: the folder $dir doesn't exist on ${target.alias}.\"; exit 97; }\n" +
             command
     }
 
@@ -490,7 +490,7 @@ class RemoteExecution @Inject constructor(
 
     private suspend fun sftp(client: SshClient, host: SshHost): RemoteFs = when (val r = client.openSftp()) {
         is SftpResult.Success -> SftpFs(r.value)
-        else -> throw ToolException("${host.alias} doesn't offer SFTP, which Al-Musaed needs to copy the project's files ($r).")
+        else -> throw ToolException("${host.alias} doesn't offer SFTP, which Zoor AI needs to copy the project's files ($r).")
     }
 
     private suspend fun vaultValues(): Collection<String> = runCatching { vault.valuesForScrubbing() }.getOrDefault(emptyList())

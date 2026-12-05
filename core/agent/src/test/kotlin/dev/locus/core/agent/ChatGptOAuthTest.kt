@@ -72,7 +72,7 @@ class ChatGptOAuthTest {
         assertEquals("https://auth.openai.com/api/accounts/authorize", url.toString().substringBefore('?'))
         val q = url.parameters
         assertEquals("dynamic_agent_client", q["client_id"])
-        assertEquals("Al-Musaed", q["agent_name_hint"])
+        assertEquals("Zoor AI", q["agent_name_hint"])
         assertEquals("urn:uuid:host-1", q["ext_agent_host_id"])
         assertEquals("code", q["response_type"])
         assertEquals(redirect, q["redirect_uri"])

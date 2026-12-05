@@ -53,7 +53,7 @@ class ChatScreenTextTest {
     }
 
     @Test fun oneBannerForAStoppedRunWithQueuedMessages() {
-        assertEquals("Al-Musaed stopped. 1 queued message wasn't sent.", stoppedWithQueuedText(testResources, null, 1))
+        assertEquals("Zoor AI stopped. 1 queued message wasn't sent.", stoppedWithQueuedText(testResources, null, 1))
         assertEquals("Network error. 3 queued messages weren't sent.", stoppedWithQueuedText(testResources, "Network error.", 3))
     }
 }

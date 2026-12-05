@@ -41,7 +41,7 @@ sealed interface CheckOutcome {
 }
 
 /**
- * GitHub's "latest release" for Al-Musaed: one unauthenticated GET with no cookies, no token and no
+ * GitHub's "latest release" for Zoor AI: one unauthenticated GET with no cookies, no token and no
  * identifiers, only the headers GitHub asks for, a fixed User-Agent (no version or device) and the
  * last ETag (docs/design/updates.md).
  */
@@ -161,10 +161,10 @@ class ReleaseSource(private val http: HttpClient, private val now: () -> Long = 
         /** The recent releases, pre-releases included (https://docs.github.com/en/rest/releases/releases#list-releases). */
         const val LIST_URL = "https://api.github.com/repos/$REPO/releases?per_page=$LIST_SIZE"
         const val RELEASES_URL = "https://github.com/$REPO/releases"
-        /** The REST API version Al-Musaed was written against (https://docs.github.com/en/rest/about-the-rest-api/api-versions). */
+        /** The REST API version Zoor AI was written against (https://docs.github.com/en/rest/about-the-rest-api/api-versions). */
         const val API_VERSION = "2022-11-28"
         /** GitHub requires a User-Agent; this one says nothing about the phone or the version. */
-        const val USER_AGENT = "Al-Musaed-update-check"
+        const val USER_AGENT = "Zoor-AI-update-check"
         private const val TIMEOUT_MS = 30_000L
         private const val MAX_TEXT = 64 * 1024
         private const val REPORT_EVERY = 256L * 1024

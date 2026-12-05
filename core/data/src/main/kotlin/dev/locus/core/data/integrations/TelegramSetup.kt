@@ -74,7 +74,7 @@ class TelegramSetup @Inject constructor(
     suspend fun findChats(token: String?): Telegram.Discovery = Telegram.findChats(http, token(token))
 
     suspend fun sendTest(token: String?, chatId: Long) =
-        Telegram.send(http, Telegram.Target(token(token), chatId), "Al-Musaed", "Telegram is connected. Notifications and scheduled task results will arrive here.")
+        Telegram.send(http, Telegram.Target(token(token), chatId), "Zoor AI", "Telegram is connected. Notifications and scheduled task results will arrive here.")
 
     suspend fun save(token: String?, chatId: Long) = secrets.put(name, Telegram.format(token(token), chatId))
 

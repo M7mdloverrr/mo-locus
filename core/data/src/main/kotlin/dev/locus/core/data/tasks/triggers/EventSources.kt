@@ -35,7 +35,7 @@ sealed interface Poll {
     data class Problem(val health: TriggerHealth, val message: String) : Poll
 }
 
-/** A source Al-Musaed checks in the background (calendar, ntfy, mail). Another app's events are pushed in instead. */
+/** A source Zoor AI checks in the background (calendar, ntfy, mail). Another app's events are pushed in instead. */
 fun interface EventSource {
     suspend fun poll(taskId: String, trigger: TaskTrigger, state: TriggerState, now: Long): Poll
 }
@@ -73,13 +73,13 @@ interface CalendarReader {
 class CalendarEvents(private val reader: CalendarReader) : EventSource {
     override suspend fun poll(taskId: String, trigger: TaskTrigger, state: TriggerState, now: Long): Poll {
         if (!reader.hasPermission()) {
-            return Poll.Problem(TriggerHealth.NO_PERMISSION, "Al-Musaed can't read the calendar, so this task can't see entries coming up.")
+            return Poll.Problem(TriggerHealth.NO_PERMISSION, "Zoor AI can't read the calendar, so this task can't see entries coming up.")
         }
         val lead = trigger.minutesBefore * MINUTE
         val instances = try {
             reader.instances(now - LATE, now + lead + LOOKAHEAD)
         } catch (e: SecurityException) {
-            return Poll.Problem(TriggerHealth.NO_PERMISSION, "Al-Musaed can't read the calendar, so this task can't see entries coming up.")
+            return Poll.Problem(TriggerHealth.NO_PERMISSION, "Zoor AI can't read the calendar, so this task can't see entries coming up.")
         }
         val handled = state.handled.toMutableSet()
         val due = mutableListOf<IncomingEvent>()
@@ -163,7 +163,7 @@ class NtfyEvents(
         // Results of tasks go to the reach-me topic; a task started by it would start itself again with every result.
         val results = reachMe.resolve(Integrations.ntfy.secret)?.let(Ntfy::parse)?.url?.trimEnd('/')
         if (results != null && results.equals(url, ignoreCase = true)) {
-            return Poll.Problem(TriggerHealth.ERROR, "This is the topic Al-Musaed sends task results to, so every result would start the task again. Use another topic.")
+            return Poll.Problem(TriggerHealth.ERROR, "This is the topic Zoor AI sends task results to, so every result would start the task again. Use another topic.")
         }
         val since = state.cursor ?: (now / 1000).toString()
         val body = try {
@@ -174,9 +174,9 @@ class NtfyEvents(
             }
             when (val code = response.status.value) {
                 in 200..299 -> response.bodyAsText()
-                401, 403 -> return Poll.Problem(TriggerHealth.ERROR, "The ntfy server refused Al-Musaed ($code). Check the topic's access token in the task.")
+                401, 403 -> return Poll.Problem(TriggerHealth.ERROR, "The ntfy server refused Zoor AI ($code). Check the topic's access token in the task.")
                 404 -> return Poll.Problem(TriggerHealth.ERROR, "The ntfy server has no such topic (404). Check the address.")
-                429 -> return Poll.Problem(TriggerHealth.OFFLINE, "The ntfy server's rate limit was reached (429); Al-Musaed tries again at the next check.")
+                429 -> return Poll.Problem(TriggerHealth.OFFLINE, "The ntfy server's rate limit was reached (429); Zoor AI tries again at the next check.")
                 else -> return Poll.Problem(TriggerHealth.ERROR, "The ntfy server answered $code.")
             }
         } catch (e: CancellationException) {

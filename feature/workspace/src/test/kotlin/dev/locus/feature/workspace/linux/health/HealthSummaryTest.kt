@@ -81,7 +81,7 @@ class HealthSummaryTest {
         assertNull(HealthSummary.memoryWarning(res, LinuxReport.Memory(8 * gb, 3 * gb)))
         assertNull(HealthSummary.memoryWarning(res, null))
         val low = assertNotNull(HealthSummary.memoryWarning(res, LinuxReport.Memory(8 * gb, 500 * mb)))
-        assertEquals("500 MB of 8.0 GB available. Android may stop Linux programs, especially while Al-Musaed is in the background.", low)
+        assertEquals("500 MB of 8.0 GB available. Android may stop Linux programs, especially while Zoor AI is in the background.", low)
         assertNotNull(HealthSummary.memoryWarning(res, LinuxReport.Memory(8 * gb, 3 * gb, lowMemory = true)), "Android's own low-memory flag counts")
     }
 

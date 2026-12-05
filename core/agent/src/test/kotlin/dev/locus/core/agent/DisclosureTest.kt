@@ -150,7 +150,7 @@ class DisclosureTest {
             "https://www.google.com/search?q=kotlin",
             "https://en.wikipedia.org/wiki/Kotlin",
             "https://docs.named.example/guide/start", // the user named it
-            "https://api.setup.example/v1/x", // a host set up in Al-Musaed
+            "https://api.setup.example/v1/x", // a host set up in Zoor AI
             "http://localhost:8080/preview",
         )
         for (address in fine) {

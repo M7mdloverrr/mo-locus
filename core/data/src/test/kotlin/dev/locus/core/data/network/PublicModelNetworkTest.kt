@@ -12,7 +12,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 /**
- * A pasted model URL can't reach the phone's LAN or Al-Musaed's own listeners: the URL check before
+ * A pasted model URL can't reach the phone's LAN or Zoor AI's own listeners: the URL check before
  * connecting, and the DNS check at connect time (a name that rebinds to a private address).
  */
 class PublicModelNetworkTest {

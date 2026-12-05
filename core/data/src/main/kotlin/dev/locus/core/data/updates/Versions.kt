@@ -1,7 +1,7 @@
 package dev.locus.core.data.updates
 
 /**
- * Al-Musaed's version names compared as semantic versions (https://semver.org/#spec-item-11): numbers
+ * Zoor AI's version names compared as semantic versions (https://semver.org/#spec-item-11): numbers
  * part by part, a pre-release ("0.2.0-beta.1") below its release, build metadata ("+abc") ignored.
  * Release tags are `v<versionName>` (docs/RELEASING.md), so the two compare directly.
  */

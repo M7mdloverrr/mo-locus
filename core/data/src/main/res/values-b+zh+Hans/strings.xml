@@ -59,7 +59,7 @@
     <string name="data_storage_browser_title">浏览器数据</string>
     <string name="data_storage_browser_note">智能体浏览器的 Cookie、登录信息和网页缓存。</string>
     <string name="data_storage_caches_title">缓存</string>
-    <string name="data_storage_caches_note">Al-Musaed 需要时会重新生成的临时文件。</string>
+    <string name="data_storage_caches_note">Zoor AI 需要时会重新生成的临时文件。</string>
     <string name="data_storage_logs_title">日志</string>
     <string name="data_storage_logs_note">此手机上的诊断记录。</string>
     <string name="data_storage_agent_home_title">记忆、技能和设置</string>
@@ -81,21 +81,21 @@
         <item quantity="other">Keystore 密钥可以打开、加密和解密。%1$d 个保存的值可以解密。</item>
     </plurals>
     <string name="data_selftest_vault_locked">手机重启后首次解锁，保存的密钥才能打开。</string>
-    <string name="data_selftest_vault_needs_reset">Al-Musaed 无法打开你保存的密钥（%1$s）。重置会生成新密钥；旧密钥会保留一份副本，以便日后恢复。</string>
-    <string name="data_selftest_vault_unavailable">Al-Musaed 暂时无法打开你保存的密钥。没有做任何更改；这可能会自行恢复。</string>
-    <string name="data_selftest_vault_unavailable_reason">Al-Musaed 暂时无法打开你保存的密钥（%1$s）。没有做任何更改；这可能会自行恢复。</string>
+    <string name="data_selftest_vault_needs_reset">Zoor AI 无法打开你保存的密钥（%1$s）。重置会生成新密钥；旧密钥会保留一份副本，以便日后恢复。</string>
+    <string name="data_selftest_vault_unavailable">Zoor AI 暂时无法打开你保存的密钥。没有做任何更改；这可能会自行恢复。</string>
+    <string name="data_selftest_vault_unavailable_reason">Zoor AI 暂时无法打开你保存的密钥（%1$s）。没有做任何更改；这可能会自行恢复。</string>
     <string name="data_selftest_database_failed">无法运行完整性检查。</string>
     <string name="data_selftest_database_failed_reason">无法运行完整性检查（%1$s）。</string>
     <string name="data_selftest_database_ok">完整性检查（quick_check）没有发现问题。</string>
     <plurals name="data_selftest_database_problems">
-        <item quantity="other">完整性检查发现 %1$d 个问题：%2$s。趁 Al-Musaed 还能读取你的对话，请在 设置 → 备份与恢复 中保存一份备份。</item>
+        <item quantity="other">完整性检查发现 %1$d 个问题：%2$s。趁 Zoor AI 还能读取你的对话，请在 设置 → 备份与恢复 中保存一份备份。</item>
     </plurals>
     <string name="data_selftest_storage_unknown">Android 没有告知剩余空间。</string>
     <string name="data_selftest_storage_ok">共 %2$s，剩余 %1$s。</string>
     <string name="data_selftest_storage_full">共 %2$s，剩余 %1$s。保存对话、文件和下载可能会失败。</string>
     <string name="data_selftest_storage_low">共 %2$s，剩余 %1$s。较大的下载（设备端模型、Linux 工具）可能装不下。</string>
     <string name="data_selftest_notifications_on">已开启。批准请求、提问和已完成的任务都能通知你。</string>
-    <string name="data_selftest_notifications_off">已关闭。Al-Musaed 不在屏幕上时，批准请求和提问会无人看到，定时任务也无法告诉你已完成。</string>
+    <string name="data_selftest_notifications_off">已关闭。Zoor AI 不在屏幕上时，批准请求和提问会无人看到，定时任务也无法告诉你已完成。</string>
     <string name="data_selftest_linux_not_installed">未安装，因此未检查。</string>
     <string name="data_selftest_linux_failed">无法运行 Linux 健康检查。</string>
     <plurals name="data_selftest_linux_passed">
@@ -117,26 +117,26 @@
         <item quantity="other">%1$d 秒内没有响应。</item>
     </plurals>
 
-    <string name="data_integrity_tool_permissions">你的工具权限在 Al-Musaed 之外被更改，因此已重置为安全设置：会改动内容的操作会先询问你，AI 审查器已关闭。拒绝设置已保留。请查看 设置 → 权限。</string>
-    <string name="data_integrity_endpoints">模型提供商地址、代理或 SSH 主机在 Al-Musaed 之外被更改。在你检查提供商地址并重新保存之前（设置 → 模型），Al-Musaed 不会向它发送密钥；代理和导入的证书已移除，每台 SSH 主机的主机密钥都需要重新确认。</string>
+    <string name="data_integrity_tool_permissions">你的工具权限在 Zoor AI 之外被更改，因此已重置为安全设置：会改动内容的操作会先询问你，AI 审查器已关闭。拒绝设置已保留。请查看 设置 → 权限。</string>
+    <string name="data_integrity_endpoints">模型提供商地址、代理或 SSH 主机在 Zoor AI 之外被更改。在你检查提供商地址并重新保存之前（设置 → 模型），Zoor AI 不会向它发送密钥；代理和导入的证书已移除，每台 SSH 主机的主机密钥都需要重新确认。</string>
     <plurals name="data_integrity_connectors">
-        <item quantity="other">有连接器在 Al-Musaed 之外被添加或更改（%1$s），因此已退回草稿。请在资料库中检查后再批准。</item>
+        <item quantity="other">有连接器在 Zoor AI 之外被添加或更改（%1$s），因此已退回草稿。请在资料库中检查后再批准。</item>
     </plurals>
     <plurals name="data_integrity_skills">
-        <item quantity="other">有技能在 Al-Musaed 之外被更改（%1$s）。Al-Musaed 没有使用更改后的版本：它们作为标有“已在 Al-Musaed 之外更改”的草稿留在 资料库 → 技能 中，你批准过的版本已从保留的副本中恢复。只有确认是你自己所做的更改时才批准。</item>
+        <item quantity="other">有技能在 Zoor AI 之外被更改（%1$s）。Zoor AI 没有使用更改后的版本：它们作为标有“已在 Zoor AI 之外更改”的草稿留在 资料库 → 技能 中，你批准过的版本已从保留的副本中恢复。只有确认是你自己所做的更改时才批准。</item>
     </plurals>
     <plurals name="data_integrity_helpers">
-        <item quantity="other">有助手在 Al-Musaed 之外被更改（%1$s）。Al-Musaed 没有使用更改后的版本：它们作为标有“已在 Al-Musaed 之外更改”的草稿留在 资料库 → 助手 中，你批准过的版本已从保留的副本中恢复。只有确认是你自己所做的更改时才批准。</item>
+        <item quantity="other">有助手在 Zoor AI 之外被更改（%1$s）。Zoor AI 没有使用更改后的版本：它们作为标有“已在 Zoor AI 之外更改”的草稿留在 资料库 → 助手 中，你批准过的版本已从保留的副本中恢复。只有确认是你自己所做的更改时才批准。</item>
     </plurals>
-    <string name="data_integrity_persona">你的智能体人设（%1$s）在 Al-Musaed 之外被更改。Al-Musaed 没有使用该更改：新对话使用你保存的版本。请在 设置 → 智能体 → 智能体身份 中查看更改，然后保留或放弃。</string>
+    <string name="data_integrity_persona">你的智能体人设（%1$s）在 Zoor AI 之外被更改。Zoor AI 没有使用该更改：新对话使用你保存的版本。请在 设置 → 智能体 → 智能体身份 中查看更改，然后保留或放弃。</string>
 
-    <string name="data_notice_vault_reset">Al-Musaed 无法解锁你保存的密钥（API 密钥、密码和登录信息），因此已将其清除。请在设置中重新输入。详情见 设置 → 关于与隐私 → 诊断。</string>
-    <string name="data_notice_settings_reset">Al-Musaed 无法读取其设置文件，因此设置已恢复为默认值。旧文件已保留一份副本。详情见 设置 → 关于与隐私 → 诊断。</string>
-    <string name="data_notice_keys_recovered">Al-Musaed 打开了上次重置时留存的已保存密钥，并已恢复。此后你输入的密钥也已保留。详情见 设置 → 关于与隐私 → 诊断。</string>
+    <string name="data_notice_vault_reset">Zoor AI 无法解锁你保存的密钥（API 密钥、密码和登录信息），因此已将其清除。请在设置中重新输入。详情见 设置 → 关于与隐私 → 诊断。</string>
+    <string name="data_notice_settings_reset">Zoor AI 无法读取其设置文件，因此设置已恢复为默认值。旧文件已保留一份副本。详情见 设置 → 关于与隐私 → 诊断。</string>
+    <string name="data_notice_keys_recovered">Zoor AI 打开了上次重置时留存的已保存密钥，并已恢复。此后你输入的密钥也已保留。详情见 设置 → 关于与隐私 → 诊断。</string>
 
     <string name="data_service_passed">已连接到 %1$s，它接受了密钥（HTTP %2$d）。</string>
-    <string name="data_service_redirect">%1$s 重定向到 %2$s。Al-Musaed 不会带着密钥跟随重定向：请改用它重定向到的地址。</string>
-    <string name="data_service_redirect_elsewhere">%1$s 重定向到另一个地址。Al-Musaed 不会带着密钥跟随重定向：请改用它重定向到的地址。</string>
+    <string name="data_service_redirect">%1$s 重定向到 %2$s。Zoor AI 不会带着密钥跟随重定向：请改用它重定向到的地址。</string>
+    <string name="data_service_redirect_elsewhere">%1$s 重定向到另一个地址。Zoor AI 不会带着密钥跟随重定向：请改用它重定向到的地址。</string>
     <string name="data_service_refused">%1$s 拒绝了密钥（HTTP 401）。请检查是否完整复制，以及是否已过期。</string>
     <string name="data_service_forbidden">%1$s 接受了密钥，但它没有执行此操作的权限（HTTP 403）。请检查密钥的权限。</string>
     <string name="data_service_not_found">该地址下什么也没有（HTTP 404）。请检查地址，包括 /miniflux 这样的子路径。</string>
@@ -155,18 +155,18 @@
     <string name="data_service_home_assistant_missing">目录中没有 Home Assistant。</string>
     <string name="data_service_home_assistant_no_token">请粘贴长期访问令牌。</string>
     <string name="data_service_home_assistant_passed">已连接到 %1$s 上的 Home Assistant，它接受了令牌。</string>
-    <!-- Lock Al-Musaed and locked chats in notifications (LockedNotifications, docs/design/app-lock.md) -->
+    <!-- Lock Zoor AI and locked chats in notifications (LockedNotifications, docs/design/app-lock.md) -->
     <string name="data_lock_public_text">解锁手机以查看详情</string>
-    <string name="data_lock_chat_waiting">有一个已锁定的对话在等你。打开 Al-Musaed 查看。</string>
+    <string name="data_lock_chat_waiting">有一个已锁定的对话在等你。打开 Zoor AI 查看。</string>
     <string name="data_lock_reminder_text">来自已锁定对话的提醒</string>
     <string name="data_reminder_snooze">推迟 10 分钟</string>
     <string name="data_reminder_done">完成</string>
     <string name="data_reachme_token_missing">粘贴 Gotify 的应用令牌（Apps → Create Application）。</string>
     <string name="data_reachme_token_invalid">这看起来不像 Gotify 应用令牌：请完整复制，不要带空格。</string>
-    <string name="data_reachme_token_again">地址已更改，请重新粘贴令牌。Al-Musaed 只会把已保存的令牌发送到保存它时对应的服务器。</string>
+    <string name="data_reachme_token_again">地址已更改，请重新粘贴令牌。Zoor AI 只会把已保存的令牌发送到保存它时对应的服务器。</string>
     <string name="data_reachme_secret_invalid">签名密钥至少需要 16 个字符，且不能有空格。</string>
-    <string name="data_reachme_secret_again">地址已更改，请重新输入签名密钥，或关闭签名。Al-Musaed 只会在保存时对应的地址上使用已保存的密钥。</string>
-    <string name="data_reachme_redirect">%1$s 重定向到了另一个地址。Al-Musaed 不跟随重定向：请使用它重定向到的地址。</string>
+    <string name="data_reachme_secret_again">地址已更改，请重新输入签名密钥，或关闭签名。Zoor AI 只会在保存时对应的地址上使用已保存的密钥。</string>
+    <string name="data_reachme_redirect">%1$s 重定向到了另一个地址。Zoor AI 不跟随重定向：请使用它重定向到的地址。</string>
     <string name="data_reachme_gotify_refused">%1$s 拒绝了令牌（HTTP %2$d）。请使用应用令牌（Apps），而不是客户端令牌，并完整复制。</string>
     <string name="data_reachme_webhook_refused">%1$s 拒绝了请求（HTTP %2$d）。如果它会校验签名，请确认它使用的是同一个密钥。</string>
     <string name="data_reachme_not_found">该地址下什么也没有（HTTP 404）。请检查地址，包括任何子路径。</string>
@@ -177,7 +177,7 @@
     <string name="data_reachme_matrix_alias_unknown">主服务器找不到房间 %1$s。请检查地址，或改用房间 ID。</string>
     <string name="data_reachme_matrix_not_joined">%1$s 还不在该房间中。请邀请它，然后用机器人账号接受邀请。</string>
     <string name="data_reachme_matrix_not_member">机器人不在该房间中。请邀请它，然后用机器人账号接受邀请。</string>
-    <string name="data_reachme_matrix_encrypted">该房间启用了端到端加密。Al-Musaed 无法加密消息，因此不会在其中发送。请使用未开启加密的房间。</string>
+    <string name="data_reachme_matrix_encrypted">该房间启用了端到端加密。Zoor AI 无法加密消息，因此不会在其中发送。请使用未开启加密的房间。</string>
     <string name="data_reachme_matrix_forbidden">该房间不允许机器人发送消息。请在房间权限中允许它发送消息。</string>
     <string name="data_reachme_matrix_rate_limited">%1$s 正在限制机器人的发送频率。请等一分钟后再试。</string>
     <string name="data_reachme_matrix_not_matrix">%1$s 没有以 Matrix 主服务器的方式响应。请使用你的 Matrix 应用连接的地址，例如 https://matrix-client.matrix.org。</string>
@@ -185,11 +185,11 @@
     <plurals name="data_needs_you_title">
         <item quantity="other">%1$d 项待你处理</item>
     </plurals>
-    <string name="data_needs_you_open">打开 Al-Musaed 查看等待中的事项。</string>
+    <string name="data_needs_you_open">打开 Zoor AI 查看等待中的事项。</string>
     <plurals name="data_needs_you_more">
         <item quantity="other">还有 %1$d 项</item>
     </plurals>
-    <string name="data_integrity_rules">项目规则在 Al-Musaed 之外被更改。所有规则都已暂停，请在对应项目的“规则”中检查后再恢复。</string>
+    <string name="data_integrity_rules">项目规则在 Zoor AI 之外被更改。所有规则都已暂停，请在对应项目的“规则”中检查后再恢复。</string>
     <string name="data_notif_channel_status">智能体活动</string>
     <string name="data_notif_channel_approvals">批准请求</string>
     <string name="data_notif_channel_approvals_description">在智能体更改文件、运行命令或联系其他服务之前询问你。</string>
@@ -198,16 +198,16 @@
     <string name="data_notif_channel_continue">等待继续</string>
     <string name="data_notif_channel_continue_description">当 Android 不允许任务在后台继续时，点按即可接着进行。</string>
     <string name="data_notif_channel_finished">研究已完成</string>
-    <string name="data_notif_channel_finished_description">你发起的研究在 Al-Musaed 处于后台时完成。</string>
+    <string name="data_notif_channel_finished_description">你发起的研究在 Zoor AI 处于后台时完成。</string>
     <string name="data_notif_channel_tasks">定时任务结果</string>
     <string name="data_notif_channel_reminders">提醒</string>
-    <string name="data_notif_channel_reminders_description">你让 Al-Musaed 设置的提醒</string>
+    <string name="data_notif_channel_reminders_description">你让 Zoor AI 设置的提醒</string>
     <string name="data_notif_channel_telegram">Telegram 远程模式</string>
     <string name="data_notif_channel_telegram_description">在发给你的 Telegram 机器人的消息可以启动任务时显示。</string>
     <string name="data_notif_channel_updates">应用更新</string>
-    <string name="data_notif_channel_updates_description">GitHub 上有更新版本的 Al-Musaed（仅在开启更新检查时）</string>
-    <string name="data_notif_title_working">Al-Musaed 正在工作</string>
-    <string name="data_notif_title_needs_you">Al-Musaed 需要你</string>
+    <string name="data_notif_channel_updates_description">GitHub 上有更新版本的 Zoor AI（仅在开启更新检查时）</string>
+    <string name="data_notif_title_working">Zoor AI 正在工作</string>
+    <string name="data_notif_title_needs_you">Zoor AI 需要你</string>
     <string name="data_notif_status_approval">等待你的批准</string>
     <string name="data_notif_status_answer">等待你的回答</string>
     <string name="data_notif_status_paused">已在任务预算处暂停</string>
@@ -223,7 +223,7 @@
     <string name="data_notif_approval_label">%1$s？</string>
     <string name="data_notif_approval_origin">%1$s：%2$s</string>
     <string name="data_notif_question_title">%1$s 提问</string>
-    <string name="data_notif_question_title_locus">Al-Musaed 提问</string>
+    <string name="data_notif_question_title_locus">Zoor AI 提问</string>
     <string name="data_notif_question_choices">请回复你的选择。</string>
     <string name="data_notif_action_deny">拒绝</string>
     <string name="data_notif_action_allow">允许</string>
@@ -239,7 +239,7 @@
     <string name="data_notif_research_failed">研究未完成</string>
     <string name="data_notif_task_failed">%1$s：失败</string>
     <string name="data_notif_task_stopped">%1$s：已停止</string>
-    <string name="data_notif_reminder_line">来自 Al-Musaed 的提醒 · %1$s</string>
+    <string name="data_notif_reminder_line">来自 Zoor AI 的提醒 · %1$s</string>
     <string name="data_notif_reminder_late">迟到的提醒：原定于 %1$s（手机当时关机或休眠）</string>
     <string name="data_notif_telegram_title">Telegram 远程模式已开启</string>
     <string name="data_notif_telegram_text">发给你的机器人的消息会启动任务。</string>
@@ -252,9 +252,9 @@
     <!-- Why a provider can't answer yet (ProviderAccess.problem); the model and the run's state read the English in the code -->
     <string name="data_provider_not_signed_in">%1$s 尚未登录。请在 设置 → 模型 中选择“使用 ChatGPT 继续”。</string>
     <string name="data_provider_no_key">%1$s 没有 API 密钥。请在 设置 → 模型 中添加。</string>
-    <string name="data_provider_unconfirmed">%1$s 的设置在 Al-Musaed 之外被更改，因此在你检查其地址（%2$s）并在 设置 → 模型 中保存之前，不会发送它的密钥。</string>
-    <string name="data_vault_needs_reset">Al-Musaed 无法打开你保存的密钥。请打开 Al-Musaed 重置它们，或查看 设置 → 关于与隐私 → 诊断。</string>
-    <string name="data_vault_unavailable">Al-Musaed 暂时无法打开你保存的密钥。请稍后再试；详情见 设置 → 关于与隐私 → 诊断。</string>
+    <string name="data_provider_unconfirmed">%1$s 的设置在 Zoor AI 之外被更改，因此在你检查其地址（%2$s）并在 设置 → 模型 中保存之前，不会发送它的密钥。</string>
+    <string name="data_vault_needs_reset">Zoor AI 无法打开你保存的密钥。请打开 Zoor AI 重置它们，或查看 设置 → 关于与隐私 → 诊断。</string>
+    <string name="data_vault_unavailable">Zoor AI 暂时无法打开你保存的密钥。请稍后再试；详情见 设置 → 关于与隐私 → 诊断。</string>
 
     <!-- A server address the user typed (ServiceAddress.check); the agent reads the English in core/model -->
     <string name="data_address_empty">请输入你的服务器地址。</string>

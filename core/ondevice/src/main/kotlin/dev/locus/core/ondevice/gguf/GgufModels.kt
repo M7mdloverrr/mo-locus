@@ -364,7 +364,7 @@ object GgufImportCheck {
             arch.isEmpty() -> "The file doesn't say which model architecture it is."
             arch == "clip" || fileName.contains("mmproj", ignoreCase = true) ->
                 "This is a vision projector (mmproj), not a model. Import the model's own GGUF file."
-            !GgufArchitectures.isSupported(arch) -> "Al-Musaed's llama.cpp can't run the \"$arch\" architecture."
+            !GgufArchitectures.isSupported(arch) -> "Zoor AI's llama.cpp can't run the \"$arch\" architecture."
             !GgufArchitectures.isChat(arch) -> "\"$arch\" models produce embeddings, speech or drafts, not chat replies."
             size != null && header.requiredBytes != null && size < header.requiredBytes ->
                 "The file is truncated: its tensors need ${header.requiredBytes} bytes and it has $size."

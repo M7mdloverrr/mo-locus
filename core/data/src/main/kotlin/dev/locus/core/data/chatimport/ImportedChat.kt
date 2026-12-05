@@ -5,13 +5,13 @@ import dev.locus.core.model.Role
 import java.security.MessageDigest
 
 /**
- * One conversation read from an export, already reduced to what Al-Musaed shows: the user's and the
+ * One conversation read from an export, already reduced to what Zoor AI shows: the user's and the
  * assistant's text, as a tree. Hidden plumbing (system messages, tool calls and results, reasoning,
  * custom-instruction context) is left out; see docs/design/import-chats.md.
  */
 data class ImportedChat(
     val source: ChatImportSource,
-    /** The export's own id for the conversation; the Al-Musaed id is made from it, so a re-import finds it. */
+    /** The export's own id for the conversation; the Zoor AI id is made from it, so a re-import finds it. */
     val sourceId: String,
     /** Null when the export has none; the importer then names it from the first message. */
     val title: String?,

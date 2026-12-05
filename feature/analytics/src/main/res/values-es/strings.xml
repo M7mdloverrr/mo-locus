@@ -6,7 +6,7 @@
     <string name="analytics_period_month">30 días</string>
     <string name="analytics_period_all">Todo el tiempo</string>
     <string name="analytics_empty_title">Aún no hay nada que contar</string>
-    <string name="analytics_empty_body">El uso de tokens, los tiempos de respuesta y las llamadas a herramientas aparecerán aquí cuando chatees con Al-Musaed en este periodo.</string>
+    <string name="analytics_empty_body">El uso de tokens, los tiempos de respuesta y las llamadas a herramientas aparecerán aquí cuando chatees con Zoor AI en este periodo.</string>
     <string name="analytics_section_spend">Gasto estimado</string>
     <string name="analytics_section_spend_models">Gasto por modelo</string>
     <string name="analytics_section_spend_sources">Gasto por origen</string>

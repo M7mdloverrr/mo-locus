@@ -20,8 +20,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
- * How a service's end reads before and after Al-Musaed restarts (docs/design/linux-health.md, "Services"):
- * a restart that ended it is neutral, a crash stays a crash, and "Start when Al-Musaed opens" brings it
+ * How a service's end reads before and after Zoor AI restarts (docs/design/linux-health.md, "Services"):
+ * a restart that ended it is neutral, a crash stays a crash, and "Start when Zoor AI opens" brings it
  * back. Services run on the host shell here, as in [dev.locus.core.data.agent.LinuxKillReasonTest];
  * a second [LinuxEnvironment] over the same files is the app after a restart.
  */
@@ -87,7 +87,7 @@ class ServiceRestartTest {
     }
 
     @Test
-    fun `start when Al-Musaed opens brings a service back after a restart, only for what the user approved`() = runBlocking {
+    fun `start when Zoor AI opens brings a service back after a restart, only for what the user approved`() = runBlocking {
         val before = linux()
         before.startService("web", "sleep 30")
         assertTrue(before.setServiceAutostart("web", true))
@@ -111,7 +111,7 @@ class ServiceRestartTest {
     }
 
     @Test
-    fun `autostart waits for Al-Musaed to be on screen and for Linux`() = runBlocking {
+    fun `autostart waits for Zoor AI to be on screen and for Linux`() = runBlocking {
         val before = linux()
         before.startService("web", "sleep 30")
         before.setServiceAutostart("web", true)
@@ -122,7 +122,7 @@ class ServiceRestartTest {
         LinuxAutostart(after, scope) { visible }.start()
 
         kotlinx.coroutines.delay(300)
-        assertFalse(after.status("web").running, "not while Al-Musaed is in the background")
+        assertFalse(after.status("web").running, "not while Zoor AI is in the background")
         visible.value = true
         kotlinx.coroutines.delay(300)
         assertFalse(after.status("web").running, "not before Linux is ready")

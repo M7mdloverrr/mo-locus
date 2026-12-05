@@ -221,7 +221,7 @@ class ConnectedFoldersTest {
         assertTrue(name.isError && "refuses the characters" in name.content, name.content)
         folders = folders.map { it.copy(readOnly = true) }
         val ro = run("write_file", "path" to "folders/vault/new.md", "content" to "x")
-        assertTrue(ro.isError && "read-only for Al-Musaed" in ro.content, ro.content)
+        assertTrue(ro.isError && "read-only for Zoor AI" in ro.content, ro.content)
         assertTrue(run("delete_path", "path" to "folders/vault/.obsidian").isError)
         assertTrue(vault(".obsidian/app.json").exists())
         assertFalse(vault("new.md").exists())

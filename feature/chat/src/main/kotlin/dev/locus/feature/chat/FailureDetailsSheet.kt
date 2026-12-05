@@ -170,7 +170,7 @@ internal fun failureRows(
 
 /** What Copy puts on the clipboard: the chat's message, the rows and the scrubbed payload. English, for bug reports. */
 internal fun failureReport(failure: RunFailure, message: String, timeFormat: (Long) -> String = ::formatFailureTime): String = buildString {
-    append("Al-Musaed model error\n").append(message).append("\n\n")
+    append("Zoor AI model error\n").append(message).append("\n\n")
     failureRows(failure, forReport = true, timeFormat = timeFormat).forEach { row ->
         val (label, value) = row.inReport()
         append(label).append(": ").append(value).append('\n')

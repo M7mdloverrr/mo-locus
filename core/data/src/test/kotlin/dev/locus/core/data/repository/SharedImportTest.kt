@@ -29,7 +29,7 @@ class SharedImportTest {
     }
 
     @Test
-    fun `Al-Musaed's own providers are refused, in any build`() {
+    fun `Zoor AI's own providers are refused, in any build`() {
         assertNotNull(refusal("content", "dev.locus.workspace"))
         assertNotNull(refusal("content", "dev.locus.exports"))
         assertNotNull(refusal("content", "DEV.LOCUS.Workspace"))
@@ -40,7 +40,7 @@ class SharedImportTest {
     }
 
     @Test
-    fun `an app whose name only starts like Al-Musaed's is not Al-Musaed`() {
+    fun `an app whose name only starts like Zoor AI's is not Zoor AI`() {
         assertNull(refusal("content", "dev.locusfake.provider"))
     }
 

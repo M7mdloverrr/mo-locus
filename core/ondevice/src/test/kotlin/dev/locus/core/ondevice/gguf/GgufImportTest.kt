@@ -92,7 +92,7 @@ class GgufImportTest {
         assertNull(GgufMemory.warning("M", need, phone(12)))
         assertNotNull(GgufMemory.warning("M", need, phone(4)))
         assertNotNull(GgufMemory.warning("M", need, phone(12, low = true)))
-        assertTrue("stop Al-Musaed while loading" in GgufMemory.warning("M", 5 * gib, phone(4))!!)
+        assertTrue("stop Zoor AI while loading" in GgufMemory.warning("M", 5 * gib, phone(4))!!)
         assertTrue(GgufMemory.tooLarge(5 * gib, phone(4)))
         assertFalse(GgufMemory.tooLarge(3 * gib, phone(4)))
         assertFalse(GgufMemory.tooLarge(50 * gib, DeviceMemory(0, null, 0, false)))

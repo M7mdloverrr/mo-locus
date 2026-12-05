@@ -174,7 +174,7 @@ internal class ReviewerOverrides(
                 out
             }
         }
-        val note = "[From Al-Musaed, not typed by the user] The user overrode the safety reviewer and ran your blocked ${block.toolName} call " +
+        val note = "[From Zoor AI, not typed by the user] The user overrode the safety reviewer and ran your blocked ${block.toolName} call " +
             "(${block.callId}) themselves, with the same arguments. " + (if (result.isError) "It failed:" else "Its result:") +
             "\n$output\nContinue the task from here."
         val head = if (midTask) Part.Text(ModeNote.wrap(ModeNote.ranAnyway(block.summary))) else Part.Text("Run anyway: ${block.summary}")

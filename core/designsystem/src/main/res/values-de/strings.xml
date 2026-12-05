@@ -560,12 +560,12 @@
     <string name="designsystem_suggestion_spoken">Vorschlag: %1$s</string>
     <string name="designsystem_setup_card_dismiss">Verwerfen: %1$s</string>
     <string name="designsystem_network_gate_title">Zugriff auf das lokale Netzwerk erlauben?</string>
-    <string name="designsystem_network_gate_message">%1$s liegt in deinem lokalen Netzwerk. Android fragt nach, bevor eine App sich mit Geräten wie einem Computer mit Ollama, einem SSH-Rechner oder einem Heimserver verbindet, und nennt das „Geräte in der Nähe“. Al-Musaed nutzt es nur, um die Adressen zu erreichen, die du hinzufügst.</string>
+    <string name="designsystem_network_gate_message">%1$s liegt in deinem lokalen Netzwerk. Android fragt nach, bevor eine App sich mit Geräten wie einem Computer mit Ollama, einem SSH-Rechner oder einem Heimserver verbindet, und nennt das „Geräte in der Nähe“. Zoor AI nutzt es nur, um die Adressen zu erreichen, die du hinzufügst.</string>
     <string name="designsystem_network_gate_this_address">Diese Adresse</string>
-    <string name="designsystem_network_gate_settings_path">Android-Einstellungen → Apps → Al-Musaed → Berechtigungen</string>
+    <string name="designsystem_network_gate_settings_path">Android-Einstellungen → Apps → Zoor AI → Berechtigungen</string>
     <string name="designsystem_network_gate_hint">Wenn Android nicht fragt, erlaube es unter</string>
     <string name="designsystem_network_gate_continue">Weiter</string>
-    <string name="designsystem_network_note">Das liegt in deinem lokalen Netzwerk. Al-Musaed braucht die Android-Berechtigung „Geräte in der Nähe“, um es zu erreichen.</string>
+    <string name="designsystem_network_note">Das liegt in deinem lokalen Netzwerk. Zoor AI braucht die Android-Berechtigung „Geräte in der Nähe“, um es zu erreichen.</string>
     <string name="designsystem_network_note_allow">Zugriff erlauben</string>
     <string name="designsystem_switch_updating">%1$s, wird aktualisiert</string>
     <plurals name="designsystem_meter_percent">
@@ -729,7 +729,7 @@
     <string name="designsystem_approval_reason_connector_write">Dies ändert Daten in %1$s.</string>
     <string name="designsystem_approval_reason_connected_move_out">Dies verschiebt %1$s aus dem verbundenen Ordner %2$s, wodurch es dort gelöscht wird. Das Löschen aus einem verbundenen Ordner fragt immer nach.</string>
     <string name="designsystem_approval_reason_connected_replace">Dies kann %1$s in einem verbundenen Ordner ersetzen. Das Löschen aus einem verbundenen Ordner fragt immer nach.</string>
-    <string name="designsystem_approval_reason_connected_delete">Dies löscht %1$s aus dem verbundenen Ordner %2$s (eine Kopie bleibt im Papierkorb von Al-Musaed). Das Löschen aus einem verbundenen Ordner fragt immer nach.</string>
+    <string name="designsystem_approval_reason_connected_delete">Dies löscht %1$s aus dem verbundenen Ordner %2$s (eine Kopie bleibt im Papierkorb von Zoor AI). Das Löschen aus einem verbundenen Ordner fragt immer nach.</string>
     <string name="designsystem_approval_reason_email_send">Sendet eine echte E-Mail an %1$s aus dem Postfach des Agents.</string>
     <string name="designsystem_approval_reason_cloudflare_publish">Dies veröffentlicht den Ordner unter einer öffentlichen workers.dev-Adresse und ersetzt jede frühere Version dieser Site.</string>
     <string name="designsystem_approval_reason_netlify_production">Dies ersetzt die Live-Site auf Netlify.</string>

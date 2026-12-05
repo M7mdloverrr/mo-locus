@@ -10,7 +10,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * A chat as Markdown, for sharing: the title and date, then "You:" and "Al-Musaed:" turns. It is built
+ * A chat as Markdown, for sharing: the title and date, then "You:" and "Zoor AI:" turns. It is built
  * from the transcript rows the chat shows ([ChatItem]), so it holds the active branch only and
  * nothing the user can't see: no reasoning, no tool arguments or results, no helper transcripts.
  * Tool steps become one-line labels ("Ran `python3 fib.py`"), attachments are listed by name, and
@@ -198,13 +198,13 @@ internal object ChatExport {
  */
 internal class ExportWords(
     val untitled: String = "Chat",
-    /** "%1$s · exported from Al-Musaed", with the chat's date. */
-    val dated: String = "%1\$s · exported from Al-Musaed",
-    val undated: String = "Exported from Al-Musaed",
+    /** "%1$s · exported from Zoor AI", with the chat's date. */
+    val dated: String = "%1\$s · exported from Zoor AI",
+    val undated: String = "Exported from Zoor AI",
     /** "%1$s:", a speaker's name before their turn. */
     val speaker: String = "%1\$s:",
     val you: String = "You",
-    val locus: String = "Al-Musaed",
+    val locus: String = "Zoor AI",
     val attached: String = "Attached: %1\$s",
     val summarised: String = "Earlier messages were summarised here to save space.",
     val ranAnyway: String = "You ran the blocked call anyway: %1\$s",

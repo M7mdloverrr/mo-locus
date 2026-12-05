@@ -28,7 +28,7 @@
     </plurals>
     <string name="activity_empty_nothing_title">لا شيء بعد</string>
     <string name="activity_empty_chat_title">لا إجراءات في هذه المحادثة</string>
-    <string name="activity_empty_message">كل أداة يستخدمها المساعد تُسجَّل هنا: ما نفّذ، وهل وافقت عليه، وما حدث.</string>
+    <string name="activity_empty_message">كل أداة يستخدمها زور AI تُسجَّل هنا: ما نفّذ، وهل وافقت عليه، وما حدث.</string>
     <string name="activity_no_results_period_title">لا شيء في هذه الفترة</string>
     <string name="activity_no_results_filtered_title">لا إجراءات مطابقة</string>
     <string name="activity_no_results_message">جرّب نطاقًا زمنيًا أوسع أو مرشحات أقل.</string>

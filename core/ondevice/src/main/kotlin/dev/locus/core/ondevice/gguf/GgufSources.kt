@@ -84,7 +84,7 @@ class GgufSources(private val http: ModelHttp) {
         val file = HfHub.parseTree(http.hubText(HfHub.treeUrl(ref.repo, commit))).firstOrNull { it.path == ref.path }
             ?: throw HfError.NotFound("${ref.path} in ${ref.repo}")
         kindProblem(file.kind)?.let { throw DownloadException(it, retryable = false) }
-        val sha = file.sha256 ?: throw DownloadException("Hugging Face publishes no checksum for this file, so Al-Musaed can't verify it.", retryable = false)
+        val sha = file.sha256 ?: throw DownloadException("Hugging Face publishes no checksum for this file, so Zoor AI can't verify it.", retryable = false)
         val base = GgufOffer(
             name = file.fileName.removeSuffix(".gguf"),
             fileName = file.fileName,
@@ -164,7 +164,7 @@ class GgufSources(private val http: ModelHttp) {
         /** Why a Hub file of this kind can't be downloaded, or null when it can. */
         fun kindProblem(kind: HfFileKind): String? = when (kind) {
             HfFileKind.Model -> null
-            is HfFileKind.Split -> "This model is split into ${kind.count} files, and Al-Musaed loads single-file models only. Pick a smaller quantisation that comes as one file."
+            is HfFileKind.Split -> "This model is split into ${kind.count} files, and Zoor AI loads single-file models only. Pick a smaller quantisation that comes as one file."
             HfFileKind.Projector -> "This is a vision projector (mmproj), not a model. Pick the model's own GGUF file."
             HfFileKind.Draft -> "This is a draft (MTP) head that speeds up another model, not a chat model on its own."
             HfFileKind.Other -> "This isn't a model file (an importance matrix or similar)."

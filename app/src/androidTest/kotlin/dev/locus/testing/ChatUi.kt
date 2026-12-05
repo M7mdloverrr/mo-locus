@@ -33,7 +33,7 @@ object SendButton {
     const val SEND = "Send"
 
     /** While the agent works: a mid-task note, read after the current step. */
-    const val TELL = "Tell Al-Musaed: read after the current step"
+    const val TELL = "Tell Zoor AI: read after the current step"
 
     /** `/btw` or the Aside switch: a side question. */
     const val SIDE = "Ask side question"

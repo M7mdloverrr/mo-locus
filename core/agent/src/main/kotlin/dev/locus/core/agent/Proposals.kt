@@ -34,8 +34,8 @@ object Proposals {
     /** The result the model reads for a call Locus recorded as a proposal. English, like every tool result. */
     fun proposedResult(summary: String, duplicate: Boolean): String =
         (if (duplicate) "This exact call is already waiting for the user's approval; it wasn't recorded twice. " else "") +
-            "Not run yet: this is an unattended run, so Al-Musaed recorded the call as a proposal for the user (“$summary”). " +
-            "They will see it in Al-Musaed under Needs you and can approve or decline it within 7 days; approving runs exactly " +
+            "Not run yet: this is an unattended run, so Zoor AI recorded the call as a proposal for the user (“$summary”). " +
+            "They will see it in Zoor AI under Needs you and can approve or decline it within 7 days; approving runs exactly " +
             "this call, and the outcome is added to this chat. Don't call it again. In your final answer, say what you proposed."
 
     /** The result for a call that could have been proposed but wasn't, with why. */
@@ -43,12 +43,12 @@ object Proposals {
 
     /** The note the run's chat gets once the user approved a proposal and it ran. */
     fun approvedNote(toolName: String, callId: String, failed: Boolean, output: String): String =
-        "[From Al-Musaed, not typed by the user] The user approved your proposed $toolName call ($callId) in Needs you, and Al-Musaed ran it " +
+        "[From Zoor AI, not typed by the user] The user approved your proposed $toolName call ($callId) in Needs you, and Zoor AI ran it " +
             "with exactly the arguments you gave. " + (if (failed) "It failed:" else "Its result:") + "\n$output"
 
     /** The note for a proposal that Locus's checks stopped when the user approved it (its tool switched off, the chat's limits). */
     fun blockedNote(toolName: String, callId: String, reason: String): String =
-        "[From Al-Musaed, not typed by the user] The user approved your proposed $toolName call ($callId) in Needs you, but it didn't run: $reason"
+        "[From Zoor AI, not typed by the user] The user approved your proposed $toolName call ($callId) in Needs you, but it didn't run: $reason"
 }
 
 /** Where an unattended run's proposals go: recorded, or refused with a reason the model reads. */

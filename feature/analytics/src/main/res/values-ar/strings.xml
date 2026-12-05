@@ -6,7 +6,7 @@
     <string name="analytics_period_month">30 يومًا</string>
     <string name="analytics_period_all">كل الوقت</string>
     <string name="analytics_empty_title">لا شيء يُحسب بعد</string>
-    <string name="analytics_empty_body">استخدام الرموز وأوقات الرد ونداءات الأدوات تظهر هنا بعد أن تتحادث مع المساعد في هذه الفترة.</string>
+    <string name="analytics_empty_body">استخدام الرموز وأوقات الرد ونداءات الأدوات تظهر هنا بعد أن تتحادث مع زور AI في هذه الفترة.</string>
     <string name="analytics_section_spend">الإنفاق التقديري</string>
     <string name="analytics_section_spend_models">الإنفاق حسب النموذج</string>
     <string name="analytics_section_spend_sources">الإنفاق حسب المصدر</string>

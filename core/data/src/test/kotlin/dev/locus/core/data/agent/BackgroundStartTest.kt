@@ -14,7 +14,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Android 12+ refuses to start a foreground service while the app is in the background. A turn Al-Musaed
+ * Android 12+ refuses to start a foreground service while the app is in the background. A turn Zoor AI
  * starts on its own (a helper's report, a queued message) then waits for the user with "tap to
  * continue" instead of crashing; a turn the user started still runs.
  */
@@ -48,7 +48,7 @@ class BackgroundStartTest {
         assertTrue(state.notice.orEmpty().contains("Continue"))
         assertEquals(listOf(chat to "Your message is waiting"), posted)
 
-        // The user taps the notification: Al-Musaed is in front again and Continue runs the turn.
+        // The user taps the notification: Zoor AI is in front again and Continue runs the turn.
         g.context.refuseForegroundServices = false
         runner.resume(chat)
         val done = runner.states.first { it[chat]?.running == false && g.chatRequests() == 1 }.getValue(chat)

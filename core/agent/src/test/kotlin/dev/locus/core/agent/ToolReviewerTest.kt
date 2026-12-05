@@ -136,13 +136,13 @@ class ToolReviewerTest {
         val sent = byReviewer.sentResult()
         assertTrue(sent.startsWith("ok"), "The tool's own result comes first")
         assertTrue("approved by the safety reviewer, not by the user" in sent)
-        assertFalse("[Al-Musaed: the user approved" in sent)
+        assertFalse("[Zoor AI: the user approved" in sent)
         // The audit keeps the tool's own result.
         assertEquals("ok", ReviewAudit.split(byReviewer.audit.single().resultPreview).second)
 
         val (byUser, _) = run(FakeTool(ToolRisk.WRITE), ToolPolicy.ASK, FakeReviewer { ReviewVerdict(Verdict.ASK, "unsure", model = "m") })
         assertEquals(ApprovalDecision.USER_APPROVED, byUser.audit.single().decision)
-        assertTrue(byUser.sentResult().endsWith("[Al-Musaed: the user approved this call.]"))
+        assertTrue(byUser.sentResult().endsWith("[Zoor AI: the user approved this call.]"))
 
         // Nothing is added to a call that ran without asking anyone.
         val (auto, _) = run(FakeTool(ToolRisk.WRITE), ToolPolicy.ALLOW, allow())
@@ -228,7 +228,7 @@ class ToolReviewerTest {
         val broken = FakeReviewer { throw ReviewerUnavailable("invalid reply") }
         val (store, _) = run(tool, ToolPolicy.ASK, broken, gate)
         assertEquals(0, tool.runs)
-        assertEquals("Reviewer's reply wasn't a verdict Al-Musaed could read, so you decide.", gate.requests.single().reviewerNote)
+        assertEquals("Reviewer's reply wasn't a verdict Zoor AI could read, so you decide.", gate.requests.single().reviewerNote)
         assertEquals(dev.locus.core.model.SettingsDestination.Extras, gate.requests.single().reviewerFix?.destination)
         assertEquals(ApprovalDecision.USER_DENIED, store.audit.single().decision)
 

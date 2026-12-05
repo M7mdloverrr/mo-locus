@@ -10,7 +10,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * One event as a source delivered it, before the trigger's filter. Every field came from outside Al-Musaed
+ * One event as a source delivered it, before the trigger's filter. Every field came from outside Zoor AI
  * (a calendar entry's author, an ntfy sender, a mail's sender, another app) and is untrusted.
  */
 data class IncomingEvent(
@@ -93,7 +93,7 @@ object TriggerRules {
 
     /**
      * Whether another app may fire [trigger]: with an allow-list, only a package Android named (never one
-     * written in the intent) that is on it. Without a list, any app Al-Musaed's automation settings let through.
+     * written in the intent) that is on it. Without a list, any app Zoor AI's automation settings let through.
      */
     fun appAllowed(trigger: TaskTrigger, app: String?): Boolean =
         trigger.allowedApps.isEmpty() || (app != null && app in trigger.allowedApps)
@@ -127,7 +127,7 @@ object TriggerRules {
         TriggerDecision.NO_MATCH -> "It didn't match the filter."
         TriggerDecision.NOT_ALLOWED -> "That app isn't on the trigger's list, or Android didn't say which app it was."
         TriggerDecision.BUSY -> "Another run of this task was still going."
-        TriggerDecision.FAILED -> "Al-Musaed couldn't start the run."
+        TriggerDecision.FAILED -> "Zoor AI couldn't start the run."
     }
 
     fun gapLabel(minutes: Int): String = when {

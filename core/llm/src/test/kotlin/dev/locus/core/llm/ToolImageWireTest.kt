@@ -78,7 +78,7 @@ class ToolImageWireTest {
     fun `anthropic still takes the conversation breakpoint on the last tool_result`() {
         val config = ProviderConfig("p", "A", ApiFormat.ANTHROPIC_MESSAGES, "https://api.anthropic.com", "claude-opus-5-5")
         val model = AnthropicChatModel(RecordingEngine(body = "").client, config, "k")
-        val last = model.buildBody(ChatRequest("You are Al-Musaed.", history, emptyList()))["messages"]!!.jsonArray.last().jsonObject
+        val last = model.buildBody(ChatRequest("You are Zoor AI.", history, emptyList()))["messages"]!!.jsonArray.last().jsonObject
         val block = last["content"]!!.jsonArray.last().jsonObject
         assertEquals("tool_result", block["type"]!!.jsonPrimitive.content)
         assertTrue("cache_control" in block)

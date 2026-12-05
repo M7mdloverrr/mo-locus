@@ -41,7 +41,7 @@ class AgentStatusTest {
         assertEquals("Working", status.chip)
         assertTrue(status.promotable)
         assertNull(status.detail)
-        assertEquals("Al-Musaed is working", status.title.en())
+        assertEquals("Zoor AI is working", status.title.en())
         assertEquals("a", status.chatId)
     }
 
@@ -78,7 +78,7 @@ class AgentStatusTest {
         assertSame(request, status.approval)
         assertNull(status.question)
         assertEquals("Run `ls`?\nRun ls", status.detail)
-        assertEquals("Al-Musaed needs you", status.title.en())
+        assertEquals("Zoor AI needs you", status.title.en())
     }
 
     @Test
@@ -110,7 +110,7 @@ class AgentStatusTest {
         val status = agentStatus(mapOf("w" to RunState(running = true), "p" to RunState(running = true, step = 5, budgetPause = pause)), emptyList())
         assertEquals("Paused at the task budget", status.text)
         assertEquals("Paused", status.chip)
-        assertEquals("Al-Musaed needs you", status.title.en())
+        assertEquals("Zoor AI needs you", status.title.en())
         assertEquals("p", status.pausedChat)
         assertEquals("p", status.chatId)
         assertEquals(pause.message, status.detail)

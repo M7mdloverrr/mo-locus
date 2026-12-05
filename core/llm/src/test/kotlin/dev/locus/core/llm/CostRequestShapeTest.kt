@@ -42,7 +42,7 @@ class CostRequestShapeTest {
     private fun anthropic(model: String, baseUrl: String = "https://api.anthropic.com", effort: String = "") =
         ProviderConfig("p", "Anthropic", ApiFormat.ANTHROPIC_MESSAGES, baseUrl, model, effort = effort)
 
-    private suspend fun anthropicBody(config: ProviderConfig, request: ChatRequest = ChatRequest("You are Al-Musaed.", messages, emptyList())): JsonObject {
+    private suspend fun anthropicBody(config: ProviderConfig, request: ChatRequest = ChatRequest("You are Zoor AI.", messages, emptyList())): JsonObject {
         val engine = RecordingEngine(body = done)
         AnthropicChatModel(engine.client, config, "key").stream(request).toList()
         return LlmJson.parseToJsonElement(engine.lastBody()).jsonObject
@@ -110,7 +110,7 @@ class CostRequestShapeTest {
     fun `the trigger is the same on every request of a chat, so context_management never misses the cache`() = runTest {
         val first = anthropicBody(anthropic("claude-haiku-5-5"))["context_management"]
         val longer = messages + Message("a", "c", Role.ASSISTANT, listOf(Part.Text("hello")), 1) + Message("u", "c", Role.USER, listOf(Part.Text("more")), 2)
-        val second = anthropicBody(anthropic("claude-haiku-5-5"), ChatRequest("You are Al-Musaed.", longer, emptyList()))["context_management"]
+        val second = anthropicBody(anthropic("claude-haiku-5-5"), ChatRequest("You are Zoor AI.", longer, emptyList()))["context_management"]
         assertEquals(first, second)
     }
 
@@ -118,7 +118,7 @@ class CostRequestShapeTest {
 
     @Test
     fun `a main chat keeps the conversation for an hour on Anthropic's own API`() = runTest {
-        val body = anthropicBody(anthropic("claude-opus-5-5"), ChatRequest("You are Al-Musaed.", messages, emptyList(), longCache = true))
+        val body = anthropicBody(anthropic("claude-opus-5-5"), ChatRequest("You are Zoor AI.", messages, emptyList(), longCache = true))
         assertEquals("1h", body.systemCacheControl()!!["ttl"]!!.jsonPrimitive.content)
         assertEquals("1h", body.messageCacheControl()!!["ttl"]!!.jsonPrimitive.content)
     }
@@ -134,14 +134,14 @@ class CostRequestShapeTest {
 
     @Test
     fun `a gateway gets no ttl at all, even for a main chat`() = runTest {
-        val body = anthropicBody(anthropic("claude-opus-5-5", baseUrl = "https://gateway.example.com"), ChatRequest("You are Al-Musaed.", messages, emptyList(), longCache = true))
+        val body = anthropicBody(anthropic("claude-opus-5-5", baseUrl = "https://gateway.example.com"), ChatRequest("You are Zoor AI.", messages, emptyList(), longCache = true))
         assertFalse("ttl" in body.systemCacheControl()!!)
         assertFalse("ttl" in body.messageCacheControl()!!)
     }
 
     @Test
     fun `an uncached side job carries no breakpoints whatever its lifetime`() = runTest {
-        val body = anthropicBody(anthropic("claude-opus-5-5"), ChatRequest("You are Al-Musaed.", messages, emptyList(), cache = false, longCache = true))
+        val body = anthropicBody(anthropic("claude-opus-5-5"), ChatRequest("You are Zoor AI.", messages, emptyList(), cache = false, longCache = true))
         assertFalse("cache_control" in body.toString())
     }
 

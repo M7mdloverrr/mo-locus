@@ -107,7 +107,7 @@ class SettingsLinksTest {
     }
 
     private companion object {
-        const val SPANISH = "Al-Musaed espera mientras el teléfono está caliente; cámbialo en Ajustes → Batería y calor."
-        const val ENGLISH = "Al-Musaed holds a run while the phone is hot; change it in Settings → Battery & heat."
+        const val SPANISH = "Zoor AI espera mientras el teléfono está caliente; cámbialo en Ajustes → Batería y calor."
+        const val ENGLISH = "Zoor AI holds a run while the phone is hot; change it in Settings → Battery & heat."
     }
 }

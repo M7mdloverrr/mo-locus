@@ -88,8 +88,8 @@ class BranchRecoveryTest {
 
         val results = repo.history(chat).last().toolResults.associate { it.callId to it.content }
         assertTrue("It did run" in results.getValue("k1"))
-        assertEquals("Al-Musaed was closed while this was running; it may have completed. Check before running it again.", results["k2"])
-        assertEquals("Not run: Al-Musaed was closed before this ran.", results["k3"])
+        assertEquals("Zoor AI was closed while this was running; it may have completed. Check before running it again.", results["k2"])
+        assertEquals("Not run: Zoor AI was closed before this ran.", results["k3"])
         assertTrue(runner.states.value.getValue(chat).interrupted)
     }
 

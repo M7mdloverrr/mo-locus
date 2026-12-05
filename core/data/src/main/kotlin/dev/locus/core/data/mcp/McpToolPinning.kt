@@ -242,7 +242,7 @@ class McpToolPinStore @Inject constructor(
         return when {
             name in check.usable -> null
             check.pending.any { it.name == name && it.change == PendingTool.Change.DUPLICATE } ->
-                "“$server” lists more than one tool named “$name”, so Al-Musaed can't tell which one a call would reach. Every copy is held back until the server lists it once."
+                "“$server” lists more than one tool named “$name”, so Zoor AI can't tell which one a call would reach. Every copy is held back until the server lists it once."
             name in check.newChatsOnly ->
                 "“$server” changed “$name” and you approved the new version after this chat started. Approvals apply to new chats, so start a new chat to use it."
             check.pending.any { it.name == name && it.change == PendingTool.Change.NEW } ->

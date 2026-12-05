@@ -208,7 +208,7 @@ class EmailFormTest {
         assertEquals("login-name", login.username)
         assertEquals("agent@x.org", login.address)
         assertTrue(EmailForm.of(login).usernameEdited)
-        roundTrip("""{"smtp":"smtps://smtp.x.org:465","imap":"imaps://imap.x.org:993","username":"u@x.org","password":"pw","name":"Al-Musaed"}""")
+        roundTrip("""{"smtp":"smtps://smtp.x.org:465","imap":"imaps://imap.x.org:993","username":"u@x.org","password":"pw","name":"Zoor AI"}""")
     }
 
     @Test

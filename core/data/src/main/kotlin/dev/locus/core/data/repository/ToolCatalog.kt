@@ -103,7 +103,7 @@ class ToolCatalog @Inject constructor(
         if (conversation?.chatOnly == true) NO_TOOLS
         else forChoices(registry, conversation?.mcpFirst.orEmpty(), conversation?.toolDiscovery, mcpDiscovery, perChat)
 
-    /** Hosts the user set up in Al-Musaed: model providers, MCP servers and connectors (fetch_url's local allow-list, taint's trusted hosts). */
+    /** Hosts the user set up in Zoor AI: model providers, MCP servers and connectors (fetch_url's local allow-list, taint's trusted hosts). */
     suspend fun userHosts(settings: AppSettings): Set<String> = configuredHosts(settings, home)
 
     /**

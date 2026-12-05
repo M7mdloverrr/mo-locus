@@ -52,7 +52,7 @@ class ChatCompletionsCachingTest {
 
     private suspend fun body(config: ProviderConfig, messages: List<Message> = turn1, cache: Boolean = true, cacheKey: String? = key): JsonObject {
         val engine = RecordingEngine(body = done)
-        OpenAiChatModel(engine.client, config, "k").stream(ChatRequest("You are Al-Musaed.", messages, tools, cacheKey = cacheKey, cache = cache)).toList()
+        OpenAiChatModel(engine.client, config, "k").stream(ChatRequest("You are Zoor AI.", messages, tools, cacheKey = cacheKey, cache = cache)).toList()
         return LlmJson.parseToJsonElement(engine.lastBody()).jsonObject
     }
 
@@ -66,7 +66,7 @@ class ChatCompletionsCachingTest {
         // The prefix breakpoint: a content part on the system message.
         val part = b.system()["content"]!!.jsonArray.single().jsonObject
         assertEquals("text", part["type"]!!.jsonPrimitive.content)
-        assertEquals("You are Al-Musaed.", part["text"]!!.jsonPrimitive.content)
+        assertEquals("You are Zoor AI.", part["text"]!!.jsonPrimitive.content)
         assertEquals(JsonObject(mapOf("type" to JsonPrimitive("ephemeral"))), part["cache_control"])
         // The moving breakpoint: top-level, so it reaches tool results too. Default lifetime: no ttl.
         assertEquals(JsonObject(mapOf("type" to JsonPrimitive("ephemeral"))), b["cache_control"])
@@ -159,7 +159,7 @@ class ChatCompletionsCachingTest {
             }
         })
         val events = OpenAiChatModel(client, provider(openRouter, "anthropic/claude-opus-5.5"), "k")
-            .stream(ChatRequest("You are Al-Musaed.", turn1, tools, cacheKey = key)).toList()
+            .stream(ChatRequest("You are Zoor AI.", turn1, tools, cacheKey = key)).toList()
         assertTrue(events.last() is ChatEvent.Completed)
         assertEquals(2, bodies.size)
         val retried = LlmJson.parseToJsonElement(bodies[1]).jsonObject

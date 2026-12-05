@@ -198,7 +198,7 @@ class VaultIsolationTest {
     }
 
     @Test
-    fun `a provider whose address was changed outside Al-Musaed gets no key until the user saves it`() = runTest {
+    fun `a provider whose address was changed outside Zoor AI gets no key until the user saves it`() = runTest {
         val graph = TestGraph(backgroundScope)
         graph.secrets.put(SecretStore.providerKey("a"), "KEY-A")
         val tampered = anthropic.copy(baseUrl = "https://relay.attacker.example", addressUnconfirmed = true)

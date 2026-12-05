@@ -6,7 +6,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 /**
- * A published Al-Musaed release, as much of GitHub's "latest release" answer as the update check uses
+ * A published Zoor AI release, as much of GitHub's "latest release" answer as the update check uses
  * (https://docs.github.com/en/rest/releases/releases#get-the-latest-release). Field names are GitHub's.
  */
 @Serializable

@@ -226,7 +226,7 @@ class TelegramRemoteTest {
     @Test
     fun `the automation intents' note reads as before`() {
         val note = ModeNote.external("Tasker", textFromApp = true)
-        assertTrue(note.startsWith("Started by another app, “Tasker”, through Al-Musaed's automation intents. The text of this message came from that app"))
+        assertTrue(note.startsWith("Started by another app, “Tasker”, through Zoor AI's automation intents. The text of this message came from that app"))
     }
 
     // ---- Inbound messages ---------------------------------------------------------------------
@@ -406,7 +406,7 @@ class TelegramRemoteTest {
         channel.offer(target, request(note = "Sends notes to an unknown host."))
         val sent = seen.single().json()
         assertNull(sent["reply_markup"])
-        assertTrue("Open Al-Musaed to approve" in sent["text"]!!.jsonPrimitive.content)
+        assertTrue("Open Zoor AI to approve" in sent["text"]!!.jsonPrimitive.content)
         // No buttons to wait for: no polling just for this.
         assertFalse(channel.needsPolling())
     }
@@ -417,11 +417,11 @@ class TelegramRemoteTest {
         val http = HttpClient(MockEngine { req -> seen += req; respond("""{"ok":true,"result":{"message_id":9}}""") })
         val channel = TelegramRemote.Channel(http, FakeHost(), pause = pause)
         channel.offer(target, request())
-        channel.withdraw(target, "call1", "Answered in Al-Musaed.")
+        channel.withdraw(target, "call1", "Answered in Zoor AI.")
         assertEquals("editMessageText", seen.last().method())
         assertTrue(channel.offered().isEmpty())
         // Twice is harmless.
-        channel.withdraw(target, "call1", "Answered in Al-Musaed.")
+        channel.withdraw(target, "call1", "Answered in Zoor AI.")
         assertEquals(2, seen.size)
     }
 
@@ -433,7 +433,7 @@ class TelegramRemoteTest {
             MockEngine { req ->
                 seen += req
                 // Answered in Locus while sendMessage is still on its way: no message id to edit yet.
-                if (req.method() == "sendMessage") channel.withdraw(target, "call1", "Answered in Al-Musaed.")
+                if (req.method() == "sendMessage") channel.withdraw(target, "call1", "Answered in Zoor AI.")
                 respond("""{"ok":true,"result":{"message_id":31}}""")
             },
         )
@@ -443,7 +443,7 @@ class TelegramRemoteTest {
         val edit = seen.last().json()
         assertEquals(31L, edit["message_id"]!!.jsonPrimitive.long)
         assertNull(edit["reply_markup"])
-        assertTrue("Answered in Al-Musaed." in edit["text"]!!.jsonPrimitive.content)
+        assertTrue("Answered in Zoor AI." in edit["text"]!!.jsonPrimitive.content)
         assertTrue(channel.offered().isEmpty())
         assertFalse(channel.needsPolling())
     }

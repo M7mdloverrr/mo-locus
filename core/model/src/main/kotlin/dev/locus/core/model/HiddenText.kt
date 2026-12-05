@@ -1,7 +1,7 @@
 package dev.locus.core.model
 
 /**
- * Removes characters a model reads but a person can't see from text that came from outside Al-Musaed (web
+ * Removes characters a model reads but a person can't see from text that came from outside Zoor AI (web
  * pages, mail, MCP replies and tool descriptions, imported skills, files). Hidden instructions written in
  * them ("ASCII smuggling") reach the model while the user, reviewing the same text, sees nothing.
  * See docs/design/taint.md, "Hidden characters".
@@ -92,7 +92,7 @@ object HiddenText {
     /** The line a tool result gets when [removed] characters were taken out of it; null when none were. */
     fun note(removed: Int, what: String = "the text above"): String? =
         if (removed <= 0) null
-        else "(Al-Musaed removed $removed hidden ${if (removed == 1) "character" else "characters"} from $what: text a person can't see.)"
+        else "(Zoor AI removed $removed hidden ${if (removed == 1) "character" else "characters"} from $what: text a person can't see.)"
 
     /** Cheap pre-check: whether [text] has any character that could be removed. */
     private fun mayHide(text: String): Boolean {

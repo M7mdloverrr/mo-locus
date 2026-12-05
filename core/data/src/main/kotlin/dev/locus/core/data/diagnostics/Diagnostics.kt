@@ -37,7 +37,7 @@ data class ExitRecord(val timestamp: Long, val reason: Int, val description: Str
 /**
  * The exits worth showing that happened after [since]: ANRs, native crashes, and kills for memory or
  * resource use. Java crashes aren't repeated (CrashRecorder already wrote them, with the stack), nor
- * are exits the user or Al-Musaed asked for.
+ * are exits the user or Zoor AI asked for.
  */
 internal fun exitsToRecord(all: List<ExitRecord>, since: Long): List<ExitRecord> =
     all.filter { it.timestamp > since && it.reason in SHOWN_EXITS }.sortedBy { it.timestamp }
@@ -67,7 +67,7 @@ internal fun exitText(exit: ExitRecord): String = buildString {
 }
 
 /**
- * Al-Musaed's local crash and exit history and its one-time notices (docs/design/diagnostics.md): crash
+ * Zoor AI's local crash and exit history and its one-time notices (docs/design/diagnostics.md): crash
  * reports from [CrashRecorder], exits Android recorded since the last start, errors caught on the app's
  * coroutine scope, and storage problems DataStore recovered from. Everything written, shown or shared is
  * scrubbed with the vault's values and the credential patterns ([keepLogScrubbed] for writing).
@@ -99,9 +99,9 @@ class DiagnosticsRepository @Inject constructor(
     /** All entries as one text, for Share (the user chooses where it goes). Scrubbed like [entries]. */
     suspend fun shareText(): String {
         refresh()
-        val header = runCatching { CrashRecorder.environment(context) }.getOrDefault("Al-Musaed")
+        val header = runCatching { CrashRecorder.environment(context) }.getOrDefault("Zoor AI")
         return buildString {
-            append("Al-Musaed diagnostics (secrets removed)\n").append(header).append("\n")
+            append("Zoor AI diagnostics (secrets removed)\n").append(header).append("\n")
             for (e in _entries.value) {
                 append("\n--- ").append(e.title).append(" · ")
                 append(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM).format(Date(e.at))).append(" ---\n")

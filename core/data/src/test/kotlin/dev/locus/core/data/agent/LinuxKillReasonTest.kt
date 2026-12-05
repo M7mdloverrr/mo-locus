@@ -13,8 +13,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * A Linux process that dies from signal 9 while Al-Musaed is in the background is reported as killed by
- * Android (phantom process limit), with the fix; in front, or stopped by Al-Musaed itself, it isn't.
+ * A Linux process that dies from signal 9 while Zoor AI is in the background is reported as killed by
+ * Android (phantom process limit), with the fix; in front, or stopped by Zoor AI itself, it isn't.
  * Commands run on the host shell here (as in the benchmark harness), which reports a signal death
  * as 128 + the signal, like Android's java.lang.Process.
  */
@@ -40,14 +40,14 @@ class LinuxKillReasonTest {
     }
 
     @Test
-    fun `a service killed in the background is reported so, one Al-Musaed stopped is not`() = runBlocking {
+    fun `a service killed in the background is reported so, one Zoor AI stopped is not`() = runBlocking {
         linux.inBackground = { true }
         val web = linux.startService("web", "sleep 0.3; kill -9 $$")
         val status = stopped(web)
         assertFalse(status.running, "$status")
         assertTrue(status.killedByAndroid, "$status")
 
-        // Stopping it is Al-Musaed's doing, even though the last resort is a SIGKILL.
+        // Stopping it is Zoor AI's doing, even though the last resort is a SIGKILL.
         val api = linux.startService("api", "sleep 30")
         assertTrue(linux.stopService("api"))
         // The exit watcher runs on its own thread: wait until it has noted the exit, so the check below

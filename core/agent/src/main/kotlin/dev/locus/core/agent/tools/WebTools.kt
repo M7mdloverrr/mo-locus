@@ -142,7 +142,7 @@ object FetchGuard {
         val addresses = if (local) emptyList() else runCatching { resolve(host) }.getOrDefault(emptyList())
         if (!local && addresses.none(::isPrivate)) return null
         return "Blocked: $host is a local or private network address. fetch_url only reaches the public internet, plus local " +
-            "hosts the user set up in Al-Musaed (a model provider or MCP server). To check a server you started in Linux, use " +
+            "hosts the user set up in Zoor AI (a model provider or MCP server). To check a server you started in Linux, use " +
             "run_command with curl; otherwise ask the user."
     }
 }

@@ -62,7 +62,7 @@ class ProcessDeathTest : LocusTest() {
 
         FakeModel.script(FakeModel.steps(TOTAL))
         launchChat(chat)
-        compose.awaitText("This task stopped when Al-Musaed was closed")
+        compose.awaitText("This task stopped when Zoor AI was closed")
         assertTrue(state(chat).interrupted)
         compose.tap("Continue")
         compose.awaitText("All $TOTAL steps done.")

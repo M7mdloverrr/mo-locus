@@ -22,9 +22,9 @@
     </plurals>
     <string name="linux_health_two_sentences">%1$s %2$s</string>
     <string name="linux_health_runtime_title">O ambiente de execução do Linux está faltando</string>
-    <string name="linux_health_runtime_missing_proot">Esta cópia do Al-Musaed não consegue executar o ambiente do Linux (o proot não está lá). Reinstale o Al-Musaed da mesma fonte.</string>
-    <string name="linux_health_runtime_missing_loader">Esta cópia do Al-Musaed não consegue executar o ambiente do Linux (o carregador do proot não está lá). Reinstale o Al-Musaed da mesma fonte.</string>
-    <string name="linux_health_runtime_not_executable">Esta cópia do Al-Musaed não consegue executar o ambiente do Linux (o proot não pode ser executado). Reinstale o Al-Musaed da mesma fonte.</string>
+    <string name="linux_health_runtime_missing_proot">Esta cópia do Zoor AI não consegue executar o ambiente do Linux (o proot não está lá). Reinstale o Zoor AI da mesma fonte.</string>
+    <string name="linux_health_runtime_missing_loader">Esta cópia do Zoor AI não consegue executar o ambiente do Linux (o carregador do proot não está lá). Reinstale o Zoor AI da mesma fonte.</string>
+    <string name="linux_health_runtime_not_executable">Esta cópia do Zoor AI não consegue executar o ambiente do Linux (o proot não pode ser executado). Reinstale o Zoor AI da mesma fonte.</string>
     <string name="linux_health_roundtrip_timeout_title">O Linux não responde</string>
     <string name="linux_health_roundtrip_timeout_detail">Um comando de teste não terminou em %1$d s. Reparar reescreve as configurações do Linux sem mexer nos seus pacotes.</string>
     <string name="linux_health_roundtrip_failed_title">O Linux não consegue executar comandos</string>
@@ -56,24 +56,24 @@
     <string name="linux_health_storage_ok_title">Armazenamento suficiente</string>
     <string name="linux_health_storage_ok_detail">O Linux ocupa %1$s; %2$s livres no telefone.</string>
     <string name="linux_health_memory_low_title">O telefone está com pouca memória</string>
-    <string name="linux_health_memory_low_detail">%1$s disponíveis. O Android pode parar programas do Linux, principalmente enquanto o Al-Musaed está em segundo plano.</string>
+    <string name="linux_health_memory_low_detail">%1$s disponíveis. O Android pode parar programas do Linux, principalmente enquanto o Zoor AI está em segundo plano.</string>
     <string name="linux_health_memory_ok_title">Memória suficiente</string>
     <string name="linux_health_memory_ok_detail">%1$s de %2$s disponíveis; os programas do Linux usam %3$s.</string>
     <string name="linux_health_phantom_off_title">O limite em segundo plano está desativado</string>
     <string name="linux_health_phantom_off_detail">As restrições de processos filhos estão desativadas, então o Android não vai parar o Linux por esse motivo.</string>
     <string name="linux_health_phantom_warning_title">O Android pode parar o Linux em segundo plano</string>
     <plurals name="linux_health_phantom_warning_detail">
-        <item quantity="one">O Android 12+ para os processos extras dos apps (%1$d em execução para o Al-Musaed agora). Você pode desativar isso.</item>
-        <item quantity="many">O Android 12+ para os processos extras dos apps (%1$d em execução para o Al-Musaed agora). Você pode desativar isso.</item>
-        <item quantity="other">O Android 12+ para os processos extras dos apps (%1$d em execução para o Al-Musaed agora). Você pode desativar isso.</item>
+        <item quantity="one">O Android 12+ para os processos extras dos apps (%1$d em execução para o Zoor AI agora). Você pode desativar isso.</item>
+        <item quantity="many">O Android 12+ para os processos extras dos apps (%1$d em execução para o Zoor AI agora). Você pode desativar isso.</item>
+        <item quantity="other">O Android 12+ para os processos extras dos apps (%1$d em execução para o Zoor AI agora). Você pode desativar isso.</item>
     </plurals>
-    <string name="linux_health_phantom_killed_command">O Android parou um comando enquanto o Al-Musaed estava em segundo plano.</string>
-    <string name="linux_health_phantom_killed_service">O Android parou o serviço %1$s enquanto o Al-Musaed estava em segundo plano.</string>
-    <string name="linux_health_phantom_killed_terminal">O Android parou um terminal enquanto o Al-Musaed estava em segundo plano.</string>
-    <string name="linux_health_phantom_killed_other">O Android parou %1$s enquanto o Al-Musaed estava em segundo plano.</string>
+    <string name="linux_health_phantom_killed_command">O Android parou um comando enquanto o Zoor AI estava em segundo plano.</string>
+    <string name="linux_health_phantom_killed_service">O Android parou o serviço %1$s enquanto o Zoor AI estava em segundo plano.</string>
+    <string name="linux_health_phantom_killed_terminal">O Android parou um terminal enquanto o Zoor AI estava em segundo plano.</string>
+    <string name="linux_health_phantom_killed_other">O Android parou %1$s enquanto o Zoor AI estava em segundo plano.</string>
     <string name="linux_health_phantom_on_title">O limite em segundo plano está ativado</string>
-    <string name="linux_health_phantom_on_detail">O Android 12+ pode parar programas do Linux enquanto o Al-Musaed está em segundo plano.</string>
-    <string name="linux_health_phantom_on_detail_unknown">O Android 12+ pode parar programas do Linux enquanto o Al-Musaed está em segundo plano (este telefone não deixa o Al-Musaed verificar a configuração).</string>
+    <string name="linux_health_phantom_on_detail">O Android 12+ pode parar programas do Linux enquanto o Zoor AI está em segundo plano.</string>
+    <string name="linux_health_phantom_on_detail_unknown">O Android 12+ pode parar programas do Linux enquanto o Zoor AI está em segundo plano (este telefone não deixa o Zoor AI verificar a configuração).</string>
     <string name="linux_health_dns_config_title">Nenhum servidor DNS definido</string>
     <string name="linux_health_dns_config_detail">O /etc/resolv.conf do Linux não indica nenhum servidor de nomes, então ele não consegue acessar a internet.</string>
     <string name="linux_health_network_dns_title">O Linux não consegue resolver nomes</string>
@@ -93,9 +93,9 @@
     <string name="linux_health_service_crashed_title">“%1$s” falhou</string>
     <string name="linux_health_service_crashed_detail">Ele terminou com %1$s. O log pode dizer o motivo; peça ao agente para verificar.</string>
     <string name="linux_health_service_killed_title">O Android parou “%1$s”</string>
-    <string name="linux_health_service_killed_detail">Ele foi encerrado enquanto o Al-Musaed estava em segundo plano (limite de processos fantasma).</string>
+    <string name="linux_health_service_killed_detail">Ele foi encerrado enquanto o Zoor AI estava em segundo plano (limite de processos fantasma).</string>
     <string name="linux_health_service_not_running_title">“%1$s” não está em execução</string>
-    <string name="linux_health_service_not_running_detail">Ele está definido para iniciar quando o Al-Musaed abre, mas não está em execução. Inicie-o ou desative Iniciar quando o Al-Musaed abrir em Serviços.</string>
+    <string name="linux_health_service_not_running_detail">Ele está definido para iniciar quando o Zoor AI abre, mas não está em execução. Inicie-o ou desative Iniciar quando o Zoor AI abrir em Serviços.</string>
 
     <string name="linux_exit_error">um erro</string>
     <string name="linux_exit_signal">o sinal %1$d</string>
@@ -114,7 +114,7 @@
     <string name="linux_kill_what_terminal">um terminal</string>
 
     <!-- Errors Linux throws that screens show (EngineTextError); the exception keeps the English for the model and logs -->
-    <string name="linux_error_not_installed">O sistema Linux do Al-Musaed não está instalado. Instale-o em Início → Arquivos → Linux.</string>
+    <string name="linux_error_not_installed">O sistema Linux do Zoor AI não está instalado. Instale-o em Início → Arquivos → Linux.</string>
     <string name="linux_error_not_installed_short">O Linux não está instalado.</string>
     <string name="linux_error_still_installing">O Linux ainda está sendo instalado.</string>
     <string name="linux_error_unsupported_cpu">Processador não compatível: %1$s</string>

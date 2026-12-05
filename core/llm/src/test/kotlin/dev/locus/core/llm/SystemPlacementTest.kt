@@ -43,7 +43,7 @@ class SystemPlacementTest {
         MidChatEffort.clearRejections()
     }
 
-    private val system = "You are Al-Musaed."
+    private val system = "You are Zoor AI."
     private val openai = ProviderConfig("openai-1", "OpenAI", ApiFormat.OPENAI_RESPONSES, "https://api.openai.com/v1", "gpt-6.2-sol", effort = "low")
 
     private val reply = sse(null to """{"type":"response.completed","response":{"status":"completed","output":[{"id":"rs_1","type":"reasoning","encrypted_content":"enc","summary":[]},{"id":"msg_x","type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}]}}""")
@@ -84,7 +84,7 @@ class SystemPlacementTest {
 
     private fun bytes(element: JsonElement) = LlmJson.encodeToString(JsonElement.serializer(), element)
 
-    private val developer = """{"type":"message","role":"developer","content":[{"type":"input_text","text":"You are Al-Musaed."}]}"""
+    private val developer = """{"type":"message","role":"developer","content":[{"type":"input_text","text":"You are Zoor AI."}]}"""
 
     @Test
     fun `on GPT-6_2 the system prompt is the first developer input item and instructions is absent`() = runTest {
@@ -123,7 +123,7 @@ class SystemPlacementTest {
         for (model in listOf("gpt-6.1-sol", "gpt-6-astra", "gpt-6", "gpt-5.6", "gpt-5.5")) {
             val server = Server(reply)
             val turn = send(server, openai.copy(model = model), listOf(user("u1", "Hi")))
-            val expected = """{"model":"$model","stream":true,"store":false,"prompt_cache_key":"locus-chat-c","instructions":"You are Al-Musaed.",""" +
+            val expected = """{"model":"$model","stream":true,"store":false,"prompt_cache_key":"locus-chat-c","instructions":"You are Zoor AI.",""" +
                 """"input":[{"type":"message","role":"user","content":[{"type":"input_text","text":"Hi"}]}],""" +
                 """"reasoning":{"effort":"low","summary":"auto"},"include":["reasoning.encrypted_content"],"max_output_tokens":64000}"""
             assertEquals(expected, server.raw(), model)

@@ -59,7 +59,7 @@ class SitePublisher(http: HttpClient, private val secrets: SecretResolver) {
         val files = collect(folder)
         return when (host) {
             PublishHost.NETLIFY -> {
-                val d = netlifyDeployFolder(netlify, files, site, production = true, createSite = !update, title = "Published from Al-Musaed")
+                val d = netlifyDeployFolder(netlify, files, site, production = true, createSite = !update, title = "Published from Zoor AI")
                 PublishedSite(host, d.siteId, d.url)
             }
             PublishHost.CLOUDFLARE -> {
@@ -95,7 +95,7 @@ class SitePublisher(http: HttpClient, private val secrets: SecretResolver) {
                     .firstOrNull { it.field("id") == published.site } ?: return
                 val tags = (existing["tags"] as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
                 if (CloudflareDeployStatic.TAG !in tags) {
-                    throw ToolException("The Worker ${published.site} wasn't made by Al-Musaed any more, so Al-Musaed won't delete it. Remove it in the Cloudflare dashboard.")
+                    throw ToolException("The Worker ${published.site} wasn't made by Zoor AI any more, so Zoor AI won't delete it. Remove it in the Cloudflare dashboard.")
                 }
                 goneIsFine { cloudflare.call(HttpMethod.Delete, "/accounts/$account/workers/scripts/${published.site}") }
             }

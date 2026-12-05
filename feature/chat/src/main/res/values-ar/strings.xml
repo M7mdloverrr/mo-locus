@@ -2,7 +2,7 @@
     <string name="chat_screen_add_to_project">إضافة إلى مشروع</string>
     <string name="chat_screen_no_project">لا مشروع</string>
     <string name="chat_screen_not_moved">لم يُنقل</string>
-    <string name="chat_screen_stopped">توقف المساعد.</string>
+    <string name="chat_screen_stopped">توقف زور AI.</string>
     <plurals name="chat_screen_queued_not_sent">
         <item quantity="zero">لم تُرسَل أي رسالة في الانتظار.</item>
         <item quantity="one">لم تُرسَل رسالة واحدة في الانتظار.</item>
@@ -18,7 +18,7 @@
     <string name="chat_screen_send">إرسال</string>
     <string name="chat_screen_no_reply">لا رد على رسالتك الأخيرة.</string>
     <string name="chat_screen_run_again">تشغيل مجددًا</string>
-    <string name="chat_screen_browser_title">يحتاجك المساعد في المتصفح</string>
+    <string name="chat_screen_browser_title">يحتاجك زور AI في المتصفح</string>
     <string name="chat_screen_open">فتح</string>
     <string name="chat_screen_editing_body">الإرسال ينشئ فرعًا جديدًا؛ تبقى الرسالة الأصلية وردودها. أغلق لإرسالها كرسالة جديدة بدلًا من ذلك.</string>
     <string name="chat_screen_editing_title">تعديل رسالة</string>
@@ -59,7 +59,7 @@
     <string name="chat_screen_copy">نسخ</string>
     <string name="chat_screen_edit">تعديل</string>
     <string name="chat_screen_fork">تفرييع إلى محادثة جديدة</string>
-    <string name="chat_screen_queued_running">يقرؤها المساعد بعد الخطوة الحالية</string>
+    <string name="chat_screen_queued_running">يقرؤها زور AI بعد الخطوة الحالية</string>
     <string name="chat_screen_queued_idle">لم تُرسَل بعد</string>
     <string name="chat_screen_cancel">إلغاء</string>
     <string name="chat_screen_previous">النسخة السابقة</string>
@@ -96,13 +96,13 @@
     </plurals>
     <string name="chat_screen_hide">إخفاء</string>
     <string name="chat_screen_show">إظهار</string>
-    <string name="chat_screen_summary_note">يعمل المساعد من هذا الملخص الآن؛ الرسائل أعلاه محفوظة لك.</string>
+    <string name="chat_screen_summary_note">يعمل زور AI من هذا الملخص الآن؛ الرسائل أعلاه محفوظة لك.</string>
     <string name="chat_screen_jump">الانتقال إلى الأحدث</string>
     <string name="chat_screen_full_screen">ملء الشاشة</string>
     <string name="chat_screen_open_terminal">فتح الطرفية</string>
     <string name="chat_screen_close_panel">إغلاق اللوحة</string>
-    <string name="chat_screen_browser_empty">يفتح المتصفح هنا عندما يزور المساعد صفحة.</string>
-    <string name="chat_screen_terminal_empty">تظهر هنا الأوامر التي يشغّلها المساعد في بيئة Linux أو على أجهزة SSH، مع مخرجاتها.</string>
+    <string name="chat_screen_browser_empty">يفتح المتصفح هنا عندما يزور زور AI صفحة.</string>
+    <string name="chat_screen_terminal_empty">تظهر هنا الأوامر التي يشغّلها زور AI في بيئة Linux أو على أجهزة SSH، مع مخرجاتها.</string>
     <string name="chat_screen_running">…يعمل</string>
     <string name="chat_screen_not_run_paren">(لم يعمل)</string>
     <string name="chat_screen_waiting_answer">بانتظار جوابك</string>
@@ -111,8 +111,8 @@
     <string name="chat_screen_budget_continue_note">المتابعة تسمح بواحد إضافي من النوع نفسه.</string>
     <string name="chat_screen_live_checklist">تحديث قائمة المهام</string>
     <string name="chat_screen_live_plan">كتابة الخطة</string>
-    <string name="chat_screen_summary_note_partial">يعمل المساعد من هذا الملخص للرسائل التي يشملها؛ أما ما قبلها فلا يزال يُرسَل كما كان.</string>
-    <string name="chat_screen_summary_note_kept_after">يعمل المساعد من هذا الملخص للرسائل السابقة؛ أما الأحدث منها التي كُتبت أثناء إعداده فلا تزال تُرسَل كما كانت.</string>
+    <string name="chat_screen_summary_note_partial">يعمل زور AI من هذا الملخص للرسائل التي يشملها؛ أما ما قبلها فلا يزال يُرسَل كما كان.</string>
+    <string name="chat_screen_summary_note_kept_after">يعمل زور AI من هذا الملخص للرسائل السابقة؛ أما الأحدث منها التي كُتبت أثناء إعداده فلا تزال تُرسَل كما كانت.</string>
     <string name="chat_screen_summary_edited">عدّلت هذا الملخص.</string>
     <string name="chat_screen_summary_edit">تعديل الملخص</string>
     <string name="chat_screen_suggestion_web">ابحث في الويب عن أبرز أخبار التقنية هذا الأسبوع ولخصها</string>
@@ -122,7 +122,7 @@
     <string name="chat_home_search">البحث في المحادثات</string>
     <string name="chat_home_settings">الإعدادات</string>
     <string name="chat_home_connect_title">ربط نموذج</string>
-    <string name="chat_home_connect_body">يعمل المساعد على هاتفك ويتحدث مع النموذج الذي تختاره: مفتاح API خاص بك، أو خادم نماذج على شبكتك، أو نموذج يعمل دون اتصال كليًا على هذا الهاتف.</string>
+    <string name="chat_home_connect_body">يعمل زور AI على هاتفك ويتحدث مع النموذج الذي تختاره: مفتاح API خاص بك، أو خادم نماذج على شبكتك، أو نموذج يعمل دون اتصال كليًا على هذا الهاتف.</string>
     <string name="chat_home_choose_model">اختيار نموذج</string>
     <string name="chat_home_delete_title">حذف هذه المحادثة؟</string>
     <string name="chat_home_delete_body">ستُزال «%1$s» وسجلها. ملفات مساحة العمل لا تتأثر.</string>
@@ -227,7 +227,7 @@
     <string name="chat_home_previous_7">الأيام السبعة الماضية</string>
     <string name="chat_home_previous_30">الأيام الثلاثون الماضية</string>
     <string name="chat_home_ask_temporary">اسأل في محادثة مؤقتة</string>
-    <string name="chat_home_ask">اسأل المساعد أي شيء</string>
+    <string name="chat_home_ask">اسأل زور AI أي شيء</string>
     <string name="chat_home_setup_identity_title">سمِّ وكيلك</string>
     <string name="chat_home_setup_identity_body">امنحه اسمًا وأسلوبًا وبضع حقائق عنك، لتلائم ردوده إياك.</string>
     <string name="chat_home_setup_identity_action">إعداد الهوية</string>
@@ -291,11 +291,11 @@
         <item quantity="many">%1$d شيئًا يحتاجك</item>
         <item quantity="other">%1$d شيء يحتاجك</item>
     </plurals>
-    <string name="chat_composer_placeholder">راسل المساعد</string>
+    <string name="chat_composer_placeholder">راسل زور AI</string>
     <string name="chat_composer_placeholder_aside">اطرح سؤالًا جانبيًا…</string>
     <string name="chat_composer_placeholder_answer">اكتب جوابك…</string>
-    <string name="chat_composer_placeholder_running">أخبر المساعد أثناء عمله…</string>
-    <string name="chat_composer_placeholder_plan">صف المهمة؛ يخطط المساعد أولًا</string>
+    <string name="chat_composer_placeholder_running">أخبر زور AI أثناء عمله…</string>
+    <string name="chat_composer_placeholder_plan">صف المهمة؛ يخطط زور AI أولًا</string>
     <string name="chat_composer_panel_open">مفتوحة</string>
     <string name="chat_composer_panel_closed">مغلقة</string>
     <string name="chat_composer_more">خيارات أخرى</string>
@@ -330,16 +330,16 @@
     <string name="chat_composer_speak">تحدث</string>
     <string name="chat_composer_voice_mode">الوضع الصوتي</string>
     <string name="chat_composer_send_aside">سؤال جانبي: يُجاب عنه على حدة ولا يُضاف إلى المحادثة</string>
-    <string name="chat_composer_send_tell">إخبار المساعد: يُقرأ بعد الخطوة الحالية دون إيقاف المهمة</string>
+    <string name="chat_composer_send_tell">إخبار زور AI: يُقرأ بعد الخطوة الحالية دون إيقاف المهمة</string>
     <string name="chat_composer_send">إرسال</string>
     <string name="chat_composer_options">الخيارات</string>
-    <string name="chat_composer_voice_mode_hint">تحدث مع المساعد دون استخدام يديك؛ يقرأ الردود بصوت. أيضًا: اضغط مطولًا على الميكروفون.</string>
+    <string name="chat_composer_voice_mode_hint">تحدث مع زور AI دون استخدام يديك؛ يقرأ الردود بصوت. أيضًا: اضغط مطولًا على الميكروفون.</string>
     <string name="chat_composer_photos">الصور</string>
     <string name="chat_composer_photos_hint">اختر صورًا أو مقاطع فيديو؛ لا يُشارَك إلا ما تختاره.</string>
     <string name="chat_composer_camera">الكاميرا</string>
     <string name="chat_composer_camera_hint">التقط صورة بتطبيق الكاميرا.</string>
     <string name="chat_composer_files">الملفات</string>
-    <string name="chat_composer_files_hint">أرفق أي ملف؛ ينسخه المساعد إلى مساحة العمل.</string>
+    <string name="chat_composer_files_hint">أرفق أي ملف؛ ينسخه زور AI إلى مساحة العمل.</string>
     <string name="chat_composer_workflow">تشغيل تدفق عمل</string>
     <string name="chat_composer_workflow_hint">ابدأ مهمة حفظتها، بمدخلات جديدة.</string>
     <string name="chat_composer_plan_hint">ينظر أولًا ويقترح خطة؛ لا يتغير شيء حتى توافق.</string>
@@ -375,14 +375,14 @@
     <string name="chat_error_status_title">أجاب %1$s بـ HTTP %2$s (%3$s).</string>
     <string name="chat_error_status">أجاب %1$s بـ HTTP %2$s.</string>
     <string name="chat_error_billing">%1$s: %2$s
-هذا حد فوترة أو إنفاق، لا حد معدل، فلن يعيد المساعد المحاولة. أضف رصيدًا أو ارفع الحد في حساب %1$s خاصتك، ثم حاول مجددًا.</string>
+هذا حد فوترة أو إنفاق، لا حد معدل، فلن يعيد زور AI المحاولة. أضف رصيدًا أو ارفع الحد في حساب %1$s خاصتك، ثم حاول مجددًا.</string>
     <string name="chat_error_out_of_credit">نفد الرصيد</string>
     <string name="chat_error_daily_quota">%1$s: %2$s
 هذه حصة يومية، فإعادة المحاولة الآن لن تنفع.</string>
     <string name="chat_error_daily_quota_reached">بلوغ الحصة اليومية</string>
     <string name="chat_error_chatgpt_limit">بلغت حد استخدام ChatGPT للمساعد. راجعه أو ارفعه في إعدادات ChatGPT ← الاستخدام (%1$s).</string>
     <string name="chat_error_chatgpt_resets">يُعاد تعيينه في %1$s.</string>
-    <string name="chat_error_chatgpt_not_included">خطة ChatGPT هذه لا تشمل الاستخدام في تطبيقات أخرى كالمساعد. تحقق من الخطة في ChatGPT، أو اختر نموذجًا آخر.</string>
+    <string name="chat_error_chatgpt_not_included">خطة ChatGPT هذه لا تشمل الاستخدام في تطبيقات أخرى كزور AI. تحقق من الخطة في ChatGPT، أو اختر نموذجًا آخر.</string>
     <string name="chat_error_chatgpt_out_of_credit">ChatGPT: نفد رصيد هذه الخطة</string>
     <string name="chat_error_chatgpt_usage_unavailable">تعذّر على ChatGPT فحص استخدام خطتك الآن. حاول بعد لحظة.</string>
     <string name="chat_error_chatgpt_not_eligible">حساب أو مساحة عمل ChatGPT هذه لا تستطيع استخدام خطتها في تطبيقات أخرى. استخدام خطة ChatGPT يحتاج Plus أو Pro.</string>
@@ -432,12 +432,12 @@
     <string name="chat_run_refused">رفض النموذج هذا الطلب.</string>
     <string name="chat_run_refused_detail">رفض النموذج هذا الطلب (%1$s).</string>
     <string name="chat_run_budget_go_on">أرسل رسالة للمتابعة.</string>
-    <string name="chat_run_branch_unfinished">توقف هذا الفرع قبل أن ينهي المساعد. المتابعة من حيث توقف؟</string>
-    <string name="chat_run_closed_mid_task">توقفت هذه المهمة عندما أُغلق المساعد. المتابعة من حيث توقفت؟</string>
-    <string name="chat_run_background_helper">أنهى مساعد عمله بينما كان المساعد في الخلفية. المتابعة مع تقريره؟</string>
-    <string name="chat_run_background_queued">تعذّر على المساعد إرسال رسالتك المنتظرة بينما كان في الخلفية. المتابعة؟</string>
+    <string name="chat_run_branch_unfinished">توقف هذا الفرع قبل أن ينهي زور AI. المتابعة من حيث توقف؟</string>
+    <string name="chat_run_closed_mid_task">توقفت هذه المهمة عندما أُغلق زور AI. المتابعة من حيث توقفت؟</string>
+    <string name="chat_run_background_helper">أنهى مساعد عمله بينما كان زور AI في الخلفية. المتابعة مع تقريره؟</string>
+    <string name="chat_run_background_queued">تعذّر على زور AI إرسال رسالتك المنتظرة بينما كان في الخلفية. المتابعة؟</string>
     <string name="chat_run_tool_gone">تعذّر تشغيله: تلك الأداة لم تعد متاحة.</string>
-    <string name="chat_run_busy_not_started">المساعد لا يزال يعمل في هذه المحادثة، فلم تُرسل تلك. حاول مجددًا عندما ينتهي.</string>
+    <string name="chat_run_busy_not_started">زور AI لا يزال يعمل في هذه المحادثة، فلم تُرسل تلك. حاول مجددًا عندما ينتهي.</string>
     <string name="chat_run_no_provider">أضف مزود نموذج في الإعدادات ← النماذج أولًا.</string>
     <string name="chat_budget_paused_reached">متوقف: بلغ ميزانية %1$s لهذه المهمة.</string>
     <string name="chat_budget_stopped_reached">توقف: بلغ ميزانية %1$s لهذه المهمة.</string>
@@ -565,12 +565,12 @@
         <item quantity="other">انتهت مهلة %1$d</item>
     </plurals>
     <plurals name="chat_receipt_completion_items">
-        <item quantity="zero">طلب المساعد إنهاء %1$d عنصر مفتوح</item>
-        <item quantity="one">طلب المساعد إنهاء عنصر مفتوح واحد</item>
-        <item quantity="two">طلب المساعد إنهاء عنصرين مفتوحين</item>
-        <item quantity="few">طلب المساعد إنهاء %1$d عناصر مفتوحة</item>
-        <item quantity="many">طلب المساعد إنهاء %1$d عنصرًا مفتوحًا</item>
-        <item quantity="other">طلب المساعد إنهاء %1$d عنصر مفتوح</item>
+        <item quantity="zero">طلب زور AI إنهاء %1$d عنصر مفتوح</item>
+        <item quantity="one">طلب زور AI إنهاء عنصر مفتوح واحد</item>
+        <item quantity="two">طلب زور AI إنهاء عنصرين مفتوحين</item>
+        <item quantity="few">طلب زور AI إنهاء %1$d عناصر مفتوحة</item>
+        <item quantity="many">طلب زور AI إنهاء %1$d عنصرًا مفتوحًا</item>
+        <item quantity="other">طلب زور AI إنهاء %1$d عنصر مفتوح</item>
     </plurals>
     <plurals name="chat_receipt_summary_files">
         <item quantity="zero">%1$d ملف</item>
@@ -618,8 +618,8 @@
     </plurals>
     <string name="chat_changes_lines_removed">أُزيل %1$s</string>
     <string name="chat_changes_undo_all">التراجع عن الكل</string>
-    <string name="chat_changes_blocked_file">لا يزال الفرق يعرض كل سطر تغير. افتحه لإعادة الملف يدويًا، أو اطلب من المساعد في هذه المحادثة إعادته.</string>
-    <string name="chat_changes_blocked_files">لا يزال الفرق يعرض كل سطر تغير. افتحه لإعادة الملفات يدويًا، أو اطلب من المساعد في هذه المحادثة إعادتها.</string>
+    <string name="chat_changes_blocked_file">لا يزال الفرق يعرض كل سطر تغير. افتحه لإعادة الملف يدويًا، أو اطلب من زور AI في هذه المحادثة إعادته.</string>
+    <string name="chat_changes_blocked_files">لا يزال الفرق يعرض كل سطر تغير. افتحه لإعادة الملفات يدويًا، أو اطلب من زور AI في هذه المحادثة إعادتها.</string>
     <string name="chat_changes_show_diff">إظهار الفرق والسجل</string>
     <string name="chat_changes_last_changed">آخر تغيير %1$s</string>
     <string name="chat_changes_undone_description">تُراجع عنه</string>
@@ -636,7 +636,7 @@
     <string name="chat_changes_skip_too_slow">لم تُتعقب تغييرات أمر: قراءة المشروع استغرقت أكثر من %1$s ثانية.</string>
     <string name="chat_changes_skip_too_many_changes">غيّر أمر أكثر من %1$s ملفًا، أكثر مما يمكن تعقبه: لا يمكن التراجع عن تغييراته هنا.</string>
     <string name="chat_changes_skip_busy">لم تُتعقب تغييرات أمر: كان أمر آخر يعمل في هذا المشروع.</string>
-    <string name="chat_changes_skip_failed">لم تُتعقب تغييرات أمر: تعذّر على المساعد قراءة مجلد المشروع.</string>
+    <string name="chat_changes_skip_failed">لم تُتعقب تغييرات أمر: تعذّر على زور AI قراءة مجلد المشروع.</string>
     <plurals name="chat_changes_skip_times">
         <item quantity="zero">%1$d أمر</item>
         <item quantity="one">أمر واحد</item>
@@ -660,7 +660,7 @@
         <item quantity="many">سجل التعديل · عُدّل %1$d مرة</item>
         <item quantity="other">سجل التعديل · عُدّل %1$d مرة</item>
     </plurals>
-    <string name="chat_changes_no_history">لا سجل لكل تعديل لهذا التغيير: سُجّل قبل أن يحتفظ المساعد بواحد، أو عاد من نسخة احتياطية. صافي التغيير أعلاه كامل.</string>
+    <string name="chat_changes_no_history">لا سجل لكل تعديل لهذا التغيير: سُجّل قبل أن يحتفظ زور AI بواحد، أو عاد من نسخة احتياطية. صافي التغيير أعلاه كامل.</string>
     <string name="chat_changes_hide_edit">إخفاء فرق هذا التعديل</string>
     <string name="chat_changes_show_edit">إظهار فرق هذا التعديل</string>
     <string name="chat_changes_edit_outside">لا تفاصيل لكل تعديل: أدوات الملفات وحدها تسجل فروقها</string>
@@ -679,9 +679,9 @@
         <item quantity="other">التراجع عن التغييرات في %1$d ملف؟</item>
     </plurals>
     <string name="chat_changes_view_diff">عرض الفرق</string>
-    <string name="chat_changes_undo_body_turn">تعود إلى ما كانت عليه قبل هذه الجولة. الموجود الآن ينتقل إلى مساحة العمل ← سلة المهملات، فيمكنك استعادته. يُخبر المساعد، ويقرأ الملف مجددًا قبل تغييره.</string>
-    <string name="chat_changes_undo_body_file">يعود إلى ما كان عليه قبل هذه الجولة. الموجود الآن ينتقل إلى مساحة العمل ← سلة المهملات، فيمكنك استعادته. يُخبر المساعد، ويقرأ الملف مجددًا قبل تغييره.</string>
-    <string name="chat_changes_changed_since_body">تغير منذ أن عدّله المساعد (بواسطتك أو أمر أو جولة لاحقة). التراجع يعيد تلك التغييرات اللاحقة أيضًا؛ تذهب إلى سلة المهملات أيضًا.</string>
+    <string name="chat_changes_undo_body_turn">تعود إلى ما كانت عليه قبل هذه الجولة. الموجود الآن ينتقل إلى مساحة العمل ← سلة المهملات، فيمكنك استعادته. يُخبر زور AI، ويقرأ الملف مجددًا قبل تغييره.</string>
+    <string name="chat_changes_undo_body_file">يعود إلى ما كان عليه قبل هذه الجولة. الموجود الآن ينتقل إلى مساحة العمل ← سلة المهملات، فيمكنك استعادته. يُخبر زور AI، ويقرأ الملف مجددًا قبل تغييره.</string>
+    <string name="chat_changes_changed_since_body">تغير منذ أن عدّله زور AI (بواسطتك أو أمر أو جولة لاحقة). التراجع يعيد تلك التغييرات اللاحقة أيضًا؛ تذهب إلى سلة المهملات أيضًا.</string>
     <string name="chat_changes_changed_since_title">هذا الملف تغير منذ ذلك</string>
     <string name="chat_code_copied">نُسخ</string>
     <string name="chat_code_copy">نسخ الشيفرة</string>
@@ -696,7 +696,7 @@
     <string name="chat_budget_set_chat">تعيين لهذه المحادثة</string>
     <string name="chat_budget_set_chat_hint">حدود خاصة بها، مهما كان الافتراضي.</string>
     <string name="chat_budget_change_default">غيّر الافتراضي في</string>
-    <string name="chat_budget_limit_note">عندما تبلغ مهمة حدًا، يتوقف المساعد مؤقتًا بين الخطوات (لا في منتصف إجراء أبدًا) ويسأل. المتابعة تسمح بواحد آخر من النوع نفسه؛ الإيقاف ينهي المهمة. المساعدون يُحتسبون فيه.</string>
+    <string name="chat_budget_limit_note">عندما تبلغ مهمة حدًا، يتوقف زور AI مؤقتًا بين الخطوات (لا في منتصف إجراء أبدًا) ويسأل. المتابعة تسمح بواحد آخر من النوع نفسه؛ الإيقاف ينهي المهمة. المساعدون يُحتسبون فيه.</string>
     <string name="chat_budget_tokens_note">الرموز هي ما يقرأه النموذج ويكتبه؛ النص الذي قرأه بالفعل في هذه المحادثة يُحتسب بالعُشر. نماذج Claude المدعومة تُخبر بميزانية الرموز أيضًا لتنظم نفسها.</string>
     <string name="chat_effort_title">التفكير</string>
     <string name="chat_effort_subtitle_model">مدى جهد تفكير %1$s في هذه المحادثة.</string>
@@ -756,7 +756,7 @@
     <string name="chat_tokens_of_window"> من %1$s رمزًا</string>
     <string name="chat_tokens_unit"> رمزًا</string>
     <string name="chat_tokens_used_description">السياق المستخدم</string>
-    <string name="chat_tokens_nearly_full">السياق شبه ممتلئ. يلخّص المساعد الرسائل الأقدم تلقائيًا قبل نفاده.</string>
+    <string name="chat_tokens_nearly_full">السياق شبه ممتلئ. يلخّص زور AI الرسائل الأقدم تلقائيًا قبل نفاده.</string>
     <string name="chat_tokens_percent_used">استُخدم %1$d%%. تُرسل المحادثة كاملة مع كل طلب؛ الأجزاء المخزنة أرخص وأسرع.</string>
     <string name="chat_tokens_unknown_window">نافذة سياق هذا النموذج غير معروفة. لرؤية امتلائها، اختر النموذج من القائمة أو أدخل نافذته في</string>
     <string name="chat_tokens_this_chat">هذه المحادثة</string>
@@ -784,7 +784,7 @@
     <string name="chat_heat_title_battery_saver">موفر البطارية مشغل</string>
     <string name="chat_heat_body_hot">رد النموذج المحلي يجهد المعالج لبرهة، فسيسخن الهاتف أكثر وسيبطئه أندرويد.</string>
     <string name="chat_heat_body_battery_saver">رد النموذج المحلي يستهلك بطارية كثيرة.</string>
-    <string name="chat_heat_body_critical">عند هذه الحرارة يوقف المساعد الردود المحلية مبكرًا ليبرد الهاتف؛ ما كُتب يُحفظ.</string>
+    <string name="chat_heat_body_critical">عند هذه الحرارة يوقف زور AI الردود المحلية مبكرًا ليبرد الهاتف؛ ما كُتب يُحفظ.</string>
     <plurals name="chat_heat_light_cpu">
         <item quantity="zero">الوضع الخفيف يحد الردود بنحو %1$d رمزًا ويشغل النموذج على %2$d نواة معالج، فيسخن الهاتف أبطأ لكنه يجيب أبطأ أيضًا. يطفئ نفسه عندما يعود الهاتف لطبيعته.</item>
         <item quantity="one">الوضع الخفيف يحد الردود بنحو %1$d رمزًا ويشغل النموذج على نواة معالج واحدة، فيسخن الهاتف أبطأ لكنه يجيب أبطأ أيضًا. يطفئ نفسه عندما يعود الهاتف لطبيعته.</item>
@@ -813,7 +813,7 @@
     <string name="chat_link_full_address">العنوان الكامل</string>
     <string name="chat_link_copied">نُسخ</string>
     <string name="chat_link_copy">نسخ الرابط</string>
-    <string name="chat_link_why_outside">كُتب هذا الرد بعد أن قرأ المساعد محتوى خارجيًا (صفحة أو بريدًا أو رد أداة)، ولم تسمِّ هذا الموقع في المحادثة.</string>
+    <string name="chat_link_why_outside">كُتب هذا الرد بعد أن قرأ زور AI محتوى خارجيًا (صفحة أو بريدًا أو رد أداة)، ولم تسمِّ هذا الموقع في المحادثة.</string>
     <plurals name="chat_link_why_long">
         <item quantity="zero">يحمل العنوان %1$d حرفًا بعد «?» أو «#»، قد يحوي بياناتك.</item>
         <item quantity="one">يحمل العنوان حرفًا واحدًا بعد «?» أو «#»، قد يحوي بياناتك.</item>
@@ -834,13 +834,13 @@
     </plurals>
     <string name="chat_memory_show">إظهار ملاحظات الذاكرة</string>
     <string name="chat_memory_sheet_title">الذاكرة التي قرأتها هذه الجولة</string>
-    <string name="chat_memory_sheet_subtitle">انسَ ملاحظة لحذفها من ذاكرة المساعد</string>
+    <string name="chat_memory_sheet_subtitle">انسَ ملاحظة لحذفها من ذاكرة زور AI</string>
     <string name="chat_memory_label_general">%1$s · الذاكرة العامة</string>
     <string name="chat_memory_forgotten">نُسيت</string>
     <string name="chat_memory_forget">نسيان</string>
     <string name="chat_memory_confirm_title">نسيان «%1$s»؟</string>
-    <string name="chat_memory_confirm_general">يحذف المساعد هذه الملاحظة من ذاكرتك العامة، فلن تعرفها أي محادثة من الآن. هذه المحادثة قرأتها بالفعل.</string>
-    <string name="chat_memory_confirm_project">يحذف المساعد هذه الملاحظة من ذاكرته ولن يعرفها في المحادثات الجديدة. هذه المحادثة قرأتها بالفعل.</string>
+    <string name="chat_memory_confirm_general">يحذف زور AI هذه الملاحظة من ذاكرتك العامة، فلن تعرفها أي محادثة من الآن. هذه المحادثة قرأتها بالفعل.</string>
+    <string name="chat_memory_confirm_project">يحذف زور AI هذه الملاحظة من ذاكرته ولن يعرفها في المحادثات الجديدة. هذه المحادثة قرأتها بالفعل.</string>
     <string name="chat_modelsheet_title">النموذج</string>
     <string name="chat_modelsheet_subtitle">لهذه المحادثة فقط؛ المحادثات الأخرى تحتفظ بنموذجها.</string>
     <string name="chat_modelsheet_search">بحث في كل النماذج</string>
@@ -918,7 +918,7 @@
     <string name="chat_projecteditor_models">النماذج</string>
     <string name="chat_projecteditor_default_model">النموذج الافتراضي</string>
     <string name="chat_projecteditor_default_model_hint">تستخدمه المحادثات الجديدة في هذا المشروع</string>
-    <string name="chat_projecteditor_helper_model">نموذج المساعد</string>
+    <string name="chat_projecteditor_helper_model">نموذج زور AI</string>
     <string name="chat_projecteditor_helper_model_hint">العناوين والاقتراحات والملخصات لهذا المشروع</string>
     <string name="chat_projecteditor_where">أين تعمل الأوامر</string>
     <string name="chat_projecteditor_where_linked">الملفات تتزامن قبل كل أمر وبعده. ينطبق فورًا، وعلى المحادثات الجارية أيضًا؛ النتائج تقول أين عملت.</string>
@@ -928,7 +928,7 @@
     <string name="chat_projecteditor_snapshots_title">لقطة قبل أوامر الصدفة</string>
     <string name="chat_projecteditor_snapshots_on">الملفات التي يغيرها الأمر تظهر تحت جولته، ويمكن التراجع عنها.</string>
     <string name="chat_projecteditor_snapshots_off">معطل: تغييرات أدوات الملفات وحدها يمكن التراجع عنها.</string>
-    <string name="chat_projecteditor_snapshots_note">قبل كل أمر، ينسخ المساعد ملفات المشروع إلى تخزينه الخاص؛ الملف الذي لم يتغير يُحفظ مرة واحدة. يتخطى اللقطة، ويقول ذلك، عندما يحوي المجلد أكثر من %1$s ملفًا أو %2$s، أو قراءته تستغرق أكثر من %3$s ثانية. المستبعد: الروابط، ومجلدات مثل .git و node_modules و build و dist و .venv و __pycache__. تُحفظ اللقطات لأحدث %4$s جولات، حتى %5$s أيام.</string>
+    <string name="chat_projecteditor_snapshots_note">قبل كل أمر، ينسخ زور AI ملفات المشروع إلى تخزينه الخاص؛ الملف الذي لم يتغير يُحفظ مرة واحدة. يتخطى اللقطة، ويقول ذلك، عندما يحوي المجلد أكثر من %1$s ملفًا أو %2$s، أو قراءته تستغرق أكثر من %3$s ثانية. المستبعد: الروابط، ومجلدات مثل .git و node_modules و build و dist و .venv و __pycache__. تُحفظ اللقطات لأحدث %4$s جولات، حتى %5$s أيام.</string>
     <string name="chat_projecteditor_permissions">الأذونات</string>
     <string name="chat_projecteditor_permissions_hint">هذه تستطيع فقط جعل الأداة أشد في هذا المشروع؛ السماح يحتاج تأكيدك. التغييرات تنطبق فورًا، وعلى المحادثات الجارية أيضًا. في كل مكان آخر، الأدوات تتبع</string>
     <plurals name="chat_projecteditor_set">
@@ -1080,7 +1080,7 @@
     <string name="chat_remote_chip_runs">يعمل على %1$s</string>
     <string name="chat_remote_sheet_title">الأوامر تعمل على %1$s</string>
     <string name="chat_remote_project_settings">إعدادات المشروع</string>
-    <string name="chat_remote_sheet_body">أوامر هذا المشروع وخدماته وتشغيلات اختباراته تذهب إلى %1$s. قبل كل واحد، تُنسخ الملفات التي غيّرتها أنت أو المساعد هنا إلى هناك؛ وبعدها يعود ما غيّره الأمر ويظهر في بطاقة تغييرات الجولة.</string>
+    <string name="chat_remote_sheet_body">أوامر هذا المشروع وخدماته وتشغيلات اختباراته تذهب إلى %1$s. قبل كل واحد، تُنسخ الملفات التي غيّرتها أنت أو زور AI هنا إلى هناك؛ وبعدها يعود ما غيّره الأمر ويظهر في بطاقة تغييرات الجولة.</string>
     <string name="chat_remote_sheet_note">الموافقات تبقى على هذا الهاتف. البنى الطويلة تواصل العمل على %1$s بينما الهاتف نائم. الأسرار (ملفات .env والمفاتيح والملفات الحاوية لمفاتيح API المحفوظة) لا تُنسخ أبدًا.</string>
     <string name="chat_remote_this_phone">هذا الهاتف (Linux)</string>
     <string name="chat_remote_on_alias">على %1$s</string>
@@ -1097,12 +1097,12 @@
     <string name="chat_remote_own_machines_hint">أجهزتك الخاصة، بمفتاح مضيف مؤكد. لا خادم للمساعد بينهما. أضفها أو غيّرها في</string>
     <string name="chat_remote_folder_subtitle">اختر المجلد الذي يُنسخ إليه هذا المشروع.</string>
     <string name="chat_remote_preview">معاينة ما يُنسخ</string>
-    <string name="chat_remote_leave_body">ملفات المشروع تُنسخ إلى %1$s وأوامره تعمل هناك، فتغادر الهاتف. الأسرار لا تغادر أبدًا: ملفات .env والمفاتيح وبيانات الاعتماد وأي ملف يحوي مفتاح API حفظته في المساعد. الموافقات تبقى على هذا الهاتف.</string>
+    <string name="chat_remote_leave_body">ملفات المشروع تُنسخ إلى %1$s وأوامره تعمل هناك، فتغادر الهاتف. الأسرار لا تغادر أبدًا: ملفات .env والمفاتيح وبيانات الاعتماد وأي ملف يحوي مفتاح API حفظته في زور AI. الموافقات تبقى على هذا الهاتف.</string>
     <string name="chat_remote_leave_title">الملفات تغادر الهاتف</string>
     <string name="chat_remote_folder_fix">اختر مجلدًا آخر، أو اجعل هذا قابلًا للكتابة على %1$s.</string>
     <string name="chat_remote_checking">فحص المجلد</string>
     <string name="chat_remote_folder_label">المجلد على %1$s</string>
-    <string name="chat_remote_folder_help">مطلق أو تحت ~، مثل ~/locus/app. المساعد يحذف هناك الملفات التي نسخها فقط.</string>
+    <string name="chat_remote_folder_help">مطلق أو تحت ~، مثل ~/locus/app. زور AI يحذف هناك الملفات التي نسخها فقط.</string>
     <string name="chat_remote_copy_title">النسخ إلى %1$s؟</string>
     <string name="chat_remote_folder_exists">%1$s (موجود)</string>
     <string name="chat_remote_folder_new">%1$s (سيُنشأ)</string>
@@ -1129,7 +1129,7 @@
     <string name="chat_remote_files_copied">نُسخت الملفات</string>
     <string name="chat_remote_copying_note">الأوامر تواصل العمل على هذا الهاتف حتى ينتهي النسخ. الإلغاء يترك الملفات المنسوخة بالفعل على %1$s.</string>
     <string name="chat_remote_unlink_title">العمل على هذا الهاتف مجددًا؟</string>
-    <string name="chat_remote_unlink_body">الأوامر الجديدة تعمل في Linux على الهاتف. النسخة على %1$s تبقى هناك؛ المساعد لا يحذفها.</string>
+    <string name="chat_remote_unlink_body">الأوامر الجديدة تعمل في Linux على الهاتف. النسخة على %1$s تبقى هناك؛ زور AI لا يحذفها.</string>
     <string name="chat_remote_unlink_confirm">العمل على هذا الهاتف</string>
     <plurals name="chat_remote_and_more">
         <item quantity="zero">…و%1$d آخر</item>
@@ -1173,12 +1173,12 @@
     <string name="chat_sent_title">ما أُرسل</string>
     <string name="chat_sent_loading">تحميل…</string>
     <plurals name="chat_sent_missing">
-        <item quantity="zero">غير محفوظ لهذا الرد. يحتفظ المساعد بآخر %1$d طلبًا للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
-        <item quantity="one">غير محفوظ لهذا الرد. يحتفظ المساعد بآخر طلب واحد للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
-        <item quantity="two">غير محفوظ لهذا الرد. يحتفظ المساعد بآخر طلبين للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
-        <item quantity="few">غير محفوظ لهذا الرد. يحتفظ المساعد بآخر %1$d طلبات للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
-        <item quantity="many">غير محفوظ لهذا الرد. يحتفظ المساعد بآخر %1$d طلبًا للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
-        <item quantity="other">غير محفوظ لهذا الرد. يحتفظ المساعد بآخر %1$d طلبًا للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
+        <item quantity="zero">غير محفوظ لهذا الرد. يحتفظ زور AI بآخر %1$d طلبًا للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
+        <item quantity="one">غير محفوظ لهذا الرد. يحتفظ زور AI بآخر طلب واحد للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
+        <item quantity="two">غير محفوظ لهذا الرد. يحتفظ زور AI بآخر طلبين للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
+        <item quantity="few">غير محفوظ لهذا الرد. يحتفظ زور AI بآخر %1$d طلبات للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
+        <item quantity="many">غير محفوظ لهذا الرد. يحتفظ زور AI بآخر %1$d طلبًا للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
+        <item quantity="other">غير محفوظ لهذا الرد. يحتفظ زور AI بآخر %1$d طلبًا للمحادثات الأخيرة في الذاكرة فقط، لا على القرص أبدًا، فلا يمكن عرض الردود الأقدم وردود ما قبل آخر بدء للتطبيق.</item>
     </plurals>
     <string name="chat_sent_copied">نُسخ</string>
     <string name="chat_sent_copy_text">نسخ النص</string>
@@ -1247,8 +1247,8 @@
     <string name="chat_helper_reason_budget">بلغ ميزانية المهمة</string>
     <string name="chat_helper_reason_early">توقف مبكرًا</string>
     <string name="chat_helper_not_started">لم يبدأ</string>
-    <string name="chat_helper_task">مهمة من المساعد الرئيسي</string>
-    <string name="chat_helper_follow_up">متابعة من المساعد الرئيسي</string>
+    <string name="chat_helper_task">مهمة من زور AI الرئيسي</string>
+    <string name="chat_helper_follow_up">متابعة من زور AI الرئيسي</string>
     <string name="chat_helper_your_note">ملاحظتك</string>
     <string name="chat_helper_working">يعمل</string>
     <string name="chat_helper_steer_title">توجيه %1$s</string>
@@ -1259,7 +1259,7 @@
     <string name="chat_helper_continued">تابَع</string>
     <string name="chat_helper_failed">فشل</string>
     <string name="chat_temporary_no_memory_title">لا ذاكرة</string>
-    <string name="chat_temporary_no_memory_body">المساعد لا يقرأ أو يحفظ ذاكرة هنا، ولا ينظر إلى محادثاتك الأخرى، ولا يتعلم مهارات منها.</string>
+    <string name="chat_temporary_no_memory_body">زور AI لا يقرأ أو يحفظ ذاكرة هنا، ولا ينظر إلى محادثاتك الأخرى، ولا يتعلم مهارات منها.</string>
     <string name="chat_temporary_deleted_title">تُحذف عند مغادرتك</string>
     <string name="chat_temporary_deleted_body">ليست في قائمة محادثاتك أو البحث. مهمة لا تزال تعمل تنهي أولًا، حتى 24 ساعة.</string>
     <string name="chat_temporary_files_title">الملفات تبقى</string>
@@ -1316,19 +1316,19 @@
     <string name="chat_voice_deny">ارفض</string>
     <string name="chat_voice_allow">اسمح</string>
     <string name="chat_voice_needs_mic">الوضع الصوتي يحتاج الميكروفون</string>
-    <string name="chat_voice_privacy">المساعد يستمع فقط بينما تعرض هذه الشاشة «الميكروفون مشغل»، وفقط بينما المساعد مفتوح. يتحول الكلام إلى نص (على الهاتف متى أمكن)؛ لا يُحفظ صوت.</string>
+    <string name="chat_voice_privacy">زور AI يستمع فقط بينما تعرض هذه الشاشة «الميكروفون مشغل»، وفقط بينما زور AI مفتوح. يتحول الكلام إلى نص (على الهاتف متى أمكن)؛ لا يُحفظ صوت.</string>
     <string name="chat_voice_allow_mic">السماح بالميكروفون</string>
     <string name="chat_voice_not_now">ليس الآن</string>
     <string name="chat_voice_listening">يستمع…</string>
     <string name="chat_voice_allow_or_deny">السماح أم الرفض؟</string>
     <string name="chat_voice_say_confirm">قل «أكّد» للسماح</string>
     <string name="chat_voice_speaking">يتحدث</string>
-    <string name="chat_voice_locus_asks">المساعد يسأل</string>
+    <string name="chat_voice_locus_asks">زور AI يسأل</string>
     <string name="chat_voice_tap_answer">انقر للإجابة</string>
     <string name="chat_voice_paused">متوقف</string>
     <string name="chat_voice_stopped">توقف الوضع الصوتي</string>
     <string name="chat_voice_ended">انتهى</string>
-    <string name="chat_voice_working_hint">انقر لإخبار المساعد بشيء بينما يعمل.</string>
+    <string name="chat_voice_working_hint">انقر لإخبار زور AI بشيء بينما يعمل.</string>
     <string name="chat_voice_tap_stop">توقف عن الكلام واستمع</string>
     <string name="chat_voice_tap_done">انتهيت من الكلام</string>
     <string name="chat_voice_tap_go_on">تابع</string>
@@ -1551,12 +1551,12 @@
         <item quantity="many">مُسح %1$d · وفّرت ≈%2$s رمزًا</item>
         <item quantity="other">مُسح %1$d · وفّرت ≈%2$s رمزًا</item>
     </plurals>
-    <string name="chat_helper_note">%1$s حصل المساعد الرئيسي على ما كان لديه: آخر رده ونتائج أدواته والملفات التي غيّرها، موسومة كجزئية. يمكن للمساعد متابعته من هنا.</string>
+    <string name="chat_helper_note">%1$s حصل زور AI الرئيسي على ما كان لديه: آخر رده ونتائج أدواته والملفات التي غيّرها، موسومة كجزئية. يمكن للمساعد متابعته من هنا.</string>
     <string name="chat_helper_note_timeout">بلغ حد وقت المساعد (الإعدادات ← الوكيل ← المساعدون) قبل الإنهاء.</string>
     <string name="chat_helper_note_cancelled">أُوقف قبل الإنهاء.</string>
     <string name="chat_helper_note_tokens">استنفد حصة رموزه قبل الإنهاء.</string>
     <string name="chat_helper_note_steps">بلغ حد خطواته قبل الإنهاء.</string>
-    <string name="chat_helper_note_budget">بلغت المهمة ميزانيتها قبل أن ينهي المساعد.</string>
+    <string name="chat_helper_note_budget">بلغت المهمة ميزانيتها قبل أن ينهي زور AI.</string>
     <string name="chat_helper_note_early">توقف قبل الإنهاء.</string>
     <string name="chat_remote_removed_machine">جهاز محذوف</string>
     <string name="chat_remote_error_reach">تعذّر الوصول إلى %1$s: %2$s</string>
@@ -1609,7 +1609,7 @@
     <string name="chat_checks_check_stopped_n">الفحص · توقف في التشغيلة %1$d من %1$d</string>
     <string name="chat_history_rewind">إرجاع إلى هنا</string>
     <string name="chat_history_summarise">تلخيص من هنا</string>
-    <string name="chat_history_unavailable_running">ليس بينما يعمل المساعد</string>
+    <string name="chat_history_unavailable_running">ليس بينما يعمل زور AI</string>
     <string name="chat_rewind_unavailable_first">الرسالة الأولى: استخدم تحرير لتغييرها</string>
     <string name="chat_rewind_unavailable_nothing_after">لا شيء بعد هذا الرد</string>
     <string name="chat_rewind_unavailable_branch">ليس على الفرع الظاهر</string>
@@ -1627,7 +1627,7 @@
     <string name="chat_rewind_file_changed_since">تغير منذ ذلك: يُترك كما هو</string>
     <string name="chat_rewind_file_gone">النسخة السابقة لم تعد في سلة المهملات</string>
     <string name="chat_rewind_trash_note">الموجود الآن ينتقل إلى سلة مهملات مساحة العمل أولًا، فلا يضيع شيء.</string>
-    <string name="chat_rewind_changed_since_title">تغير خارج المساعد منذ ذلك</string>
+    <string name="chat_rewind_changed_since_title">تغير خارج زور AI منذ ذلك</string>
     <string name="chat_rewind_gone_title">لا يمكن إعادته</string>
     <string name="chat_rewind_effects_title">يبقى كما هو</string>
     <plurals name="chat_rewind_more">
@@ -1670,12 +1670,12 @@
         <item quantity="other">يعود %1$d ملف</item>
     </plurals>
     <plurals name="chat_rewind_changed_since_body">
-        <item quantity="zero">تغير %1$d ملف بعد أن تركه المساعد (بواسطتك أو أمر أو تطبيق آخر). المساعد يتركه كما هو.</item>
-        <item quantity="one">تغير ملف واحد بعد أن تركه المساعد (بواسطتك أو أمر أو تطبيق آخر). المساعد يتركه كما هو.</item>
-        <item quantity="two">تغير ملفان بعد أن تركهما المساعد (بواسطتك أو أمر أو تطبيق آخر). المساعد يتركهما كما هما.</item>
-        <item quantity="few">تغيرت %1$d ملفات بعد أن تركها المساعد (بواسطتك أو أمر أو تطبيق آخر). المساعد يتركها كما هي.</item>
-        <item quantity="many">تغير %1$d ملفًا بعد أن تركها المساعد (بواسطتك أو أمر أو تطبيق آخر). المساعد يتركها كما هي.</item>
-        <item quantity="other">تغير %1$d ملف بعد أن تركها المساعد (بواسطتك أو أمر أو تطبيق آخر). المساعد يتركها كما هي.</item>
+        <item quantity="zero">تغير %1$d ملف بعد أن تركه زور AI (بواسطتك أو أمر أو تطبيق آخر). زور AI يتركه كما هو.</item>
+        <item quantity="one">تغير ملف واحد بعد أن تركه زور AI (بواسطتك أو أمر أو تطبيق آخر). زور AI يتركه كما هو.</item>
+        <item quantity="two">تغير ملفان بعد أن تركهما زور AI (بواسطتك أو أمر أو تطبيق آخر). زور AI يتركهما كما هما.</item>
+        <item quantity="few">تغيرت %1$d ملفات بعد أن تركها زور AI (بواسطتك أو أمر أو تطبيق آخر). زور AI يتركها كما هي.</item>
+        <item quantity="many">تغير %1$d ملفًا بعد أن تركها زور AI (بواسطتك أو أمر أو تطبيق آخر). زور AI يتركها كما هي.</item>
+        <item quantity="other">تغير %1$d ملف بعد أن تركها زور AI (بواسطتك أو أمر أو تطبيق آخر). زور AI يتركها كما هي.</item>
     </plurals>
     <plurals name="chat_rewind_effects_command">
         <item quantity="zero">عمل %1$d أمر صدفة بعد هذا؛ آثاره تبقى.</item>
@@ -1777,7 +1777,7 @@
     <string name="chat_imported_marker">مستوردة من %1$s</string>
     <string name="chat_imported_title">أرشيف للقراءة فقط</string>
     <string name="chat_imported_body">مستوردة من %1$s؛ بدأت في %2$s. لا يمكن متابعتها هنا، لكن محادثة جديدة يمكنها قراءتها.</string>
-    <string name="chat_imported_continue">متابعة في المساعد</string>
+    <string name="chat_imported_continue">متابعة في زور AI</string>
     <string name="chat_imported_continue_draft">تابع من محادثتي «%1$s»، المستوردة من %2$s (المعرّف %3$s): اقرأها بـ chat_history_read أولًا.</string>
     <plurals name="chat_waiting_title">
         <item quantity="zero">%1$d محادثة تنتظرك</item>
@@ -1830,7 +1830,7 @@
     <string name="chat_needs_you_dismiss">تجاهل</string>
     <string name="chat_needs_you_running">يعمل الآن</string>
     <string name="chat_needs_you_failed">وُوفق عليه، لكنه فشل أو أُوقف</string>
-    <string name="chat_needs_you_interrupted">أُغلق المساعد بينما يعمل: تحقق من حدوثه</string>
+    <string name="chat_needs_you_interrupted">أُغلق زور AI بينما يعمل: تحقق من حدوثه</string>
     <string name="chat_needs_you_stale">من نسخة احتياطية مستعادة: لن يعمل</string>
     <string name="chat_needs_you_result_new">نتيجة جديدة</string>
     <string name="chat_needs_you_result_done">تم</string>
@@ -1847,7 +1847,7 @@
     <string name="chat_needs_you_show_less">إظهار أقل</string>
     <string name="chat_needs_you_ran">تم. محادثته فيها النتيجة.</string>
     <string name="chat_needs_you_ran_failed">عمل لكنه فشل. محادثته فيها الخطأ.</string>
-    <string name="chat_needs_you_blocked">فحوص المساعد أوقفته، فلم يعمل. محادثته تقول السبب.</string>
+    <string name="chat_needs_you_blocked">فحوص زور AI أوقفته، فلم يعمل. محادثته تقول السبب.</string>
     <string name="chat_needs_you_expired_message">انتهى، فلم يعمل.</string>
     <string name="chat_needs_you_gone">أُجيب عنه بالفعل.</string>
     <string name="chat_needs_you_busy">محادثته تعمل. حاول مجددًا عندما تنتهي.</string>
@@ -1859,30 +1859,30 @@
     <string name="chat_rule_finish_passed">القاعدة «%1$s» نجحت قبل الإنهاء</string>
     <string name="chat_rule_after_edit_failed">القاعدة «%1$s» فشلت بعد تعديل (رمز الخروج %2$d)</string>
     <string name="chat_rule_finish_failed">القاعدة «%1$s» فشلت قبل الإنهاء (رمز الخروج %2$d)</string>
-    <string name="chat_rule_finish_failed_final">القاعدة «%1$s» لا تزال تفشل (رمز الخروج %2$d)؛ المساعد توقف عن إعادة المساعد</string>
+    <string name="chat_rule_finish_failed_final">القاعدة «%1$s» لا تزال تفشل (رمز الخروج %2$d)؛ زور AI توقف عن إعادة زور AI</string>
     <string name="chat_rule_passed">نجحت</string>
     <string name="chat_rule_failed">فشلت</string>
     <string name="chat_rule_output">المخرجات</string>
     <string name="chat_rules_title">القواعد</string>
     <string name="chat_rules_add">إضافة قاعدة</string>
-    <string name="chat_rules_suspended_title">قواعد غيّرت خارج المساعد</string>
+    <string name="chat_rules_suspended_title">قواعد غيّرت خارج زور AI</string>
     <string name="chat_rules_suspended_banner">القواعد المعلقة لا تفعل شيئًا. افتح كل واحدة واقرأها واستأنفها إن كانت لك.</string>
     <string name="chat_rules_no_linux">Linux غير مثبت، فالقواعد التي تشغل أوامر غير نشطة. قواعد الحظر لا تزال سارية.</string>
     <string name="chat_rules_no_linux_short">Linux غير مثبت: هذه القاعدة لن تعمل حتى يُثبّت.</string>
     <string name="chat_rules_open_linux">فتح الملفات</string>
     <string name="chat_rules_empty_title">لا قواعد بعد</string>
-    <string name="chat_rules_empty_body">شغّل فحصًا بعد أن يحرر المساعد الملفات أو قبل أن ينهي، أو احظر أوامر يجب ألا يشغلها أبدًا. الأوامر تعمل فقط في Linux هذا المشروع، لا عبر الشبكة أبدًا.</string>
+    <string name="chat_rules_empty_body">شغّل فحصًا بعد أن يحرر زور AI الملفات أو قبل أن ينهي، أو احظر أوامر يجب ألا يشغلها أبدًا. الأوامر تعمل فقط في Linux هذا المشروع، لا عبر الشبكة أبدًا.</string>
     <string name="chat_rules_trigger_after_edit">بعد تعديل</string>
     <string name="chat_rules_trigger_before_finish">قبل الإنهاء</string>
     <string name="chat_rules_trigger_before_command">قبل أمر</string>
-    <string name="chat_rules_trigger_after_edit_note">تشغل أمرًا بعد أن يغير المساعد ملفات مطابقة. المساعد يقرأ مخرجاته.</string>
-    <string name="chat_rules_trigger_before_finish_note">تشغل أمرًا عندما يوشك المساعد على إنهاء مهمة. إن فشل، يحصل المساعد على محاولتين إضافيتين.</string>
-    <string name="chat_rules_trigger_before_command_note">تحظر الأوامر المطابقة قبل عملها، وتخبر المساعد بالسبب.</string>
-    <string name="chat_rules_footer">أنت وحدك تستطيع إضافة القواعد أو تغييرها، هنا. المساعد لا يرى هذه القائمة ولا يحررها. قاعدة غيّرت خارج المساعد تُعلّق حتى تفحصها.</string>
+    <string name="chat_rules_trigger_after_edit_note">تشغل أمرًا بعد أن يغير زور AI ملفات مطابقة. زور AI يقرأ مخرجاته.</string>
+    <string name="chat_rules_trigger_before_finish_note">تشغل أمرًا عندما يوشك زور AI على إنهاء مهمة. إن فشل، يحصل زور AI على محاولتين إضافيتين.</string>
+    <string name="chat_rules_trigger_before_command_note">تحظر الأوامر المطابقة قبل عملها، وتخبر زور AI بالسبب.</string>
+    <string name="chat_rules_footer">أنت وحدك تستطيع إضافة القواعد أو تغييرها، هنا. زور AI لا يرى هذه القائمة ولا يحررها. قاعدة غيّرت خارج زور AI تُعلّق حتى تفحصها.</string>
     <string name="chat_rules_switch">استخدام القاعدة «%1$s»</string>
     <string name="chat_rules_any_command">كل أمر</string>
     <string name="chat_rules_any_file">أي ملف</string>
-    <string name="chat_rules_tells_agent">تخبر المساعد: %1$s</string>
+    <string name="chat_rules_tells_agent">تخبر زور AI: %1$s</string>
     <string name="chat_rules_chip_suspended">معلقة</string>
     <string name="chat_rules_chip_off">معطلة</string>
     <string name="chat_rules_chip_inactive">تحتاج Linux</string>
@@ -1891,7 +1891,7 @@
     <string name="chat_rules_edit">تحرير القاعدة</string>
     <string name="chat_rules_save">حفظ</string>
     <string name="chat_rules_resume">استئناف</string>
-    <string name="chat_rules_suspended_editor">هذه القاعدة غيّرت خارج المساعد. اقرأها كاملة قبل استئنافها؛ احذفها إن لم تكتبها.</string>
+    <string name="chat_rules_suspended_editor">هذه القاعدة غيّرت خارج زور AI. اقرأها كاملة قبل استئنافها؛ احذفها إن لم تكتبها.</string>
     <string name="chat_rules_name">الاسم</string>
     <string name="chat_rules_name_hint">فحص بعد التعديل</string>
     <string name="chat_rules_when">متى</string>
@@ -1904,12 +1904,12 @@
     <string name="chat_rules_timeout_help">من %1$d إلى %2$d. يُحتسب في ميزانية وقت المهمة.</string>
     <string name="chat_rules_pattern">الأوامر المطابقة (اختياري)</string>
     <string name="chat_rules_pattern_help">يوجد في أي موضع من الأمر؛ * تعني أي نص. فارغ: كل أمر.</string>
-    <string name="chat_rules_message">أخبر المساعد</string>
+    <string name="chat_rules_message">أخبر زور AI</string>
     <string name="chat_rules_message_hint">لا تدفع إلى main أبدًا؛ افتح طلب سحب بدلًا من ذلك.</string>
-    <string name="chat_rules_message_help">الأمر لا يعمل. المساعد يقرأ هذا ويُخبر ألا يلتف عليه.</string>
+    <string name="chat_rules_message_help">الأمر لا يعمل. زور AI يقرأ هذا ويُخبر ألا يلتف عليه.</string>
     <string name="chat_rules_problem_name">أعطِ القاعدة اسمًا.</string>
     <string name="chat_rules_problem_command">اكتب الأمر المراد تشغيله.</string>
-    <string name="chat_rules_problem_message">اكتب ما يُخبر به المساعد.</string>
+    <string name="chat_rules_problem_message">اكتب ما يُخبر به زور AI.</string>
     <string name="chat_rules_problem_timeout">حد الوقت يجب أن يكون عدد ثوانٍ ضمن النطاق.</string>
     <string name="chat_rules_problem_too_long">حقل طويل جدًا.</string>
     <string name="chat_rules_delete">حذف القاعدة</string>
@@ -1925,7 +1925,7 @@
         <item quantity="many">%1$s · %2$d معلقة</item>
         <item quantity="other">%1$s · %2$d معلقة</item>
     </plurals>
-    <string name="chat_projecteditor_rules_note">أوامر تعمل بعد تعديل أو قبل أن ينهي المساعد، وأوامر تُحظر.</string>
+    <string name="chat_projecteditor_rules_note">أوامر تعمل بعد تعديل أو قبل أن ينهي زور AI، وأوامر تُحظر.</string>
     <plurals name="chat_projecteditor_rules_count">
         <item quantity="zero">%1$d قاعدة</item>
         <item quantity="one">قاعدة واحدة</item>
@@ -1990,7 +1990,7 @@
     <string name="chat_publish_sandboxed">معزولة · بلا شبكة</string>
     <string name="chat_publish_removed_note">استُبدل بـ [secret] قبل أن يغادر أي شيء الهاتف.</string>
     <string name="chat_publish_blocked_title">لا يمكن نشر هذه الصفحة</string>
-    <string name="chat_publish_blocked">لا تزال تحوي قيمة من خزانتك بعد التنقية، فلن يرفعها المساعد. أزلها من المحادثة أو الصفحة وحاول مجددًا.</string>
+    <string name="chat_publish_blocked">لا تزال تحوي قيمة من خزانتك بعد التنقية، فلن يرفعها زور AI. أزلها من المحادثة أو الصفحة وحاول مجددًا.</string>
     <string name="chat_publish_confirm_title">نشر هذه الصفحة؟</string>
     <string name="chat_publish_public_title">صفحة عامة</string>
     <string name="chat_publish_public">أي شخص لديه الرابط يستطيع رؤيتها. ليست مدرجة في أي مكان، لكن الروابط تُتداول.</string>
@@ -2019,9 +2019,9 @@
     <string name="chat_publish_page_meta">%1$s · %2$s</string>
     <string name="chat_publish_unpublish">إلغاء النشر</string>
     <string name="chat_publish_unpublish_title">إلغاء نشر هذه الصفحة؟</string>
-    <string name="chat_publish_unpublish_netlify">يحذف المساعد موقع Netlify الذي أنشأه لهذه الصفحة. %1$s يتوقف عن العمل.</string>
-    <string name="chat_publish_unpublish_cloudflare">يحذف المساعد عامل Cloudflare الذي أنشأه لهذه الصفحة. %1$s يتوقف عن العمل.</string>
-    <string name="chat_publish_unpublish_vercel">يحذف المساعد مشروع Vercel الذي أنشأه لهذه الصفحة. %1$s يتوقف عن العمل.</string>
+    <string name="chat_publish_unpublish_netlify">يحذف زور AI موقع Netlify الذي أنشأه لهذه الصفحة. %1$s يتوقف عن العمل.</string>
+    <string name="chat_publish_unpublish_cloudflare">يحذف زور AI عامل Cloudflare الذي أنشأه لهذه الصفحة. %1$s يتوقف عن العمل.</string>
+    <string name="chat_publish_unpublish_vercel">يحذف زور AI مشروع Vercel الذي أنشأه لهذه الصفحة. %1$s يتوقف عن العمل.</string>
     <string name="chat_publish_unpublished">أُلغي النشر</string>
     <string name="chat_publish_unpublish_failed">تعذّر إلغاء النشر</string>
     <string name="chat_publish_remove_netlify">لإزالته بنفسك: في Netlify، افتح الموقع %1$s، ثم Site configuration ← Delete this site.</string>
@@ -2033,8 +2033,8 @@
     <string name="chat_share_publish_note">صفحة على حسابك الخاص في Netlify أو Cloudflare أو Vercel يستطيع أي شخص لديه الرابط فتحها.</string>
     <string name="chat_share_publish">نشر…</string>
     <string name="chat_publish_page_you">أنت</string>
-    <string name="chat_publish_page_subtitle">%1$s · نُشرت من المساعد</string>
-    <string name="chat_publish_page_no_date">نُشرت من المساعد</string>
+    <string name="chat_publish_page_subtitle">%1$s · نُشرت من زور AI</string>
+    <string name="chat_publish_page_no_date">نُشرت من زور AI</string>
     <string name="chat_publish_page_summarised">لُخّصت الرسائل السابقة هنا.</string>
     <string name="chat_publish_page_attached">مرفق: %1$s</string>
     <string name="chat_publish_page_sent">أُرسل %1$s</string>
@@ -2076,22 +2076,22 @@
     <string name="chat_page_see">رؤية الصفحة</string>
     <string name="chat_page_title">الصفحة في هذه الخطوة</string>
     <string name="chat_page_loading">تحميل الصفحة</string>
-    <string name="chat_page_failed">تعذّر على المساعد قراءة ما احتفظ به من هذه الصفحة.</string>
+    <string name="chat_page_failed">تعذّر على زور AI قراءة ما احتفظ به من هذه الصفحة.</string>
     <string name="chat_page_retry">حاول مجددًا</string>
     <string name="chat_page_no_picture">لا صورة: المتصفح لم يكن على الشاشة في هذه الخطوة.</string>
-    <string name="chat_page_text_label">ما قرأه المساعد على الصفحة</string>
+    <string name="chat_page_text_label">ما قرأه زور AI على الصفحة</string>
     <string name="chat_page_private">مُحتفظ به على هذا الهاتف لك وحدك، ويُحذف مع المحادثة. لا يُرسل إلى النموذج مجددًا أبدًا.</string>
     <string name="chat_page_not_kept_title">غير محفوظ</string>
-    <string name="chat_page_not_kept_message">لا نسخة لدى المساعد من هذه الصفحة. يحتفظ بأحدث صفحات كل محادثة، لا تلك من قبل إضافة هذا، أو من نسخة احتياطية مستعادة أو محادثة منسوخة. تفاصيل الخطوة لا تزال تعرض ما قرأه.</string>
+    <string name="chat_page_not_kept_message">لا نسخة لدى زور AI من هذه الصفحة. يحتفظ بأحدث صفحات كل محادثة، لا تلك من قبل إضافة هذا، أو من نسخة احتياطية مستعادة أو محادثة منسوخة. تفاصيل الخطوة لا تزال تعرض ما قرأه.</string>
     <string name="chat_page_when">شوهدت %1$s</string>
     <string name="chat_page_picture">الصفحة كما بدت</string>
-    <string name="chat_clip_request">طلب المساعد</string>
+    <string name="chat_clip_request">طلب زور AI</string>
     <string name="chat_clip_code">شيفرة</string>
-    <string name="chat_clip_error">خطأ المساعد</string>
+    <string name="chat_clip_error">خطأ زور AI</string>
     <string name="chat_clip_link">رابط</string>
     <string name="chat_export_untitled">محادثة</string>
-    <string name="chat_export_dated">%1$s · صُدّرت من المساعد</string>
-    <string name="chat_export_undated">صُدّرت من المساعد</string>
+    <string name="chat_export_dated">%1$s · صُدّرت من زور AI</string>
+    <string name="chat_export_undated">صُدّرت من زور AI</string>
     <string name="chat_export_speaker">%1$s:</string>
     <string name="chat_export_summarised">لُخّصت الرسائل السابقة هنا توفيرًا للمساحة.</string>
     <string name="chat_export_ran_anyway">شغّلت الاستدعاء المحجوب على أي حال: %1$s</string>
@@ -2108,13 +2108,13 @@
     <string name="chat_export_receipt">إيصال المهمة: %1$s</string>
     <string name="chat_voice_say_tap_to_talk">انقر لتتحدث</string>
     <string name="chat_voice_say_nothing_heard">لم أسمع شيئًا. انقر لتتحدث</string>
-    <string name="chat_voice_say_note_ack">فهمت. سيقرأ المساعد ذلك بعد هذه الخطوة.</string>
+    <string name="chat_voice_say_note_ack">فهمت. سيقرأ زور AI ذلك بعد هذه الخطوة.</string>
     <string name="chat_voice_say_no_reply">انتهت المهمة بلا رد ليُقرأ.</string>
     <string name="chat_voice_say_mic_needed">الوضع الصوتي يحتاج الميكروفون. اسمح به، ثم انقر للمحاولة مجددًا.</string>
-    <string name="chat_voice_say_paused_transient">متوقف بينما يستخدم تطبيق آخر الصوت. يتابع المساعد عندما ينتهي.</string>
+    <string name="chat_voice_say_paused_transient">متوقف بينما يستخدم تطبيق آخر الصوت. يتابع زور AI عندما ينتهي.</string>
     <string name="chat_voice_say_paused_focus">متوقف لأن تطبيقًا آخر يشغل صوتًا. انقر للمتابعة.</string>
-    <string name="chat_voice_say_paused_background">متوقف بينما كان المساعد في الخلفية. انقر للمتابعة.</string>
-    <string name="chat_voice_say_did_not_start">المساعد لم يبدأ بذلك.</string>
+    <string name="chat_voice_say_paused_background">متوقف بينما كان زور AI في الخلفية. انقر للمتابعة.</string>
+    <string name="chat_voice_say_did_not_start">زور AI لم يبدأ بذلك.</string>
     <string name="chat_voice_say_needs_screen">%1$s تحقق من المحادثة، ثم انقر للتحدث مجددًا.</string>
     <string name="chat_voice_say_recognizer_busy">تطبيق آخر يستخدم التعرف على الكلام. انقر للمحاولة مجددًا.</string>
     <string name="chat_voice_say_answering">إجابة</string>
@@ -2127,14 +2127,14 @@
     <string name="chat_voice_say_went_wrong">حدث خطأ. %1$s</string>
     <string name="chat_voice_say_first_status">يعمل عليه. %1$s.</string>
     <string name="chat_voice_say_status">%1$s.</string>
-    <string name="chat_voice_say_tap_memory">هذا يغير ما يتذكره المساعد، والملاحظة على الشاشة، فهو يحتاج نظرة ونقرة.</string>
+    <string name="chat_voice_say_tap_memory">هذا يغير ما يتذكره زور AI، والملاحظة على الشاشة، فهو يحتاج نظرة ونقرة.</string>
     <string name="chat_voice_say_tap_reviewer">مراجع الأمان علّم هذا، فهو يحتاج نقرة.</string>
     <string name="chat_voice_say_tap_unknown">هذا يحتاج نقرة.</string>
     <string name="chat_voice_say_tap_must_confirm">هذا يشبه دفعة أو إجراء آخر يجب تأكيده، فهو يحتاج نقرة.</string>
-    <string name="chat_voice_say_tap_tainted">قرأ المساعد محتوى خارجيًا خلال هذه المهمة، فهذا يحتاج نقرة.</string>
+    <string name="chat_voice_say_tap_tainted">قرأ زور AI محتوى خارجيًا خلال هذه المهمة، فهذا يحتاج نقرة.</string>
     <string name="chat_voice_say_tap_private_data">قرأت هذه المهمة بياناتك الخاصة وهذا يفتح عنوانًا جديدًا، فهو يحتاج نقرة.</string>
     <string name="chat_voice_say_tap_scope">هذا يتجاوز ما أُعدت له المهمة، فهو يحتاج نقرة.</string>
-    <string name="chat_voice_say_locus_wants">المساعد يريد: %1$s</string>
+    <string name="chat_voice_say_locus_wants">زور AI يريد: %1$s</string>
     <string name="chat_voice_say_helper_wants">%1$s يريد: %2$s</string>
     <string name="chat_voice_say_ask_prompt">%1$s. قل اسمح، أو ارفض.</string>
     <string name="chat_voice_say_confirm_prompt">للسماح به، قل أكّد. أو قل لا.</string>
@@ -2163,7 +2163,7 @@
     <string name="chat_voice_say_prefer_offline_note">طُلب البقاء على الهاتف؛ فعل ذلك من عدمه عائد لذلك التطبيق.</string>
     <string name="chat_voice_say_online_note">قد يرسل هذا المتعرف صوتك إلى خدمته الخاصة.</string>
     <string name="chat_voice_say_blocked_model">نموذج المحادثة لا يستطيع قبول تلك الرسالة.</string>
-    <string name="chat_voice_say_blocked_heat">الهاتف حار أو في موفر البطارية، فالمساعد يسأل قبل رد محلي.</string>
+    <string name="chat_voice_say_blocked_heat">الهاتف حار أو في موفر البطارية، فزور AI يسأل قبل رد محلي.</string>
     <string name="chat_speech_code">كتلة شيفرة.</string>
     <string name="chat_speech_table">جدول.</string>
     <string name="chat_speech_link">رابط</string>

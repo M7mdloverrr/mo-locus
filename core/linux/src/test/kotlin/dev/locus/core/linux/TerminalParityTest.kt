@@ -41,7 +41,7 @@ class TerminalParityTest {
     }
 
     @Test
-    fun `the shell hides Al-Musaed's processes and the binder devices`() {
+    fun `the shell hides Zoor AI's processes and the binder devices`() {
         val bindings = guest.loginShell("/workspace", hasBash = false).zipWithNext().filter { it.first == "-b" }.map { it.second }
         listOf(77, 4321, 4322).forEach { assertTrue("${paths.shadow}:/proc/$it" in bindings, "/proc/$it is not hidden") }
         assertTrue("${paths.shadow}:/dev/binder" in bindings)

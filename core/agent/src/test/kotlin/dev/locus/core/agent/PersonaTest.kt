@@ -22,9 +22,9 @@ class PersonaTest {
 
     @Test
     fun `defaults to Locus with no persona files`() {
-        assertEquals("Al-Musaed", home.agentName())
+        assertEquals("Zoor AI", home.agentName())
         val prompt = SystemPrompt.build("", home.snapshot())
-        assertTrue(prompt.startsWith("You are Al-Musaed,"))
+        assertTrue(prompt.startsWith("You are Zoor AI,"))
         assertFalse("<soul" in prompt)
         assertTrue("Never ask the user to paste a key or token" in prompt)
     }
@@ -46,7 +46,7 @@ class PersonaTest {
     fun `name comes only from the identity block, not from a skill called name`() {
         home.draftSkill("name", "A skill whose catalog line looks like a name field.", "x", emptyMap())
         home.approveSkill("name")
-        assertEquals("Al-Musaed", SystemPrompt.nameFromSnapshot(home.snapshot()))
+        assertEquals("Zoor AI", SystemPrompt.nameFromSnapshot(home.snapshot()))
     }
 
     @Test

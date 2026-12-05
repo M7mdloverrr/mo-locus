@@ -25,12 +25,12 @@ interface UpdatePlatform {
     fun archive(file: File): ApkCheck.Facts?
 
     /**
-     * The app store that installed Al-Musaed, by name ("F-Droid"), when it's one that updates apps itself;
+     * The app store that installed Zoor AI, by name ("F-Droid"), when it's one that updates apps itself;
      * null for a sideload (browser, file manager, adb).
      */
     fun storeInstaller(): String?
 
-    /** Whether the user lets Al-Musaed install apps ("Install unknown apps"). */
+    /** Whether the user lets Zoor AI install apps ("Install unknown apps"). */
     fun canInstall(): Boolean
 
     /** Hands [file] to Android's installer; the outcome arrives at [UpdateInstallReceiver]. */
@@ -43,7 +43,7 @@ interface UpdatePlatform {
     fun clearNotification()
 }
 
-/** Installers that keep Al-Musaed updated themselves, by package (docs/design/updates.md, "Stores"). */
+/** Installers that keep Zoor AI updated themselves, by package (docs/design/updates.md, "Stores"). */
 object StoreInstallers {
     val names = mapOf(
         "org.fdroid.fdroid" to "F-Droid",

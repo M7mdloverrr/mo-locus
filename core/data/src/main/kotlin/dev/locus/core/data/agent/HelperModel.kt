@@ -116,7 +116,7 @@ class HelperModel @Inject constructor(
 
     companion object {
         /**
-         * The effort for quick side jobs. `low` because every route Al-Musaed sends effort on takes it: Anthropic
+         * The effort for quick side jobs. `low` because every route Zoor AI sends effort on takes it: Anthropic
          * (low / medium / high / xhigh / max), OpenAI (not every model takes `minimal` or `none`: GPT-6.1 Sol
          * takes neither, reasoning guide) and Gemini's compatible endpoint (where 2.5's `low` and `minimal` are
          * the same 1,024-token budget). Models without the setting don't get it (each adapter checks).
@@ -162,7 +162,7 @@ class HelperModel @Inject constructor(
 
         private val SMALL_TALK = setOf(
             "hi", "hii", "hello", "hey", "heya", "hiya", "yo", "howdy", "sup", "gm", "hola", "bonjour", "hallo", "ciao", "namaste", "salut",
-            "there", "locus", "al", "musaed", "good", "morning", "afternoon", "evening", "night", "how", "are", "you", "u", "doing", "what's", "whats", "up",
+            "there", "locus", "al", "musaed", "zoor", "good", "morning", "afternoon", "evening", "night", "how", "are", "you", "u", "doing", "what's", "whats", "up",
             "thanks", "thank", "thx", "ty", "ok", "okay", "cool", "nice", "great", "test", "testing", "ping",
         )
 

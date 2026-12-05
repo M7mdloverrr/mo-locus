@@ -65,10 +65,10 @@ enum class ProposalState {
     /** Too old: shown so the user knows it never ran, with Dismiss. */
     EXPIRED,
 
-    /** Approved, but it failed or Al-Musaed's checks stopped it; with Dismiss. */
+    /** Approved, but it failed or Zoor AI's checks stopped it; with Dismiss. */
     FAILED,
 
-    /** Al-Musaed closed while it ran; it may or may not have happened. With Dismiss. */
+    /** Zoor AI closed while it ran; it may or may not have happened. With Dismiss. */
     INTERRUPTED,
 
     /** It came back with a restored backup and can't be run. With Dismiss. */

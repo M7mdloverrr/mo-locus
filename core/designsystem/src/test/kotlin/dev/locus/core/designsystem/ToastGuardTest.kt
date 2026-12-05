@@ -30,7 +30,7 @@ class ToastGuardTest {
             offenders.isEmpty(),
             "Use Locus.feedback (or the screen's LocusFeedback passed down) instead of a Toast:\n" +
                 offenders.joinToString("\n") { "  $it" } +
-                "\nA message that fires as Al-Musaed goes to the background may use toastFeedback(context) with `// toast: <reason>`.",
+                "\nA message that fires as Zoor AI goes to the background may use toastFeedback(context) with `// toast: <reason>`.",
         )
     }
 

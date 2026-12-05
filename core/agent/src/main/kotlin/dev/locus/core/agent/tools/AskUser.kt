@@ -173,7 +173,7 @@ class AskUser(private val asker: UserAsker) : Tool {
             "continue with what's safe without it, or say in your reply what you need from them."
         const val NO_ANSWER = "No answer: the user didn't reply within 30 minutes. Don't assume an answer for anything with " +
             "consequences; continue only with what's safe, or end your turn and say what you need."
-        const val RESTARTED = "The user didn't answer: Al-Musaed was restarted while the question was open. Ask again if you still need it."
+        const val RESTARTED = "The user didn't answer: Zoor AI was restarted while the question was open. Ask again if you still need it."
 
         private const val CHOSE = "The user chose: "
         private const val WROTE = "The user wrote: "

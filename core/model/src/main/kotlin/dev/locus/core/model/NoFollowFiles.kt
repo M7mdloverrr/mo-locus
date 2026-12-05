@@ -130,7 +130,7 @@ object NoFollowFiles {
         val target = file.absoluteFile.toPath().normalize()
         if (target == base || !target.startsWith(base)) throw IOException("$file isn't inside $root")
         folders(base, target.parent, create = true)
-        if (Files.isSymbolicLink(target)) throw LinkException("${base.relativize(target)} is a link; Al-Musaed won't write through it.")
+        if (Files.isSymbolicLink(target)) throw LinkException("${base.relativize(target)} is a link; Zoor AI won't write through it.")
         if (Files.isDirectory(target, LinkOption.NOFOLLOW_LINKS)) throw IOException("${base.relativize(target)} is a folder.")
         var created = !Files.exists(target, LinkOption.NOFOLLOW_LINKS)
         val opened = try {
@@ -140,7 +140,7 @@ object NoFollowFiles {
             created = false
             opener.open(target, create = false)
         } catch (e: IOException) {
-            throw if (Files.isSymbolicLink(target)) LinkException("${base.relativize(target)} is a link; Al-Musaed won't write through it.") else e
+            throw if (Files.isSymbolicLink(target)) LinkException("${base.relativize(target)} is a link; Zoor AI won't write through it.") else e
         }
         try {
             verify(base, target, opened, created, opener)
@@ -180,7 +180,7 @@ object NoFollowFiles {
             // The platform can tell where the file is, so an anchor it can't open (itself a link, or gone)
             // is refused too, rather than falling back to the weaker check below.
             if (created) runCatching { Files.deleteIfExists(Paths.get(real)) }
-            throw LinkException("A folder on the way to ${base.relativize(target)} was replaced with a link while Al-Musaed wrote it; nothing was written.")
+            throw LinkException("A folder on the way to ${base.relativize(target)} was replaced with a link while Zoor AI wrote it; nothing was written.")
         }
         // Without the descriptor's path, check the folders again: narrows the window, doesn't close it.
         folders(base, target.parent, create = false)
@@ -194,13 +194,13 @@ object NoFollowFiles {
             if (part.toString().isEmpty()) continue
             at = at.resolve(part)
             when {
-                Files.isSymbolicLink(at) -> throw LinkException("${base.relativize(at)} is a link; Al-Musaed won't write through it.")
+                Files.isSymbolicLink(at) -> throw LinkException("${base.relativize(at)} is a link; Zoor AI won't write through it.")
                 !Files.exists(at, LinkOption.NOFOLLOW_LINKS) -> {
-                    if (!create) throw IOException("${base.relativize(at)} was removed while Al-Musaed wrote into it.")
+                    if (!create) throw IOException("${base.relativize(at)} was removed while Zoor AI wrote into it.")
                     // mkdir(2) fails on an existing name, a link included; it never follows one.
                     runCatching { Files.createDirectory(at) }
                     if (Files.isSymbolicLink(at) || !Files.isDirectory(at, LinkOption.NOFOLLOW_LINKS)) {
-                        throw LinkException("${base.relativize(at)} is a link; Al-Musaed won't write through it.")
+                        throw LinkException("${base.relativize(at)} is a link; Zoor AI won't write through it.")
                     }
                 }
                 !Files.isDirectory(at, LinkOption.NOFOLLOW_LINKS) -> throw IOException("${base.relativize(at)} isn't a folder.")

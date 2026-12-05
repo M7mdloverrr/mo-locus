@@ -94,7 +94,7 @@ class ProjectRuleTest {
         assertTrue(now.nowPasses)
         assertTrue(now.passed)
         assertEquals("tests 1.2", now.name)
-        assertNull(RuleNote.parse("Completion check: Al-Musaed found 1 open item"))
+        assertNull(RuleNote.parse("Completion check: Zoor AI found 1 open item"))
     }
 
     @Test

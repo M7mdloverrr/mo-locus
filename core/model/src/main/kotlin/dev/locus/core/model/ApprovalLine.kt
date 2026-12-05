@@ -142,7 +142,7 @@ enum class ApprovalPhrase(val english: String, val englishOne: String? = null) {
     REASON_CONNECTOR_WRITE("This changes data in %1\$s."),
     REASON_CONNECTED_MOVE_OUT("This moves %1\$s out of the connected folder %2\$s, which deletes it there. Deleting from a connected folder always asks."),
     REASON_CONNECTED_REPLACE("This may replace %1\$s in a connected folder. Deleting from a connected folder always asks."),
-    REASON_CONNECTED_DELETE("This deletes %1\$s from the connected folder %2\$s (a copy is kept in Al-Musaed's trash). Deleting from a connected folder always asks."),
+    REASON_CONNECTED_DELETE("This deletes %1\$s from the connected folder %2\$s (a copy is kept in Zoor AI's trash). Deleting from a connected folder always asks."),
     REASON_EMAIL_SEND("Sends a real email to %1\$s from the agent's mailbox."),
     REASON_CLOUDFLARE_PUBLISH("This publishes the folder on a public workers.dev address and replaces any earlier version of this site."),
     REASON_NETLIFY_PRODUCTION("This replaces the live Netlify site."),

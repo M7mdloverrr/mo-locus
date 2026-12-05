@@ -116,7 +116,7 @@ data class SkillReview(
                 if (!m.declared) add(UNDECLARED)
                 if ("linux" in m.capabilities && m.network.isNotEmpty()) add("Linux commands aren't limited to the hosts listed: only fetches and the browser are.")
                 m.dependencies.unpinned().takeIf { it.isNotEmpty() }?.let { add("Not pinned to an exact version: ${it.joinToString { d -> d.substringAfter(':') }}. Each install may get a newer release.") }
-                m.allowedTools?.let { add("It lists allowed-tools ($it). Al-Musaed doesn't pre-approve tools from a skill; your permissions still apply.") }
+                m.allowedTools?.let { add("It lists allowed-tools ($it). Zoor AI doesn't pre-approve tools from a skill; your permissions still apply.") }
                 if (m.version == null) add("It has no version number, so a changed copy can't be told apart from an update.")
                 hiddenNotes(bundle.hiddenRemoved, bundle.hiddenInFiles).forEach(::add)
             }
@@ -169,7 +169,7 @@ data class SkillReview(
          */
         fun hiddenNotes(removed: Int, inFiles: Map<String, Int>): List<String> = buildList {
             if (removed > 0) {
-                add("Al-Musaed removed $removed hidden ${if (removed == 1) "character" else "characters"} from SKILL.md: text a person can't see but the model would have read.")
+                add("Zoor AI removed $removed hidden ${if (removed == 1) "character" else "characters"} from SKILL.md: text a person can't see but the model would have read.")
             }
             inFiles.entries.sortedBy { it.key }.forEach { (path, n) ->
                 add("$path has $n hidden ${if (n == 1) "character" else "characters"} (zero-width or direction-changing text). It's kept as it is: read the file closely, since such text can make code run differently from how it reads.")

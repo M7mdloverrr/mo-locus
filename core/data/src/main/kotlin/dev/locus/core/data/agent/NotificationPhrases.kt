@@ -4,7 +4,7 @@ import android.content.res.Resources
 import dev.locus.core.agent.BudgetReached
 
 /**
- * The phrases Al-Musaed's notifications share with the chat, in the app's language (docs/design/localization.md,
+ * The phrases Zoor AI's notifications share with the chat, in the app's language (docs/design/localization.md,
  * "Notifications"). Their strings live in the UI modules core/data doesn't depend on (core/designsystem's tool
  * phrases, feature/chat's budget sentence), so the app provides them; core/data's own notification words are
  * its `data_notif_*` strings. In English each says what [dev.locus.core.model.toolActivity],

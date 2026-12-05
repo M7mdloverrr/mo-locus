@@ -132,7 +132,7 @@ class ResearchRunTest {
         assertFalse(history.flatMap { it.parts }.filterIsInstance<Part.ToolResult>().single { it.callId == "f1" }.isError)
         // It ran with the plan's budget, not the chat's (none here).
         assertTrue(budgets.isNotEmpty() && budgets.all { it == ResearchWorkflow.Depth.QUICK.defaultTokens }, budgets.toString())
-        // Finished: the notification hook heard it (posted only when Al-Musaed isn't on screen).
+        // Finished: the notification hook heard it (posted only when Zoor AI isn't on screen).
         // It's sent just after the run's slot is freed.
         assertEquals("Research finished" to "Do heat pumps work in cold climates?", kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { kotlinx.coroutines.withTimeout(10_000) { notified.await() } })
     }

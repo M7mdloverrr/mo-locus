@@ -35,8 +35,8 @@ import kotlin.coroutines.coroutineContext
  *
  * The redirect arrives while the browser is in front, and Android blocks network access for apps in
  * the background (the token exchange then fails with "Unable to resolve host"). So the browser is
- * answered at once with a page that returns to Al-Musaed ([returnUri]), and the callback is handled only
- * once Al-Musaed is on screen again.
+ * answered at once with a page that returns to Zoor AI ([returnUri]), and the callback is handled only
+ * once Zoor AI is on screen again.
  */
 internal class LoopbackRedirect private constructor(
     private val server: ServerSocket,
@@ -58,7 +58,7 @@ internal class LoopbackRedirect private constructor(
 
     /**
      * The query of the first request to [path] that carries [state], answered with the page that returns to
-     * Al-Musaed, or null after [waitMs]. Every connection is read on its own coroutine, so one that sends a
+     * Zoor AI, or null after [waitMs]. Every connection is read on its own coroutine, so one that sends a
      * byte now and then (any app on the phone, or a program in Linux, can open one) holds up neither the
      * browser's redirect nor a cancel. A request gets [REQUEST_MS] in all, not per read, and at most
      * [MAX_OPEN] are read at a time. Cancelling returns within about a [POLL_MS] poll.
@@ -137,18 +137,18 @@ internal class LoopbackRedirect private constructor(
         return line.split(' ').getOrNull(1)
     }
 
-    /** Sends the browser back to Al-Musaed, with a button in case the automatic switch is blocked. */
+    /** Sends the browser back to Zoor AI, with a button in case the automatic switch is blocked. */
     private fun respondReturn(socket: Socket) = respond(
         socket,
         200,
-        "Almost done. Al-Musaed finishes signing in when you return to it.</p>" +
+        "Almost done. Zoor AI finishes signing in when you return to it.</p>" +
             "<p style='margin:2em'><a href='$returnUri' style='font:600 18px sans-serif;padding:14px 24px;border-radius:24px;" +
-            "background:#1f6f5c;color:#fff;text-decoration:none'>Back to Al-Musaed</a></p>" +
+            "background:#1f6f5c;color:#fff;text-decoration:none'>Back to Zoor AI</a></p>" +
             "<script>location.href='$returnUri'</script><p>",
     )
 
     private fun respond(socket: Socket, status: Int, message: String) {
-        val body = "<!doctype html><meta name=viewport content='width=device-width'><title>Al-Musaed</title><p style='font:18px sans-serif;margin:2em'>$message</p>"
+        val body = "<!doctype html><meta name=viewport content='width=device-width'><title>Zoor AI</title><p style='font:18px sans-serif;margin:2em'>$message</p>"
         val reason = if (status == 200) "OK" else "Not Found"
         runCatching {
             socket.getOutputStream().write(
@@ -171,7 +171,7 @@ internal class LoopbackRedirect private constructor(
         private const val MAX_OPEN = 16
 
         /**
-         * Opens Al-Musaed from the browser (an intent filter on MainActivity); it carries no data. Debug
+         * Opens Zoor AI from the browser (an intent filter on MainActivity); it carries no data. Debug
          * builds are a separate app (dev.locus.debug) with their own scheme, so a sign-in in one never
          * opens the other. Matches the returnScheme placeholder in app/build.gradle.kts.
          */

@@ -120,7 +120,7 @@ object HeaderRules {
             return HeaderVerdict.Forbidden("$n is set by the connection itself and can't be changed.")
         }
         if (lower in CREDENTIAL) {
-            return HeaderVerdict.Credential("$n replaces the key Al-Musaed sends for this provider. Only turn this on for a gateway with its own sign-in.")
+            return HeaderVerdict.Credential("$n replaces the key Zoor AI sends for this provider. Only turn this on for a gateway with its own sign-in.")
         }
         return HeaderVerdict.Allowed
     }

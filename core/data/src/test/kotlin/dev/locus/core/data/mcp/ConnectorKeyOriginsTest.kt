@@ -61,7 +61,7 @@ class ConnectorKeyOriginsTest {
     @Test
     fun `a key shared across addresses, or a built-in's, waits for the user to confirm it`() = runTest {
         val g = TestGraph(backgroundScope)
-        // Written as an older Al-Musaed would have: shared names weren't refused then.
+        // Written as an older Zoor AI would have: shared names weren't refused then.
         g.home.connectorsDir.resolve("a.json").writeText(Json.encodeToString(Connector.serializer(), remote("a", "https://a.example/mcp", Connector.Auth("bearer", secret = "shared"))))
         g.home.connectorsDir.resolve("b.json").writeText(Json.encodeToString(Connector.serializer(), remote("b", "https://b.example/mcp", Connector.Auth("bearer", secret = "shared"))))
         g.home.connectorsDir.resolve("gh.json").writeText(Json.encodeToString(Connector.serializer(), remote("gh", "https://api.githubcopilot.com/mcp", Connector.Auth("bearer", secret = "integration-github"))))

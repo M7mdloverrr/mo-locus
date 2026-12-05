@@ -29,7 +29,7 @@ sealed interface UpdateAvailability {
     /** The debug app (`dev.locus.debug`): it can look, but releases install as a different app. */
     data object DebugBuild : UpdateAvailability
 
-    /** Installed by a store that updates Al-Musaed itself. */
+    /** Installed by a store that updates Zoor AI itself. */
     data class FromStore(val store: String) : UpdateAvailability
 
     /** Whether the daily check and the toggle exist at all. */
@@ -57,10 +57,10 @@ sealed interface UpdateProblem {
     /** Signed with another key than the installed app: Android would refuse it. */
     data object SignatureMismatch : UpdateProblem
 
-    /** The APK isn't Al-Musaed, isn't newer, or can't be read; the file was deleted. */
+    /** The APK isn't Zoor AI, isn't newer, or can't be read; the file was deleted. */
     data object BadApk : UpdateProblem
 
-    /** "Install unknown apps" is off for Al-Musaed. */
+    /** "Install unknown apps" is off for Zoor AI. */
     data object InstallNotAllowed : UpdateProblem
 
     /** The user cancelled the system installer. */

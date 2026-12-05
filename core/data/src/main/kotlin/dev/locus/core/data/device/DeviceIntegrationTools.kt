@@ -26,7 +26,7 @@ sealed interface UserPick<out T> {
     /** The user closed the picker or said no. */
     data object Cancelled : UserPick<Nothing>
 
-    /** Nobody could be asked: Al-Musaed isn't on screen. */
+    /** Nobody could be asked: Zoor AI isn't on screen. */
     data object NotOnScreen : UserPick<Nothing>
 }
 
@@ -52,7 +52,7 @@ enum class ContactField(val wire: String) { PHONE("phone"), EMAIL("email"), ANY(
 
 /**
  * The phone side of the integration tools. [AndroidPhone] is the real one; tests pass fakes. Every
- * method that needs the user (a permission prompt, a picker) answers [UserPick.NotOnScreen] when Al-Musaed
+ * method that needs the user (a permission prompt, a picker) answers [UserPick.NotOnScreen] when Zoor AI
  * isn't in front, so nothing is ever asked from the background.
  */
 interface PhoneIntegrations {
@@ -66,7 +66,7 @@ interface PhoneIntegrations {
     suspend fun pickPhotos(max: Int, folder: String): UserPick<List<String>>
 
     /**
-     * READ_CALENDAR and WRITE_CALENDAR, asked for together after Al-Musaed's own rationale when either is
+     * READ_CALENDAR and WRITE_CALENDAR, asked for together after Zoor AI's own rationale when either is
      * missing (docs/design/phone-integrations.md). [UserPick.Picked] once both are held.
      */
     suspend fun calendarWriteAccess(): UserPick<Unit> = UserPick.NotOnScreen
@@ -97,7 +97,7 @@ data class NewContact(
 fun deviceIntegrationTools(phone: PhoneIntegrations, zone: () -> ZoneId = ZoneId::systemDefault, now: () -> Long = System::currentTimeMillis): List<Tool> =
     listOf(CalendarRead(phone, zone, now), ContactsPick(phone), PhotosPick(phone))
 
-private const val NOT_ON_SCREEN = "Al-Musaed isn't on screen, so it can't ask the user now. Ask them to open Al-Musaed and try again."
+private const val NOT_ON_SCREEN = "Zoor AI isn't on screen, so it can't ask the user now. Ask them to open Zoor AI and try again."
 
 internal class CalendarRead(private val phone: PhoneIntegrations, private val zone: () -> ZoneId, private val now: () -> Long) : Tool {
     override val risk = ToolRisk.READ
@@ -185,7 +185,7 @@ internal class ContactsPick(private val phone: PhoneIntegrations) : Tool {
     override val spec = ToolSpec(
         DeviceIntegrations.CONTACTS_PICK,
         "Ask the user to pick one contact in the phone's contact picker, and get the name with the phone numbers or email " +
-            "addresses they share. Al-Musaed can't search or list contacts; only the one the user picks is shared.",
+            "addresses they share. Zoor AI can't search or list contacts; only the one the user picks is shared.",
         ObjectSchema()
             .string("field", "What you need: \"phone\", \"email\" or \"any\" (default).", required = false)
             .string("reason", "One short line shown to the user: why you need a contact.", required = false)
@@ -229,8 +229,8 @@ internal class PhotosPick(private val phone: PhoneIntegrations) : Tool {
 
     override val spec = ToolSpec(
         DeviceIntegrations.PHOTOS_PICK,
-        "Ask the user to pick photos or videos in the system Photo Picker; Al-Musaed copies the ones they choose into the " +
-            "workspace's inbox/ folder and returns their paths. Al-Musaed can't browse the gallery; only what the user picks is shared.",
+        "Ask the user to pick photos or videos in the system Photo Picker; Zoor AI copies the ones they choose into the " +
+            "workspace's inbox/ folder and returns their paths. Zoor AI can't browse the gallery; only what the user picks is shared.",
         ObjectSchema()
             .integer("max", "Most items the user may pick (default 1, at most $MAX).", required = false)
             .string("reason", "One short line shown to the user: what the photos are for.", required = false)
@@ -262,7 +262,7 @@ internal class PhotosPick(private val phone: PhoneIntegrations) : Tool {
     }
 }
 
-/** No phone to ask (tests, or a build without a screen): every request answers that Al-Musaed isn't on screen. */
+/** No phone to ask (tests, or a build without a screen): every request answers that Zoor AI isn't on screen. */
 object NoPhone : PhoneIntegrations {
     override suspend fun calendar(from: Long, to: Long, limit: Int): UserPick<List<CalendarItem>> = UserPick.NotOnScreen
     override suspend fun pickContact(field: ContactField): UserPick<PickedContact> = UserPick.NotOnScreen

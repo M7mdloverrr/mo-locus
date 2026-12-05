@@ -40,7 +40,7 @@ class DiagnosticsTest {
     fun `a crash is written scrubbed, then passed to the previous handler`() {
         val log = log()
         var passedOn: Throwable? = null
-        val recorder = CrashRecorder(log, { _, e -> passedOn = e }, "Al-Musaed test")
+        val recorder = CrashRecorder(log, { _, e -> passedOn = e }, "Zoor AI test")
         val error = IllegalStateException(
             "request failed: Authorization: Bearer abcdefghijklmnop123 key=$apiKey password=hunter2hunter2",
             IOException("x-api-key: ant-secret-value-12345"),
@@ -55,7 +55,7 @@ class DiagnosticsTest {
         val text = entry.text
         listOf("abcdefghijklmnop123", apiKey, "hunter2hunter2", "ant-secret-value-12345").forEach { assertFalse(it in text, "$it leaked: $text") }
         assertTrue("[secret]" in text)
-        assertTrue("Al-Musaed test" in text)
+        assertTrue("Zoor AI test" in text)
         assertTrue("Caused by: java.io.IOException" in text)
         assertTrue("DiagnosticsTest" in text, "the stack trace is kept")
     }
@@ -141,7 +141,7 @@ class DiagnosticsTest {
         val jwt = "eyJhbGciOiJIUzI1NiJ9" + ".eyJzdWIiOiIxMjM0NTY3ODkwIn0" + ".SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV"
         val aws = "AKIA" + "IOSFODNN7EXAMPLE"
         val telegram = "123456789" + ":AAH" + "k3j4h5g6f7d8s9a0qwertyuiopasdfghjk"
-        CrashRecorder(log, null, "Al-Musaed test").uncaughtException(Thread.currentThread(), IllegalStateException("failed: $pem $jwt $aws bot$telegram"))
+        CrashRecorder(log, null, "Zoor AI test").uncaughtException(Thread.currentThread(), IllegalStateException("failed: $pem $jwt $aws bot$telegram"))
         val text = log.entries().single().text
         listOf("MIIEvQIBADANBgkq", jwt, aws, telegram).forEach { assertFalse(it in text, "$it leaked: $text") }
     }

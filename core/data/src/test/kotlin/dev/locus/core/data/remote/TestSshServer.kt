@@ -22,7 +22,7 @@ import java.security.PublicKey
  * host's real paths, so exec and SFTP agree. [home]'s folder must be named [USER].
  *
  * Logins: [PASSWORD]; with [keyless], any password (keyboard-interactive with an empty answer, what
- * Al-Musaed's no-credentials login sends); with [publicKey], that key. [port] 0 picks a free one; pass the
+ * Zoor AI's no-credentials login sends); with [publicKey], that key. [port] 0 picks a free one; pass the
  * old port and the same [keyDir] to bring the "same machine" back after [close].
  */
 class TestSshServer(

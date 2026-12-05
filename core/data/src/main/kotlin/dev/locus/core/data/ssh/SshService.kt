@@ -160,12 +160,12 @@ class SshService @Inject constructor(private val settings: SettingsRepository) {
 fun sshTools(ssh: SshService, settings: SettingsRepository, workspace: Workspace): List<Tool> =
     listOf(SshHosts(settings), SshExec(ssh), SshJobStart(ssh), SshJobStatus(ssh), SshJobStop(ssh), SftpDownload(ssh, workspace), SftpUpload(ssh, workspace))
 
-/** Long jobs that outlive the SSH session and Al-Musaed itself (see [RemoteJobs]). */
+/** Long jobs that outlive the SSH session and Zoor AI itself (see [RemoteJobs]). */
 private class SshJobStart(private val ssh: SshService) : Tool {
     override val risk = ToolRisk.EXECUTE
     override val spec = ToolSpec(
         "ssh_job_start",
-        "Start a long-running command on one of the user's machines, detached, so it keeps running if the phone sleeps or Al-Musaed " +
+        "Start a long-running command on one of the user's machines, detached, so it keeps running if the phone sleeps or Zoor AI " +
             "is closed (builds, deploys, downloads, training). Returns a job id; check it later with ssh_job_status. " +
             "Use ssh_exec instead for anything that finishes within a couple of minutes.",
         ObjectSchema()

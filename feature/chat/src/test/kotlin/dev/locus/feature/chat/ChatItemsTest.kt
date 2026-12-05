@@ -130,11 +130,11 @@ class ChatItemsTest {
 
     @Test
     fun `while the agent works the composer says the message goes into the task`() {
-        assertEquals("Tell Al-Musaed while it works…", composerPlaceholder(testResources, asking = false, answering = false, running = true, planMode = false, idle = "Message Al-Musaed"))
-        assertEquals("Type your answer…", composerPlaceholder(testResources, asking = false, answering = true, running = true, planMode = false, idle = "Message Al-Musaed"))
-        assertEquals("Ask a side question…", composerPlaceholder(testResources, asking = true, answering = false, running = true, planMode = false, idle = "Message Al-Musaed"))
-        assertEquals("Describe the task; Al-Musaed plans first", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = true, idle = "Message Al-Musaed"))
-        assertEquals("Message Al-Musaed", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = false, idle = "Message Al-Musaed"))
+        assertEquals("Tell Zoor AI while it works…", composerPlaceholder(testResources, asking = false, answering = false, running = true, planMode = false, idle = "Message Zoor AI"))
+        assertEquals("Type your answer…", composerPlaceholder(testResources, asking = false, answering = true, running = true, planMode = false, idle = "Message Zoor AI"))
+        assertEquals("Ask a side question…", composerPlaceholder(testResources, asking = true, answering = false, running = true, planMode = false, idle = "Message Zoor AI"))
+        assertEquals("Describe the task; Zoor AI plans first", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = true, idle = "Message Zoor AI"))
+        assertEquals("Message Zoor AI", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = false, idle = "Message Zoor AI"))
     }
 
     @Test

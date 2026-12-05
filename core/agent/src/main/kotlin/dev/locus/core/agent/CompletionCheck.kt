@@ -58,7 +58,7 @@ object CompletionCheck {
     val EDIT_TOOLS = setOf("write_file", "edit_file", "multi_edit", "move_path", "copy_path", "delete_path")
 
     private const val RUN_COMMAND = "run_command"
-    private const val MARK = "Completion check: Al-Musaed found "
+    private const val MARK = "Completion check: Zoor AI found "
     private val COUNT = Regex(Regex.escape(MARK) + "(\\d+) open item")
     private val EXIT = Regex("^Exit code (-?\\d+)")
     private const val MAX_NAMED = 5
@@ -175,7 +175,7 @@ object CompletionCheck {
         }
         append(
             "\nFinish what's left and run the check if you can. If something can't be done or checked now, or an item no longer applies, " +
-                "say so plainly in your reply instead of claiming success; don't start unrelated work. Al-Musaed asks this only once per task.",
+                "say so plainly in your reply instead of claiming success; don't start unrelated work. Zoor AI asks this only once per task.",
         )
     }
 

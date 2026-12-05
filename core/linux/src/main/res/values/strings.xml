@@ -24,9 +24,9 @@
     </plurals>
     <string name="linux_health_two_sentences">%1$s %2$s</string>
     <string name="linux_health_runtime_title">Linux runtime is missing</string>
-    <string name="linux_health_runtime_missing_proot">This copy of Al-Musaed can\'t run its Linux runtime (proot isn\'t there). Reinstall Al-Musaed from the same source.</string>
-    <string name="linux_health_runtime_missing_loader">This copy of Al-Musaed can\'t run its Linux runtime (proot\'s loader isn\'t there). Reinstall Al-Musaed from the same source.</string>
-    <string name="linux_health_runtime_not_executable">This copy of Al-Musaed can\'t run its Linux runtime (proot can\'t be executed). Reinstall Al-Musaed from the same source.</string>
+    <string name="linux_health_runtime_missing_proot">This copy of Zoor AI can\'t run its Linux runtime (proot isn\'t there). Reinstall Zoor AI from the same source.</string>
+    <string name="linux_health_runtime_missing_loader">This copy of Zoor AI can\'t run its Linux runtime (proot\'s loader isn\'t there). Reinstall Zoor AI from the same source.</string>
+    <string name="linux_health_runtime_not_executable">This copy of Zoor AI can\'t run its Linux runtime (proot can\'t be executed). Reinstall Zoor AI from the same source.</string>
     <string name="linux_health_roundtrip_timeout_title">Linux doesn\'t respond</string>
     <string name="linux_health_roundtrip_timeout_detail">A test command didn\'t finish in %1$d s. Repair rewrites Linux\'s settings without touching your packages.</string>
     <string name="linux_health_roundtrip_failed_title">Linux can\'t run commands</string>
@@ -57,23 +57,23 @@
     <string name="linux_health_storage_ok_title">Enough storage</string>
     <string name="linux_health_storage_ok_detail">Linux uses %1$s; %2$s free on the phone.</string>
     <string name="linux_health_memory_low_title">Phone is low on memory</string>
-    <string name="linux_health_memory_low_detail">%1$s available. Android may stop Linux programs, especially while Al-Musaed is in the background.</string>
+    <string name="linux_health_memory_low_detail">%1$s available. Android may stop Linux programs, especially while Zoor AI is in the background.</string>
     <string name="linux_health_memory_ok_title">Enough memory</string>
     <string name="linux_health_memory_ok_detail">%1$s of %2$s available; Linux programs use %3$s.</string>
     <string name="linux_health_phantom_off_title">Background limit is off</string>
     <string name="linux_health_phantom_off_detail">Child process restrictions are turned off, so Android won\'t stop Linux for that reason.</string>
     <string name="linux_health_phantom_warning_title">Android may stop Linux in the background</string>
     <plurals name="linux_health_phantom_warning_detail">
-        <item quantity="one">Android 12+ stops apps\' extra processes (%1$d running for Al-Musaed now). You can turn this off.</item>
-        <item quantity="other">Android 12+ stops apps\' extra processes (%1$d running for Al-Musaed now). You can turn this off.</item>
+        <item quantity="one">Android 12+ stops apps\' extra processes (%1$d running for Zoor AI now). You can turn this off.</item>
+        <item quantity="other">Android 12+ stops apps\' extra processes (%1$d running for Zoor AI now). You can turn this off.</item>
     </plurals>
-    <string name="linux_health_phantom_killed_command">Android stopped a command while Al-Musaed was in the background.</string>
-    <string name="linux_health_phantom_killed_service">Android stopped service %1$s while Al-Musaed was in the background.</string>
-    <string name="linux_health_phantom_killed_terminal">Android stopped a terminal while Al-Musaed was in the background.</string>
-    <string name="linux_health_phantom_killed_other">Android stopped %1$s while Al-Musaed was in the background.</string>
+    <string name="linux_health_phantom_killed_command">Android stopped a command while Zoor AI was in the background.</string>
+    <string name="linux_health_phantom_killed_service">Android stopped service %1$s while Zoor AI was in the background.</string>
+    <string name="linux_health_phantom_killed_terminal">Android stopped a terminal while Zoor AI was in the background.</string>
+    <string name="linux_health_phantom_killed_other">Android stopped %1$s while Zoor AI was in the background.</string>
     <string name="linux_health_phantom_on_title">Background limit is on</string>
-    <string name="linux_health_phantom_on_detail">Android 12+ may stop Linux programs while Al-Musaed is in the background.</string>
-    <string name="linux_health_phantom_on_detail_unknown">Android 12+ may stop Linux programs while Al-Musaed is in the background (this phone doesn\'t let Al-Musaed check the setting).</string>
+    <string name="linux_health_phantom_on_detail">Android 12+ may stop Linux programs while Zoor AI is in the background.</string>
+    <string name="linux_health_phantom_on_detail_unknown">Android 12+ may stop Linux programs while Zoor AI is in the background (this phone doesn\'t let Zoor AI check the setting).</string>
     <string name="linux_health_dns_config_title">No DNS server set</string>
     <string name="linux_health_dns_config_detail">Linux\'s /etc/resolv.conf names no nameserver, so it can\'t reach the internet.</string>
     <string name="linux_health_network_dns_title">Linux can\'t look up names</string>
@@ -92,9 +92,9 @@
     <string name="linux_health_service_crashed_title">“%1$s” crashed</string>
     <string name="linux_health_service_crashed_detail">It exited with %1$s. Its log may say why; ask the agent to check it.</string>
     <string name="linux_health_service_killed_title">Android stopped “%1$s”</string>
-    <string name="linux_health_service_killed_detail">It was killed while Al-Musaed was in the background (phantom process limit).</string>
+    <string name="linux_health_service_killed_detail">It was killed while Zoor AI was in the background (phantom process limit).</string>
     <string name="linux_health_service_not_running_title">“%1$s” isn\'t running</string>
-    <string name="linux_health_service_not_running_detail">It\'s set to start when Al-Musaed opens, but it isn\'t running. Start it, or turn off Start when Al-Musaed opens under Services.</string>
+    <string name="linux_health_service_not_running_detail">It\'s set to start when Zoor AI opens, but it isn\'t running. Start it, or turn off Start when Zoor AI opens under Services.</string>
 
     <!-- How a process ended (LinuxHealth.exitText), inside “It exited with …” and “Crashed, …” -->
     <string name="linux_exit_error">an error</string>
@@ -127,7 +127,7 @@
     <string name="linux_kill_what_terminal">A terminal</string>
 
     <!-- Errors Linux throws that screens show (EngineTextError); the exception keeps the English for the model and logs -->
-    <string name="linux_error_not_installed">Al-Musaed\'s Linux system isn\'t installed. Install it from Home → Files → Linux.</string>
+    <string name="linux_error_not_installed">Zoor AI\'s Linux system isn\'t installed. Install it from Home → Files → Linux.</string>
     <string name="linux_error_not_installed_short">Linux isn\'t installed.</string>
     <string name="linux_error_still_installing">Linux is still being installed.</string>
     <string name="linux_error_unsupported_cpu">Unsupported CPU: %1$s</string>

@@ -79,7 +79,7 @@ class LocusWidgetUpdater @Inject constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w("Al-Musaed", "Couldn't update the widget", e)
+            Log.w("Zoor AI", "Couldn't update the widget", e)
         }
     }
 

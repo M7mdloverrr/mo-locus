@@ -29,7 +29,7 @@ import java.time.format.DateTimeParseException
 /**
  * Minimal phone actions through standard Android intents. Each one opens the phone's own app
  * (Calendar, Clock, Mail, Messages, Phone, Maps…) with the details filled in, and the user confirms
- * there. Al-Musaed never reads or operates other apps.
+ * there. Zoor AI never reads or operates other apps.
  */
 fun deviceTools(context: Context): List<Tool> {
     val launcher = IntentLauncher(context)
@@ -41,9 +41,9 @@ fun deviceTools(context: Context): List<Tool> {
 
 internal class IntentLauncher(private val context: Context) {
     suspend fun launch(intent: Intent, what: String): ToolResult = withContext(Dispatchers.Main) {
-        // Android blocks starting other apps' screens while Al-Musaed is in the background.
+        // Android blocks starting other apps' screens while Zoor AI is in the background.
         if (!ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-            return@withContext ToolResult.error("Al-Musaed is in the background, so it can't open another app now. Ask the user to open Al-Musaed and try again.")
+            return@withContext ToolResult.error("Zoor AI is in the background, so it can't open another app now. Ask the user to open Zoor AI and try again.")
         }
         try {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -222,7 +222,7 @@ private class OpenUrl(launcher: IntentLauncher) : DeviceTool(launcher) {
 private class OpenApp(launcher: IntentLauncher, private val context: Context) : DeviceTool(launcher) {
     override val spec = ToolSpec(
         "device_open_app",
-        "Open an installed app by name, e.g. \"Spotify\". Al-Musaed can't see or operate it afterwards.",
+        "Open an installed app by name, e.g. \"Spotify\". Zoor AI can't see or operate it afterwards.",
         ObjectSchema().string("name", "App name.").build(),
     )
 

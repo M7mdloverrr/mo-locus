@@ -50,7 +50,7 @@ class ShellChangeLabelsTest {
                 "A command's changes weren't tracked: reading the project took longer than 5 seconds.",
                 "A command changed more than 500 files, too many to track: its changes can't be undone here.",
                 "A command's changes weren't tracked: another command was running in this project. · 2 commands",
-                "A command's changes weren't tracked: Al-Musaed couldn't read the project's folder.",
+                "A command's changes weren't tracked: Zoor AI couldn't read the project's folder.",
             ),
             shellNoteLines(
                 context,

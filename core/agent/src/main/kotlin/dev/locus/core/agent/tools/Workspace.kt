@@ -88,7 +88,7 @@ class Workspace(
         // `notes.md -> /data/data/dev.locus/files/agent-home/...`; docs/design/linux-isolation.md).
         var at: File? = file
         while (at != null && at != root) {
-            if (FileTrees.isLink(at)) throw ToolException("'$path' goes through a link to something that doesn't exist; Al-Musaed won't follow it.")
+            if (FileTrees.isLink(at)) throw ToolException("'$path' goes through a link to something that doesn't exist; Zoor AI won't follow it.")
             at = at.parentFile
         }
         return file

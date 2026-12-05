@@ -11,7 +11,7 @@ class OpenChatLinkTest {
     private val token = OpenChatLink.newToken()
 
     @Test
-    fun `the chat opens only with Al-Musaed's token`() {
+    fun `the chat opens only with Zoor AI's token`() {
         assertEquals("chat-1", OpenChatLink.verified("chat-1", token, token))
     }
 

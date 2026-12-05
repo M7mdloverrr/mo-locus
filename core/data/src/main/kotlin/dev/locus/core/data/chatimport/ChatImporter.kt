@@ -26,7 +26,7 @@ class ImportTexts(
 
 /** A readable chat found by [ChatImporter.scan]: enough to count and filter, not its messages. */
 data class ScanChat(
-    /** Its Al-Musaed id ([ImportedChats.chatId]). */
+    /** Its Zoor AI id ([ImportedChats.chatId]). */
     val id: String,
     val source: ChatImportSource,
     val createdAt: Long,
@@ -40,13 +40,13 @@ data class ScanChat(
 /** What [ChatImporter.scan] found, before anything is written. */
 data class ImportScan(
     val chats: List<ScanChat>,
-    /** Entries that weren't conversations Al-Musaed can read. */
+    /** Entries that weren't conversations Zoor AI can read. */
     val unreadable: Int,
     /** Conversations with nothing to show. */
     val empty: Int,
     /** A file ended early; [chats] is what came before. */
     val truncated: Boolean,
-    /** Chats already imported: Al-Musaed id to the update time stored. */
+    /** Chats already imported: Zoor AI id to the update time stored. */
     val existing: Map<String, Long>,
 ) {
     /** Chats that started in [from] ..< [until]; null bounds are open. */

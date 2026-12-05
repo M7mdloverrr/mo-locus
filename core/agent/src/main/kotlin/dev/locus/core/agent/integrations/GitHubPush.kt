@@ -81,7 +81,7 @@ internal class GitHubPushFolder(private val api: GitHubApi, private val workspac
                     put("name", name)
                     put("private", args.bool("private") == true)
                     put("auto_init", true)
-                    put("description", "Created with Al-Musaed")
+                    put("description", "Created with Zoor AI")
                 },
             ).second.asObj() ?: throw ToolException("GitHub didn't create the repository.")
             created = true

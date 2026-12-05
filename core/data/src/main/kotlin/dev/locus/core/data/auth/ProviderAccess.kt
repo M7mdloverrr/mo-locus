@@ -58,7 +58,7 @@ class ProviderAccess @Inject constructor(
         // Saved keys locked (an unusable Keystore key, or before the first unlock): say so, not "no key".
         val locked = if (provider.signsIn || provider.requiresKey) secrets.unavailableReason() else null
         return when {
-            // The settings were changed outside Al-Musaed: no key goes to an address the user hasn't checked.
+            // The settings were changed outside Zoor AI: no key goes to an address the user hasn't checked.
             provider.addressUnconfirmed -> ProviderProblem.unconfirmed(provider)
             locked != null -> ProviderProblem(locked, VaultTexts.text(locked))
             provider.signsIn -> if (provider.id in chatGpt.signedIn.first()) null else ProviderProblem(
@@ -119,7 +119,7 @@ class ProviderAccess @Inject constructor(
 data class ProviderProblem(val english: String, val text: EngineText) {
     companion object {
         fun unconfirmed(provider: ProviderConfig) = ProviderProblem(
-            "${provider.name}'s settings were changed outside Al-Musaed, so its key isn't sent until you check its address (${provider.baseUrl}) and save it in Settings → Models.",
+            "${provider.name}'s settings were changed outside Zoor AI, so its key isn't sent until you check its address (${provider.baseUrl}) and save it in Settings → Models.",
             EngineText.Res(R.string.data_provider_unconfirmed, provider.name, provider.baseUrl),
         )
     }

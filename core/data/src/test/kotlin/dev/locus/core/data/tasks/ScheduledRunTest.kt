@@ -138,7 +138,7 @@ class ScheduledRunTest {
         val task = f.task()
         assertEquals(TaskRunOutcome.STOPPED.name, task.lastOutcome)
         assertEquals(chat, task.lastConversationId)
-        assertTrue(task.lastSummary!!.contains("Al-Musaed was closed"))
+        assertTrue(task.lastSummary!!.contains("Zoor AI was closed"))
         assertNull(task.runWorkId)
         assertEquals(listOf("Weather: stopped"), f.notified.map { it.first })
         // Its notification opens the interrupted run's chat.

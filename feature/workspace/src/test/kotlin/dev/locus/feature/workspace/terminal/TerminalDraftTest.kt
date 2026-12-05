@@ -14,7 +14,7 @@ class TerminalDraftTest {
 
     @Test
     fun `the selection goes in a code block with trailing spaces trimmed`() {
-        assertEquals("From my Al-Musaed terminal:\n```\n$ make   \nerror: x\n```\n".replace("make   ", "make"), TerminalDraft.of("\n$ make   \r\nerror: x   \n"))
+        assertEquals("From my Zoor AI terminal:\n```\n$ make   \nerror: x\n```\n".replace("make   ", "make"), TerminalDraft.of("\n$ make   \r\nerror: x   \n"))
     }
 
     @Test

@@ -46,7 +46,7 @@ class MailboxAddressTest {
 
     private fun config(imap: Boolean = true) =
         "smtp+insecure://agent@locus.test:s3cret%20pw@127.0.0.1:${green.smtp.port}" +
-            (if (imap) " imap+insecure://127.0.0.1:${green.imap.port}" else "") + " Al-Musaed Agent"
+            (if (imap) " imap+insecure://127.0.0.1:${green.imap.port}" else "") + " Zoor AI Agent"
 
     private fun tools(value: String = config()) = emailTools(SecretResolver { if (it == "integration-email") value else null })
 
@@ -79,7 +79,7 @@ class MailboxAddressTest {
         val model = Recording(listOf(turn("email_list"), done))
         val store = Store()
         var n = 0
-        val system = "You are Al-Musaed."
+        val system = "You are Zoor AI."
         AgentLoop(model, ToolRegistry(tools()), { it.defaultPolicy }, { true }, store, AgentConfig(), ids = { "id${n++}" })
             .run(Conversation("c", "t", "p", system, 0, 0), listOf(Message("u", "c", Role.USER, listOf(Part.Text("Sign up for the newsletter with the integrated email")), 0)))
             .toList()

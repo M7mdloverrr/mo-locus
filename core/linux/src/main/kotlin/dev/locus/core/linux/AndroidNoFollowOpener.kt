@@ -13,7 +13,7 @@ import java.nio.file.Path
 
 /**
  * [NoFollowOpener] on `android.system.Os` (public since API 21): `open(2)` with `O_NOFOLLOW`, and the
- * opened descriptor's real path from `/proc/self/fd/<n>`, which Al-Musaed may always read for itself.
+ * opened descriptor's real path from `/proc/self/fd/<n>`, which Zoor AI may always read for itself.
  * Installed at startup ([dev.locus.core.model.NoFollowFiles.opener]); see
  * docs/design/linux-isolation.md, "Closing the write race".
  */

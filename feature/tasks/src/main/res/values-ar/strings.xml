@@ -21,7 +21,7 @@
     <string name="tasks_list_morning_subtitle">يوميًا 7:00: تقويم اليوم وما يُحضَّر</string>
     <string name="tasks_list_news_title">موجز الأخبار</string>
     <string name="tasks_list_news_subtitle">يوميًا 7:00: المقالات غير المقروءة من Miniflux</string>
-    <string name="tasks_list_battery_hint">المهام تعمل للقراءة فقط وتحتاج اتصالًا بالشبكة. قد يؤجل Android التشغيلات وفحوصات الأحداث لتوفير البطارية، ويؤجل المساعد التشغيل أثناء سخونة الهاتف أو انخفاض بطاريته. ما ينتظر يُضبط في</string>
+    <string name="tasks_list_battery_hint">المهام تعمل للقراءة فقط وتحتاج اتصالًا بالشبكة. قد يؤجل Android التشغيلات وفحوصات الأحداث لتوفير البطارية، ويؤجل زور AI التشغيل أثناء سخونة الهاتف أو انخفاض بطاريته. ما ينتظر يُضبط في</string>
     <string name="tasks_feedback_open_chat">فتح المحادثة</string>
     <string name="tasks_row_delete_title">حذف «%1$s»؟</string>
     <string name="tasks_row_delete_message_event">تتوقف عن الإصغاء للأحداث ويذهب سجلها. المحادثات من تشغيلاتها السابقة تُحفظ.</string>
@@ -44,7 +44,7 @@
     <string name="tasks_sheet_save">حفظ</string>
     <string name="tasks_sheet_create">إنشاء</string>
     <string name="tasks_sheet_name">الاسم</string>
-    <string name="tasks_sheet_prompt">ماذا يفعل المساعد؟</string>
+    <string name="tasks_sheet_prompt">ماذا يفعل زور AI؟</string>
     <string name="tasks_sheet_starts">تبدأ</string>
     <string name="tasks_sheet_mode_schedule">بجدول</string>
     <string name="tasks_sheet_mode_event">عندما…</string>
@@ -71,16 +71,16 @@
     <string name="tasks_trigger_source_calendar">التقويم</string>
     <string name="tasks_trigger_source_mail">البريد</string>
     <string name="tasks_trigger_source_app">تطبيق</string>
-    <string name="tasks_trigger_help_calendar">تعمل قبل بدء موعد في تقويم هاتفك. يقرأ المساعد التقويم كل 15 دقيقة ويخطط تشغيلًا للوقت المناسب؛ وقد يحجبه Android دقائق أثناء خمول الهاتف.</string>
-    <string name="tasks_trigger_help_ntfy">تعمل عند وصول رسالة على موضوع ntfy. أي شيء يمكنه إرسال طلب ويب يستطيع النشر عليه (خادم، سكربت، webhook)، على ntfy.sh أو خادمك. يفحص المساعد كل 15 دقيقة، أو لاحقًا أثناء خمول الهاتف؛ ولا يُبقي اتصالًا مفتوحًا.</string>
-    <string name="tasks_trigger_help_mail">تعمل عند وصول بريد إلى صندوق المساعد الخاص (حوّل البريد إليه أو رشّحه). يبحث المساعد عن بريد جديد كل 15 دقيقة، أو لاحقًا أثناء خمول الهاتف، قارئًا المرسل والموضوع فقط.</string>
-    <string name="tasks_trigger_help_app">تعمل عندما يرسل تطبيق آخر (Tasker، Automate، سكربت) الحدث أدناه إلى المساعد. يصل فورًا؛ وإعدادات الأتمتة في المساعد والقائمة أدناه تقرر من يجوز له الإرسال.</string>
+    <string name="tasks_trigger_help_calendar">تعمل قبل بدء موعد في تقويم هاتفك. يقرأ زور AI التقويم كل 15 دقيقة ويخطط تشغيلًا للوقت المناسب؛ وقد يحجبه Android دقائق أثناء خمول الهاتف.</string>
+    <string name="tasks_trigger_help_ntfy">تعمل عند وصول رسالة على موضوع ntfy. أي شيء يمكنه إرسال طلب ويب يستطيع النشر عليه (خادم، سكربت، webhook)، على ntfy.sh أو خادمك. يفحص زور AI كل 15 دقيقة، أو لاحقًا أثناء خمول الهاتف؛ ولا يُبقي اتصالًا مفتوحًا.</string>
+    <string name="tasks_trigger_help_mail">تعمل عند وصول بريد إلى صندوق زور AI الخاص (حوّل البريد إليه أو رشّحه). يبحث زور AI عن بريد جديد كل 15 دقيقة، أو لاحقًا أثناء خمول الهاتف، قارئًا المرسل والموضوع فقط.</string>
+    <string name="tasks_trigger_help_app">تعمل عندما يرسل تطبيق آخر (Tasker، Automate، سكربت) الحدث أدناه إلى زور AI. يصل فورًا؛ وإعدادات الأتمتة في زور AI والقائمة أدناه تقرر من يجوز له الإرسال.</string>
     <string name="tasks_trigger_when">عندما</string>
     <string name="tasks_trigger_calendar_banner_title">يلزم الوصول إلى التقويم</string>
     <string name="tasks_trigger_calendar_denied">%1$s رفض Android؛ اسمح بالتقويم للمساعد في إعدادات التطبيق.</string>
     <string name="tasks_trigger_open_app_settings">فتح إعدادات التطبيق</string>
     <string name="tasks_trigger_allow_calendar">السماح بالوصول إلى التقويم</string>
-    <string name="tasks_trigger_calendar_reason">يحتاج المساعد قراءة تقويمك لرؤية المواعيد القادمة.</string>
+    <string name="tasks_trigger_calendar_reason">يحتاج زور AI قراءة تقويمك لرؤية المواعيد القادمة.</string>
     <string name="tasks_trigger_calendar_lead">قبل بدئه بكم</string>
     <string name="tasks_trigger_calendar_lead_start">عند البدء</string>
     <string name="tasks_trigger_calendar_lead_10m">10 دقائق</string>
@@ -95,7 +95,7 @@
     <string name="tasks_trigger_ntfy_token_saved">رمز الوصول (محفوظ)</string>
     <string name="tasks_trigger_ntfy_token_optional">رمز الوصول (اختياري)</string>
     <string name="tasks_trigger_ntfy_token_keep">اتركه فارغًا للإبقاء عليه</string>
-    <string name="tasks_trigger_ntfy_token_help">محفوظ في خزنة المساعد المشفرة ولا يُرسَل إلا إلى هذا الخادم.</string>
+    <string name="tasks_trigger_ntfy_token_help">محفوظ في خزنة زور AI المشفرة ولا يُرسَل إلا إلى هذا الخادم.</string>
     <string name="tasks_trigger_ntfy_token_remove">إزالة الرمز المحفوظ</string>
     <string name="tasks_trigger_ntfy_priority">أدنى أولوية</string>
     <string name="tasks_trigger_ntfy_priority_any">أي</string>
@@ -104,7 +104,7 @@
     <string name="tasks_trigger_ntfy_priority_urgent">عاجلة</string>
     <string name="tasks_trigger_ntfy_mentions">ذِكر (اختياري)</string>
     <string name="tasks_trigger_ntfy_mentions_help">كلمات في العنوان أو الرسالة أو الوسوم. فارغ يعني كل رسالة.</string>
-    <string name="tasks_trigger_mail_no_mailbox">صندوق المساعد غير معدّ بخادم IMAP. أضفه في الإعدادات ← التكاملات ← البريد الإلكتروني.</string>
+    <string name="tasks_trigger_mail_no_mailbox">صندوق زور AI غير معدّ بخادم IMAP. أضفه في الإعدادات ← التكاملات ← البريد الإلكتروني.</string>
     <string name="tasks_trigger_mail_banner_title">يلزم صندوق بريد</string>
     <string name="tasks_trigger_mail_from">من (اختياري)</string>
     <string name="tasks_trigger_mail_from_help">جزء من اسم المرسل أو عنوانه، مثل «@github.com».</string>
@@ -149,7 +149,7 @@
         <item quantity="other">ما وصل «%1$s» وما فعله. يُحفظ أحدث %2$d حدث.</item>
     </plurals>
     <string name="tasks_history_empty_app">لا شيء بعد. تظهر الأحداث هنا كما يرسلها تطبيق آخر، بدأت تشغيلًا أم لا.</string>
-    <string name="tasks_history_empty">لا شيء بعد. تظهر الأحداث هنا كما يجدها المساعد، بدأت تشغيلًا أم لا.</string>
+    <string name="tasks_history_empty">لا شيء بعد. تظهر الأحداث هنا كما يجدها زور AI، بدأت تشغيلًا أم لا.</string>
     <string name="tasks_history_event_done">%1$s · تم</string>
     <string name="tasks_history_event_failed">%1$s · فشل</string>
     <string name="tasks_history_event_stopped">%1$s · توقف</string>
@@ -163,8 +163,8 @@
     <string name="tasks_reminders_title">التذكيرات</string>
     <string name="tasks_reminders_cancel">إلغاء التذكير: %1$s</string>
     <string name="tasks_reminders_clear">مسح التذكير: %1$s</string>
-    <string name="tasks_reminders_note">التذكير إشعار من المساعد؛ لا شيء يعمل عند ظهوره.</string>
-    <string name="tasks_reminders_note_inexact">التذكير إشعار من المساعد؛ لا شيء يعمل عند ظهوره. دون توقيت دقيق (الإعدادات ← الهاتف) قد يظهر متأخرًا حتى 10 دقائق.</string>
+    <string name="tasks_reminders_note">التذكير إشعار من زور AI؛ لا شيء يعمل عند ظهوره.</string>
+    <string name="tasks_reminders_note_inexact">التذكير إشعار من زور AI؛ لا شيء يعمل عند ظهوره. دون توقيت دقيق (الإعدادات ← الهاتف) قد يظهر متأخرًا حتى 10 دقائق.</string>
     <string name="tasks_reminders_shown">ظهر في %1$s</string>
     <string name="tasks_reminders_today">اليوم %1$s</string>
     <string name="tasks_reminders_tomorrow">غدًا %1$s</string>
@@ -214,6 +214,6 @@
     <string name="tasks_test_unmatched">لم يطابق الاختبار «%1$s».</string>
     <string name="tasks_test_unmatched_reason">لم يطابق الاختبار «%1$s»: %2$s.</string>
     <string name="tasks_test_matched">طابق الاختبار: «%1$s» تبدأ.</string>
-    <string name="tasks_test_matched_failed">طابق الاختبار، لكن المساعد تعذّر عليه بدء التشغيل.</string>
+    <string name="tasks_test_matched_failed">طابق الاختبار، لكن زور AI تعذّر عليه بدء التشغيل.</string>
     <string name="tasks_test_recorded">سُجل الاختبار: %1$s.</string>
 </resources>

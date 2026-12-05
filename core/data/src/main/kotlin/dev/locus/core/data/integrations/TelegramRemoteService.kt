@@ -27,7 +27,7 @@ import java.util.Date
 import javax.inject.Inject
 
 /**
- * Telegram remote mode's foreground service (docs/design/telegram-remote.md): while it runs, Al-Musaed
+ * Telegram remote mode's foreground service (docs/design/telegram-remote.md): while it runs, Zoor AI
  * reads the bot's messages with long polling ([TelegramRemoteHub]), and its notification says so, with
  * the time it switches off and a Turn off button. It stops itself as soon as remote mode is off.
  *

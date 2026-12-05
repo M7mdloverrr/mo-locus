@@ -9,7 +9,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 
 /**
- * Which calls to a Home Assistant MCP server always need a tap in Al-Musaed (docs/design/integrations.md,
+ * Which calls to a Home Assistant MCP server always need a tap in Zoor AI (docs/design/integrations.md,
  * "Home Assistant"). Every HA tool that isn't read-only already asks ([McpToolRisk]); this names the
  * physical-security ones, so the card says what's at stake, and makes sure they ask even if the server
  * marked a tool read-only. A forced confirmation is never remembered and never answered by voice or
@@ -68,7 +68,7 @@ object HomeAssistantSafety {
             return "Sets the temperature to ${degrees(t)}°$what, outside the ${degrees(rules.climateMin)}–${degrees(rules.climateMax)}° range you allow without a tap."
         }
         rules.alwaysConfirm.firstOrNull { call.matches(it) }?.let { entry ->
-            return "You asked Al-Musaed to always confirm “${entry.trim()}”, and this ${call.action}$what."
+            return "You asked Zoor AI to always confirm “${entry.trim()}”, and this ${call.action}$what."
         }
         return null
     }
@@ -109,7 +109,7 @@ object HomeAssistantSafety {
     }
 
     private fun physical(detail: String) =
-        "Physical security: this $detail. Al-Musaed always asks before these, even if you've allowed this server."
+        "Physical security: this $detail. Zoor AI always asks before these, even if you've allowed this server."
 
     private fun verb(domain: String, call: Call): String = when (domain) {
         "lock" -> when {

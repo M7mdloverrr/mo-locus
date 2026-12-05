@@ -85,8 +85,8 @@ object ConnectorKeys {
         val allowed = origins.allowed(name)
         if (origin in allowed) return value
         throw ToolException(
-            if (allowed.isEmpty()) "The key “$name” isn't confirmed for ${host(origin)} yet, so Al-Musaed didn't send it. Ask the user to confirm it in Library → Connectors → ${connector.name}."
-            else "The key “$name” was saved for ${allowed.joinToString { host(it) }}, not ${host(origin)}, so Al-Musaed didn't send it. Ask the user to add a key for ${connector.name} in Library → Connectors.",
+            if (allowed.isEmpty()) "The key “$name” isn't confirmed for ${host(origin)} yet, so Zoor AI didn't send it. Ask the user to confirm it in Library → Connectors → ${connector.name}."
+            else "The key “$name” was saved for ${allowed.joinToString { host(it) }}, not ${host(origin)}, so Zoor AI didn't send it. Ask the user to add a key for ${connector.name} in Library → Connectors.",
         )
     }
 }

@@ -18,7 +18,7 @@
     <string name="tasks_list_morning_subtitle">Todo dia às 7h: a agenda de hoje e o que preparar</string>
     <string name="tasks_list_news_title">Resumo de notícias</string>
     <string name="tasks_list_news_subtitle">Todo dia às 7h: artigos não lidos do seu Miniflux</string>
-    <string name="tasks_list_battery_hint">As tarefas rodam somente para leitura e precisam de conexão com a internet. O Android pode atrasar execuções e verificações de eventos para economizar bateria, e o Al-Musaed segura uma execução enquanto o telefone está quente ou com pouca bateria. O que fica esperando é definido em</string>
+    <string name="tasks_list_battery_hint">As tarefas rodam somente para leitura e precisam de conexão com a internet. O Android pode atrasar execuções e verificações de eventos para economizar bateria, e o Zoor AI segura uma execução enquanto o telefone está quente ou com pouca bateria. O que fica esperando é definido em</string>
     <string name="tasks_feedback_open_chat">Abrir chat</string>
     <string name="tasks_row_delete_title">Excluir “%1$s”?</string>
     <string name="tasks_row_delete_message_event">Ela para de escutar eventos e o histórico é apagado. Os chats de execuções anteriores são mantidos.</string>
@@ -41,7 +41,7 @@
     <string name="tasks_sheet_save">Salvar</string>
     <string name="tasks_sheet_create">Criar</string>
     <string name="tasks_sheet_name">Nome</string>
-    <string name="tasks_sheet_prompt">O que o Al-Musaed deve fazer?</string>
+    <string name="tasks_sheet_prompt">O que o Zoor AI deve fazer?</string>
     <string name="tasks_sheet_starts">Início</string>
     <string name="tasks_sheet_mode_schedule">Em um horário</string>
     <string name="tasks_sheet_mode_event">Quando…</string>
@@ -68,16 +68,16 @@
     <string name="tasks_trigger_source_calendar">Agenda</string>
     <string name="tasks_trigger_source_mail">E-mail</string>
     <string name="tasks_trigger_source_app">App</string>
-    <string name="tasks_trigger_help_calendar">Roda antes de um evento da agenda do telefone começar. O Al-Musaed lê a agenda a cada 15 minutos e programa uma execução para a hora certa; o Android pode segurá-la por alguns minutos enquanto o telefone está inativo.</string>
-    <string name="tasks_trigger_help_ntfy">Roda quando chega uma mensagem em um tópico do ntfy. Qualquer coisa que possa enviar uma requisição web pode publicar em um (um servidor, um script, um webhook), no ntfy.sh ou no seu próprio servidor. O Al-Musaed verifica a cada 15 minutos, ou mais tarde enquanto o telefone está inativo; ele não mantém nenhuma conexão aberta.</string>
-    <string name="tasks_trigger_help_mail">Roda quando chega e-mail na caixa de entrada do próprio agente (encaminhe ou filtre e-mails para ela). O Al-Musaed procura e-mails novos a cada 15 minutos, ou mais tarde enquanto o telefone está inativo, lendo apenas o remetente e o assunto.</string>
-    <string name="tasks_trigger_help_app">Roda quando outro app (Tasker, Automate, um script) envia ao Al-Musaed o evento indicado abaixo. Ele chega na hora; as configurações de automação do Al-Musaed e a lista abaixo decidem quem pode enviá-lo.</string>
+    <string name="tasks_trigger_help_calendar">Roda antes de um evento da agenda do telefone começar. O Zoor AI lê a agenda a cada 15 minutos e programa uma execução para a hora certa; o Android pode segurá-la por alguns minutos enquanto o telefone está inativo.</string>
+    <string name="tasks_trigger_help_ntfy">Roda quando chega uma mensagem em um tópico do ntfy. Qualquer coisa que possa enviar uma requisição web pode publicar em um (um servidor, um script, um webhook), no ntfy.sh ou no seu próprio servidor. O Zoor AI verifica a cada 15 minutos, ou mais tarde enquanto o telefone está inativo; ele não mantém nenhuma conexão aberta.</string>
+    <string name="tasks_trigger_help_mail">Roda quando chega e-mail na caixa de entrada do próprio agente (encaminhe ou filtre e-mails para ela). O Zoor AI procura e-mails novos a cada 15 minutos, ou mais tarde enquanto o telefone está inativo, lendo apenas o remetente e o assunto.</string>
+    <string name="tasks_trigger_help_app">Roda quando outro app (Tasker, Automate, um script) envia ao Zoor AI o evento indicado abaixo. Ele chega na hora; as configurações de automação do Zoor AI e a lista abaixo decidem quem pode enviá-lo.</string>
     <string name="tasks_trigger_when">Quando</string>
     <string name="tasks_trigger_calendar_banner_title">É necessário acesso à agenda</string>
-    <string name="tasks_trigger_calendar_denied">%1$s O Android negou; permita Agenda para o Al-Musaed nas configurações do app.</string>
+    <string name="tasks_trigger_calendar_denied">%1$s O Android negou; permita Agenda para o Zoor AI nas configurações do app.</string>
     <string name="tasks_trigger_open_app_settings">Abrir configurações do app</string>
     <string name="tasks_trigger_allow_calendar">Permitir acesso à agenda</string>
-    <string name="tasks_trigger_calendar_reason">O Al-Musaed precisa ler sua agenda para ver os eventos que estão chegando.</string>
+    <string name="tasks_trigger_calendar_reason">O Zoor AI precisa ler sua agenda para ver os eventos que estão chegando.</string>
     <string name="tasks_trigger_calendar_lead">Quanto tempo antes do início</string>
     <string name="tasks_trigger_calendar_lead_start">No início</string>
     <string name="tasks_trigger_calendar_lead_10m">10 min</string>
@@ -92,7 +92,7 @@
     <string name="tasks_trigger_ntfy_token_saved">Token de acesso (salvo)</string>
     <string name="tasks_trigger_ntfy_token_optional">Token de acesso (opcional)</string>
     <string name="tasks_trigger_ntfy_token_keep">Deixe vazio para mantê-lo</string>
-    <string name="tasks_trigger_ntfy_token_help">Fica no cofre criptografado do Al-Musaed e só é enviado a este servidor.</string>
+    <string name="tasks_trigger_ntfy_token_help">Fica no cofre criptografado do Zoor AI e só é enviado a este servidor.</string>
     <string name="tasks_trigger_ntfy_token_remove">Remover o token salvo</string>
     <string name="tasks_trigger_ntfy_priority">Prioridade mínima</string>
     <string name="tasks_trigger_ntfy_priority_any">Qualquer</string>
@@ -143,7 +143,7 @@
         <item quantity="other">O que chegou a “%1$s” e o que ela fez. Os últimos %2$d eventos são mantidos.</item>
     </plurals>
     <string name="tasks_history_empty_app">Nada ainda. Os eventos aparecem aqui quando outro app os envia, iniciem ou não uma execução.</string>
-    <string name="tasks_history_empty">Nada ainda. Os eventos aparecem aqui quando o Al-Musaed os encontra, iniciem ou não uma execução.</string>
+    <string name="tasks_history_empty">Nada ainda. Os eventos aparecem aqui quando o Zoor AI os encontra, iniciem ou não uma execução.</string>
     <string name="tasks_history_event_done">%1$s · concluído</string>
     <string name="tasks_history_event_failed">%1$s · com falha</string>
     <string name="tasks_history_event_stopped">%1$s · interrompido</string>
@@ -157,8 +157,8 @@
     <string name="tasks_reminders_title">Lembretes</string>
     <string name="tasks_reminders_cancel">Cancelar lembrete: %1$s</string>
     <string name="tasks_reminders_clear">Limpar lembrete: %1$s</string>
-    <string name="tasks_reminders_note">Um lembrete é uma notificação do Al-Musaed; nada roda quando ele aparece.</string>
-    <string name="tasks_reminders_note_inexact">Um lembrete é uma notificação do Al-Musaed; nada roda quando ele aparece. Sem horário exato (Configurações → Telefone), ele pode aparecer até 10 minutos atrasado.</string>
+    <string name="tasks_reminders_note">Um lembrete é uma notificação do Zoor AI; nada roda quando ele aparece.</string>
+    <string name="tasks_reminders_note_inexact">Um lembrete é uma notificação do Zoor AI; nada roda quando ele aparece. Sem horário exato (Configurações → Telefone), ele pode aparecer até 10 minutos atrasado.</string>
     <string name="tasks_reminders_shown">Exibido às %1$s</string>
     <string name="tasks_reminders_today">Hoje %1$s</string>
     <string name="tasks_reminders_tomorrow">Amanhã %1$s</string>
@@ -210,6 +210,6 @@
     <string name="tasks_test_unmatched">O teste não correspondeu a “%1$s”.</string>
     <string name="tasks_test_unmatched_reason">O teste não correspondeu a “%1$s”: %2$s.</string>
     <string name="tasks_test_matched">O teste correspondeu: “%1$s” está começando.</string>
-    <string name="tasks_test_matched_failed">O teste correspondeu, mas o Al-Musaed não conseguiu iniciar a execução.</string>
+    <string name="tasks_test_matched_failed">O teste correspondeu, mas o Zoor AI não conseguiu iniciar a execução.</string>
     <string name="tasks_test_recorded">O teste foi registrado: %1$s.</string>
 </resources>

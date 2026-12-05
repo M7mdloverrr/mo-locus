@@ -50,7 +50,7 @@ class WorkspaceRepository @Inject constructor(
         val skip = setOf("node_modules", "venv", ".venv", "__pycache__", "build", "dist", "target")
         workspace.resolve(".").walkTopDown()
             .maxDepth(4)
-            // Never into a linked folder: Linux can link to anywhere on the phone, Al-Musaed's own data included.
+            // Never into a linked folder: Linux can link to anywhere on the phone, Zoor AI's own data included.
             .onEnter { dir -> dir == workspace.resolve(".") || (!dir.name.startsWith(".") && dir.name !in skip && !FileTrees.isLink(dir)) }
             .filter { !FileTrees.isLink(it) }
             .filter { it.isFile && !it.name.startsWith(".") }

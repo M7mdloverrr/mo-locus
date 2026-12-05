@@ -91,7 +91,7 @@ class BrowserLogin(
     override val spec = ToolSpec(
         NAME,
         "Fill the user's saved login into the page that is open, when the snapshot says \"Saved login available for <origin>\". " +
-            "Al-Musaed picks the username, password and (if the login has an authenticator key) one-time-code fields and fills them; you never see the values. " +
+            "Zoor AI picks the username, password and (if the login has an authenticator key) one-time-code fields and fills them; you never see the values. " +
             "It only fills: click the sign-in button afterwards (the user is asked first). " +
             "Without a saved login, hand the sign-in to the user with browser_ask_user. CAPTCHAs, passkeys, SMS or app approvals, " +
             "\"Sign in with Google\" consent screens and payments are always the user's: hand those over too.",
@@ -127,7 +127,7 @@ class BrowserLogin(
 
     private suspend fun fillNow(args: JsonObject): ToolResult {
         val (why, origin) = refusal(args)
-        if (why != null || origin == null) throw ToolException(why ?: "Al-Musaed couldn't check this page.")
+        if (why != null || origin == null) throw ToolException(why ?: "Zoor AI couldn't check this page.")
         val site: String = origin
         // Read again: the user may have edited or deleted it while the card was up.
         val login = logins.forOrigin(site) ?: throw ToolException(noLogin(site))
@@ -148,7 +148,7 @@ class BrowserLogin(
             // The next step is said here, in the result, rather than in the tool's description or the system prompt:
             // those are part of every chat's cached prefix, and existing chats keep theirs (docs/design/browser.md).
             "Filled the saved login for ${SiteOrigin.host(site)}: ${parts.joinToString(", ")}. Nothing was submitted yet. If the user asked " +
-                "you to sign in, click the sign-in button now: don't ask them first, with browser_ask_user or in a message. Al-Musaed asks " +
+                "you to sign in, click the sign-in button now: don't ask them first, with browser_ask_user or in a message. Zoor AI asks " +
                 "the user itself when that click needs their confirmation.",
         )
     }
@@ -174,7 +174,7 @@ class BrowserLogin(
     companion object {
         const val NAME = "browser_login"
 
-        const val TAKEN_OVER = "The user has taken over the browser, so Al-Musaed didn't fill the saved login. Don't retry in a loop: " +
+        const val TAKEN_OVER = "The user has taken over the browser, so Zoor AI didn't fill the saved login. Don't retry in a loop: " +
             "the next browser result after they hand it back says so; then take a new snapshot and call browser_login again if the sign-in page is still open."
     }
 }

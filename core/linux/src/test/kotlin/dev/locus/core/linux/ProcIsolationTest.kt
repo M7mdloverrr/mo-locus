@@ -113,7 +113,7 @@ class ProcIsolationTest {
 
     @Test
     fun `a local MCP server's whole process tree is hidden, and nothing else`() {
-        proc(500, ppid = 42, comm = "libproot.so") // the proot Al-Musaed started with secrets
+        proc(500, ppid = 42, comm = "libproot.so") // the proot Zoor AI started with secrets
         proc(501, ppid = 500, comm = "sh")
         proc(502, ppid = 501, comm = "npm exec x", threads = listOf(502, 503)) // spaces in the name
         proc(510, ppid = 502, comm = "node) S 1 (", threads = listOf(510, 511)) // a name built to confuse the parser
@@ -124,7 +124,7 @@ class ProcIsolationTest {
     }
 
     @Test
-    fun `secret holders are shadowed like Al-Musaed's own processes`() {
+    fun `secret holders are shadowed like Zoor AI's own processes`() {
         val hidden = setOf(42) + SecretProcesses.find(dir.also { proc(500, ppid = 42); proc(501, ppid = 500) }, listOf(500))
         val b = bindings(ProotArgs.build(paths, "/workspace", emptyList(), hiddenPids = hidden, hiddenDevices = emptyList()))
         assertTrue("${paths.shadow}:/proc/500" in b && "${paths.shadow}:/proc/501" in b)

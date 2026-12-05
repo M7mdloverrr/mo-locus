@@ -280,7 +280,7 @@ class SkillManifestTest {
         assertEquals(listOf("poppler-utils"), m.dependencies.apk)
         assertEquals(listOf("pypdf==4.2.0"), m.dependencies.pip)
         assertFalse(".locus-inferred" in draft.files)
-        assertTrue(draft.raw.contains("# Inferred by Al-Musaed"))
+        assertTrue(draft.raw.contains("# Inferred by Zoor AI"))
     }
 
     @Test

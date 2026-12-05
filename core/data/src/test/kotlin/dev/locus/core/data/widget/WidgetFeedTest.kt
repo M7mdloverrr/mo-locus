@@ -39,7 +39,7 @@ class WidgetFeedTest {
     }
 
     @Test
-    fun `a running chat says what it is doing in Al-Musaed's own words`() {
+    fun `a running chat says what it is doing in Zoor AI's own words`() {
         // Worded by the widget from the tool's fixed activity phrase ("Working: running a command", WidgetWordsTest).
         val status = widgetStatus(mapOf("a" to RunState(running = true, activeTool = "run_command")))
         assertEquals(WidgetSays.Working("run_command"), status.says)
@@ -136,13 +136,13 @@ class WidgetFeedTest {
         assertEquals("", WidgetText.cleanLines("  \n ", noScrub, 100, 3))
     }
 
-    // Lock Al-Musaed and the next run
+    // Lock Zoor AI and the next run
 
     private val doneRun = WidgetRun("Bank balance", WidgetRunResult.DONE, "You have 1,234 left", 5)
     private val nextRun = WidgetNext("Evening recap", 9)
 
     @Test
-    fun `with Lock Al-Musaed on the widget keeps only that a task ran, how it ended and when`() {
+    fun `with Lock Zoor AI on the widget keeps only that a task ran, how it ended and when`() {
         val open = widgetModel(WidgetStatus.IDLE, doneRun, nextRun, appLocked = false)
         assertEquals(doneRun, open.run)
         assertEquals(nextRun, open.next)

@@ -349,7 +349,7 @@ class UpdatesTest {
         assertTrue(g.updatePlatform.downloadDir.listFiles().orEmpty().isEmpty())
     }
 
-    @Test fun `without Install unknown apps, Al-Musaed asks for it, and carries on once it's allowed`() = runTest {
+    @Test fun `without Install unknown apps, Zoor AI asks for it, and carries on once it's allowed`() = runTest {
         val g = graph().apply { github() }
         val updates = g.available()
         val release = (updates.state.value as UpdateState.Available).release

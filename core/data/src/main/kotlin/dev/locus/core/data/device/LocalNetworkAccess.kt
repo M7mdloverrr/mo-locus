@@ -19,6 +19,6 @@ object LocalNetworkAccess {
      */
     fun blockedHint(context: Context, target: String, name: String = LocalNetwork.hostOf(target).orEmpty()): String? =
         if (!LocalNetwork.isLocalTarget(target) || granted(context)) null
-        else "$name is on your local network, and Android blocks Al-Musaed from local devices until you allow " +
-            "Nearby devices. Allow it in Settings → Apps → Al-Musaed → Permissions → Nearby devices, then try again."
+        else "$name is on your local network, and Android blocks Zoor AI from local devices until you allow " +
+            "Nearby devices. Allow it in Settings → Apps → Zoor AI → Permissions → Nearby devices, then try again."
 }

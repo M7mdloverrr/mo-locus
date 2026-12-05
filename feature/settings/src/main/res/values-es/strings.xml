@@ -12,7 +12,7 @@
     <string name="settings_hub_pill_no_key">Sin clave</string>
     <string name="settings_hub_extras_title">Modelo auxiliar y extras</string>
     <string name="settings_hub_network_title">Red</string>
-    <string name="settings_hub_section_how_it_works">Cómo funciona Al-Musaed</string>
+    <string name="settings_hub_section_how_it_works">Cómo funciona Zoor AI</string>
     <string name="settings_hub_agent_title">Agente</string>
     <string name="settings_hub_permissions_title">Permisos</string>
     <string name="settings_hub_battery_title">Batería y calor</string>
@@ -20,7 +20,7 @@
     <string name="settings_hub_voice_title">Voz</string>
     <string name="settings_hub_voice_summary">Velocidad de lectura en voz alta y modo de voz</string>
     <string name="settings_hub_automation_title">Automatización</string>
-    <string name="settings_hub_automation_summary">Otras apps y Al-Musaed como tu asistente</string>
+    <string name="settings_hub_automation_summary">Otras apps y Zoor AI como tu asistente</string>
     <string name="settings_hub_phone_title">Teléfono</string>
     <string name="settings_hub_phone_summary">Cambios en el calendario y recordatorios</string>
     <string name="settings_hub_section_connections">Conexiones</string>
@@ -29,7 +29,7 @@
     <string name="settings_hub_remote_on_description">El modo remoto de Telegram está activado</string>
     <string name="settings_hub_ssh_title">Máquinas SSH</string>
     <string name="settings_hub_logins_title">Inicios de sesión guardados</string>
-    <string name="settings_hub_logins_summary">Sitios en los que Al-Musaed puede iniciar sesión por ti</string>
+    <string name="settings_hub_logins_summary">Sitios en los que Zoor AI puede iniciar sesión por ti</string>
     <string name="settings_hub_section_data">Datos</string>
     <string name="settings_hub_backup_title">Copia de seguridad y restauración</string>
     <string name="settings_hub_backup_summary">Copias cifradas; importar de ChatGPT y Claude</string>
@@ -98,7 +98,7 @@
     <string name="settings_permissions_remembered_empty_title">Nada recordado</string>
     <string name="settings_permissions_remembered_empty_subtitle">Toda acción en Preguntar te consulta.</string>
     <string name="settings_permissions_revoke">Revocar</string>
-    <string name="settings_permissions_revoked">Revocado. Al-Musaed volverá a preguntar.</string>
+    <string name="settings_permissions_revoked">Revocado. Zoor AI volverá a preguntar.</string>
     <string name="settings_permissions_reviewer_off">No</string>
     <string name="settings_permissions_reviewer_asks">Acciones a preguntar</string>
     <string name="settings_permissions_reviewer_all">Todos los cambios</string>
@@ -154,14 +154,14 @@
     <string name="settings_agent_identity_title">Identidad del agente</string>
     <string name="settings_agent_identity_subtitle">Nombre y personalidad, de la configuración inicial</string>
     <string name="settings_agent_instructions_section">Instrucciones personalizadas</string>
-    <string name="settings_agent_instructions_note">Se añaden a cada chat nuevo. Que sean breves; Al-Musaed también aprende de la memoria y las habilidades.</string>
+    <string name="settings_agent_instructions_note">Se añaden a cada chat nuevo. Que sean breves; Zoor AI también aprende de la memoria y las habilidades.</string>
     <string name="settings_agent_budget_section">Presupuesto de tareas</string>
-    <string name="settings_agent_budget_note">El límite predeterminado de cada tarea y de los ayudantes que inicia. Al llegar a un límite, Al-Musaed se pausa entre pasos y pregunta si continuar. La entrada en caché cuenta una décima parte, y el tiempo que esperas no cuenta. Un chat puede definir el suyo en las opciones del campo de mensaje.</string>
+    <string name="settings_agent_budget_note">El límite predeterminado de cada tarea y de los ayudantes que inicia. Al llegar a un límite, Zoor AI se pausa entre pasos y pregunta si continuar. La entrada en caché cuenta una décima parte, y el tiempo que esperas no cuenta. Un chat puede definir el suyo en las opciones del campo de mensaje.</string>
     <string name="settings_agent_memory_section">Memoria</string>
     <string name="settings_agent_memory_ask_title">Preguntar antes de guardar en la memoria</string>
     <string name="settings_agent_memory_ask_outside">Tras contenido externo</string>
     <string name="settings_agent_memory_ask_always">Siempre</string>
-    <string name="settings_agent_memory_note_outside">Al-Musaed pregunta antes de guardar u olvidar una nota solo cuando el chat ya ha leído contenido externo (una página web, un correo, la salida de un comando), que podría haberla colado. Las demás notas se guardan solas; revísalas en Biblioteca → Memoria.</string>
+    <string name="settings_agent_memory_note_outside">Zoor AI pregunta antes de guardar u olvidar una nota solo cuando el chat ya ha leído contenido externo (una página web, un correo, la salida de un comando), que podría haberla colado. Las demás notas se guardan solas; revísalas en Biblioteca → Memoria.</string>
     <string name="settings_agent_memory_note_always">Cada vez que guarde u olvide algo en la memoria preguntará antes, con la nota completa en la tarjeta, también en los proyectos. Aprender tras las tareas no guardará nada entonces, porque no hay nadie para aprobarlo. Los chats mantienen las mismas herramientas y el mismo prompt.</string>
     <string name="settings_agent_long_chats_section">Chats largos</string>
     <string name="settings_agent_cold_clearing_title">Borrar resultados de herramientas antiguos tras una pausa larga</string>
@@ -169,7 +169,7 @@
     <string name="settings_agent_cold_clearing_note">Tras un día, la caché de prompts del proveedor ya ha caducado, así que esto nunca cuesta un acierto de caché, y el agente puede volver a ejecutar una herramienta cuando necesite un resultado. Todavía no se usa con modelos de Anthropic ni con la API Responses de OpenAI (incluido Iniciar sesión con ChatGPT). Un cambio se aplica desde la siguiente solicitud, que entonces puede no aprovechar la caché una vez.</string>
     <string name="settings_agent_helpers_section">Ayudantes</string>
     <string name="settings_agent_helper_reports_title">Continuar cuando un ayudante informa</string>
-    <string name="settings_agent_helper_reports_subtitle">Cuando un ayudante en segundo plano termina después de la respuesta, Al-Musaed retoma el chat con su informe</string>
+    <string name="settings_agent_helper_reports_subtitle">Cuando un ayudante en segundo plano termina después de la respuesta, Zoor AI retoma el chat con su informe</string>
     <string name="settings_agent_time_limit_section">Límite de tiempo del ayudante</string>
     <string name="settings_agent_time_limit_note">Cuánto puede trabajar un ayudante, incluido el tiempo de espera a tu aprobación. Cuando se agota, o si lo detienes, devuelve lo que tenía: su última respuesta, los resultados de sus herramientas y los archivos que cambió, marcado como resultado parcial. El agente puede continuar desde ahí. Se aplica a los ayudantes que se inicien a partir de ahora.</string>
     <string name="settings_agent_instructions_placeholder">p. ej. Responde breve. Guarda las notas en notes/. Trabajo en UTC+5:45.</string>
@@ -185,11 +185,11 @@
     <string name="settings_about_privacy_web_title">Web, integraciones y máquinas</string>
     <string name="settings_about_privacy_web_body">Solo cuando una tarea los usa, y solo hacia ese servicio o máquina.</string>
     <string name="settings_about_privacy_files_title">Archivos, memoria y chats</string>
-    <string name="settings_about_privacy_files_body">Se quedan en este teléfono. Al-Musaed no tiene cuenta ni servidor propio.</string>
+    <string name="settings_about_privacy_files_body">Se quedan en este teléfono. Zoor AI no tiene cuenta ni servidor propio.</string>
     <string name="settings_about_privacy_updates_title">Búsqueda de actualizaciones</string>
     <string name="settings_about_privacy_updates_body">Desactivada salvo que la actives: entonces, una vez al día aproximadamente, una solicitud a GitHub por la última versión, sin nada sobre ti. Comprobar ahora lo hace una sola vez.</string>
     <string name="settings_about_activity_name">Actividad</string>
-    <string name="settings_about_activity_hint">Cada acción que hizo Al-Musaed está en</string>
+    <string name="settings_about_activity_hint">Cada acción que hizo Zoor AI está en</string>
     <string name="settings_about_reliability_section">Fiabilidad</string>
     <string name="settings_about_diagnostics_title">Diagnóstico</string>
     <string name="settings_about_diagnostics_subtitle">Autoprueba, almacenamiento y cierres o fallos recientes</string>
@@ -208,7 +208,7 @@
     <string name="settings_helper_prompt_length">%1$d / %2$d</string>
     <string name="settings_helper_prompt_reset">Restablecer valor predeterminado</string>
     <string name="settings_helper_prompt_placeholders">Marcadores</string>
-    <string name="settings_helper_prompt_placeholders_none">Ninguno: el propio chat va justo antes de este prompt. Al-Musaed siempre empieza el mensaje con una línea que indica que es una solicitud automática y que el modelo no debe llamar a herramientas.</string>
+    <string name="settings_helper_prompt_placeholders_none">Ninguno: el propio chat va justo antes de este prompt. Zoor AI siempre empieza el mensaje con una línea que indica que es una solicitud automática y que el modelo no debe llamar a herramientas.</string>
     <string name="settings_helper_prompt_required">"%1$s  ·  obligatorio"</string>
     <string name="settings_helper_prompt_placeholders_note">Se reemplazan al enviar el prompt. Para guardar hacen falta todos los marcadores obligatorios.</string>
     <string name="settings_helper_prompt_reset_note">Restablecer vuelve a poner el prompt integrado en el editor; usa Guardar para aplicarlo.</string>
@@ -225,11 +225,11 @@
     <string name="settings_extras_suggest_title">Sugerir continuaciones</string>
     <string name="settings_extras_suggest_subtitle">Muestra algunas cosas que podrías decir a continuación bajo cada respuesta</string>
     <string name="settings_extras_reflect_title">Aprender tras las tareas</string>
-    <string name="settings_extras_reflect_subtitle">Tras una tarea larga, Al-Musaed puede guardar una breve lección en la memoria</string>
+    <string name="settings_extras_reflect_subtitle">Tras una tarea larga, Zoor AI puede guardar una breve lección en la memoria</string>
     <string name="settings_extras_prompts_section">Prompts</string>
     <string name="settings_extras_prompt_edited">Editado</string>
     <string name="settings_extras_prompt_default">Predeterminado</string>
-    <string name="settings_extras_prompts_note">Lo que Al-Musaed pide para los títulos, las sugerencias y los resúmenes de chats largos. El prompt del revisor de seguridad no se puede editar: decide qué acciones se ejecutan sin preguntarte, así que un prompt modificado podría debilitar las aprobaciones sin que se note.</string>
+    <string name="settings_extras_prompts_note">Lo que Zoor AI pide para los títulos, las sugerencias y los resúmenes de chats largos. El prompt del revisor de seguridad no se puede editar: decide qué acciones se ejecutan sin preguntarte, así que un prompt modificado podría debilitar las aprobaciones sin que se note.</string>
     <string name="settings_extras_sheet_title">Modelo auxiliar</string>
     <string name="settings_extras_sheet_subtitle">Escribe los títulos de los chats y las sugerencias de continuación. Los ayudantes investigador y explorador también lo usan, y el revisor de seguridad si eliges un modelo aquí.</string>
     <string name="settings_extras_sheet_save">Guardar</string>
@@ -253,7 +253,7 @@
     <string name="settings_battery_pause_subtitle">Los títulos, sugerencias, lecciones y el catálogo de modelos esperan; las tareas programadas esperan mientras hace calor. Un chat muestra Ejecutar igualmente</string>
     <string name="settings_battery_ask_title">Preguntar antes de respuestas en el dispositivo</string>
     <string name="settings_battery_ask_subtitle">Ofrece el modo ligero (respuestas más cortas, menos núcleos de procesador) o esperar a que el teléfono se enfríe</string>
-    <string name="settings_battery_hot_note">“Caliente” significa que Android ya está ralentizando el teléfono. Si se calienta aún más, Al-Musaed termina antes una respuesta en el dispositivo y conserva lo que escribió. Un modelo en el dispositivo sin usar se descarga antes cuando hace calor o falta memoria. Una tarea que estás viendo nunca se pausa.</string>
+    <string name="settings_battery_hot_note">“Caliente” significa que Android ya está ralentizando el teléfono. Si se calienta aún más, Zoor AI termina antes una respuesta en el dispositivo y conserva lo que escribió. Un modelo en el dispositivo sin usar se descarga antes cuando hace calor o falta memoria. Una tarea que estás viendo nunca se pausa.</string>
     <string name="settings_battery_tasks_section">Las tareas programadas nuevas se ejecutan solo</string>
     <string name="settings_battery_not_low_title">Cuando la batería no está baja</string>
     <string name="settings_battery_not_low_subtitle">Omite el momento en que Android muestra su aviso de batería baja.</string>
@@ -281,72 +281,72 @@
     <string name="settings_voice_status_title">Decir lo que está haciendo</string>
     <string name="settings_voice_status_subtitle">Un breve estado hablado mientras se ejecutan herramientas, como “En ello. Ejecutando un comando.”</string>
     <string name="settings_voice_interrupt_title">Interrumpir hablando</string>
-    <string name="settings_voice_interrupt_subtitle">Habla por encima de Al-Musaed para detenerlo y que te oiga. Desactívalo si se oye a sí mismo por el altavoz; tocar siempre funciona.</string>
-    <string name="settings_voice_note_on_device">Reconocimiento de voz: en este teléfono (el reconocedor en el dispositivo de Android). No se guarda audio, y el micrófono solo está activo mientras el modo de voz muestra “Micrófono activado”. Solo se pueden responder por voz las aprobaciones de acciones en Preguntar; los pagos, cualquier cosa después de que Al-Musaed lea contenido externo y todo lo que marque el revisor de seguridad requieren un toque.</string>
-    <string name="settings_voice_note_service">Reconocimiento de voz: el reconocedor del teléfono, al que se pide que funcione sin conexión; puede usar su propio servicio cuando no pueda. No se guarda audio, y el micrófono solo está activo mientras el modo de voz muestra “Micrófono activado”. Solo se pueden responder por voz las aprobaciones de acciones en Preguntar; los pagos, cualquier cosa después de que Al-Musaed lea contenido externo y todo lo que marque el revisor de seguridad requieren un toque.</string>
-    <string name="settings_voice_note_none">No se guarda audio, y el micrófono solo está activo mientras el modo de voz muestra “Micrófono activado”. Solo se pueden responder por voz las aprobaciones de acciones en Preguntar; los pagos, cualquier cosa después de que Al-Musaed lea contenido externo y todo lo que marque el revisor de seguridad requieren un toque.</string>
+    <string name="settings_voice_interrupt_subtitle">Habla por encima de Zoor AI para detenerlo y que te oiga. Desactívalo si se oye a sí mismo por el altavoz; tocar siempre funciona.</string>
+    <string name="settings_voice_note_on_device">Reconocimiento de voz: en este teléfono (el reconocedor en el dispositivo de Android). No se guarda audio, y el micrófono solo está activo mientras el modo de voz muestra “Micrófono activado”. Solo se pueden responder por voz las aprobaciones de acciones en Preguntar; los pagos, cualquier cosa después de que Zoor AI lea contenido externo y todo lo que marque el revisor de seguridad requieren un toque.</string>
+    <string name="settings_voice_note_service">Reconocimiento de voz: el reconocedor del teléfono, al que se pide que funcione sin conexión; puede usar su propio servicio cuando no pueda. No se guarda audio, y el micrófono solo está activo mientras el modo de voz muestra “Micrófono activado”. Solo se pueden responder por voz las aprobaciones de acciones en Preguntar; los pagos, cualquier cosa después de que Zoor AI lea contenido externo y todo lo que marque el revisor de seguridad requieren un toque.</string>
+    <string name="settings_voice_note_none">No se guarda audio, y el micrófono solo está activo mientras el modo de voz muestra “Micrófono activado”. Solo se pueden responder por voz las aprobaciones de acciones en Preguntar; los pagos, cualquier cosa después de que Zoor AI lea contenido externo y todo lo que marque el revisor de seguridad requieren un toque.</string>
 
     <!-- Settings → Automation -->
     <string name="settings_automation_title">Automatización</string>
     <string name="settings_automation_enable_title">Dejar que otras apps inicien tareas</string>
-    <string name="settings_automation_enable_subtitle">Tasker, Automate y apps similares pueden pedir a Al-Musaed que inicie un chat, ejecute un flujo de trabajo o ejecute ahora una tarea programada.</string>
-    <string name="settings_automation_enable_note">Cada solicitud se te muestra primero, salvo que Android indique la app y hayas elegido Permitir siempre, o le hayas concedido “iniciar tareas de Al-Musaed” en Info de la app → Permisos. Lo que envía una app se trata como no confiable: cualquier cosa que envíe o cambie algo fuera del teléfono te pregunta, como en cualquier chat.</string>
+    <string name="settings_automation_enable_subtitle">Tasker, Automate y apps similares pueden pedir a Zoor AI que inicie un chat, ejecute un flujo de trabajo o ejecute ahora una tarea programada.</string>
+    <string name="settings_automation_enable_note">Cada solicitud se te muestra primero, salvo que Android indique la app y hayas elegido Permitir siempre, o le hayas concedido “iniciar tareas de Zoor AI” en Info de la app → Permisos. Lo que envía una app se trata como no confiable: cualquier cosa que envíe o cambie algo fuera del teléfono te pregunta, como en cualquier chat.</string>
     <string name="settings_automation_assistant_section">Asistente</string>
     <string name="settings_automation_assistant_title">Asistente digital predeterminado</string>
-    <string name="settings_automation_assistant_is_locus">Al-Musaed. El gesto del asistente abre la barra de preguntas.</string>
-    <string name="settings_automation_assistant_pick_default_apps">Elige Al-Musaed en Apps predeterminadas de Android para abrir la barra de preguntas con el gesto del asistente.</string>
-    <string name="settings_automation_assistant_pick_settings">Elige Al-Musaed en los ajustes de Android para abrir la barra de preguntas con el gesto del asistente.</string>
-    <string name="settings_automation_assistant_note">El gesto del asistente de Android (mantener pulsado el botón de inicio, deslizar desde una esquina inferior o mantener el botón de encendido donde esté asignado al asistente) abre entonces la barra de preguntas de Al-Musaed. Al-Musaed no ve la pantalla en la que estabas.</string>
+    <string name="settings_automation_assistant_is_locus">Zoor AI. El gesto del asistente abre la barra de preguntas.</string>
+    <string name="settings_automation_assistant_pick_default_apps">Elige Zoor AI en Apps predeterminadas de Android para abrir la barra de preguntas con el gesto del asistente.</string>
+    <string name="settings_automation_assistant_pick_settings">Elige Zoor AI en los ajustes de Android para abrir la barra de preguntas con el gesto del asistente.</string>
+    <string name="settings_automation_assistant_note">El gesto del asistente de Android (mantener pulsado el botón de inicio, deslizar desde una esquina inferior o mantener el botón de encendido donde esté asignado al asistente) abre entonces la barra de preguntas de Zoor AI. Zoor AI no ve la pantalla en la que estabas.</string>
     <string name="settings_automation_apps_section">Apps a las que respondiste</string>
     <string name="settings_automation_app_allowed">Siempre permitida</string>
     <string name="settings_automation_app_denied">Nunca permitida</string>
     <string name="settings_automation_forget">Olvidar</string>
-    <string name="settings_automation_forgotten">Respuesta para %1$s olvidada: Al-Musaed preguntará la próxima vez.</string>
+    <string name="settings_automation_forgotten">Respuesta para %1$s olvidada: Zoor AI preguntará la próxima vez.</string>
     <string name="settings_automation_developers_section">Para desarrolladores de apps</string>
     <string name="settings_automation_developers_permission">Permiso</string>
     <string name="settings_automation_developers_intents">Intents</string>
 
     <!-- Settings → Phone -->
-    <string name="settings_phone_rationale_title">¿Dejar que Al-Musaed cambie tu calendario?</string>
-    <string name="settings_phone_rationale_text">Al-Musaed necesita acceso al calendario para añadir, cambiar o eliminar eventos cuando se lo pidas. Solo escribe en el calendario que elijas aquí, y cada cambio te muestra antes el evento. Los eventos se sincronizan con la cuenta de ese calendario.</string>
+    <string name="settings_phone_rationale_title">¿Dejar que Zoor AI cambie tu calendario?</string>
+    <string name="settings_phone_rationale_text">Zoor AI necesita acceso al calendario para añadir, cambiar o eliminar eventos cuando se lo pidas. Solo escribe en el calendario que elijas aquí, y cada cambio te muestra antes el evento. Los eventos se sincronizan con la cuenta de ese calendario.</string>
     <string name="settings_phone_rationale_continue">Continuar</string>
     <string name="settings_phone_not_now">Ahora no</string>
     <string name="settings_phone_blocked_title">Desactivado en Android</string>
     <string name="settings_phone_blocked_open">Abrir Info de la app</string>
     <string name="settings_phone_title">Teléfono</string>
-    <string name="settings_phone_calendar_section">Calendario que Al-Musaed puede cambiar</string>
+    <string name="settings_phone_calendar_section">Calendario que Zoor AI puede cambiar</string>
     <string name="settings_phone_checking">Comprobando el acceso al calendario…</string>
     <string name="settings_phone_allow_title">Permitir acceso al calendario</string>
-    <string name="settings_phone_allow_subtitle">Luego elige el calendario al que Al-Musaed añade eventos.</string>
+    <string name="settings_phone_allow_subtitle">Luego elige el calendario al que Zoor AI añade eventos.</string>
     <string name="settings_phone_off_title">El acceso al calendario está desactivado</string>
     <string name="settings_phone_off_subtitle">Android no volverá a preguntar. Abre Info de la app → Permisos → Calendario para permitirlo.</string>
     <string name="settings_phone_none_title">No se puede cambiar ningún calendario</string>
     <string name="settings_phone_none_subtitle">Todos los calendarios de este teléfono son de solo lectura o no están sincronizados. Añade una cuenta en tu app de calendario y vuelve.</string>
     <string name="settings_phone_calendar_default">predeterminado</string>
-    <string name="settings_phone_gone_note">“%1$s” ya no se puede cambiar. Elige otro, o Al-Musaed no escribirá en el calendario.</string>
+    <string name="settings_phone_gone_note">“%1$s” ya no se puede cambiar. Elige otro, o Zoor AI no escribirá en el calendario.</string>
     <string name="settings_phone_gone_name">El calendario que elegiste</string>
-    <string name="settings_phone_calendar_note">Al-Musaed añade y cambia eventos solo en este calendario; los demás son de solo lectura para él. Añadir o cambiar un evento te pregunta antes (puedes decir “no volver a preguntar” para este calendario). Eliminar un evento o invitar a personas siempre pregunta, porque el servidor del calendario envía correos a los invitados.</string>
+    <string name="settings_phone_calendar_note">Zoor AI añade y cambia eventos solo en este calendario; los demás son de solo lectura para él. Añadir o cambiar un evento te pregunta antes (puedes decir “no volver a preguntar” para este calendario). Eliminar un evento o invitar a personas siempre pregunta, porque el servidor del calendario envía correos a los invitados.</string>
     <string name="settings_phone_reminders_section">Recordatorios</string>
     <string name="settings_phone_exact_title">Hora exacta</string>
     <string name="settings_phone_exact_on">Activado: los recordatorios salen en el minuto exacto.</string>
-    <string name="settings_phone_exact_off">Desactivado: los recordatorios pueden salir hasta 10 minutos tarde. Activa Alarmas y recordatorios para Al-Musaed.</string>
+    <string name="settings_phone_exact_off">Desactivado: los recordatorios pueden salir hasta 10 minutos tarde. Activa Alarmas y recordatorios para Zoor AI.</string>
     <string name="settings_phone_notifications_title">Notificaciones</string>
     <string name="settings_phone_notifications_on">Activadas: los recordatorios aparecen con Posponer y Hecho.</string>
-    <string name="settings_phone_notifications_off">Desactivadas: los recordatorios no se mostrarán hasta que permitas las notificaciones de Al-Musaed.</string>
-    <string name="settings_phone_reminders_note">Un recordatorio es una notificación de Al-Musaed: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</string>
+    <string name="settings_phone_notifications_off">Desactivadas: los recordatorios no se mostrarán hasta que permitas las notificaciones de Zoor AI.</string>
+    <string name="settings_phone_reminders_note">Un recordatorio es una notificación de Zoor AI: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</string>
     <plurals name="settings_phone_reminders_note_upcoming">
-        <item quantity="one">%1$d recordatorio pendiente; míralo y cancélalo en Tareas programadas. Un recordatorio es una notificación de Al-Musaed: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</item>
-        <item quantity="many">%1$d recordatorios pendientes; míralos y cancélalos en Tareas programadas. Un recordatorio es una notificación de Al-Musaed: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</item>
-        <item quantity="other">%1$d recordatorios pendientes; míralos y cancélalos en Tareas programadas. Un recordatorio es una notificación de Al-Musaed: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</item>
+        <item quantity="one">%1$d recordatorio pendiente; míralo y cancélalo en Tareas programadas. Un recordatorio es una notificación de Zoor AI: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</item>
+        <item quantity="many">%1$d recordatorios pendientes; míralos y cancélalos en Tareas programadas. Un recordatorio es una notificación de Zoor AI: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</item>
+        <item quantity="other">%1$d recordatorios pendientes; míralos y cancélalos en Tareas programadas. Un recordatorio es una notificación de Zoor AI: no se ejecuta nada al mostrarse. La hora exacta usa el acceso “Alarmas y recordatorios” de Android; sin él, Android puede retener un recordatorio hasta 10 minutos para ahorrar batería.</item>
     </plurals>
 
     <!-- Settings → Saved logins -->
     <string name="settings_logins_title">Inicios de sesión guardados</string>
     <string name="settings_logins_section">Inicios de sesión</string>
     <string name="settings_logins_add">Añadir un inicio de sesión</string>
-    <string name="settings_logins_note">Al-Musaed rellena un inicio de sesión guardado solo en su sitio exacto, y solo después de que lo apruebes (o elijas Siempre para ese sitio). La IA nunca ve la contraseña ni los códigos de un solo uso, e iniciar sesión sigue preguntándote. Los inicios de sesión se cifran en este teléfono; una copia de seguridad los incluye solo cuando incluyes las claves guardadas.</string>
+    <string name="settings_logins_note">Zoor AI rellena un inicio de sesión guardado solo en su sitio exacto, y solo después de que lo apruebes (o elijas Siempre para ese sitio). La IA nunca ve la contraseña ni los códigos de un solo uso, e iniciar sesión sigue preguntándote. Los inicios de sesión se cifran en este teléfono; una copia de seguridad los incluye solo cuando incluyes las claves guardadas.</string>
     <string name="settings_logins_codes">códigos</string>
-    <string name="settings_logins_editor_subtitle">Al-Musaed lo rellena solo en este sitio exacto, nunca en sus subdominios ni en sitios parecidos.</string>
+    <string name="settings_logins_editor_subtitle">Zoor AI lo rellena solo en este sitio exacto, nunca en sus subdominios ni en sitios parecidos.</string>
     <string name="settings_logins_saving">Guardando…</string>
     <string name="settings_logins_save">Guardar</string>
     <string name="settings_logins_site">Dirección del sitio</string>
@@ -356,10 +356,10 @@
     <string name="settings_logins_keep_saved">Guardada. Déjalo en blanco para conservarla.</string>
     <string name="settings_logins_totp">Clave de autenticador (opcional)</string>
     <string name="settings_logins_totp_removed">Se quitará al guardar.</string>
-    <string name="settings_logins_totp_hint">Para sitios que piden un código de una app de autenticación. Al-Musaed genera entonces los códigos él mismo, así que este teléfono guarda los dos pasos del inicio de sesión.</string>
+    <string name="settings_logins_totp_hint">Para sitios que piden un código de una app de autenticación. Zoor AI genera entonces los códigos él mismo, así que este teléfono guarda los dos pasos del inicio de sesión.</string>
     <string name="settings_logins_totp_remove">Quitar clave de autenticador</string>
     <string name="settings_logins_name">Nombre (opcional)</string>
-    <string name="settings_logins_delete_message">¿Eliminar el inicio de sesión de %1$s? Al-Musaed ya no podrá iniciar sesión allí por ti.</string>
+    <string name="settings_logins_delete_message">¿Eliminar el inicio de sesión de %1$s? Zoor AI ya no podrá iniciar sesión allí por ti.</string>
     <string name="settings_logins_delete_title">Eliminar inicio de sesión</string>
     <string name="settings_logins_delete_cancel">Cancelar</string>
     <string name="settings_logins_delete_confirm">Eliminar</string>
@@ -368,16 +368,16 @@
     <string name="settings_ssh_title">Máquinas SSH</string>
     <string name="settings_ssh_section">Máquinas</string>
     <string name="settings_ssh_add">Añadir una máquina</string>
-    <string name="settings_ssh_note">Cada comando que Al-Musaed ejecuta en una máquina te pregunta antes. Puedes cambiar la ejecución de comandos en máquinas en Permisos.</string>
+    <string name="settings_ssh_note">Cada comando que Zoor AI ejecuta en una máquina te pregunta antes. Puedes cambiar la ejecución de comandos en máquinas en Permisos.</string>
     <string name="settings_ssh_editor_title">Añadir máquina SSH</string>
-    <string name="settings_ssh_editor_subtitle">Al-Musaed comprueba una vez la clave de host de la máquina y rechaza cualquier otra clave después.</string>
+    <string name="settings_ssh_editor_subtitle">Zoor AI comprueba una vez la clave de host de la máquina y rechaza cualquier otra clave después.</string>
     <string name="settings_ssh_trust_and_save">Confiar y guardar</string>
     <string name="settings_ssh_name">Nombre, p. ej. home-server</string>
     <string name="settings_ssh_host">Host o IP</string>
     <string name="settings_ssh_port">Puerto</string>
     <string name="settings_ssh_user">Usuario</string>
     <string name="settings_ssh_host_key">Clave de host</string>
-    <string name="settings_ssh_host_key_hint">Comprueba que coincide con el servidor (ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub). Al-Musaed rechazará cualquier otra clave.</string>
+    <string name="settings_ssh_host_key_hint">Comprueba que coincide con el servidor (ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub). Zoor AI rechazará cualquier otra clave.</string>
     <string name="settings_ssh_checking">Comprobando…</string>
     <string name="settings_ssh_check">Comprobar clave de host</string>
     <string name="settings_ssh_remove">Quitar máquina</string>
@@ -386,7 +386,7 @@
 
     <!-- Settings → ChatGPT sign-in -->
     <string name="settings_chatgpt_signin_failed">No se completó el inicio de sesión. Prueba de nuevo con Continuar con ChatGPT.</string>
-    <string name="settings_chatgpt_signout_unconfirmed">Sesión cerrada en este teléfono, pero OpenAI no lo confirmó. También puedes desconectar Al-Musaed en los ajustes de ChatGPT.</string>
+    <string name="settings_chatgpt_signout_unconfirmed">Sesión cerrada en este teléfono, pero OpenAI no lo confirmó. También puedes desconectar Zoor AI en los ajustes de ChatGPT.</string>
     <string name="settings_chatgpt_account">Cuenta de ChatGPT</string>
     <string name="settings_chatgpt_using_plan">Usando tu plan de ChatGPT</string>
     <string name="settings_chatgpt_signed_in">Sesión iniciada</string>
@@ -399,39 +399,39 @@
     <string name="settings_chatgpt_failed_title">No se pudo iniciar sesión</string>
     <string name="settings_chatgpt_unconfirmed_title">Cierre de sesión sin confirmar</string>
     <string name="settings_chatgpt_confirm_title">¿Cerrar sesión en ChatGPT?</string>
-    <string name="settings_chatgpt_confirm_message">Al-Musaed elimina el inicio de sesión de este teléfono y pide a OpenAI que lo revoque. Este proveedor deja de funcionar hasta que vuelvas a iniciar sesión.</string>
+    <string name="settings_chatgpt_confirm_message">Zoor AI elimina el inicio de sesión de este teléfono y pide a OpenAI que lo revoque. Este proveedor deja de funcionar hasta que vuelvas a iniciar sesión.</string>
     <string name="settings_chatgpt_welcome_title">Estás usando tu plan de ChatGPT</string>
     <string name="settings_chatgpt_welcome_body">Las solicitudes a este proveedor ahora usan tu plan de ChatGPT. Puedes revisar y gestionar ese uso en los ajustes de ChatGPT.</string>
     <string name="settings_chatgpt_got_it">Entendido</string>
 
     <!-- Settings → Diagnostics -->
-    <string name="settings_diagnostics_share_subject">Diagnóstico de Al-Musaed</string>
+    <string name="settings_diagnostics_share_subject">Diagnóstico de Zoor AI</string>
     <string name="settings_diagnostics_share_title">Compartir diagnóstico</string>
     <string name="settings_diagnostics_title">Diagnóstico</string>
     <string name="settings_diagnostics_tools_section">Herramientas</string>
     <string name="settings_diagnostics_self_test_title">Autoprueba</string>
     <string name="settings_diagnostics_self_test_subtitle">Comprueba claves, base de datos, almacenamiento, notificaciones y Linux</string>
     <string name="settings_diagnostics_storage_title">Almacenamiento</string>
-    <string name="settings_diagnostics_storage_subtitle">Qué usa cada parte de Al-Musaed, y limpieza</string>
+    <string name="settings_diagnostics_storage_subtitle">Qué usa cada parte de Zoor AI, y limpieza</string>
     <string name="settings_diagnostics_problems_section">Problemas recientes</string>
-    <string name="settings_diagnostics_problems_note">Fallos, veces que Android cerró Al-Musaed y problemas de almacenamiento, guardados solo en este teléfono. No se envía nada salvo que lo compartas. Las claves y contraseñas se eliminan antes de mostrar o compartir cualquier cosa.</string>
+    <string name="settings_diagnostics_problems_note">Fallos, veces que Android cerró Zoor AI y problemas de almacenamiento, guardados solo en este teléfono. No se envía nada salvo que lo compartas. Las claves y contraseñas se eliminan antes de mostrar o compartir cualquier cosa.</string>
     <string name="settings_diagnostics_empty_title">No hay problemas registrados</string>
-    <string name="settings_diagnostics_empty_body">Los fallos y las veces que Android cerró Al-Musaed aparecen aquí.</string>
+    <string name="settings_diagnostics_empty_body">Los fallos y las veces que Android cerró Zoor AI aparecen aquí.</string>
     <string name="settings_diagnostics_share_row_title">Compartir informe</string>
     <string name="settings_diagnostics_share_row_subtitle">Abre la hoja de compartir con estas entradas</string>
     <string name="settings_diagnostics_clear">Borrar</string>
     <string name="settings_diagnostics_clear_subtitle">Elimina todas las entradas de esta página</string>
     <string name="settings_diagnostics_clear_title">¿Borrar el diagnóstico?</string>
     <string name="settings_diagnostics_clear_message">Elimina todas las entradas de esta página.</string>
-    <string name="settings_diagnostics_kind_crash">Al-Musaed se detuvo con un error</string>
-    <string name="settings_diagnostics_kind_exit">Android cerró Al-Musaed</string>
+    <string name="settings_diagnostics_kind_crash">Zoor AI se detuvo con un error</string>
+    <string name="settings_diagnostics_kind_exit">Android cerró Zoor AI</string>
     <string name="settings_diagnostics_kind_error">Falló una solicitud o tarea</string>
     <string name="settings_diagnostics_kind_storage">Almacenamiento</string>
 
     <!-- Settings → Self-test -->
-    <string name="settings_selftest_settings_failed">No se pudieron abrir los ajustes de Android. Activa las notificaciones en Ajustes → Apps → Al-Musaed.</string>
+    <string name="settings_selftest_settings_failed">No se pudieron abrir los ajustes de Android. Activa las notificaciones en Ajustes → Apps → Zoor AI.</string>
     <string name="settings_selftest_reset_title">¿Restablecer las claves guardadas?</string>
-    <string name="settings_selftest_reset_message">Al-Musaed crea claves nuevas y empieza con un almacén vacío, así que tendrás que introducir de nuevo tus claves de API y contraseñas. Se conserva una copia de las claves antiguas y se restaura sola si vuelven a ser legibles.</string>
+    <string name="settings_selftest_reset_message">Zoor AI crea claves nuevas y empieza con un almacén vacío, así que tendrás que introducir de nuevo tus claves de API y contraseñas. Se conserva una copia de las claves antiguas y se restaura sola si vuelven a ser legibles.</string>
     <string name="settings_selftest_reset_confirm">Restablecer</string>
     <string name="settings_selftest_title">Autoprueba</string>
     <string name="settings_selftest_error_title">No se pudo iniciar la autoprueba</string>
@@ -493,7 +493,7 @@
     <string name="settings_integrations_add_key">Añadir clave</string>
     <string name="settings_integrations_connectors_section">Conectores</string>
     <string name="settings_integrations_connectors_title">Conectores y servidores MCP</string>
-    <string name="settings_integrations_connectors_subtitle">Añade servidores MCP y revisa los conectores que Al-Musaed redactó</string>
+    <string name="settings_integrations_connectors_subtitle">Añade servidores MCP y revisa los conectores que Zoor AI redactó</string>
     <string name="settings_integrations_home_title">Hogar y servicios autoalojados</string>
     <string name="settings_integrations_home_subtitle">Home Assistant, Miniflux, Paperless, Immich, Mastodon, Todoist y más</string>
     <string name="settings_integrations_use_builtin">Usar las herramientas integradas</string>
@@ -563,7 +563,7 @@
     <string name="settings_pnet_header_add">Añadir un encabezado</string>
     <string name="settings_pnet_headers_note">Por ejemplo HTTP-Referer y X-Title para OpenRouter, o cf-aig-authorization para Cloudflare AI Gateway. Los valores se cifran como las claves y nunca se vuelven a mostrar. No se siguen redirecciones mientras haya encabezados definidos, para que no lleguen a otro servidor.</string>
     <string name="settings_pnet_override_title">¿Reemplazar el encabezado de la clave?</string>
-    <string name="settings_pnet_override_text">Un encabezado llamado Authorization o x-api-key reemplaza la clave que Al-Musaed envía para este proveedor. Actívalo solo para una pasarela que firme las solicitudes por sí misma; si no, tu clave y este valor van al mismo servidor.</string>
+    <string name="settings_pnet_override_text">Un encabezado llamado Authorization o x-api-key reemplaza la clave que Zoor AI envía para este proveedor. Actívalo solo para una pasarela que firme las solicitudes por sí misma; si no, tu clave y este valor van al mismo servidor.</string>
     <string name="settings_pnet_override_switch">Reemplazar la clave con este encabezado</string>
     <string name="settings_pnet_proxy_section">Proxy</string>
     <string name="settings_pnet_proxy_default">Predeterminado</string>
@@ -599,21 +599,21 @@
     <string name="settings_storage_nothing_to_clear">No hay cachés que borrar (se conservaron los archivos en uso).</string>
     <string name="settings_storage_failed">No se pudo terminar: %1$s</string>
     <string name="settings_storage_clear_title">¿Borrar las cachés?</string>
-    <string name="settings_storage_clear_message">Elimina archivos temporales: chats exportados a la espera de compartirse, detalles de modelos descargados y similares. Al-Musaed los vuelve a crear cuando hace falta. Se conservan los archivos tocados en los últimos 10 minutos, por si están en uso. Tus chats, archivos, memoria y claves no se tocan.</string>
+    <string name="settings_storage_clear_message">Elimina archivos temporales: chats exportados a la espera de compartirse, detalles de modelos descargados y similares. Zoor AI los vuelve a crear cuando hace falta. Se conservan los archivos tocados en los últimos 10 minutos, por si están en uso. Tus chats, archivos, memoria y claves no se tocan.</string>
     <string name="settings_storage_clear">Borrar</string>
     <string name="settings_storage_trash_title">¿Vaciar la papelera?</string>
     <string name="settings_storage_trash_message">Elimina definitivamente todos los archivos de la papelera del espacio de trabajo. Después no se podrán restaurar, y Deshacer deja de funcionar para cambios anteriores de archivos cuya versión antigua se conservaba allí.</string>
     <string name="settings_storage_trash_confirm">Vaciar papelera</string>
     <string name="settings_storage_snapshots_title">¿Borrar las instantáneas de comandos?</string>
-    <string name="settings_storage_snapshots_message">Elimina las copias de los archivos del proyecto que Al-Musaed guardó antes de los comandos de shell. Los cambios de esos comandos siguen apareciendo en sus chats, pero Deshacer y Rebobinar hasta aquí ya no podrán revertirlos. Tus archivos, chats y la papelera del espacio de trabajo no se tocan. Se seguirán tomando instantáneas en los proyectos que las tengan activadas.</string>
+    <string name="settings_storage_snapshots_message">Elimina las copias de los archivos del proyecto que Zoor AI guardó antes de los comandos de shell. Los cambios de esos comandos siguen apareciendo en sus chats, pero Deshacer y Rebobinar hasta aquí ya no podrán revertirlos. Tus archivos, chats y la papelera del espacio de trabajo no se tocan. Se seguirán tomando instantáneas en los proyectos que las tengan activadas.</string>
     <string name="settings_storage_snapshots_confirm">Borrar instantáneas</string>
     <string name="settings_storage_snapshots_cleared">Se borraron %1$s de instantáneas de comandos.</string>
     <string name="settings_storage_title">Almacenamiento</string>
     <string name="settings_storage_error_title">No se pudo medir el almacenamiento</string>
-    <string name="settings_storage_measuring">Midiendo cada parte de Al-Musaed…</string>
+    <string name="settings_storage_measuring">Midiendo cada parte de Zoor AI…</string>
     <string name="settings_storage_uses_section">Qué ocupa espacio</string>
     <string name="settings_storage_note">Los tamaños se miden en este teléfono sin seguir enlaces, así que un enlace dentro del espacio de trabajo o de Linux nunca cuenta (ni alcanza) nada fuera de él. Los registros se borran en la página de Diagnóstico.</string>
-    <string name="settings_storage_locus_uses">Al-Musaed usa %1$s</string>
+    <string name="settings_storage_locus_uses">Zoor AI usa %1$s</string>
     <string name="settings_storage_phone_full">Teléfono lleno al %1$d%%: %2$s libres de %3$s</string>
     <string name="settings_storage_phone_description">Almacenamiento del teléfono, %1$s usados</string>
     <string name="settings_storage_measuring_again">Midiendo de nuevo…</string>
@@ -627,7 +627,7 @@
     <string name="settings_storage_action_manage">Gestionar</string>
     <string name="settings_storage_working">%1$s: en curso</string>
     <string name="settings_storage_action_description">%1$s: %2$s</string>
-    <string name="settings_storage_error_message">Al-Musaed no pudo leer el tamaño de una de sus carpetas. Inténtalo de nuevo; si sigue fallando, reinicia Al-Musaed.\n\nDetalles: %1$s</string>
+    <string name="settings_storage_error_message">Zoor AI no pudo leer el tamaño de una de sus carpetas. Inténtalo de nuevo; si sigue fallando, reinicia Zoor AI.\n\nDetalles: %1$s</string>
     <plurals name="settings_storage_trash_emptied">
         <item quantity="one">Papelera vaciada: %1$d elemento eliminado.</item>
         <item quantity="many">Papelera vaciada: %1$d elementos eliminados.</item>
@@ -642,7 +642,7 @@
     <string name="settings_updates_beta_subtitle">También ofrece versiones preliminares de GitHub, para probar cambios pronto. Pueden tener errores. Nunca ofrece una versión anterior.</string>
     <string name="settings_updates_check_now">Comprobar ahora</string>
     <string name="settings_updates_checking_description">Buscando actualizaciones</string>
-    <string name="settings_updates_skipped_note">Omitiste %1$s. Al-Musaed no volverá a mencionarla; se mostrará una versión más reciente.</string>
+    <string name="settings_updates_skipped_note">Omitiste %1$s. Zoor AI no volverá a mencionarla; se mostrará una versión más reciente.</string>
     <string name="settings_updates_show_again">Mostrar %1$s de nuevo</string>
     <string name="settings_updates_beta_available">Beta disponible: %1$s</string>
     <string name="settings_updates_beta_pill">Beta</string>
@@ -652,9 +652,9 @@
     <string name="settings_updates_progress_description">Progreso de la descarga</string>
     <string name="settings_updates_cancel">Cancelar</string>
     <string name="settings_updates_verifying">Comprobando el SHA-256 y la firma de la descarga…</string>
-    <string name="settings_updates_verified">Verificada: la suma de comprobación coincide con la versión publicada y está firmada con la misma clave que este Al-Musaed. Android te pedirá confirmar.</string>
+    <string name="settings_updates_verified">Verificada: la suma de comprobación coincide con la versión publicada y está firmada con la misma clave que este Zoor AI. Android te pedirá confirmar.</string>
     <string name="settings_updates_install">Instalar actualización</string>
-    <string name="settings_updates_installing">Esperando al instalador de Android. Al-Musaed se reinicia cuando la actualización esté lista.</string>
+    <string name="settings_updates_installing">Esperando al instalador de Android. Zoor AI se reinicia cuando la actualización esté lista.</string>
     <string name="settings_updates_debug_note">Compilación de depuración: las actualizaciones vienen de tus propias compilaciones, así que aquí no hay nada que instalar.</string>
     <string name="settings_updates_download">Descargar y verificar</string>
     <string name="settings_updates_skip">Omitir esta versión</string>
@@ -667,7 +667,7 @@
     <string name="settings_updates_by_app_store">Actualizada por tu tienda de apps</string>
     <string name="settings_updates_problem_signature">Firmada con otra clave</string>
     <string name="settings_updates_problem_checksum">La suma de comprobación no coincide</string>
-    <string name="settings_updates_problem_not_allowed">Permite que Al-Musaed instale apps</string>
+    <string name="settings_updates_problem_not_allowed">Permite que Zoor AI instale apps</string>
     <string name="settings_updates_problem_network">Sin conexión</string>
     <string name="settings_updates_problem_cancelled">Actualización cancelada</string>
     <string name="settings_updates_problem_update">No se pudo actualizar a %1$s</string>
@@ -695,11 +695,11 @@
     <string name="settings_backup_dismiss">Descartar</string>
     <string name="settings_backup_try_again">Reintentar</string>
     <string name="settings_backup_ok">OK</string>
-    <string name="settings_backup_note">El archivo se cifra con tu contraseña (AES-256). Al-Musaed no tiene servidor y no puede abrir una copia sin la contraseña, ni recuperar una olvidada. Los inicios de sesión del navegador (cookies) no se incluyen en la copia; con claves y contraseñas incluidas, sí se incluyen tus inicios de sesión guardados, para que el agente pueda volver a iniciarte sesión.</string>
+    <string name="settings_backup_note">El archivo se cifra con tu contraseña (AES-256). Zoor AI no tiene servidor y no puede abrir una copia sin la contraseña, ni recuperar una olvidada. Los inicios de sesión del navegador (cookies) no se incluyen en la copia; con claves y contraseñas incluidas, sí se incluyen tus inicios de sesión guardados, para que el agente pueda volver a iniciarte sesión.</string>
     <string name="settings_backup_restore_section">Restaurar</string>
     <string name="settings_backup_restore_title">Restaurar desde una copia</string>
     <string name="settings_backup_restore_subtitle">Reemplaza los chats, ajustes, memoria y habilidades de este teléfono</string>
-    <string name="settings_backup_restore_note">Verás qué hay en la copia antes de que cambie nada. Al-Musaed se reinicia al terminar.</string>
+    <string name="settings_backup_restore_note">Verás qué hay en la copia antes de que cambie nada. Zoor AI se reinicia al terminar.</string>
     <string name="settings_backup_progress_amount">%1$s de %2$s</string>
     <string name="settings_backup_progress_working">Trabajando…</string>
     <string name="settings_backup_progress_label_amount">%1$s · %2$s</string>
@@ -737,11 +737,11 @@
     <string name="settings_backup_run_active_text">Deténla primero y luego restaura.</string>
     <string name="settings_backup_restore_confirm">Restaurar y reiniciar</string>
     <string name="settings_backup_restoring_title">Restaurando</string>
-    <string name="settings_backup_restoring_subtitle">Al-Musaed se reinicia en un momento.</string>
+    <string name="settings_backup_restoring_subtitle">Zoor AI se reinicia en un momento.</string>
     <string name="settings_backup_no_space_title">No hay espacio suficiente</string>
-    <string name="settings_backup_no_space_hint">Mira qué usa Al-Musaed y libera espacio en</string>
+    <string name="settings_backup_no_space_hint">Mira qué usa Zoor AI y libera espacio en</string>
     <string name="settings_backup_made">Creada %1$s</string>
-    <string name="settings_backup_made_version">Al-Musaed %1$s</string>
+    <string name="settings_backup_made_version">Zoor AI %1$s</string>
     <string name="settings_backup_section_database">Chats y actividad</string>
     <string name="settings_backup_section_settings">Ajustes</string>
     <string name="settings_backup_section_agent_home">Memoria, habilidades, flujos de trabajo, ayudantes y personalidad</string>
@@ -761,7 +761,7 @@
     <string name="settings_draft_subtitle">Redactado por el agente en “%1$s”. No hace nada hasta que lo apruebes.</string>
     <string name="settings_draft_a_chat">un chat</string>
     <string name="settings_draft_approve">Aprobar</string>
-    <string name="settings_draft_unfamiliar_text">%1$s no es un proveedor que Al-Musaed conozca, y no lo nombraste en el chat. Aprobar envía allí tu clave y tus chats. Continúa solo si es la dirección que querías.</string>
+    <string name="settings_draft_unfamiliar_text">%1$s no es un proveedor que Zoor AI conozca, y no lo nombraste en el chat. Aprobar envía allí tu clave y tus chats. Continúa solo si es la dirección que querías.</string>
     <string name="settings_draft_unfamiliar_title">Revisa la dirección</string>
     <string name="settings_draft_tainted_text">El agente lo redactó tras leer %1$s, que puede indicarle qué añadir. Comprueba que la dirección y el nombre son los que pediste.</string>
     <string name="settings_draft_tainted_title">Redactado tras leer contenido externo</string>
@@ -829,11 +829,11 @@
     <string name="settings_models_providers_note">Las solicitudes van directamente de este teléfono al proveedor. Las claves y los inicios de sesión se cifran con una clave guardada en el hardware seguro de Android. Abre un proveedor para hacerlo el predeterminado.</string>
     <string name="settings_models_providers_note_drafts">Las solicitudes van directamente de este teléfono al proveedor. Las claves y los inicios de sesión se cifran con una clave guardada en el hardware seguro de Android. Abre un proveedor para hacerlo el predeterminado. Los proveedores que redactó el agente no se usan nunca hasta que los revises y apruebes.</string>
     <string name="settings_models_backup_section">Modelos de respaldo</string>
-    <string name="settings_models_backup_note">Cuando el modelo de un chat se queda sin cuota, se rechaza su clave o sigue ocupado tras varios reintentos, Al-Musaed consulta aquí al siguiente modelo, durante el resto de ese turno. Una respuesta nunca mezcla dos modelos, y la respuesta indica cuál respondió. Cambiar a otro proveedor empieza su caché de prompts desde cero, así que esa primera respuesta cuesta más.</string>
+    <string name="settings_models_backup_note">Cuando el modelo de un chat se queda sin cuota, se rechaza su clave o sigue ocupado tras varios reintentos, Zoor AI consulta aquí al siguiente modelo, durante el resto de ese turno. Una respuesta nunca mezcla dos modelos, y la respuesta indica cuál respondió. Cambiar a otro proveedor empieza su caché de prompts desde cero, así que esa primera respuesta cuesta más.</string>
     <string name="settings_models_details_section">Detalles del modelo</string>
     <string name="settings_models_catalog_title">Tamaños de contexto y capacidades</string>
     <string name="settings_models_catalog_subtitle">Del catálogo público de models.dev, que se muestra en el selector de modelos.</string>
-    <string name="settings_models_catalog_note">Si está activado, Al-Musaed descarga el catálogo de models.dev como máximo una vez al día y guarda una copia en el teléfono, así que el selector funciona sin conexión. La descarga no lleva claves, chats ni identificadores.</string>
+    <string name="settings_models_catalog_note">Si está activado, Zoor AI descarga el catálogo de models.dev como máximo una vez al día y guarda una copia en el teléfono, así que el selector funciona sin conexión. La descarga no lleva claves, chats ni identificadores.</string>
     <string name="settings_models_phone_section">En este teléfono</string>
     <string name="settings_models_on_device_title">Modelos en el dispositivo</string>
     <string name="settings_models_none_installed">Ninguno instalado</string>
@@ -860,7 +860,7 @@
     <string name="settings_models_save">Guardar</string>
     <string name="settings_models_name">Nombre</string>
     <string name="settings_models_base_url">URL base</string>
-    <string name="settings_models_address_changed">Esta dirección se cambió fuera de Al-Musaed. Revísala: Al-Musaed no enviará tu clave hasta que guardes.</string>
+    <string name="settings_models_address_changed">Esta dirección se cambió fuera de Zoor AI. Revísala: Zoor AI no enviará tu clave hasta que guardes.</string>
     <string name="settings_models_api_key_saved">Clave de API (guardada — escribe para reemplazarla)</string>
     <string name="settings_models_api_key">Clave de API</string>
     <string name="settings_models_backup_keys_saved">Claves de respaldo (guardadas — escribe para reemplazarlas)</string>
@@ -880,13 +880,13 @@
     <string name="settings_models_effort_note">Predeterminado deja que el modelo use su propio nivel. Un esfuerzo mayor piensa más tiempo y cuesta más.</string>
     <string name="settings_models_effort_offer_title">Guardado en Alto, el valor predeterminado anterior</string>
     <string name="settings_models_effort_offer_title_named">%1$s sigue en Alto</string>
-    <string name="settings_models_effort_offer_text">Alto era el valor predeterminado de todos los proveedores antes de Al-Musaed 0.1.7. El nivel propio de este modelo es %1$s: las respuestas empiezan antes y usan menos tokens de razonamiento, así que cuestan menos, aunque en tareas difíciles pueden ser menos minuciosas. Los chats que ya tienes siguen en Alto, así su prompt en caché sigue sirviendo; los chats nuevos usan el valor predeterminado del modelo. Puedes cambiarlo cuando quieras en Esfuerzo, en este proveedor.</string>
+    <string name="settings_models_effort_offer_text">Alto era el valor predeterminado de todos los proveedores antes de Zoor AI 0.1.7. El nivel propio de este modelo es %1$s: las respuestas empiezan antes y usan menos tokens de razonamiento, así que cuestan menos, aunque en tareas difíciles pueden ser menos minuciosas. Los chats que ya tienes siguen en Alto, así su prompt en caché sigue sirviendo; los chats nuevos usan el valor predeterminado del modelo. Puedes cambiarlo cuando quieras en Esfuerzo, en este proveedor.</string>
     <string name="settings_models_effort_offer_keep">Mantener Alto</string>
     <string name="settings_models_effort_offer_use">Usar el predeterminado del modelo</string>
     <string name="settings_models_make_default">Hacer predeterminado</string>
     <string name="settings_models_remove_provider">Quitar proveedor</string>
     <string name="settings_models_remove_title">¿Quitar %1$s?</string>
-    <string name="settings_models_remove_message_chatgpt">Al-Musaed cierra la sesión de ChatGPT en este teléfono. Los chats que lo usaban pasan a tu proveedor predeterminado.</string>
+    <string name="settings_models_remove_message_chatgpt">Zoor AI cierra la sesión de ChatGPT en este teléfono. Los chats que lo usaban pasan a tu proveedor predeterminado.</string>
     <string name="settings_models_remove_message_key">Su clave de API guardada se elimina de este teléfono. Los chats que lo usaban pasan a tu proveedor predeterminado.</string>
     <string name="settings_models_remove_confirm">Quitar</string>
     <string name="settings_models_load_failed">No se pudieron cargar los modelos: %1$s</string>
@@ -955,8 +955,8 @@
     <string name="settings_ondevice_offer_failed">No se puede descargar esto</string>
     <string name="settings_ondevice_download">Descargar</string>
     <string name="settings_ondevice_download_anyway">Descargar de todos modos</string>
-    <string name="settings_ondevice_offer_unverified_text">Este archivo no es de Hugging Face, así que Al-Musaed no puede comprobar que sea el archivo que publicó su autor, solo que es un modelo GGUF. Descarga solo de una fuente en la que confíes.</string>
-    <string name="settings_ondevice_offer_cant_run">Al-Musaed no puede ejecutar este archivo</string>
+    <string name="settings_ondevice_offer_unverified_text">Este archivo no es de Hugging Face, así que Zoor AI no puede comprobar que sea el archivo que publicó su autor, solo que es un modelo GGUF. Descarga solo de una fuente en la que confíes.</string>
+    <string name="settings_ondevice_offer_cant_run">Zoor AI no puede ejecutar este archivo</string>
     <string name="settings_ondevice_offer_download">Descargar</string>
     <string name="settings_ondevice_offer_size_unknown">Tamaño no indicado</string>
     <string name="settings_ondevice_offer_memory">Memoria</string>
@@ -984,9 +984,9 @@
     <string name="settings_ondevice_learn_engines_title">Dos motores</string>
     <string name="settings_ondevice_learn_engines_body">LiteRT ejecuta los modelos Gemma de Google y puede usar la GPU. llama.cpp ejecuta archivos GGUF de Hugging Face en la CPU; un modelo instruct pequeño con cuantización Q4_K_M es un buen comienzo.</string>
     <string name="settings_ondevice_learn_tools_title">Herramientas</string>
-    <string name="settings_ondevice_learn_tools_body">Los modelos marcados como Herramientas pueden leer archivos, buscar y actuar. Los modelos Solo chat solo responden: su plantilla de chat no tiene herramientas, o tienen menos de 1000 millones de parámetros, muy pocos para usar herramientas con fiabilidad. Los chats nuevos con ellos empiezan sin herramientas, y Al-Musaed avisa antes de darles una tarea que las necesite.</string>
+    <string name="settings_ondevice_learn_tools_body">Los modelos marcados como Herramientas pueden leer archivos, buscar y actuar. Los modelos Solo chat solo responden: su plantilla de chat no tiene herramientas, o tienen menos de 1000 millones de parámetros, muy pocos para usar herramientas con fiabilidad. Los chats nuevos con ellos empiezan sin herramientas, y Zoor AI avisa antes de darles una tarea que las necesite.</string>
     <string name="settings_ondevice_learn_sources_title">De dónde vienen los archivos</string>
-    <string name="settings_ondevice_learn_sources_body">Los modelos recomendados y los enlaces de Hugging Face se comprueban con el archivo exacto que lista Hugging Face antes de usarse. La búsqueda y las descargas solo contactan con huggingface.co y el servidor de descargas al que este dirige a Al-Musaed, sin cuenta, clave ni nada sobre ti. Las descargas esperan a tener Wi-Fi salvo que permitas datos móviles en Ajustes → Batería y calor.</string>
+    <string name="settings_ondevice_learn_sources_body">Los modelos recomendados y los enlaces de Hugging Face se comprueban con el archivo exacto que lista Hugging Face antes de usarse. La búsqueda y las descargas solo contactan con huggingface.co y el servidor de descargas al que este dirige a Zoor AI, sin cuenta, clave ni nada sobre ti. Las descargas esperan a tener Wi-Fi salvo que permitas datos móviles en Ajustes → Batería y calor.</string>
 
     <!-- Settings → Models → On-device models -->
     <string name="settings_ondevice_library_open">Abrir</string>
@@ -1023,7 +1023,7 @@
     <!-- Settings → Models → On-device models → Search -->
     <string name="settings_ondevice_search_title">Buscar en Hugging Face</string>
     <string name="settings_ondevice_search_placeholder">Nombre del modelo, p. ej. qwen 2b</string>
-    <string name="settings_ondevice_search_note">Solo se listan los modelos con archivos que Al-Musaed puede ejecutar. Abre uno para elegir un tamaño. Al buscar solo se envían tus palabras a huggingface.co.</string>
+    <string name="settings_ondevice_search_note">Solo se listan los modelos con archivos que Zoor AI puede ejecutar. Abre uno para elegir un tamaño. Al buscar solo se envían tus palabras a huggingface.co.</string>
     <string name="settings_ondevice_search_searching">Buscando “%1$s”</string>
     <string name="settings_ondevice_search_spinner">Buscando</string>
     <string name="settings_ondevice_search_failed">La búsqueda no funcionó</string>
@@ -1038,15 +1038,15 @@
     <!-- Settings → Models → On-device models → Model -->
     <string name="settings_ondevice_fit_fits_figures">Cabe en este teléfono: necesita unos %1$s GB de sus %2$s GB.</string>
     <string name="settings_ondevice_fit_fits">Cabe en este teléfono.</string>
-    <string name="settings_ondevice_fit_tight_figures">Muy justo: necesita unos %1$s GB de los %2$s GB de este teléfono. Puede ir lento, o Android puede detener Al-Musaed para liberar memoria.</string>
-    <string name="settings_ondevice_fit_tight">Muy justo. Puede ir lento, o Android puede detener Al-Musaed para liberar memoria.</string>
+    <string name="settings_ondevice_fit_tight_figures">Muy justo: necesita unos %1$s GB de los %2$s GB de este teléfono. Puede ir lento, o Android puede detener Zoor AI para liberar memoria.</string>
+    <string name="settings_ondevice_fit_tight">Muy justo. Puede ir lento, o Android puede detener Zoor AI para liberar memoria.</string>
     <string name="settings_ondevice_fit_too_large_figures">Demasiado grande para este teléfono: necesita unos %1$s GB y tiene %2$s GB. Elige un archivo más pequeño.</string>
     <string name="settings_ondevice_fit_too_large">Demasiado grande para este teléfono. Elige un archivo más pequeño.</string>
-    <string name="settings_ondevice_fit_unknown">Al-Musaed no pudo leer la memoria de este teléfono, así que no puede decir si esto cabe.</string>
+    <string name="settings_ondevice_fit_unknown">Zoor AI no pudo leer la memoria de este teléfono, así que no puede decir si esto cabe.</string>
     <string name="settings_ondevice_detail_model">Modelo</string>
     <string name="settings_ondevice_detail_this_model">Este modelo</string>
     <string name="settings_ondevice_detail_gated_title">Requiere iniciar sesión en Hugging Face</string>
-    <string name="settings_ondevice_detail_gated_message">Solo pueden descargarlo las cuentas de Hugging Face que aceptaron su licencia, y Al-Musaed no usa una cuenta. A menudo otro editor tiene una copia que cualquiera puede descargar.</string>
+    <string name="settings_ondevice_detail_gated_message">Solo pueden descargarlo las cuentas de Hugging Face que aceptaron su licencia, y Zoor AI no usa una cuenta. A menudo otro editor tiene una copia que cualquiera puede descargar.</string>
     <string name="settings_ondevice_detail_gated_search">Buscar %1$s</string>
     <string name="settings_ondevice_detail_error">No se pudo abrir este modelo</string>
     <string name="settings_ondevice_detail_on_phone">En este teléfono</string>
@@ -1064,12 +1064,12 @@
     <string name="settings_ondevice_detail_listing">Listando otras cuantizaciones</string>
     <string name="settings_ondevice_detail_loading">Cargando</string>
     <string name="settings_ondevice_detail_listing_failed">No se pudieron listar otras cuantizaciones</string>
-    <string name="settings_ondevice_detail_no_file">Aquí no hay ningún archivo que Al-Musaed pueda ejecutar</string>
+    <string name="settings_ondevice_detail_no_file">Aquí no hay ningún archivo que Zoor AI pueda ejecutar</string>
     <string name="settings_ondevice_detail_pick_file">Elige un archivo</string>
     <string name="settings_ondevice_detail_download_size">Descargar %1$s</string>
     <string name="settings_ondevice_detail_note_too_large">Demasiado grande para este teléfono. Elige un archivo más pequeño.</string>
-    <string name="settings_ondevice_detail_note_checked">Al-Musaed comprueba que el archivo sea exactamente el que publicó el editor antes de usarlo.</string>
-    <string name="settings_ondevice_detail_crashed_text">Android detuvo Al-Musaed mientras cargaba este modelo la última vez, probablemente por falta de memoria. Cierra otras apps e inténtalo de nuevo, o elige una cuantización más pequeña.</string>
+    <string name="settings_ondevice_detail_note_checked">Zoor AI comprueba que el archivo sea exactamente el que publicó el editor antes de usarlo.</string>
+    <string name="settings_ondevice_detail_crashed_text">Android detuvo Zoor AI mientras cargaba este modelo la última vez, probablemente por falta de memoria. Cierra otras apps e inténtalo de nuevo, o elige una cuantización más pequeña.</string>
     <string name="settings_ondevice_detail_crashed_title">La última carga no terminó</string>
     <string name="settings_ondevice_detail_new_chat">Usar en un chat nuevo</string>
     <string name="settings_ondevice_detail_is_default">Predeterminado para chats nuevos</string>
@@ -1103,9 +1103,9 @@
     <string name="settings_ondevice_detail_source">Origen</string>
     <string name="settings_ondevice_detail_model_card">Ficha del modelo</string>
     <plurals name="settings_ondevice_detail_hidden_files">
-        <item quantity="one">%1$d archivo más no aparece en la lista: un proyector de visión o una parte dividida, que Al-Musaed no puede ejecutar por sí solo.</item>
-        <item quantity="many">%1$d archivos más no aparecen en la lista: proyectores de visión o partes divididas, que Al-Musaed no puede ejecutar por sí solos.</item>
-        <item quantity="other">%1$d archivos más no aparecen en la lista: proyectores de visión o partes divididas, que Al-Musaed no puede ejecutar por sí solos.</item>
+        <item quantity="one">%1$d archivo más no aparece en la lista: un proyector de visión o una parte dividida, que Zoor AI no puede ejecutar por sí solo.</item>
+        <item quantity="many">%1$d archivos más no aparecen en la lista: proyectores de visión o partes divididas, que Zoor AI no puede ejecutar por sí solos.</item>
+        <item quantity="other">%1$d archivos más no aparecen en la lista: proyectores de visión o partes divididas, que Zoor AI no puede ejecutar por sí solos.</item>
     </plurals>
 
     <!-- Settings → Models → On-device models → Model (messages) -->
@@ -1197,19 +1197,19 @@
     <string name="settings_backup_saved">Copia de seguridad guardada: %1$s antes de comprimir.</string>
     <string name="settings_backup_saved_with_keys">Copia de seguridad guardada: %1$s antes de comprimir, con claves.</string>
     <string name="settings_backup_cancelled">Copia de seguridad cancelada. Elimina el archivo incompleto.</string>
-    <string name="settings_backup_error_not_a_backup">Este no es un archivo de copia de seguridad de Al-Musaed.</string>
+    <string name="settings_backup_error_not_a_backup">Este no es un archivo de copia de seguridad de Zoor AI.</string>
     <string name="settings_backup_error_wrong_password">Esa contraseña no abre esta copia de seguridad.</string>
-    <string name="settings_backup_error_damaged">Este archivo está dañado o se modificó después de crearse, así que Al-Musaed no lo restaurará.</string>
-    <string name="settings_backup_error_database_damaged">La base de datos de esta copia de seguridad (chats, tareas y proyectos) está dañada, así que Al-Musaed no la restaurará. No ha cambiado nada en este teléfono. Prueba con una copia más antigua.</string>
-    <string name="settings_backup_error_newer_format">Esta copia de seguridad se hizo con una versión más reciente de Al-Musaed. Actualiza Al-Musaed y vuelve a intentarlo.</string>
-    <string name="settings_backup_error_newer_schema">Los datos de esta copia de seguridad son de una versión más reciente de Al-Musaed. Actualiza Al-Musaed y vuelve a intentarlo.</string>
-    <string name="settings_backup_error_newer_content">Los ajustes y archivos de esta copia de seguridad son de una versión más reciente de Al-Musaed, que perdería algunos. Actualiza Al-Musaed y vuelve a intentarlo.</string>
+    <string name="settings_backup_error_damaged">Este archivo está dañado o se modificó después de crearse, así que Zoor AI no lo restaurará.</string>
+    <string name="settings_backup_error_database_damaged">La base de datos de esta copia de seguridad (chats, tareas y proyectos) está dañada, así que Zoor AI no la restaurará. No ha cambiado nada en este teléfono. Prueba con una copia más antigua.</string>
+    <string name="settings_backup_error_newer_format">Esta copia de seguridad se hizo con una versión más reciente de Zoor AI. Actualiza Zoor AI y vuelve a intentarlo.</string>
+    <string name="settings_backup_error_newer_schema">Los datos de esta copia de seguridad son de una versión más reciente de Zoor AI. Actualiza Zoor AI y vuelve a intentarlo.</string>
+    <string name="settings_backup_error_newer_content">Los ajustes y archivos de esta copia de seguridad son de una versión más reciente de Zoor AI, que perdería algunos. Actualiza Zoor AI y vuelve a intentarlo.</string>
     <string name="settings_backup_error_run_active">Hay una tarea en ejecución. Detenla primero y luego restaura.</string>
     <string name="settings_backup_error_no_space">No hay suficiente espacio libre en este teléfono para restaurar esta copia de seguridad. Libera espacio y vuelve a intentarlo.</string>
     <string name="settings_backup_error_read">No se pudo leer el archivo: %1$s</string>
     <string name="settings_backup_error_unknown">error desconocido</string>
-    <string name="settings_backup_failed_no_space">La copia de seguridad falló: el teléfono se quedó sin espacio. Libera espacio y vuelve a hacer la copia; Ajustes → Acerca de y privacidad → Diagnóstico → Almacenamiento muestra lo que usa Al-Musaed. Elimina el archivo incompleto donde lo guardaste.</string>
-    <string name="settings_backup_failed_write">La copia de seguridad falló: Al-Musaed no pudo escribir el archivo. Vuelve a intentarlo o guárdalo en otra carpeta. Elimina el archivo incompleto donde lo guardaste.</string>
+    <string name="settings_backup_failed_no_space">La copia de seguridad falló: el teléfono se quedó sin espacio. Libera espacio y vuelve a hacer la copia; Ajustes → Acerca de y privacidad → Diagnóstico → Almacenamiento muestra lo que usa Zoor AI. Elimina el archivo incompleto donde lo guardaste.</string>
+    <string name="settings_backup_failed_write">La copia de seguridad falló: Zoor AI no pudo escribir el archivo. Vuelve a intentarlo o guárdalo en otra carpeta. Elimina el archivo incompleto donde lo guardaste.</string>
     <string name="settings_backup_no_space_text">No hay suficiente espacio libre para restaurar esta copia de seguridad. Necesita unos %1$s y hay %2$s libres: libera al menos %3$s y vuelve a intentarlo.</string>
     <plurals name="settings_backup_section_entries">
         <item quantity="one">%1$d entrada</item>
@@ -1227,7 +1227,7 @@
     <string name="settings_backup_restore_warning_workspace_kept">Los archivos de tu espacio de trabajo se quedan como están.</string>
     <string name="settings_backup_restore_warning_keys">Las claves guardadas se reemplazan por las de la copia de seguridad.</string>
     <string name="settings_backup_restore_warning_keys_kept">Las claves guardadas en este teléfono se conservan; añade las que falten.</string>
-    <string name="settings_backup_restore_warning_restarts">Después, Al-Musaed se reinicia.</string>
+    <string name="settings_backup_restore_warning_restarts">Después, Zoor AI se reinicia.</string>
 
     <!-- Settings → About & privacy → Updates: status lines and problems -->
     <string name="settings_updates_status_checked">comprobado %1$s</string>
@@ -1241,20 +1241,20 @@
     <string name="settings_updates_status_updating">Actualizando a %1$s</string>
     <string name="settings_updates_status_not_checked">Aún sin comprobar</string>
     <string name="settings_updates_status_waiting_wifi">Esperando Wi-Fi para comprobar</string>
-    <string name="settings_updates_note_disabled">Esta compilación no busca actualizaciones. Llegan desde donde instalaste Al-Musaed (F-Droid o IzzyOnDroid).</string>
+    <string name="settings_updates_note_disabled">Esta compilación no busca actualizaciones. Llegan desde donde instalaste Zoor AI (F-Droid o IzzyOnDroid).</string>
     <string name="settings_updates_note_debug">Compilación de depuración: las actualizaciones vienen de tus propias compilaciones. Comprobar ahora sigue mostrando la última versión.</string>
-    <string name="settings_updates_note_store">Instalado desde %1$s, que mantiene Al-Musaed actualizado.</string>
+    <string name="settings_updates_note_store">Instalado desde %1$s, que mantiene Zoor AI actualizado.</string>
     <string name="settings_updates_problem_no_network">No se pudo conectar con GitHub. Comprueba tu conexión y vuelve a intentarlo.</string>
     <string name="settings_updates_problem_rate_limited">GitHub limita cuántas veces puede preguntar una red sin iniciar sesión, y esta ha preguntado demasiadas veces. Vuelve a intentarlo después de las %1$s.</string>
     <string name="settings_updates_problem_unreadable">No se pudo leer la respuesta de GitHub. Vuelve a intentarlo más tarde.</string>
     <string name="settings_updates_problem_server">GitHub respondió con un error (HTTP %1$d). Vuelve a intentarlo más tarde.</string>
     <string name="settings_updates_problem_no_apk">Esta versión no tiene un APK para este teléfono (%1$s). Consulta la página de la versión.</string>
     <string name="settings_updates_problem_unknown_abi">ABI desconocida</string>
-    <string name="settings_updates_problem_no_checksum">Esta versión no publica una suma de comprobación SHA-256 con la que Al-Musaed pueda verificar el APK, así que Al-Musaed no la instalará. Puedes descargarla tú desde la página de la versión.</string>
-    <string name="settings_updates_problem_checksum_mismatch">La descarga no coincidía con la suma de comprobación SHA-256 de la versión, así que Al-Musaed la eliminó. Vuelve a intentarlo; si vuelve a pasar, infórmalo en GitHub.</string>
-    <string name="settings_updates_problem_signature_mismatch">Este APK está firmado con una clave distinta a la del Al-Musaed de este teléfono, así que Android no lo instalará como actualización. Para cambiar, haz una copia de seguridad en Ajustes → Copia de seguridad y restauración, desinstala Al-Musaed, instala el nuevo APK y restaura la copia.</string>
-    <string name="settings_updates_problem_bad_apk">La descarga no es un Al-Musaed más reciente, así que Al-Musaed la eliminó.</string>
-    <string name="settings_updates_problem_install_not_allowed">Android necesita tu permiso para que Al-Musaed instale apps. Activa \"Permitir desde esta fuente\" para Al-Musaed y vuelve aquí.</string>
+    <string name="settings_updates_problem_no_checksum">Esta versión no publica una suma de comprobación SHA-256 con la que Zoor AI pueda verificar el APK, así que Zoor AI no la instalará. Puedes descargarla tú desde la página de la versión.</string>
+    <string name="settings_updates_problem_checksum_mismatch">La descarga no coincidía con la suma de comprobación SHA-256 de la versión, así que Zoor AI la eliminó. Vuelve a intentarlo; si vuelve a pasar, infórmalo en GitHub.</string>
+    <string name="settings_updates_problem_signature_mismatch">Este APK está firmado con una clave distinta a la del Zoor AI de este teléfono, así que Android no lo instalará como actualización. Para cambiar, haz una copia de seguridad en Ajustes → Copia de seguridad y restauración, desinstala Zoor AI, instala el nuevo APK y restaura la copia.</string>
+    <string name="settings_updates_problem_bad_apk">La descarga no es un Zoor AI más reciente, así que Zoor AI la eliminó.</string>
+    <string name="settings_updates_problem_install_not_allowed">Android necesita tu permiso para que Zoor AI instale apps. Activa \"Permitir desde esta fuente\" para Zoor AI y vuelve aquí.</string>
     <string name="settings_updates_problem_install_cancelled">La actualización se canceló en el instalador de Android. Se conserva la descarga verificada.</string>
     <string name="settings_updates_problem_storage">No hay suficiente espacio libre para la actualización. Libera espacio y vuelve a intentarlo.</string>
     <string name="settings_updates_problem_install_failed">Android no pudo instalar la actualización.</string>
@@ -1303,7 +1303,7 @@
     <string name="settings_ondevice_problem_offline">Sin conexión</string>
     <string name="settings_ondevice_problem_rate_limited">Demasiadas solicitudes</string>
     <string name="settings_ondevice_problem_gated">Requiere iniciar sesión en Hugging Face</string>
-    <string name="settings_ondevice_problem_gated_advice">Al-Musaed descarga sin cuenta. Busca el mismo modelo de otro editor (unsloth, bartowski y ggml-org suelen tener copias sin restricciones), o descarga el archivo en un ordenador e impórtalo.</string>
+    <string name="settings_ondevice_problem_gated_advice">Zoor AI descarga sin cuenta. Busca el mismo modelo de otro editor (unsloth, bartowski y ggml-org suelen tener copias sin restricciones), o descarga el archivo en un ordenador e impórtalo.</string>
     <string name="settings_ondevice_problem_other">Algo salió mal: %1$s</string>
     <string name="settings_ondevice_url_warning_http">Solo direcciones https://: una descarga por http simple podría modificarse por el camino.</string>
     <string name="settings_ondevice_url_warning_full">Pega una dirección completa que empiece por https://.</string>
@@ -1324,19 +1324,19 @@
     <string name="settings_ondevice_kind_projector">Proyector de visión</string>
     <string name="settings_ondevice_kind_draft">Cabeza de borrador</string>
     <string name="settings_ondevice_kind_other">No es un modelo</string>
-    <!-- Lock Al-Musaed (AppLockSettings.kt, docs/design/app-lock.md). -->
+    <!-- Lock Zoor AI (AppLockSettings.kt, docs/design/app-lock.md). -->
     <string name="settings_lock_section">Bloqueo</string>
-    <string name="settings_lock_title">Bloquear Al-Musaed</string>
+    <string name="settings_lock_title">Bloquear Zoor AI</string>
     <string name="settings_lock_subtitle">Pedir tu huella, tu cara o el bloqueo de pantalla antes de mostrar nada</string>
     <string name="settings_lock_subtitle_no_screen_lock">Necesita un bloqueo de pantalla en este teléfono</string>
     <string name="settings_lock_after_title">Bloquear tras</string>
-    <string name="settings_lock_after_subtitle">Cuánto tiempo puede estar Al-Musaed en segundo plano antes de volver a pedirlo</string>
+    <string name="settings_lock_after_subtitle">Cuánto tiempo puede estar Zoor AI en segundo plano antes de volver a pedirlo</string>
     <string name="settings_lock_after_now">Ya</string>
     <string name="settings_lock_after_minutes">%1$d min</string>
-    <string name="settings_lock_needs_screen_lock">Configura un PIN, patrón o contraseña en este teléfono para bloquear Al-Musaed o un chat. Al-Musaed usa el bloqueo del propio teléfono y no guarda ningún PIN propio.</string>
-    <string name="settings_lock_suspended">Este teléfono ya no tiene bloqueo de pantalla, así que Al-Musaed y sus chats bloqueados se abren sin pedir nada. Configura un PIN, patrón o contraseña para volver a bloquearlos.</string>
+    <string name="settings_lock_needs_screen_lock">Configura un PIN, patrón o contraseña en este teléfono para bloquear Zoor AI o un chat. Zoor AI usa el bloqueo del propio teléfono y no guarda ningún PIN propio.</string>
+    <string name="settings_lock_suspended">Este teléfono ya no tiene bloqueo de pantalla, así que Zoor AI y sus chats bloqueados se abren sin pedir nada. Configura un PIN, patrón o contraseña para volver a bloquearlos.</string>
     <string name="settings_lock_open_security">Abrir ajustes de seguridad</string>
-    <string name="settings_lock_note">El bloqueo oculta lo que Al-Musaed muestra en este teléfono: chats, archivos, ajustes y los detalles de sus notificaciones en la pantalla de bloqueo. Las tareas, las ejecuciones programadas y la automatización que configuraste siguen funcionando mientras está bloqueado. Para ocultar un chat aunque Al-Musaed esté abierto, usa Bloquear este chat en su menú.</string>
+    <string name="settings_lock_note">El bloqueo oculta lo que Zoor AI muestra en este teléfono: chats, archivos, ajustes y los detalles de sus notificaciones en la pantalla de bloqueo. Las tareas, las ejecuciones programadas y la automatización que configuraste siguen funcionando mientras está bloqueado. Para ocultar un chat aunque Zoor AI esté abierto, usa Bloquear este chat en su menú.</string>
     <plurals name="settings_lock_locked_chats">
         <item quantity="one">%1$d chat está bloqueado. Desbloquéalo desde su menú.</item>
         <item quantity="many">%1$d chats están bloqueados. Desbloquea uno desde su menú.</item>
@@ -1366,7 +1366,7 @@
     <string name="settings_import_preview_title">Importar chats</string>
     <string name="settings_import_truncated">El archivo termina antes de tiempo o está dañado en parte. Los chats anteriores a ese punto se pueden importar igualmente.</string>
     <string name="settings_import_none_found">No hay chats con texto en esta exportación</string>
-    <string name="settings_import_skipped_subtitle">No es una conversación que Al-Musaed pueda leer</string>
+    <string name="settings_import_skipped_subtitle">No es una conversación que Zoor AI pueda leer</string>
     <string name="settings_import_already_subtitle">Importados antes y sin cambios desde entonces: se omiten</string>
     <string name="settings_import_files_left_subtitle">Solo se importa el texto; sus nombres quedan en el chat</string>
     <string name="settings_import_which">Qué chats</string>
@@ -1428,9 +1428,9 @@
         <item quantity="other">%1$s chats vacíos omitidos</item>
     </plurals>
     <plurals name="settings_import_already">
-        <item quantity="one">%1$s ya está en Al-Musaed</item>
-        <item quantity="many">%1$s ya están en Al-Musaed</item>
-        <item quantity="other">%1$s ya están en Al-Musaed</item>
+        <item quantity="one">%1$s ya está en Zoor AI</item>
+        <item quantity="many">%1$s ya están en Zoor AI</item>
+        <item quantity="other">%1$s ya están en Zoor AI</item>
     </plurals>
     <plurals name="settings_import_files_left">
         <item quantity="one">%1$s archivo o imagen sin importar</item>

@@ -16,10 +16,10 @@ import org.intellij.markdown.parser.MarkdownParser
 /** The words of a published chat page, in the app's language (from string resources). */
 internal data class PageLabels(
     val you: String = "You",
-    val locus: String = "Al-Musaed",
-    /** "%1$s · Published from Al-Musaed", with the chat's date. */
-    val subtitle: String = "%1\$s · Published from Al-Musaed",
-    val noDate: String = "Published from Al-Musaed",
+    val locus: String = "Zoor AI",
+    /** "%1$s · Published from Zoor AI", with the chat's date. */
+    val subtitle: String = "%1\$s · Published from Zoor AI",
+    val noDate: String = "Published from Zoor AI",
     val summarised: String = "Earlier messages were summarised here.",
     /** "Attached: %1$s". */
     val attached: String = "Attached: %1\$s",

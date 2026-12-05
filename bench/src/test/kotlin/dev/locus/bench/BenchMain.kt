@@ -38,7 +38,7 @@ object HeldOut {
         if (ours == null || File(top).canonicalPath != File(ours).canonicalPath) return
         val ignored = runCatching { ProcessBuilder("git", "check-ignore", "-q", dir.canonicalPath).directory(dir).start().waitFor() == 0 }.getOrDefault(false)
         require(ignored) {
-            "bench.extraTasks: ${dir.path} is inside the Al-Musaed repository and not ignored by git. Keep held-out tasks outside the " +
+            "bench.extraTasks: ${dir.path} is inside the Zoor AI repository and not ignored by git. Keep held-out tasks outside the " +
                 "repository, or in bench/heldout/ (ignored), so they're never committed."
         }
     }

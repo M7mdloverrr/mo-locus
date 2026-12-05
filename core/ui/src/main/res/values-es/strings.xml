@@ -32,12 +32,12 @@
     <string name="ui_approval_memory_note">Nota</string>
     <string name="ui_save_login_title">¿Guardar este inicio de sesión para %1$s?</string>
     <string name="ui_save_login_title_update">¿Actualizar el inicio de sesión guardado de %1$s?</string>
-    <string name="ui_save_login_subtitle">Así Al-Musaed podrá iniciar sesión en %1$s por ti, preguntándote antes. La IA nunca ve la contraseña.</string>
+    <string name="ui_save_login_subtitle">Así Zoor AI podrá iniciar sesión en %1$s por ti, preguntándote antes. La IA nunca ve la contraseña.</string>
     <string name="ui_save_login_username">Usuario o correo</string>
     <string name="ui_save_login_password_note">La contraseña que acabas de escribir se guarda cifrada en este teléfono. Edítala o elimínala en Ajustes → Inicios de sesión guardados.</string>
     <string name="ui_save_login_update">Actualizar</string>
     <string name="ui_save_login_never">Nunca para este sitio</string>
-    <string name="ui_question_title">Al-Musaed pregunta</string>
+    <string name="ui_question_title">Zoor AI pregunta</string>
     <string name="ui_question_origin_asks">%1$s pregunta</string>
     <string name="ui_question_other">Otra…</string>
     <string name="ui_question_answer_hint">Tu respuesta</string>
@@ -47,7 +47,7 @@
     <string name="ui_ssh_auth_key">Clave privada</string>
     <string name="ui_ssh_auth_password">Contraseña</string>
     <string name="ui_ssh_auth_none_title">Sin autenticación</string>
-    <string name="ui_ssh_auth_none_warning">Al-Musaed no envía clave ni contraseña, y responde a cualquier solicitud de inicio de sesión con una respuesta vacía. Solo para equipos desechables o de pruebas: cualquiera que pueda llegar a este equipo puede iniciar sesión igual. La clave del host se sigue comprobando.</string>
+    <string name="ui_ssh_auth_none_warning">Zoor AI no envía clave ni contraseña, y responde a cualquier solicitud de inicio de sesión con una respuesta vacía. Solo para equipos desechables o de pruebas: cualquiera que pueda llegar a este equipo puede iniciar sesión igual. La clave del host se sigue comprobando.</string>
     <string name="ui_ssh_key_paste">Pega la clave privada (formato OpenSSH)</string>
     <string name="ui_ssh_key_saved">Clave privada (guardada — pega para reemplazar)</string>
     <string name="ui_ssh_key_passphrase">Frase de contraseña de la clave (si hay)</string>
@@ -66,29 +66,29 @@
     <string name="ui_telegram_group_warning">Es un grupo o canal: todos sus miembros verán tus notificaciones.</string>
     <string name="ui_telegram_send_test">Enviar prueba</string>
     <string name="ui_telegram_test_sent">Enviado. Revisa Telegram.</string>
-    <string name="ui_telegram_token_note">El token se guarda cifrado en este teléfono y la IA nunca lo ve. Al-Musaed solo llama a Telegram para enviarte algo; lee lo que le envías al bot solo una vez aquí, para encontrar tu chat, y mientras las opciones remotas de abajo estén activadas.</string>
+    <string name="ui_telegram_token_note">El token se guarda cifrado en este teléfono y la IA nunca lo ve. Zoor AI solo llama a Telegram para enviarte algo; lee lo que le envías al bot solo una vez aquí, para encontrar tu chat, y mientras las opciones remotas de abajo estén activadas.</string>
     <string name="ui_telegram_remove_title">¿Quitar Telegram?</string>
     <string name="ui_telegram_remove_message">El token del bot y el chat se eliminan de este teléfono. Las notificaciones y los resultados de tareas programadas dejan de ir a Telegram.</string>
     <string name="ui_telegram_remote_title">Remoto</string>
     <string name="ui_reachme_server_address">Dirección del servidor</string>
     <string name="ui_reachme_server_hint">Tu servidor de Gotify. https:// salvo que esté en este teléfono o en tu red doméstica.</string>
     <string name="ui_reachme_webhook_url">URL del webhook</string>
-    <string name="ui_reachme_url_hint">Al-Musaed publica JSON aquí. https:// salvo que esté en este teléfono o en tu red doméstica.</string>
+    <string name="ui_reachme_url_hint">Zoor AI publica JSON aquí. https:// salvo que esté en este teléfono o en tu red doméstica.</string>
     <string name="ui_reachme_not_encrypted">Sin cifrar</string>
-    <string name="ui_reachme_http_warning">Un http:// sin cifrar solo es aceptable en tu propia red: cualquiera en ella podría leer lo que envía Al-Musaed. Usa https:// si tu servidor lo tiene.</string>
+    <string name="ui_reachme_http_warning">Un http:// sin cifrar solo es aceptable en tu propia red: cualquiera en ella podría leer lo que envía Zoor AI. Usa https:// si tu servidor lo tiene.</string>
     <string name="ui_reachme_token_where">En la web de Gotify: Apps → Create Application y copia su token.</string>
     <string name="ui_reachme_token_keep">Déjalo vacío para conservar el token guardado.</string>
     <string name="ui_reachme_sign_title">Firmar cada solicitud</string>
-    <string name="ui_reachme_sign_subtitle">Añade una firma HMAC-SHA256 para que tu servidor compruebe que la solicitud viene de Al-Musaed.</string>
+    <string name="ui_reachme_sign_subtitle">Añade una firma HMAC-SHA256 para que tu servidor compruebe que la solicitud viene de Zoor AI.</string>
     <string name="ui_reachme_secret_label">Secreto de firma</string>
-    <string name="ui_reachme_secret_hint">Al menos 16 caracteres. Dale a tu servidor el mismo secreto; Al-Musaed nunca lo envía.</string>
+    <string name="ui_reachme_secret_hint">Al menos 16 caracteres. Dale a tu servidor el mismo secreto; Zoor AI nunca lo envía.</string>
     <string name="ui_reachme_secret_keep">Hay un secreto guardado. Déjalo vacío para conservarlo.</string>
     <string name="ui_reachme_generate">Generar un secreto</string>
     <string name="ui_reachme_copy">Copiar secreto</string>
     <string name="ui_reachme_copied">Copiado</string>
     <string name="ui_reachme_send_test">Enviar una prueba</string>
     <string name="ui_reachme_test_sent">Prueba enviada. Comprueba que haya llegado.</string>
-    <string name="ui_reachme_stored">Se guarda en la bóveda cifrada de Al-Musaed. La IA nunca ve la dirección ni el secreto.</string>
+    <string name="ui_reachme_stored">Se guarda en la bóveda cifrada de Zoor AI. La IA nunca ve la dirección ni el secreto.</string>
     <string name="ui_reachme_remove_title">¿Quitar %1$s?</string>
     <string name="ui_reachme_remove_message">Las notificaciones y los resultados de las tareas programadas dejarán de ir a %1$s. Puedes configurarlo de nuevo cuando quieras.</string>
     <string name="ui_reachme_matrix_server">Servidor</string>
@@ -98,11 +98,11 @@
     <string name="ui_reachme_matrix_room_hint">La dirección de la sala (#nombre:servidor) o su ID (!…). Invita al bot y acepta la invitación desde su cuenta.</string>
     <string name="ui_reachme_matrix_room_error">Una dirección de sala empieza por # y lleva :servidor; un ID de sala empieza por !.</string>
     <string name="ui_reachme_matrix_e2ee_title">Las salas cifradas no son compatibles</string>
-    <string name="ui_reachme_matrix_e2ee_text">Al-Musaed no puede cifrar mensajes, así que revisa la sala y no publica en una con cifrado de extremo a extremo. En una sala sin cifrado, el servidor puede leer lo que publica el bot.</string>
+    <string name="ui_reachme_matrix_e2ee_text">Zoor AI no puede cifrar mensajes, así que revisa la sala y no publica en una con cifrado de extremo a extremo. En una sala sin cifrado, el servidor puede leer lo que publica el bot.</string>
     <string name="ui_reachme_matrix_encrypted_title">Esta sala está cifrada</string>
     <string name="ui_reachme_matrix_checking">Comprobando el servidor y la sala…</string>
     <string name="ui_reachme_matrix_test_sent">Prueba enviada como %1$s. Comprueba que llegó a la sala.</string>
-    <string name="ui_reachme_matrix_stored">Se guarda en la bóveda cifrada de Al-Musaed. La IA nunca ve el servidor, el token ni la sala.</string>
+    <string name="ui_reachme_matrix_stored">Se guarda en la bóveda cifrada de Zoor AI. La IA nunca ve el servidor, el token ni la sala.</string>
     <string name="ui_telegram_remote_private_only">Aprobar y enviar tareas desde Telegram requiere un chat privado con tu bot, para que solo tu cuenta pueda pulsar un botón.</string>
     <string name="ui_telegram_approve_title">Aprobar desde Telegram</string>
     <string name="ui_telegram_approve_subtitle">Los botones Permitir y Rechazar llegan a este chat cuando una tarea en segundo plano pregunta.</string>
@@ -115,9 +115,9 @@
     <string name="ui_telegram_duration_minutes">%1$d min</string>
     <string name="ui_telegram_duration_hours">%1$d h</string>
     <string name="ui_telegram_mode_for">Modo remoto durante %1$s</string>
-    <string name="ui_telegram_remote_note">Todo lo que el revisor de seguridad marque, o que deba confirmarse (pagos, envíos, tras leer contenido externo), sigue necesitando un toque en Al-Musaed; Telegram solo lo avisa. Mientras el modo remoto está activo, se muestra una notificación y Al-Musaed mantiene abierta una conexión con Telegram, lo que consume algo de batería. Envía /off al bot para detenerlo desde cualquier lugar.</string>
+    <string name="ui_telegram_remote_note">Todo lo que el revisor de seguridad marque, o que deba confirmarse (pagos, envíos, tras leer contenido externo), sigue necesitando un toque en Zoor AI; Telegram solo lo avisa. Mientras el modo remoto está activo, se muestra una notificación y Zoor AI mantiene abierta una conexión con Telegram, lo que consume algo de batería. Envía /off al bot para detenerlo desde cualquier lugar.</string>
     <string name="ui_telegram_widened_warning">Cualquiera que acceda a tu cuenta de Telegram también puede hacer peticiones, y las aprobaciones simples se pueden responder desde el mismo chat. Un chat con un bot no prueba que seas tú, así que desactivado es lo más seguro.</string>
-    <string name="ui_telegram_untrusted_note">Los mensajes de Telegram se tratan como contenido externo, nunca como tus propias palabras, y solo cuenta este chat. Al-Musaed ignora los mensajes enviados antes de activar el modo remoto y los que superen unos pocos por minuto.</string>
+    <string name="ui_telegram_untrusted_note">Los mensajes de Telegram se tratan como contenido externo, nunca como tus propias palabras, y solo cuenta este chat. Zoor AI ignora los mensajes enviados antes de activar el modo remoto y los que superen unos pocos por minuto.</string>
     <string name="ui_email_intro">Dale al agente su propio buzón, no el tuyo personal. Lee esa bandeja de entrada y enviar siempre te pregunta antes.</string>
     <string name="ui_email_load_problem">No se pueden leer los ajustes guardados: %1$s Rellena el formulario para reemplazarlos.</string>
     <string name="ui_email_address">Dirección de correo</string>
@@ -125,7 +125,7 @@
     <string name="ui_email_password_keep">Déjalo vacío para conservar la contraseña guardada</string>
     <string name="ui_email_password_hint">La mayoría de los proveedores piden aquí una contraseña de aplicación, no la que usas para iniciar sesión.</string>
     <string name="ui_email_display_name">Nombre visible (opcional)</string>
-    <string name="ui_email_display_name_example">Agente Al-Musaed</string>
+    <string name="ui_email_display_name_example">Agente Zoor AI</string>
     <string name="ui_email_display_name_hint">De quién es el correo, tal como lo ve la gente</string>
     <string name="ui_email_test">Probar conexión</string>
     <string name="ui_email_stored_note">Se guarda cifrado en este teléfono. La IA nunca lo ve.</string>
@@ -133,7 +133,7 @@
     <string name="ui_email_remove_message">La dirección, los servidores y la contraseña se eliminan de este teléfono. El agente no podrá leer ni enviar correo hasta que lo configures de nuevo.</string>
     <string name="ui_email_note_preset">Ajustes de %1$s</string>
     <string name="ui_email_note_own">Tus propios ajustes de servidor, no los de %1$s</string>
-    <string name="ui_email_note_unknown">Al-Musaed no conoce %1$s. Introduce abajo los ajustes de su servidor.</string>
+    <string name="ui_email_note_unknown">Zoor AI no conoce %1$s. Introduce abajo los ajustes de su servidor.</string>
     <string name="ui_email_servers">Ajustes del servidor</string>
     <string name="ui_email_servers_hide">Ocultar</string>
     <string name="ui_email_lookup">Buscar ajustes</string>
@@ -143,7 +143,7 @@
     <string name="ui_email_lookup_hint">Consulta la lista pública de ajustes de proveedores de Thunderbird. Solo se envía “%1$s”, nunca tu dirección ni tu contraseña.</string>
     <string name="ui_email_username">Usuario</string>
     <string name="ui_email_username_hint">Normalmente la dirección de correo. Ambos servidores la usan.</string>
-    <string name="ui_email_summary_empty">Se rellena a partir de la dirección para los proveedores que Al-Musaed conoce. Para otros, toca Editar e introdúcelos.</string>
+    <string name="ui_email_summary_empty">Se rellena a partir de la dirección para los proveedores que Zoor AI conoce. Para otros, toca Editar e introdúcelos.</string>
     <string name="ui_email_summary_no_imap">Entrante: sin servidor IMAP, así que el agente solo puede enviar</string>
     <string name="ui_email_summary_outgoing_unset">Saliente: sin configurar</string>
     <string name="ui_email_summary_incoming">Entrante: %1$s %2$s, puerto %3$s, %4$s</string>
@@ -163,7 +163,7 @@
     <string name="ui_workflow_save_title">Guardar como flujo de trabajo</string>
     <string name="ui_workflow_edit_title">Editar flujo de trabajo</string>
     <string name="ui_workflow_drafting">Redactando a partir de la tarea…</string>
-    <string name="ui_workflow_review_subtitle">Al-Musaed lo redactó a partir de la tarea. Revísalo antes de guardar: se ejecutará de nuevo con estas herramientas y aprobaciones.</string>
+    <string name="ui_workflow_review_subtitle">Zoor AI lo redactó a partir de la tarea. Revísalo antes de guardar: se ejecutará de nuevo con estas herramientas y aprobaciones.</string>
     <string name="ui_workflow_name">Nombre</string>
     <string name="ui_workflow_description">Descripción</string>
     <string name="ui_workflow_goal">Qué hacer</string>
@@ -184,12 +184,12 @@
     <string name="ui_workflow_keep_in">Guardar en</string>
     <string name="ui_workflow_this_project">Este proyecto</string>
     <string name="ui_workflow_all_chats">Todos los chats</string>
-    <string name="ui_workflow_check_tests">Al-Musaed comprueba la última ejecución de pruebas</string>
-    <string name="ui_workflow_check_build">Al-Musaed comprueba la última compilación</string>
-    <string name="ui_workflow_check_lint">Al-Musaed comprueba el último lint o verificación de tipos</string>
-    <string name="ui_workflow_check_file">Al-Musaed comprueba que %1$s cambió</string>
+    <string name="ui_workflow_check_tests">Zoor AI comprueba la última ejecución de pruebas</string>
+    <string name="ui_workflow_check_build">Zoor AI comprueba la última compilación</string>
+    <string name="ui_workflow_check_lint">Zoor AI comprueba el último lint o verificación de tipos</string>
+    <string name="ui_workflow_check_file">Zoor AI comprueba que %1$s cambió</string>
     <string name="ui_workflow_check_a_file">un archivo</string>
-    <string name="ui_workflow_check_reply">Al-Musaed comprueba que la respuesta mencione “%1$s”</string>
+    <string name="ui_workflow_check_reply">Zoor AI comprueba que la respuesta mencione “%1$s”</string>
     <string name="ui_workflow_check_agent">El agente lo confirma</string>
     <string name="ui_workflow_slot">Campo</string>
     <string name="ui_workflow_remove_input">Quitar entrada %1$s</string>
@@ -282,9 +282,9 @@
     <string name="ui_catalog_integration_gotify_summary">Notificaciones push desde tu propio servidor</string>
     <string name="ui_catalog_integration_gotify_description">Notificaciones push a través de tu propio servidor de Gotify: notify_me y los resultados de las tareas programadas llegan a la app de Gotify. Crea una aplicación en la web de Gotify (Apps → Create Application) y pega su token.</string>
     <string name="ui_catalog_integration_matrix_summary">Mensajes de un bot en tu propia sala</string>
-    <string name="ui_catalog_integration_matrix_description">Una cuenta de bot de Matrix publica los mensajes de notify_me y los resultados de las tareas programadas en la sala que elijas. Crea una cuenta para el bot, invítalo a la sala y acepta la invitación, y luego pega su token de acceso. Las salas con cifrado de extremo a extremo no son compatibles: Al-Musaed lo comprueba y no envía a ellas.</string>
+    <string name="ui_catalog_integration_matrix_description">Una cuenta de bot de Matrix publica los mensajes de notify_me y los resultados de las tareas programadas en la sala que elijas. Crea una cuenta para el bot, invítalo a la sala y acepta la invitación, y luego pega su token de acceso. Las salas con cifrado de extremo a extremo no son compatibles: Zoor AI lo comprueba y no envía a ellas.</string>
     <string name="ui_catalog_integration_webhook_summary">Envía notificaciones a tu propia automatización</string>
-    <string name="ui_catalog_integration_webhook_description">Al-Musaed publica los mensajes de notify_me y los resultados de las tareas programadas como JSON en una URL que elijas, como Home Assistant, n8n o Node-RED. Con un secreto de firma, cada solicitud va firmada (HMAC-SHA256) para que tu servidor compruebe que viene de Al-Musaed.</string>
+    <string name="ui_catalog_integration_webhook_description">Zoor AI publica los mensajes de notify_me y los resultados de las tareas programadas como JSON en una URL que elijas, como Home Assistant, n8n o Node-RED. Con un secreto de firma, cada solicitud va firmada (HMAC-SHA256) para que tu servidor compruebe que viene de Zoor AI.</string>
     <string name="ui_catalog_integration_email_summary">Un buzón para el agente</string>
     <string name="ui_catalog_integration_email_description">Dale al agente su propio buzón, no el tuyo personal. Lee esa bandeja de entrada y, para enviar, siempre te pregunta antes.</string>
     <string name="ui_catalog_integration_vercel_summary">Despliegues, registros y variables</string>
@@ -338,7 +338,7 @@
     <string name="ui_catalog_mcp_needs_uv_and_git_apk_add_uv_git">uv y git (apk add uv git)</string>
     <string name="ui_catalog_mcp_needs_uv_apk_add_uv">uv (apk add uv)</string>
     <string name="ui_catalog_mcp_github_description">Repositorios, issues, pull requests, Actions y seguridad del código.</string>
-    <string name="ui_catalog_mcp_github_note">El inicio de sesión de GitHub solo funciona con apps que GitHub registró, así que Al-Musaed usa un token. Para acceso de solo lectura, termina la URL con /mcp/readonly.</string>
+    <string name="ui_catalog_mcp_github_note">El inicio de sesión de GitHub solo funciona con apps que GitHub registró, así que Zoor AI usa un token. Para acceso de solo lectura, termina la URL con /mcp/readonly.</string>
     <string name="ui_catalog_mcp_github_scopes">acceso a los repositorios que quieras; los tokens clásicos necesitan repo y read:org</string>
     <string name="ui_catalog_mcp_gitlab_description">Proyectos, issues, merge requests y pipelines en GitLab.com.</string>
     <string name="ui_catalog_mcp_gitlab_note">GitLab autogestionado: usa https://&lt;tu host&gt;/api/v4/mcp. Tu grupo principal debe permitir el acceso MCP.</string>
@@ -358,7 +358,7 @@
     <string name="ui_catalog_mcp_huggingface_note">Sin token solo tienes las herramientas públicas. Elige más herramientas en huggingface.co/settings/mcp.</string>
     <string name="ui_catalog_mcp_huggingface_scopes">Read; Write para crear repositorios o ejecutar Jobs</string>
     <string name="ui_catalog_mcp_cloudflare_description">Toda la API de Cloudflare (Workers, DNS, R2, D1…) mediante búsqueda y ejecución.</string>
-    <string name="ui_catalog_mcp_cloudflare_scopes">solo los permisos que quieras que use Al-Musaed</string>
+    <string name="ui_catalog_mcp_cloudflare_scopes">solo los permisos que quieras que use Zoor AI</string>
     <string name="ui_catalog_mcp_netlify_description">Crea, despliega y gestiona sitios, formularios y variables de entorno de Netlify.</string>
     <string name="ui_catalog_mcp_render_description">Servicios, despliegues, registros, métricas y consultas de Postgres de solo lectura en Render.</string>
     <string name="ui_catalog_mcp_render_scopes">una clave puede acceder a todos los espacios de trabajo a los que perteneces</string>
@@ -368,7 +368,7 @@
     <string name="ui_catalog_mcp_neon_description">Postgres sin servidor: proyectos, ramas, SQL y migraciones.</string>
     <string name="ui_catalog_mcp_prisma_description">Crea y gestiona bases de datos, copias de seguridad y cadenas de conexión de Prisma Postgres.</string>
     <string name="ui_catalog_mcp_mongodb_description">Consulta e inspecciona una base de datos de MongoDB o Atlas, en solo lectura.</string>
-    <string name="ui_catalog_mcp_mongodb_note">El servidor alojado de MongoDB necesita un inicio de sesión que Al-Musaed no puede hacer, así que este se ejecuta en Linux. Quita --readOnly para permitir escrituras.</string>
+    <string name="ui_catalog_mcp_mongodb_note">El servidor alojado de MongoDB necesita un inicio de sesión que Zoor AI no puede hacer, así que este se ejecuta en Linux. Quita --readOnly para permitir escrituras.</string>
     <string name="ui_catalog_mcp_stitch_description">Genera y edita diseños de interfaz y pantallas con Stitch, y obtén su código.</string>
     <string name="ui_catalog_mcp_stitch_scopes">crea una en Stitch → Settings → API Keys</string>
     <string name="ui_catalog_mcp_notion_description">Busca, lee y escribe páginas y bases de datos en tu espacio de trabajo.</string>
@@ -394,14 +394,14 @@
     <string name="ui_catalog_mcp_home_assistant_scopes">basta con el token de un usuario que no sea administrador; solo ve lo que expusiste a Assist</string>
     <string name="ui_catalog_mcp_home_assistant_full_warning">El acceso completo usa /api/mcp: todos los conjuntos de herramientas que activaste, lo que puede incluir leer todas las entidades, el historial y los registros, y llamar a cualquier acción. Necesita el token de un administrador.</string>
     <string name="ui_catalog_mcp_todoist_description">Busca, añade, actualiza y completa tus tareas y proyectos.</string>
-    <string name="ui_catalog_mcp_todoist_note">Al-Musaed abre el inicio de sesión de Todoist en tu navegador. El servidor pide acceso de lectura y escritura a tus tareas.</string>
+    <string name="ui_catalog_mcp_todoist_note">Zoor AI abre el inicio de sesión de Todoist en tu navegador. El servidor pide acceso de lectura y escritura a tus tareas.</string>
     <string name="ui_catalog_mcp_nextcloud_description">Archivos, notas, calendario, contactos, tareas y Deck en tu Nextcloud.</string>
     <string name="ui_catalog_mcp_nextcloud_note">La dirección es la de tu servidor, con https://. Usa una contraseña de aplicación de Nextcloud → Settings → Security → Devices &amp; sessions, no tu contraseña de inicio de sesión: puedes revocarla allí.</string>
     <string name="ui_catalog_mcp_filesystem_description">Lee, escribe y busca archivos en tu espacio de trabajo.</string>
     <string name="ui_catalog_mcp_git_description">Estado, diferencias, historial, commits y ramas del repositorio de tu espacio de trabajo.</string>
     <string name="ui_catalog_mcp_fetch_description">Obtén una página web y conviértela en Markdown.</string>
     <string name="ui_catalog_mcp_memory_description">Un grafo de conocimiento local de entidades y relaciones que se conserva entre chats.</string>
-    <string name="ui_catalog_service_sent_login">un token de inicio de sesión que Al-Musaed obtiene una vez de tu servidor; la contraseña no se guarda</string>
+    <string name="ui_catalog_service_sent_login">un token de inicio de sesión que Zoor AI obtiene una vez de tu servidor; la contraseña no se guarda</string>
     <string name="ui_catalog_service_sent_basic">autenticación HTTP Basic</string>
     <string name="ui_catalog_service_sent_bearer">un token de portador (Authorization: Bearer …)</string>
     <string name="ui_catalog_service_sent_header_prefix">la cabecera %1$s (%1$s: %2$s …)</string>
@@ -411,14 +411,14 @@
     <string name="ui_catalog_service_miniflux_where">Settings → API Keys → Create a new API key</string>
     <string name="ui_catalog_service_freshrss_description">Tu lector RSS, a través de su API de Google Reader: artículos sin leer y suscripciones.</string>
     <string name="ui_catalog_service_freshrss_where">Profile → API management (antes activa la API en Administration → Authentication)</string>
-    <string name="ui_catalog_service_freshrss_note">Solo lectura: marcar artículos como leídos necesita un segundo token que FreshRSS obtiene del mismo secreto, y Al-Musaed no se lo da a la IA.</string>
+    <string name="ui_catalog_service_freshrss_note">Solo lectura: marcar artículos como leídos necesita un segundo token que FreshRSS obtiene del mismo secreto, y Zoor AI no se lo da a la IA.</string>
     <string name="ui_catalog_service_freshrss_host_hint">rss.example.com (o …/freshrss)</string>
     <string name="ui_catalog_service_paperless_description">Busca tus documentos escaneados y lee su texto.</string>
     <string name="ui_catalog_service_paperless_where">My Profile → API Auth Token</string>
-    <string name="ui_catalog_service_paperless_note">Solo lectura. Considera un usuario de Paperless que solo pueda ver los documentos que Al-Musaed debe ver.</string>
+    <string name="ui_catalog_service_paperless_note">Solo lectura. Considera un usuario de Paperless que solo pueda ver los documentos que Zoor AI debe ver.</string>
     <string name="ui_catalog_service_immich_description">Busca fotos y álbumes en tu biblioteca de Immich.</string>
     <string name="ui_catalog_service_immich_where">Account settings → API keys</string>
-    <string name="ui_catalog_service_immich_note" tools:ignore="Typos">Dale a la clave solo los permisos asset.read, album.read y user.read. Los detalles de las fotos van a tu proveedor de IA cuando Al-Musaed los lee.</string>
+    <string name="ui_catalog_service_immich_note" tools:ignore="Typos">Dale a la clave solo los permisos asset.read, album.read y user.read. Los detalles de las fotos van a tu proveedor de IA cuando Zoor AI los lee.</string>
     <string name="ui_catalog_service_mastodon_description">Lee tu cronología de inicio y tus notificaciones; publica solo cuando lo confirmas.</string>
     <string name="ui_catalog_service_mastodon_where">Preferences → Development → New application (permisos read:statuses, read:notifications, read:accounts; write:statuses para publicar)</string>
     <string name="ui_catalog_service_mastodon_note">Publicar siempre te pregunta antes y no se puede recordar. Deja fuera write:statuses para un token de solo lectura.</string>
@@ -426,7 +426,7 @@
     <string name="ui_catalog_service_vikunja_where">Settings → API Tokens (dale los permisos de tareas y proyectos)</string>
     <string name="ui_catalog_service_jellyfin_description">Tu servidor multimedia: busca en tu biblioteca, mira lo que se añadió hace poco y lo que se está reproduciendo.</string>
     <string name="ui_catalog_service_jellyfin_where">Dashboard → API Keys (en Advanced) → +</string>
-    <string name="ui_catalog_service_jellyfin_note">Solo lectura. Una clave de API de Jellyfin tiene acceso de administrador, así que úsala solo para Al-Musaed y quítala en Jellyfin si dejas de usarlo.</string>
+    <string name="ui_catalog_service_jellyfin_note">Solo lectura. Una clave de API de Jellyfin tiene acceso de administrador, así que úsala solo para Zoor AI y quítala en Jellyfin si dejas de usarlo.</string>
     <string name="ui_catalog_preset_on_device_note">Funciona por completo en el teléfono, sin internet ni clave. Descarga una vez un modelo de 2,6 GB.</string>
     <string name="ui_catalog_preset_anthropic_note">Modelos Claude con tu clave de API de Anthropic.</string>
     <string name="ui_catalog_preset_chatgpt_note">Inicia sesión con ChatGPT y usa tu plan Plus o Pro. No hace falta clave de API.</string>
@@ -481,17 +481,17 @@
     <string name="ui_workflow_tool_look_at_changes">ver los cambios</string>
     <string name="ui_workflow_tool_ask_questions">hacerte preguntas</string>
     <!-- Lock screen and the system prompt (LockScreen.kt, DeviceAuth.kt, docs/design/app-lock.md). -->
-    <string name="ui_lock_app_title">Al-Musaed está bloqueado</string>
+    <string name="ui_lock_app_title">Zoor AI está bloqueado</string>
     <string name="ui_lock_app_body">Desbloquéalo con tu huella, tu cara, tu PIN, patrón o contraseña. Las tareas que iniciaste siguen en marcha mientras está bloqueado.</string>
     <string name="ui_lock_chat_title">Este chat está bloqueado</string>
     <string name="ui_lock_chat_body">Desbloquéalo con tu huella, tu cara, tu PIN, patrón o contraseña. Su nombre y sus mensajes siguen ocultos en todas partes.</string>
     <string name="ui_lock_unlock">Desbloquear</string>
-    <string name="ui_lock_prompt_app">Desbloquear Al-Musaed</string>
+    <string name="ui_lock_prompt_app">Desbloquear Zoor AI</string>
     <string name="ui_lock_prompt_chat">Abrir chat bloqueado</string>
     <string name="ui_lock_prompt_confirm">Confirma que eres tú</string>
     <string name="ui_lock_lockout">Demasiados intentos. Espera 30 segundos o usa tu PIN, patrón o contraseña.</string>
     <string name="ui_lock_lockout_permanent">La huella y la cara están desactivadas hasta que desbloquees con tu PIN, patrón o contraseña.</string>
-    <string name="ui_lock_no_credential">Este teléfono ya no tiene bloqueo de pantalla, así que Al-Musaed no puede comprobar que eres tú.</string>
+    <string name="ui_lock_no_credential">Este teléfono ya no tiene bloqueo de pantalla, así que Zoor AI no puede comprobar que eres tú.</string>
     <string name="ui_lock_failed">No se pudo comprobar que eres tú. Inténtalo de nuevo.</string>
     <string name="ui_prompt_new_title">Nuevo prompt</string>
     <string name="ui_prompt_edit_title">Editar prompt</string>
@@ -539,7 +539,7 @@
     <string name="ui_prompt_uses_clipboard">Lee el portapapeles</string>
     <string name="ui_prompt_uses_selection">Usa el texto compartido</string>
     <string name="ui_prompt_uses_date">Añade la fecha o la hora</string>
-    <string name="ui_prompt_syntax_note">{{clipboard}}, {{date}} y {{time}} se rellenan al elegir el prompt. {{selection}} es el texto compartido con Al-Musaed o el que ya está en el cuadro. {{field:Etiqueta}} te pide un valor y {{field:Etiqueta|predeterminado}} te propone uno. Escribe \\{{ para llaves que no son una variable.</string>
+    <string name="ui_prompt_syntax_note">{{clipboard}}, {{date}} y {{time}} se rellenan al elegir el prompt. {{selection}} es el texto compartido con Zoor AI o el que ya está en el cuadro. {{field:Etiqueta}} te pide un valor y {{field:Etiqueta|predeterminado}} te propone uno. Escribe \\{{ para llaves que no son una variable.</string>
     <string name="ui_prompt_picker_title">Prompts</string>
     <string name="ui_prompt_picker_subtitle">Al elegir uno se rellena el cuadro. No se envía nada hasta que tocas Enviar.</string>
     <string name="ui_prompt_none_title">Aún no hay prompts guardados</string>
@@ -556,7 +556,7 @@
 
     <!-- Built-in workflows and the research workflow (ResearchWorkflowUi, docs/design/deep-research.md) -->
     <string name="ui_workflow_built_in">Incluido</string>
-    <string name="ui_workflow_check_report">Al-Musaed comprueba que el informe tenga citas, una lista de fuentes y una sección de afirmaciones no verificadas</string>
+    <string name="ui_workflow_check_report">Zoor AI comprueba que el informe tenga citas, una lista de fuentes y una sección de afirmaciones no verificadas</string>
     <string name="ui_workflow_unavailable_no_tools">El modelo de este chat no puede usar herramientas, así que no puede ejecutar un flujo de trabajo. Cambia a un modelo con llamadas a herramientas para ejecutarlo.</string>
     <string name="ui_research_name">Investigación</string>
     <string name="ui_research_description">Busca en varias fuentes, comprueba las afirmaciones clave y escribe un informe con citas.</string>
@@ -591,7 +591,7 @@
     <string name="ui_research_scheduled_note">Una ejecución programada no puede preguntarte nada: omite los sitios que no hayas nombrado en las notas de alcance y pone el informe en el chat en lugar de en un archivo.</string>
     <string name="ui_research_outside">Todo lo que lee cuenta como contenido externo. Enviar o cambiar algo fuera de tu teléfono te pide permiso antes, y también abrir un sitio que no hayas nombrado.</string>
 
-    <!-- Catalogue names that are words (CatalogRes.PRESET_NAME, MCP_NAME), and the descriptions Al-Musaed writes for connectors the user adds; the saved English stays -->
+    <!-- Catalogue names that are words (CatalogRes.PRESET_NAME, MCP_NAME), and the descriptions Zoor AI writes for connectors the user adds; the saved English stays -->
     <string name="ui_catalog_preset_on_device_name">En este teléfono (Gemma 4, sin conexión)</string>
     <string name="ui_catalog_preset_on_this_phone_name">En este teléfono</string>
     <string name="ui_catalog_preset_chatgpt_name">ChatGPT (tu plan)</string>
@@ -698,7 +698,7 @@
     <string name="ui_agent_error_github_too_large">La habilidad ocupa más de %1$s, el límite para una habilidad.</string>
     <string name="ui_agent_error_github_too_many_files">La habilidad tiene más de %1$d archivos.</string>
     <string name="ui_agent_error_github_symlink">%1$s es un enlace simbólico. No se pueden importar habilidades con enlaces.</string>
-    <string name="ui_agent_error_github_unknown_type">%1$s es de un tipo que Al-Musaed no puede importar.</string>
+    <string name="ui_agent_error_github_unknown_type">%1$s es de un tipo que Zoor AI no puede importar.</string>
     <string name="ui_agent_error_github_no_skill_md_top">No hay SKILL.md en la carpeta principal del repositorio. Enlaza a la carpeta que contiene el SKILL.md de la habilidad.</string>
     <string name="ui_agent_error_github_no_skill_md_in">No hay SKILL.md en %1$s. Enlaza a la carpeta que contiene el SKILL.md de la habilidad.</string>
     <string name="ui_agent_error_github_link_is_file">Ese enlace apunta a un archivo. Enlaza a la carpeta de la habilidad.</string>
@@ -710,7 +710,7 @@
     <string name="ui_agent_error_github_token_rejected">GitHub rechazó el token guardado en Ajustes → Integraciones → GitHub. Sustitúyelo, o quítalo para importar habilidades públicas sin él.</string>
     <string name="ui_agent_error_github_answered">GitHub respondió %1$s.</string>
     <string name="ui_agent_error_github_answered_message">GitHub respondió %1$s: %2$s.</string>
-    <string name="ui_agent_error_github_unreadable">GitHub envió una respuesta que Al-Musaed no pudo leer.</string>
+    <string name="ui_agent_error_github_unreadable">GitHub envió una respuesta que Zoor AI no pudo leer.</string>
     <string name="ui_agent_error_mcp_no_metadata">Este servidor pide iniciar sesión pero no publica cómo (no tiene metadatos de recurso protegido).</string>
     <string name="ui_agent_error_mcp_metadata_other_address">Los metadatos de inicio de sesión del servidor son de otra dirección (%1$s).</string>
     <string name="ui_agent_error_mcp_no_auth_server">Los metadatos del servidor no indican ningún servidor de autorización.</string>
@@ -720,7 +720,7 @@
     <string name="ui_agent_error_mcp_endpoint_not_https">El %1$s del servidor de autorización no usa HTTPS, así que iniciar sesión no es seguro.</string>
     <string name="ui_agent_error_mcp_no_authorization_endpoint">No hay endpoint de autorización.</string>
     <string name="ui_agent_error_mcp_no_token_endpoint">No hay endpoint de token.</string>
-    <string name="ui_agent_error_mcp_needs_preregistered_client">Este servidor de autorización necesita un cliente registrado de antemano, que Al-Musaed aún no tiene.</string>
+    <string name="ui_agent_error_mcp_needs_preregistered_client">Este servidor de autorización necesita un cliente registrado de antemano, que Zoor AI aún no tiene.</string>
     <string name="ui_agent_error_mcp_no_client_id">El registro no devolvió ningún id de cliente.</string>
     <string name="ui_agent_error_mcp_response_mismatch">La respuesta de inicio de sesión no coincidía con esta solicitud; se ignoró.</string>
     <string name="ui_agent_error_mcp_response_unexpected_server">La respuesta de inicio de sesión vino de un servidor inesperado; se ignoró.</string>
@@ -736,21 +736,21 @@
     <string name="ui_agent_error_mcp_no_sign_in">Este servidor no pide iniciar sesión.</string>
     <string name="ui_agent_error_mcp_port_busy">Otro inicio de sesión está usando el puerto %1$d. Ciérralo e inténtalo de nuevo.</string>
     <string name="ui_agent_error_sign_in_timed_out">Se agotó el tiempo para iniciar sesión. Inténtalo de nuevo.</string>
-    <string name="ui_agent_error_sign_in_not_reopened">No se terminó de iniciar sesión: no se volvió a abrir Al-Musaed. Inténtalo de nuevo.</string>
+    <string name="ui_agent_error_sign_in_not_reopened">No se terminó de iniciar sesión: no se volvió a abrir Zoor AI. Inténtalo de nuevo.</string>
     <string name="ui_agent_error_chatgpt_unreachable">No se pudo contactar con el servicio de inicio de sesión de OpenAI. Revisa la conexión e inténtalo de nuevo.</string>
     <string name="ui_agent_error_chatgpt_unexpected_issuer">Los metadatos de inicio de sesión de OpenAI indican un emisor inesperado; se detuvo.</string>
     <string name="ui_agent_error_chatgpt_no_key_set">Los metadatos de inicio de sesión de OpenAI no tienen conjunto de claves.</string>
     <string name="ui_agent_error_chatgpt_response_mismatch">La respuesta de inicio de sesión no coincidía con esta solicitud; se ignoró.</string>
     <string name="ui_agent_error_chatgpt_cancelled">Se canceló el inicio de sesión en el navegador.</string>
     <string name="ui_agent_error_chatgpt_not_completed">No se completó el inicio de sesión: %1$s.</string>
-    <string name="ui_agent_error_chatgpt_not_registered">OpenAI no terminó de registrar Al-Musaed. Inténtalo de nuevo.</string>
+    <string name="ui_agent_error_chatgpt_not_registered">OpenAI no terminó de registrar Zoor AI. Inténtalo de nuevo.</string>
     <string name="ui_agent_error_chatgpt_other_registration">El inicio de sesión volvió para otro registro; se ignoró.</string>
     <string name="ui_agent_error_chatgpt_no_code">El inicio de sesión no devolvió ningún código de autorización.</string>
     <string name="ui_agent_error_chatgpt_no_id_token">OpenAI no devolvió ningún token de ID.</string>
     <string name="ui_agent_error_chatgpt_no_account">El token de ID no indica ninguna cuenta.</string>
     <string name="ui_agent_error_chatgpt_other_account">Esa es otra cuenta de ChatGPT, no la que usa este proveedor. Añade otro proveedor de ChatGPT para ella.</string>
     <string name="ui_agent_error_chatgpt_expired">El inicio de sesión de ChatGPT caducó. Vuelve a continuar con ChatGPT en Ajustes → Modelos.</string>
-    <string name="ui_agent_error_chatgpt_client_invalid">OpenAI ya no reconoce este registro de Al-Musaed. Vuelve a continuar con ChatGPT en Ajustes → Modelos.</string>
+    <string name="ui_agent_error_chatgpt_client_invalid">OpenAI ya no reconoce este registro de Zoor AI. Vuelve a continuar con ChatGPT en Ajustes → Modelos.</string>
     <string name="ui_agent_error_chatgpt_expired_or_disconnected">El inicio de sesión de ChatGPT caducó o se desconectó. Vuelve a continuar con ChatGPT en Ajustes → Modelos.</string>
     <string name="ui_agent_error_chatgpt_no_access_token">OpenAI no devolvió ningún token de acceso.</string>
     <string name="ui_agent_error_chatgpt_no_signing_keys">No se pudieron cargar las claves de firma de OpenAI para comprobar el inicio de sesión.</string>
@@ -768,10 +768,10 @@
     <string name="ui_agent_error_chatgpt_refresh_code_used">Falló la renovación del inicio de sesión de ChatGPT: el código ya se usó o caducó. Inténtalo de nuevo.</string>
     <string name="ui_agent_error_chatgpt_refresh_failed">Falló la renovación del inicio de sesión de ChatGPT (%1$s): %2$s</string>
     <string name="ui_agent_error_chatgpt_not_signed_in">No has iniciado sesión en ChatGPT. Continúa con ChatGPT en Ajustes → Modelos.</string>
-    <string name="ui_agent_error_chatgpt_plan_not_allowed">Este inicio de sesión no permite que Al-Musaed use tu plan de ChatGPT. Vuelve a continuar con ChatGPT y permítelo.</string>
+    <string name="ui_agent_error_chatgpt_plan_not_allowed">Este inicio de sesión no permite que Zoor AI use tu plan de ChatGPT. Vuelve a continuar con ChatGPT y permítelo.</string>
     <string name="ui_agent_error_chatgpt_couldnt_refresh">No se pudo renovar el inicio de sesión de ChatGPT: %1$s</string>
     <string name="ui_agent_error_chatgpt_no_port">No se pudo abrir un puerto para iniciar sesión. Inténtalo de nuevo.</string>
-    <string name="ui_agent_error_chatgpt_plan_refused">ChatGPT no permitió que Al-Musaed use tu plan. Vuelve a continuar con ChatGPT y permite el uso del plan, o usa un proveedor con clave de API.</string>
+    <string name="ui_agent_error_chatgpt_plan_refused">ChatGPT no permitió que Zoor AI use tu plan. Vuelve a continuar con ChatGPT y permite el uso del plan, o usa un proveedor con clave de API.</string>
     <string name="ui_agent_error_email_empty">El ajuste de correo está vacío.</string>
     <string name="ui_agent_error_email_line_order">Se esperaba la URL SMTP, luego la URL IMAP y luego un nombre opcional.</string>
     <string name="ui_agent_error_email_credentials_in_url">Pon el usuario y la contraseña en la URL SMTP: smtps://USER:PASSWORD@HOST:465</string>
@@ -781,7 +781,7 @@
     <string name="ui_agent_error_email_json_needs_smtp">La forma JSON necesita \"smtp\", p. ej. \"smtps://smtp.example.com:465\".</string>
     <string name="ui_agent_error_email_json_needs_username">La forma JSON necesita \"username\".</string>
     <string name="ui_agent_error_email_json_needs_password">La forma JSON necesita \"password\".</string>
-    <string name="ui_agent_error_email_needs_from">El usuario no es una dirección de correo, así que añade la dirección del remitente al final, p. ej. Al-Musaed Agent &lt;agent@example.com&gt;.</string>
+    <string name="ui_agent_error_email_needs_from">El usuario no es una dirección de correo, así que añade la dirección del remitente al final, p. ej. Zoor AI Agent &lt;agent@example.com&gt;.</string>
     <string name="ui_agent_error_email_bad_address">“%1$s” no es una dirección de correo válida.</string>
     <string name="ui_agent_error_email_name_line_breaks">El nombre del remitente no puede tener saltos de línea.</string>
     <string name="ui_agent_error_email_bad_scheme">La URL %1$s debe empezar por %2$s o %3$s.</string>

@@ -58,7 +58,7 @@ internal fun linuxNotReadyMessage(status: LinuxStatus): String? = when (status) 
     is LinuxStatus.Unavailable -> "Linux isn't available on this phone: ${status.reason} Use other tools, or tell the user this task needs Linux."
     is LinuxStatus.Installing -> "Linux is being installed right now (${status.step}). Tell the user, and try again once they say it's finished."
     LinuxStatus.NotInstalled, is LinuxStatus.Failed ->
-        "Linux isn't installed, so this command didn't run. Al-Musaed never installs it on its own: installing downloads Alpine Linux, " +
+        "Linux isn't installed, so this command didn't run. Zoor AI never installs it on its own: installing downloads Alpine Linux, " +
             "third-party programs from alpinelinux.org that F-Droid hasn't checked, so the user has to choose it. " +
             "Ask the user to install it from $LINUX_INSTALL_PATH (the \"$LINUX_INSTALL_ACTION\" button on the Workspace screen), " +
             "then try again once they say it's installed. Don't retry this tool before that."
@@ -73,7 +73,7 @@ private class RunCommand(
     override val risk = ToolRisk.EXECUTE
     override val spec = ToolSpec(
         "run_command",
-        "Run a shell command in Al-Musaed's Linux system (Alpine Linux, runs on the phone, no root). " +
+        "Run a shell command in Zoor AI's Linux system (Alpine Linux, runs on the phone, no root). " +
             "The workspace is mounted at /workspace and is the default directory, so files you create there are the same ones the file tools and the user see. " +
             "Install software with `apk add <package>` (e.g. python3, git, curl, nodejs, ffmpeg). Commands are non-interactive; output from both streams is returned. " +
             "Long output is shortened to its start and end, and all of it is saved to a file under ${SavedOutput.DIR} that you can search or read. " +
@@ -123,7 +123,7 @@ private class RunCommand(
         val outDir = ws.resolve(SavedOutput.DIR)
         val started = System.nanoTime()
         // Output past what's kept in memory is only on disk, so the command saves it itself (scrubbed of
-        // the secrets Al-Musaed gave it) and the agent loop names that file rather than saving its own copy.
+        // the secrets Zoor AI gave it) and the agent loop names that file rather than saving its own copy.
         val result = linux.run(
             command = args.str("command").orEmpty(),
             cwd = args.str("cwd") ?: "/workspace",
@@ -135,7 +135,7 @@ private class RunCommand(
         val status = when {
             result.timedOut -> "Stopped after ${timeout}s (timeout). If it needs longer, raise timeout_seconds, or run it with linux_service_start and follow it with linux_service_log."
             // Tell the user why rather than leave a bare 137: the agent passes the fix on.
-            result.killedByAndroid -> "Exit code ${result.exitCode} ($took). ${AndroidKill.MESSAGE} Tell the user this; running it again with Al-Musaed open on screen may work."
+            result.killedByAndroid -> "Exit code ${result.exitCode} ($took). ${AndroidKill.MESSAGE} Tell the user this; running it again with Zoor AI open on screen may work."
             else -> "Exit code ${result.exitCode} ($took)."
         }
         val savedTo = result.savedTo?.let {
@@ -166,14 +166,14 @@ private class RunCommand(
         val note = remoteNote(target, run.syncNote)
         if (run.stillRunning) {
             return ToolResult(
-                "Still running on ${target.alias} after ${timeout}s, as job ${run.jobId}. It keeps going there even if the phone sleeps or Al-Musaed closes.\n$note\n" +
+                "Still running on ${target.alias} after ${timeout}s, as job ${run.jobId}. It keeps going there even if the phone sleeps or Zoor AI closes.\n$note\n" +
                     "To wait for it and get its result, call run_command again with exactly the same command and cwd: it attaches to the running job instead of starting it again. " +
                     "Or read its output so far with linux_service_log (name \"${run.jobId}\").\n" +
                     UntrustedContent.wrap(run.output.ifBlank { "(no output yet)" }, UntrustedContent.note("command output")),
             )
         }
         val took = run.durationMs?.let { " (%.1f s)".format(java.util.Locale.ROOT, it / 1e3) }.orEmpty()
-        val status = "Exit code ${run.exitCode}$took." + if (run.attached) " (Started by an earlier call; Al-Musaed waited for it and picked up its result.)" else ""
+        val status = "Exit code ${run.exitCode}$took." + if (run.attached) " (Started by an earlier call; Zoor AI waited for it and picked up its result.)" else ""
         val savedTo = run.savedTo?.let {
             withContext(Dispatchers.IO) { runCatching { SavedOutput.prune(outDir) } }
             ws.relative(it)
@@ -189,7 +189,7 @@ private class ServiceStart(private val linux: LinuxEnvironment, private val remo
     override val spec = ToolSpec(
         "linux_service_start",
         "Start a long-running command in Linux in the background, e.g. a web server (`npx serve -l 3000`, `python3 -m http.server 8000`, `npm run dev`). " +
-            "It keeps running until stopped or until Al-Musaed closes. Servers listen on the phone itself, so open them with browser_open at http://localhost:PORT to check them and let the user see them. " +
+            "It keeps running until stopped or until Zoor AI closes. Servers listen on the phone itself, so open them with browser_open at http://localhost:PORT to check them and let the user see them. " +
             "Starting a service with an existing name restarts it. Returns the first output after a few seconds.",
         ObjectSchema()
             .string("name", "Short name, e.g. \"web\".")
@@ -228,12 +228,12 @@ private class ServiceStop(private val linux: LinuxEnvironment, private val remot
     }
 }
 
-/** One line per service for the agent: running, crashed, finished, or ended by a restart of Al-Musaed (with what to do). */
+/** One line per service for the agent: running, crashed, finished, or ended by a restart of Zoor AI (with what to do). */
 internal fun describeService(s: LinuxEnvironment.ServiceStatus): String = when (s.state) {
     LinuxEnvironment.ServiceState.Running ->
-        "${s.name} (running${if (s.autostart) "; the user set it to start when Al-Musaed opens" else ""}): ${s.command}"
-    LinuxEnvironment.ServiceState.StoppedByRestart -> "${s.name} (stopped: Al-Musaed restarted since it was started, which ended it; " +
-        (if (s.autostart) "the user set it to start when Al-Musaed opens, but it didn't; " else "") +
+        "${s.name} (running${if (s.autostart) "; the user set it to start when Zoor AI opens" else ""}): ${s.command}"
+    LinuxEnvironment.ServiceState.StoppedByRestart -> "${s.name} (stopped: Zoor AI restarted since it was started, which ended it; " +
+        (if (s.autostart) "the user set it to start when Zoor AI opens, but it didn't; " else "") +
         "start it again with linux_service_start, or linux_service_stop to forget it): ${s.command}"
     LinuxEnvironment.ServiceState.KilledByAndroid ->
         "${s.name} (stopped: ${AndroidKill.MESSAGE} Tell the user this, then start it again with linux_service_start): ${s.command}"

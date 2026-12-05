@@ -21,16 +21,16 @@
     <string name="workspace_files_folder_error_title">No se puede abrir esta carpeta</string>
     <string name="workspace_files_reconnect">Reconectar</string>
     <string name="workspace_files_folder_empty_title">Esta carpeta está vacía</string>
-    <string name="workspace_files_connected_empty_body">Los archivos que tú o Al-Musaed agreguen a %1$s aparecen aquí y en la app que la mantiene.</string>
-    <string name="workspace_files_empty_body">Los archivos que crea Al-Musaed aparecen aquí. También puedes importar archivos o abrir el espacio de trabajo desde la app Archivos del teléfono, en “Al-Musaed workspace”.</string>
+    <string name="workspace_files_connected_empty_body">Los archivos que tú o Zoor AI agreguen a %1$s aparecen aquí y en la app que la mantiene.</string>
+    <string name="workspace_files_empty_body">Los archivos que crea Zoor AI aparecen aquí. También puedes importar archivos o abrir el espacio de trabajo desde la app Archivos del teléfono, en “Zoor AI workspace”.</string>
     <string name="workspace_files_workspace_empty_title">El espacio de trabajo está vacío</string>
-    <string name="workspace_files_connected_linux_note">Linux no puede ver las carpetas conectadas. Al-Musaed copia archivos al espacio de trabajo cuando un comando los necesita.</string>
+    <string name="workspace_files_connected_linux_note">Linux no puede ver las carpetas conectadas. Zoor AI copia archivos al espacio de trabajo cuando un comando los necesita.</string>
     <string name="workspace_files_row_meta">%1$s · %2$s</string>
     <string name="workspace_heat_title">El teléfono está muy caliente</string>
     <string name="workspace_heat_not_now">Ahora no</string>
     <string name="workspace_heat_stop_services">Detener servicios</string>
     <string name="workspace_trash_empty_title">La papelera está vacía</string>
-    <string name="workspace_trash_empty_body">Los archivos que Al-Musaed elimina o sobrescribe se guardan aquí para que puedas deshacer sus cambios.</string>
+    <string name="workspace_trash_empty_body">Los archivos que Zoor AI elimina o sobrescribe se guardan aquí para que puedas deshacer sus cambios.</string>
     <string name="workspace_trash_purge_title">¿Eliminar definitivamente?</string>
     <string name="workspace_trash_purge_message">%1$s no se podrá restaurar después de esto.</string>
     <string name="workspace_trash_reason_overwritten">Versión anterior</string>
@@ -41,7 +41,7 @@
     <string name="workspace_trash_restore">Restaurar %1$s</string>
     <string name="workspace_trash_delete_permanently">Eliminar %1$s definitivamente</string>
     <string name="workspace_connected_label">Carpetas conectadas</string>
-    <string name="workspace_connected_note">Deja que Al-Musaed lea y edite una carpeta de tu teléfono, como una bóveda de notas o una carpeta sincronizada. Linux no puede ver las carpetas conectadas.</string>
+    <string name="workspace_connected_note">Deja que Zoor AI lea y edite una carpeta de tu teléfono, como una bóveda de notas o una carpeta sincronizada. Linux no puede ver las carpetas conectadas.</string>
     <string name="workspace_connected_add">Conectar una carpeta</string>
     <string name="workspace_connected_status_access_lost">Acceso perdido · reconéctala</string>
     <string name="workspace_connected_status_provider_read_only">Solo lectura (app de almacenamiento)</string>
@@ -51,18 +51,18 @@
     <string name="workspace_connect_title">Conectar carpeta</string>
     <string name="workspace_connect_action">Conectar</string>
     <string name="workspace_connect_name">Nombre</string>
-    <string name="workspace_connect_name_hint">Al-Musaed la encuentra en folders/%1$s.</string>
+    <string name="workspace_connect_name_hint">Zoor AI la encuentra en folders/%1$s.</string>
     <string name="workspace_connect_can_edit_summary">Cada cambio te pregunta antes; eliminar siempre pregunta. Las carpetas ocultas como .obsidian siguen en solo lectura.</string>
-    <string name="workspace_connect_linux_banner">Linux no puede ver las carpetas conectadas: el acceso al almacenamiento de Android no es una carpeta que Linux pueda abrir. Al-Musaed puede copiar archivos al espacio de trabajo cuando un comando los necesita.</string>
+    <string name="workspace_connect_linux_banner">Linux no puede ver las carpetas conectadas: el acceso al almacenamiento de Android no es una carpeta que Linux pueda abrir. Zoor AI puede copiar archivos al espacio de trabajo cuando un comando los necesita.</string>
     <string name="workspace_folder_not_found">Carpeta no encontrada</string>
     <string name="workspace_folder_access_lost">Acceso perdido</string>
-    <string name="workspace_folder_can_edit">Al-Musaed puede editar archivos</string>
-    <string name="workspace_folder_provider_read_only">La app de almacenamiento que contiene esta carpeta no permite que otras apps la modifiquen, así que Al-Musaed solo puede leerla.</string>
+    <string name="workspace_folder_can_edit">Zoor AI puede editar archivos</string>
+    <string name="workspace_folder_provider_read_only">La app de almacenamiento que contiene esta carpeta no permite que otras apps la modifiquen, así que Zoor AI solo puede leerla.</string>
     <string name="workspace_folder_disconnect_title">¿Desconectar %1$s?</string>
-    <string name="workspace_folder_disconnect_message">Al-Musaed pierde el acceso a esta carpeta y olvida las respuestas “Permitir siempre” sobre ella. Los archivos se quedan donde están, y las copias en la papelera de Al-Musaed también.</string>
+    <string name="workspace_folder_disconnect_message">Zoor AI pierde el acceso a esta carpeta y olvida las respuestas “Permitir siempre” sobre ella. Los archivos se quedan donde están, y las copias en la papelera de Zoor AI también.</string>
     <string name="workspace_folder_disconnect">Desconectar</string>
     <string name="workspace_folder_gone_banner">La carpeta se eliminó o movió, o se quitó la tarjeta SD en la que estaba. Selecciónala de nuevo para reconectarla.</string>
-    <string name="workspace_folder_access_lost_banner">Android ya no permite que Al-Musaed abra esta carpeta (se quitó el permiso o la carpeta se movió). Selecciónala de nuevo para reconectarla.</string>
+    <string name="workspace_folder_access_lost_banner">Android ya no permite que Zoor AI abra esta carpeta (se quitó el permiso o la carpeta se movió). Selecciónala de nuevo para reconectarla.</string>
     <string name="workspace_folder_reconnect">Reconectar</string>
     <string name="workspace_folder_can_edit_summary">Cada cambio te pregunta antes, con “Siempre para esta carpeta”. Eliminar siempre pregunta.</string>
     <string name="workspace_folder_hidden_title">Editar carpetas ocultas</string>
@@ -83,14 +83,14 @@
     <string name="workspace_linux_working_remove">Quitando</string>
     <string name="workspace_linux_working_description">%1$s Linux: %2$s</string>
     <string name="workspace_linux_working_note">Puedes salir de esta pantalla; continúa con una notificación.</string>
-    <string name="workspace_linux_intro">Permite que el agente y la terminal ejecuten programas aquí: Python, Git, Node.js y cualquier otra cosa de apk. La instalación descarga Alpine Linux y las herramientas que elijas desde alpinelinux.org. Estos programas no vienen de F-Droid ni de la versión de esta app, y F-Droid no los ha revisado. Al-Musaed comprueba la suma de verificación de la imagen de Alpine antes de descomprimirla.</string>
+    <string name="workspace_linux_intro">Permite que el agente y la terminal ejecuten programas aquí: Python, Git, Node.js y cualquier otra cosa de apk. La instalación descarga Alpine Linux y las herramientas que elijas desde alpinelinux.org. Estos programas no vienen de F-Droid ni de la versión de esta app, y F-Droid no los ha revisado. Zoor AI comprueba la suma de verificación de la imagen de Alpine antes de descomprimirla.</string>
     <string name="workspace_linux_tools_to_add">Herramientas por agregar</string>
     <plurals name="workspace_linux_install_and_tools">
         <item quantity="one">%1$s y %2$d herramienta</item>
         <item quantity="many">%1$s y %2$d herramientas</item>
         <item quantity="other">%1$s y %2$d herramientas</item>
     </plurals>
-    <string name="workspace_linux_install_note">Continúa si sales de esta pantalla, con una notificación. Al-Musaed nunca instala Linux por su cuenta.</string>
+    <string name="workspace_linux_install_note">Continúa si sales de esta pantalla, con una notificación. Zoor AI nunca instala Linux por su cuenta.</string>
     <string name="workspace_linux_cancel">Cancelar</string>
     <string name="workspace_linux_version">Versión</string>
     <string name="workspace_linux_alpine_version">Alpine Linux %1$s</string>
@@ -119,11 +119,11 @@
     <string name="workspace_linux_repair">Reparar</string>
     <string name="workspace_linux_repair_summary">Reescribe los archivos de red y del sistema de Linux y comprueba que arranque. Tus paquetes y archivos se conservan.</string>
     <string name="workspace_linux_reinstall">Reinstalar</string>
-    <string name="workspace_linux_reinstall_summary">Descarga Alpine de nuevo. Las herramientas que agregó Al-Musaed vuelven; los archivos de tu espacio de trabajo se conservan.</string>
+    <string name="workspace_linux_reinstall_summary">Descarga Alpine de nuevo. Las herramientas que agregó Zoor AI vuelven; los archivos de tu espacio de trabajo se conservan.</string>
     <string name="workspace_linux_remove">Quitar</string>
     <string name="workspace_linux_remove_summary">Elimina Linux y todo lo instalado en él. Los archivos de tu espacio de trabajo se conservan.</string>
     <string name="workspace_linux_reinstall_title">¿Reinstalar Linux?</string>
-    <string name="workspace_linux_reinstall_message">Descarga Alpine Linux de nuevo y reinstala las herramientas que agregó Al-Musaed. Todo lo demás que instalaste con apk, y los servicios y terminales en ejecución, se eliminan. Los archivos de tu espacio de trabajo se conservan.</string>
+    <string name="workspace_linux_reinstall_message">Descarga Alpine Linux de nuevo y reinstala las herramientas que agregó Zoor AI. Todo lo demás que instalaste con apk, y los servicios y terminales en ejecución, se eliminan. Los archivos de tu espacio de trabajo se conservan.</string>
     <string name="workspace_linux_remove_title">¿Quitar Linux?</string>
     <string name="workspace_linux_remove_message">Elimina Linux y todo lo instalado en él, y detiene sus servicios y terminales. Los archivos de tu espacio de trabajo se conservan. Puedes volver a instalarlo más tarde.</string>
     <string name="workspace_linux_kill_message">Android detuvo %1$s (%2$s). %3$s %4$s</string>
@@ -153,7 +153,7 @@
     <string name="workspace_health_clean">Limpiar</string>
     <string name="workspace_health_clean_size">Limpiar %1$s</string>
     <string name="workspace_health_reinstall_title">¿Reinstalar Linux?</string>
-    <string name="workspace_health_reinstall_message">Descarga Alpine Linux de nuevo y reinstala las herramientas que agregó Al-Musaed. Todo lo demás que instalaste con apk, y los servicios y terminales en ejecución, se eliminan. Los archivos de tu espacio de trabajo se conservan.</string>
+    <string name="workspace_health_reinstall_message">Descarga Alpine Linux de nuevo y reinstala las herramientas que agregó Zoor AI. Todo lo demás que instalaste con apk, y los servicios y terminales en ejecución, se eliminan. Los archivos de tu espacio de trabajo se conservan.</string>
     <string name="workspace_health_reinstall">Reinstalar</string>
     <string name="workspace_health_checks">Comprobaciones</string>
     <string name="workspace_health_storage">Almacenamiento</string>
@@ -207,14 +207,14 @@
     <string name="workspace_health_service_description">%1$s: %2$s</string>
     <string name="workspace_health_service_working">Trabajando en %1$s</string>
     <string name="workspace_health_service_action_description">%1$s %2$s</string>
-    <string name="workspace_health_autostart">Iniciar al abrir Al-Musaed</string>
-    <string name="workspace_health_autostart_summary">Ejecuta su comando de nuevo cada vez que abres Al-Musaed, después de que la app o el teléfono se reinicien.</string>
+    <string name="workspace_health_autostart">Iniciar al abrir Zoor AI</string>
+    <string name="workspace_health_autostart_summary">Ejecuta su comando de nuevo cada vez que abres Zoor AI, después de que la app o el teléfono se reinicien.</string>
     <string name="workspace_health_phantom_title">Límite en segundo plano de Android</string>
     <string name="workspace_health_phantom_copied">Copiado</string>
     <string name="workspace_health_phantom_copy">Copiar el comando</string>
     <string name="workspace_health_phantom_off">En este teléfono la restricción está desactivada.</string>
     <string name="workspace_health_phantom_on">En este teléfono la restricción está activada.</string>
-    <string name="workspace_health_phantom_unknown">Este teléfono no deja que Al-Musaed lea el ajuste, así que compruébalo tú.</string>
+    <string name="workspace_health_phantom_unknown">Este teléfono no deja que Zoor AI lea el ajuste, así que compruébalo tú.</string>
     <string name="workspace_health_phantom_developer_off">%1$s Las opciones de desarrollador están desactivadas; en Android 14 y posteriores, desactivarlas también vuelve a activar la restricción.</string>
     <string name="workspace_health_phantom_developer_options">Opciones de desarrollador</string>
     <string name="workspace_health_phantom_guide">Leer la guía</string>
@@ -276,7 +276,7 @@
     <string name="workspace_terminal_status_exited">%1$s · finalizó (%2$s)</string>
     <string name="workspace_terminal_new">Terminal nueva</string>
     <string name="workspace_terminal_actions">Acciones de la terminal</string>
-    <string name="workspace_terminal_ask_selection">Preguntar a Al-Musaed sobre la selección</string>
+    <string name="workspace_terminal_ask_selection">Preguntar a Zoor AI sobre la selección</string>
     <string name="workspace_terminal_paste">Pegar</string>
     <string name="workspace_terminal_bigger_text">Texto más grande</string>
     <string name="workspace_terminal_smaller_text">Texto más pequeño</string>
@@ -286,15 +286,15 @@
     <string name="workspace_terminal_not_installed_title">Linux no está instalado</string>
     <string name="workspace_terminal_installing_body">La terminal se abre cuando termina la instalación: %1$s</string>
     <string name="workspace_terminal_failed_body">La última instalación no terminó: %1$s Inténtalo de nuevo desde la tarjeta de Linux en Espacio de trabajo.</string>
-    <string name="workspace_terminal_not_installed_body">La terminal ejecuta un shell en el Alpine Linux de Al-Musaed, con tu espacio de trabajo en /workspace. Primero instala Linux desde la tarjeta de Linux en Espacio de trabajo.</string>
+    <string name="workspace_terminal_not_installed_body">La terminal ejecuta un shell en el Alpine Linux de Zoor AI, con tu espacio de trabajo en /workspace. Primero instala Linux desde la tarjeta de Linux en Espacio de trabajo.</string>
     <string name="workspace_terminal_see_progress">Ver progreso</string>
     <string name="workspace_terminal_set_up">Configurar Linux</string>
     <string name="workspace_terminal_none_title">Ninguna terminal abierta</string>
-    <string name="workspace_terminal_none_body">Cada terminal es un shell en el Alpine Linux de Al-Musaed, aislado como los comandos del agente, con tu espacio de trabajo en /workspace. Nada de lo que escribas aquí se envía al modelo.</string>
+    <string name="workspace_terminal_none_body">Cada terminal es un shell en el Alpine Linux de Zoor AI, aislado como los comandos del agente, con tu espacio de trabajo en /workspace. Nada de lo que escribas aquí se envía al modelo.</string>
     <string name="workspace_terminal_open">Abrir una terminal</string>
     <string name="workspace_terminal_tab_exited">%1$s (finalizó)</string>
     <string name="workspace_terminal_tab_close">Cerrar %1$s</string>
-    <string name="workspace_terminal_ask_this">Preguntar a Al-Musaed sobre esto</string>
+    <string name="workspace_terminal_ask_this">Preguntar a Zoor AI sobre esto</string>
     <string name="workspace_terminal_key_ctrl">Control, para la siguiente tecla</string>
     <string name="workspace_terminal_key_alt">Alt, para la siguiente tecla</string>
     <string name="workspace_terminal_key_escape">Escape</string>
@@ -315,7 +315,7 @@
     <string name="workspace_preview_no_app_open">Ninguna app de aquí puede abrir %1$s</string>
     <string name="workspace_preview_no_app_share">Ninguna app de aquí puede compartir %1$s</string>
     <string name="workspace_preview_size_and_date">%1$s · %2$s</string>
-    <string name="workspace_preview_no_viewer">Al-Musaed no puede mostrar una vista previa de este tipo de archivo. Ábrelo en otra app, o compártelo o expórtalo.</string>
+    <string name="workspace_preview_no_viewer">Zoor AI no puede mostrar una vista previa de este tipo de archivo. Ábrelo en otra app, o compártelo o expórtalo.</string>
     <string name="workspace_preview_kind_apk">Paquete de app de Android</string>
     <string name="workspace_preview_kind_archive">Archivo %1$s</string>
     <string name="workspace_preview_kind_document">Documento</string>
@@ -376,7 +376,7 @@
 
     <!-- Workspace: messages the view models make -->
     <string name="workspace_files_reconnected">Reconectada.</string>
-    <string name="workspace_files_connected_message">%1$s conectada. Al-Musaed la ve como folders/%1$s.</string>
+    <string name="workspace_files_connected_message">%1$s conectada. Zoor AI la ve como folders/%1$s.</string>
     <string name="workspace_files_disconnected_message">%1$s desconectada. Sus archivos no se tocaron.</string>
     <string name="workspace_files_gone">%1$s ya no está en el espacio de trabajo. Puede que se haya movido o eliminado.</string>
     <plurals name="workspace_files_imported">
@@ -387,7 +387,7 @@
     <string name="workspace_files_exported">Se exportó %1$s.</string>
     <string name="workspace_files_deleted_connected">Se eliminó de la carpeta conectada; hay una copia en la papelera.</string>
     <string name="workspace_files_delete_connected_title">¿Eliminar %1$s?</string>
-    <string name="workspace_files_delete_connected_message">Se elimina de %1$s en este teléfono y de todo lo que sincronice esa carpeta. Al-Musaed guarda una copia en la Papelera para que puedas recuperarlo.</string>
+    <string name="workspace_files_delete_connected_message">Se elimina de %1$s en este teléfono y de todo lo que sincronice esa carpeta. Zoor AI guarda una copia en la Papelera para que puedas recuperarlo.</string>
     <string name="workspace_files_moved_to_trash">Se movió a la papelera. Puedes restaurarlo desde la papelera.</string>
     <string name="workspace_files_restored">Se restauró %1$s.</string>
     <string name="workspace_files_folder_unreadable">No se puede leer esta carpeta.</string>
@@ -400,7 +400,7 @@
     <string name="workspace_health_service_gone">Ya no existe el servicio “%1$s”.</string>
     <string name="workspace_health_service_started">“%1$s” se inició.</string>
     <string name="workspace_health_service_exited">“%1$s” se cerró enseguida. Su registro puede indicar por qué.</string>
-    <string name="workspace_health_autostart_on">“%1$s” se iniciará cada vez que se abra Al-Musaed.</string>
+    <string name="workspace_health_autostart_on">“%1$s” se iniciará cada vez que se abra Zoor AI.</string>
     <string name="workspace_health_autostart_off">“%1$s” no se iniciará solo.</string>
     <string name="workspace_health_service_stopped">“%1$s” se detuvo.</string>
     <string name="workspace_health_service_already_stopped">“%1$s” ya se había detenido.</string>
@@ -416,7 +416,7 @@
         <item quantity="other">%1$d instalados por ti · %2$d en total</item>
     </plurals>
     <string name="workspace_health_packages_unreadable">No se puede leer la base de datos de paquetes de apk</string>
-    <string name="workspace_health_memory_low">%1$s de %2$s disponibles. Android puede detener los programas de Linux, sobre todo mientras Al-Musaed está en segundo plano.</string>
+    <string name="workspace_health_memory_low">%1$s de %2$s disponibles. Android puede detener los programas de Linux, sobre todo mientras Zoor AI está en segundo plano.</string>
     <string name="workspace_health_processes_none">Ninguno en ejecución</string>
     <plurals name="workspace_health_processes">
         <item quantity="one">%1$d en ejecución · %2$s</item>

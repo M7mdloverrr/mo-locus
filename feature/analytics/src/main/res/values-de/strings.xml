@@ -6,7 +6,7 @@
     <string name="analytics_period_month">30 Tage</string>
     <string name="analytics_period_all">Gesamte Zeit</string>
     <string name="analytics_empty_title">Noch nichts zu zählen</string>
-    <string name="analytics_empty_body">Tokenverbrauch, Antwortzeiten und Werkzeugaufrufe erscheinen hier, sobald du in diesem Zeitraum mit Al-Musaed gechattet hast.</string>
+    <string name="analytics_empty_body">Tokenverbrauch, Antwortzeiten und Werkzeugaufrufe erscheinen hier, sobald du in diesem Zeitraum mit Zoor AI gechattet hast.</string>
     <string name="analytics_section_spend">Geschätzte Ausgaben</string>
     <string name="analytics_section_spend_models">Ausgaben nach Modell</string>
     <string name="analytics_section_spend_sources">Ausgaben nach Quelle</string>

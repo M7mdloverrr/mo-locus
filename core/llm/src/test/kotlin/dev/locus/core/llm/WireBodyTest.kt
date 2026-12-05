@@ -38,7 +38,7 @@ class WireBodyTest {
         Message("a2", "c", Role.ASSISTANT, listOf(Part.Text("It says hello.")), 3),
         Message("u2", "c", Role.USER, listOf(Part.Text("Thanks")), 4),
     )
-    private val request = ChatRequest("You are Al-Musaed.", history, tools)
+    private val request = ChatRequest("You are Zoor AI.", history, tools)
 
     private fun config(format: ApiFormat, base: String, model: String) =
         ProviderConfig("p", "P", format, base, model, effort = "high", requiresKey = format != ApiFormat.CHATGPT)

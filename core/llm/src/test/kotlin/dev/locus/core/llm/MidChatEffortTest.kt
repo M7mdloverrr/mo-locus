@@ -98,7 +98,7 @@ class MidChatEffortTest {
     )
 
     private suspend fun claude(server: Server, config: ProviderConfig, messages: List<Message>): AssistantTurn {
-        val events = AnthropicChatModel(server.client, config, "key").stream(ChatRequest("You are Al-Musaed.", messages, tools, longCache = true)).toList()
+        val events = AnthropicChatModel(server.client, config, "key").stream(ChatRequest("You are Zoor AI.", messages, tools, longCache = true)).toList()
         return (events.last() as ChatEvent.Completed).turn
     }
 
@@ -158,7 +158,7 @@ class MidChatEffortTest {
         val withRecords = server.body()
         // The same chat with no records (turns from before this change) is built identically.
         val plain = AnthropicChatModel(server.client, anthropic, "key").buildBody(
-            ChatRequest("You are Al-Musaed.", history.map { m -> m.copy(parts = m.parts.filterNot { it is Part.TurnEffort }) }, tools, longCache = true),
+            ChatRequest("You are Zoor AI.", history.map { m -> m.copy(parts = m.parts.filterNot { it is Part.TurnEffort }) }, tools, longCache = true),
         )
         assertEquals(bytes(plain), bytes(withRecords))
         assertFalse(MidChatEffort.ANTHROPIC_BETA in server.betas())
@@ -282,7 +282,7 @@ class MidChatEffortTest {
     private val gptReply = sse(null to """{"type":"response.completed","response":{"status":"completed","output":[{"id":"msg_x","type":"message","role":"assistant","content":[{"type":"output_text","text":"Done."}]}]}}""")
 
     private suspend fun gpt(server: Server, config: ProviderConfig, messages: List<Message>): AssistantTurn {
-        val events = OpenAiResponsesModel(server.client, config, "sk").stream(ChatRequest("You are Al-Musaed.", messages, tools, cacheKey = "locus-chat-c")).toList()
+        val events = OpenAiResponsesModel(server.client, config, "sk").stream(ChatRequest("You are Zoor AI.", messages, tools, cacheKey = "locus-chat-c")).toList()
         return (events.last() as ChatEvent.Completed).turn
     }
 

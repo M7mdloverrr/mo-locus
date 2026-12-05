@@ -209,7 +209,7 @@ object TelegramRemote {
     }
 
     /** The approval's heading in the chat: "Locus wants to…" or "Researcher #2 wants to…". */
-    fun approvalTitle(request: ApprovalRequest) = "${request.origin?.label ?: "Al-Musaed"} asks to run ${request.toolName}"
+    fun approvalTitle(request: ApprovalRequest) = "${request.origin?.label ?: "Zoor AI"} asks to run ${request.toolName}"
 
     /**
      * Sends [request] to the chat: with Allow and Deny buttons carrying [nonce], or, when it may only be
@@ -228,7 +228,7 @@ object TelegramRemote {
             append("<b>").append(Telegram.escape(approvalTitle(request))).append("</b>\n")
             append(Telegram.escape(request.summary.take(1_500)))
             if (inApp != null) {
-                append("\n\n").append(Telegram.escape("Open Al-Musaed to approve. This one can't be approved from Telegram. $inApp"))
+                append("\n\n").append(Telegram.escape("Open Zoor AI to approve. This one can't be approved from Telegram. $inApp"))
             }
         }
         val result = Telegram.call(
@@ -556,8 +556,8 @@ object TelegramRemote {
                     quietly {
                         reply(
                             target.target,
-                            "Al-Musaed stopped while it was handling “${preview(e.text)}”, so it didn't try again in case the task had already " +
-                                "started. Check the Telegram chat in Al-Musaed, and send it again if nothing happened.",
+                            "Zoor AI stopped while it was handling “${preview(e.text)}”, so it didn't try again in case the task had already " +
+                                "started. Check the Telegram chat in Zoor AI, and send it again if nothing happened.",
                         )
                     }
                 }
@@ -577,14 +577,14 @@ object TelegramRemote {
                     is Inbound.Task -> host.task(verdict.text)
                     Inbound.TurnOff -> {
                         host.turnOff()
-                        "Remote mode is off. Turn it on again in Al-Musaed → Settings → Integrations → Telegram."
+                        "Remote mode is off. Turn it on again in Zoor AI → Settings → Integrations → Telegram."
                     }
                     Inbound.RemoteOff -> if (limit.check(host.now()) == RateLimit.Verdict.Pass) {
-                        "Remote mode is off, so Al-Musaed didn't read that. Turn it on in Al-Musaed → Settings → Integrations → Telegram."
+                        "Remote mode is off, so Zoor AI didn't read that. Turn it on in Zoor AI → Settings → Integrations → Telegram."
                     } else {
                         null
                     }
-                    is Inbound.Limited -> if (verdict.warn) "Too many messages. Al-Musaed skipped some; wait a minute and send again." else null
+                    is Inbound.Limited -> if (verdict.warn) "Too many messages. Zoor AI skipped some; wait a minute and send again." else null
                     is Inbound.Ignore -> null
                 }
             } catch (e: kotlin.coroutines.cancellation.CancellationException) {
@@ -599,9 +599,9 @@ object TelegramRemote {
                     reply(
                         t,
                         if (last) {
-                            "Al-Musaed couldn't act on “${preview(entry.text)}” after $MAX_INBOX_ATTEMPTS tries, so it gave up. Open Al-Musaed to check, then send it again."
+                            "Zoor AI couldn't act on “${preview(entry.text)}” after $MAX_INBOX_ATTEMPTS tries, so it gave up. Open Zoor AI to check, then send it again."
                         } else {
-                            "Al-Musaed couldn't act on “${preview(entry.text)}” just now. It will try again in a moment."
+                            "Zoor AI couldn't act on “${preview(entry.text)}” just now. It will try again in a moment."
                         },
                     )
                 }
@@ -655,7 +655,7 @@ object TelegramRemote {
                         closeOrRemember(t, outcome.sent, request, said)
                     }
                     ApprovalDesk.Outcome.Expired -> answerPress(http, t.token, update.queryId, "This request has ended.", pause)
-                    ApprovalDesk.Outcome.InAppOnly -> answerPress(http, t.token, update.queryId, "Open Al-Musaed to approve this one.", pause)
+                    ApprovalDesk.Outcome.InAppOnly -> answerPress(http, t.token, update.queryId, "Open Zoor AI to approve this one.", pause)
                     // Someone else's press, or not Locus's button: stop their spinner, say nothing.
                     ApprovalDesk.Outcome.Stranger, ApprovalDesk.Outcome.Malformed -> answerPress(http, t.token, update.queryId, null, pause)
                 }

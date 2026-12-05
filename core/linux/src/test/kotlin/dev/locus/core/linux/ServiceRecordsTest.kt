@@ -45,13 +45,13 @@ class ServiceRecordsTest {
     @Test
     fun `a service a restart ended is reported as stopped with what to do`() {
         val lost = describeService(LinuxEnvironment.ServiceStatus("web", "npx serve", running = false, lostOnRestart = true, startedAt = 1))
-        assertTrue(lost.startsWith("web (stopped: Al-Musaed restarted") && "linux_service_start" in lost)
+        assertTrue(lost.startsWith("web (stopped: Zoor AI restarted") && "linux_service_start" in lost)
         assertEquals("web (running): npx serve", describeService(LinuxEnvironment.ServiceStatus("web", "npx serve", running = true, lostOnRestart = false, startedAt = 1)))
         assertEquals("web (stopped: exited with code 0): npx serve", describeService(LinuxEnvironment.ServiceStatus("web", "npx serve", running = false, lostOnRestart = false, startedAt = 1, exitCode = 0)))
         val crashed = describeService(LinuxEnvironment.ServiceStatus("web", "npx serve", running = false, lostOnRestart = false, startedAt = 1, exitCode = 1))
         assertTrue(crashed.startsWith("web (crashed: exited with code 1"), crashed)
         val due = describeService(LinuxEnvironment.ServiceStatus("web", "npx serve", running = false, lostOnRestart = true, startedAt = 1, autostart = true))
-        assertTrue("start when Al-Musaed opens, but it didn't" in due && "linux_service_start" in due, due)
+        assertTrue("start when Zoor AI opens, but it didn't" in due && "linux_service_start" in due, due)
     }
 
     @Test

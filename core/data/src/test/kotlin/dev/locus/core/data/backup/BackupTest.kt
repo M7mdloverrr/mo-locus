@@ -50,7 +50,7 @@ class BackupTest {
         File(p.agentHome, "skills/deploy").mkdirs()
         File(p.agentHome, "skills/deploy/SKILL.md").writeText("---\nname: deploy\n---\nSteps.\n")
         File(p.agentHome, "skills-drafts").mkdirs() // empty folder survives
-        File(p.agentHome, "IDENTITY.md").writeText("I am Al-Musaed.\n")
+        File(p.agentHome, "IDENTITY.md").writeText("I am Zoor AI.\n")
         File(p.workspace, "src").mkdirs()
         File(p.workspace, "src/main.py").writeText("print('hi')\n")
         File(p.workspace, "big.bin").writeBytes(Random(1).nextBytes(3 * 1024 * 1024)) // spans several 1 MB segments

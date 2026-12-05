@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // المساعد is Arabic-first: with no per-app language chosen yet, default to Arabic.
+        // زور AI is Arabic-first: with no per-app language chosen yet, default to Arabic.
         if (AppLocale.supported && AppLocale.get(this).isEmpty()) AppLocale.set(this, "ar")
         ThemePrefs.load(this)
         setContent {

@@ -25,16 +25,16 @@
     <string name="onboarding_action_quick_start">Inicio rápido</string>
     <string name="onboarding_action_continue_full_setup">Seguir con la configuración completa</string>
     <string name="onboarding_intro_title">Tu agente, en tu teléfono</string>
-    <string name="onboarding_intro_body">Al-Musaed es un agente de IA que trabaja para ti: lee, escribe, navega y ejecuta código para hacer las cosas.</string>
+    <string name="onboarding_intro_body">Zoor AI es un agente de IA que trabaja para ti: lee, escribe, navega y ejecuta código para hacer las cosas.</string>
     <string name="onboarding_intro_local_title">Funciona aquí</string>
     <string name="onboarding_intro_local_body">El agente, sus herramientas, tus archivos y su memoria viven en este teléfono.</string>
     <string name="onboarding_intro_keys_title">Tus claves</string>
-    <string name="onboarding_intro_keys_body">Usa una clave del proveedor de IA que elijas, o ejecuta un modelo en el propio teléfono. Sin cuenta de Al-Musaed.</string>
+    <string name="onboarding_intro_keys_body">Usa una clave del proveedor de IA que elijas, o ejecuta un modelo en el propio teléfono. Sin cuenta de Zoor AI.</string>
     <string name="onboarding_intro_control_title">Tú decides</string>
     <string name="onboarding_intro_control_body">Cada acción pasa por tus reglas de aprobación, y todo lo que hace queda registrado.</string>
     <string name="onboarding_intro_footer">La configuración toma unos minutos. Todo lo que sigue al paso del modelo es opcional y se puede cambiar luego en Ajustes.</string>
     <string name="onboarding_privacy_title">Qué sale de tu teléfono</string>
-    <string name="onboarding_privacy_body">Al-Musaed no tiene servidores. Aquí está exactamente a dónde van tus datos.</string>
+    <string name="onboarding_privacy_body">Zoor AI no tiene servidores. Aquí está exactamente a dónde van tus datos.</string>
     <string name="onboarding_privacy_provider_title">Directo a tu proveedor</string>
     <string name="onboarding_privacy_provider_body">Tus mensajes y los archivos que lee el agente van directamente al proveedor de IA que elijas, según los términos de ese proveedor. Con el modelo en el dispositivo, no sale nada.</string>
     <string name="onboarding_privacy_keys_title">Las claves siguen cifradas</string>
@@ -52,7 +52,7 @@
     <string name="onboarding_privacy_deny_body">Nunca se ejecuta.</string>
     <string name="onboarding_privacy_profile_label">Punto de partida</string>
     <string name="onboarding_privacy_profile_note">Puedes cambiar cualquier herramienta después en Ajustes → Permisos.</string>
-    <string name="onboarding_privacy_consent">Entiendo que lo que le pido a Al-Musaed se envía al proveedor de IA que elijo, y que el agente actúa dentro de las aprobaciones indicadas arriba.</string>
+    <string name="onboarding_privacy_consent">Entiendo que lo que le pido a Zoor AI se envía al proveedor de IA que elijo, y que el agente actúa dentro de las aprobaciones indicadas arriba.</string>
     <string name="onboarding_profile_careful_title">Cauteloso</string>
     <string name="onboarding_profile_careful_summary">Pregunta antes de escribir, ejecutar un comando o conectarse a internet. Solo leer tu espacio de trabajo y la memoria ocurre sin preguntar.</string>
     <string name="onboarding_profile_balanced_title">Equilibrado</string>
@@ -60,11 +60,11 @@
     <string name="onboarding_profile_autonomous_title">Autónomo</string>
     <string name="onboarding_profile_autonomous_summary">Ejecuta casi todo sin preguntar. Los pagos, inicios de sesión, clics sensibles y equipos remotos (SSH) siguen preguntando, y los archivos eliminados van a la papelera.</string>
     <string name="onboarding_provider_title">Elige un modelo</string>
-    <string name="onboarding_provider_body">Al-Musaed habla con el modelo de IA que elijas, con tu propia clave. O ejecuta Gemma en este teléfono, sin conexión.</string>
+    <string name="onboarding_provider_body">Zoor AI habla con el modelo de IA que elijas, con tu propia clave. O ejecuta Gemma en este teléfono, sin conexión.</string>
     <string name="onboarding_provider_your_models">Tus modelos</string>
     <string name="onboarding_provider_no_model">Ningún modelo elegido</string>
     <string name="onboarding_provider_default">Predeterminado</string>
-    <string name="onboarding_provider_quick_start_note">Eso es todo lo que Al-Musaed necesita. Inicio rápido abre Inicio ahora; ponerle nombre a tu agente, Linux, equipos SSH y conectores esperan allí como tarjetas que puedes terminar o descartar. Seguir con la configuración completa los recorre ahora.</string>
+    <string name="onboarding_provider_quick_start_note">Eso es todo lo que Zoor AI necesita. Inicio rápido abre Inicio ahora; ponerle nombre a tu agente, Linux, equipos SSH y conectores esperan allí como tarjetas que puedes terminar o descartar. Seguir con la configuración completa los recorre ahora.</string>
     <string name="onboarding_provider_where_to_run">¿Dónde debe ejecutarse?</string>
     <string name="onboarding_provider_add_another">Agregar otro</string>
     <string name="onboarding_provider_change">Cambiar</string>
@@ -82,7 +82,7 @@
     <string name="onboarding_provider_chatgpt_note">Usa tu plan ChatGPT Plus o Pro en lugar de una clave de API. El uso cuenta para los límites de tu plan.</string>
     <string name="onboarding_provider_chatgpt_finish_sign_in">Termina de iniciar sesión en el navegador…</string>
     <string name="onboarding_provider_chatgpt_welcome_title">Estás usando tu plan de ChatGPT</string>
-    <string name="onboarding_provider_chatgpt_welcome_body">Las solicitudes de Al-Musaed a este modelo ahora usan tu plan de ChatGPT. Puedes revisar y gestionar ese uso en los ajustes de ChatGPT.</string>
+    <string name="onboarding_provider_chatgpt_welcome_body">Las solicitudes de Zoor AI a este modelo ahora usan tu plan de ChatGPT. Puedes revisar y gestionar ese uso en los ajustes de ChatGPT.</string>
     <string name="onboarding_provider_chatgpt_welcome_action">Entendido</string>
     <string name="onboarding_provider_device_note">Se ejecuta por completo en este teléfono: sin internet, sin clave, nada sale del dispositivo. Más pequeño que los modelos en la nube, ideal para tareas cotidianas. Puedes seguir configurando mientras se descarga.</string>
     <string name="onboarding_provider_device_model_size">%1$s · %2$.1f GB</string>
@@ -95,7 +95,7 @@
     <string name="onboarding_provider_device_verifying">Comprobando la descarga</string>
     <string name="onboarding_provider_device_retry">Reintentar</string>
     <string name="onboarding_identity_title">Hazlo tuyo</string>
-    <string name="onboarding_identity_body">Unas preguntas rápidas. Al-Musaed convierte tus respuestas en notas breves que tu agente lee al inicio de cada chat.</string>
+    <string name="onboarding_identity_body">Unas preguntas rápidas. Zoor AI convierte tus respuestas en notas breves que tu agente lee al inicio de cada chat.</string>
     <string name="onboarding_identity_agent_label">Tu agente</string>
     <string name="onboarding_identity_agent_name">Su nombre</string>
     <string name="onboarding_identity_style_question">¿Cómo debe hablar?</string>
@@ -145,11 +145,11 @@
     <string name="onboarding_identity_polish">Redactar con mi modelo</string>
     <string name="onboarding_identity_polish_running">Consultando a tu modelo…</string>
     <string name="onboarding_identity_files_hint">Se guardan como archivos de texto plano en este teléfono y se envían a tu modelo en cada chat nuevo. No pongas secretos en ellos.</string>
-    <string name="onboarding_identity_changed_title">%1$s cambió fuera de Al-Musaed</string>
-    <string name="onboarding_identity_changed_body">%1$s fue modificado por algo distinto de Al-Musaed, por ejemplo un programa en Linux. Al-Musaed no está usando el cambio: los chats nuevos reciben la versión que guardaste.</string>
+    <string name="onboarding_identity_changed_title">%1$s cambió fuera de Zoor AI</string>
+    <string name="onboarding_identity_changed_body">%1$s fue modificado por algo distinto de Zoor AI, por ejemplo un programa en Linux. Zoor AI no está usando el cambio: los chats nuevos reciben la versión que guardaste.</string>
     <string name="onboarding_identity_changed_review">Revisar</string>
     <string name="onboarding_identity_review_title">El cambio en %1$s</string>
-    <string name="onboarding_identity_review_body">Hecho fuera de Al-Musaed. Consérvalo solo si lo hiciste tú: tu agente lee este archivo al inicio de cada chat.</string>
+    <string name="onboarding_identity_review_body">Hecho fuera de Zoor AI. Consérvalo solo si lo hiciste tú: tu agente lee este archivo al inicio de cada chat.</string>
     <string name="onboarding_identity_review_keep">Conservar esta versión</string>
     <string name="onboarding_identity_review_empty">(vacío: el archivo se vació)</string>
     <string name="onboarding_identity_review_discard">Descartar cambio</string>
@@ -176,8 +176,8 @@
     <string name="onboarding_linux_package_installed">Instalado</string>
     <string name="onboarding_linux_package_waiting">En espera</string>
     <string name="onboarding_linux_downloads_title">Descarga programas de terceros</string>
-    <string name="onboarding_linux_downloads_body">La instalación descarga Alpine Linux (unos 4 MB) y las herramientas que marques desde alpinelinux.org. Estos programas no vienen de F-Droid ni de la versión de esta app, y F-Droid no los ha revisado. Al-Musaed verifica la suma de comprobación de la imagen de Alpine antes de descomprimirla.</string>
-    <string name="onboarding_linux_later_hint">¿Ahora no? Continúa sin Linux. Al-Musaed nunca lo instala por su cuenta; puedes hacerlo luego con %1$s en la tarjeta de Linux en</string>
+    <string name="onboarding_linux_downloads_body">La instalación descarga Alpine Linux (unos 4 MB) y las herramientas que marques desde alpinelinux.org. Estos programas no vienen de F-Droid ni de la versión de esta app, y F-Droid no los ha revisado. Zoor AI verifica la suma de comprobación de la imagen de Alpine antes de descomprimirla.</string>
+    <string name="onboarding_linux_later_hint">¿Ahora no? Continúa sin Linux. Zoor AI nunca lo instala por su cuenta; puedes hacerlo luego con %1$s en la tarjeta de Linux en</string>
     <string name="onboarding_linux_workspace_link">Espacio de trabajo</string>
     <string name="onboarding_linux_install_busy">Instalando…</string>
     <plurals name="onboarding_linux_install_with_tools">
@@ -204,7 +204,7 @@
     <string name="onboarding_ssh_check_host_key">Comprobar clave del host</string>
     <string name="onboarding_ssh_connecting">Conectando…</string>
     <string name="onboarding_ssh_fingerprint_label">Huella de la clave del host</string>
-    <string name="onboarding_ssh_fingerprint_note">Comprueba que coincide con el servidor, p. ej. ejecutando allí ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub. Al-Musaed rechazará cualquier otra clave.</string>
+    <string name="onboarding_ssh_fingerprint_note">Comprueba que coincide con el servidor, p. ej. ejecutando allí ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub. Zoor AI rechazará cualquier otra clave.</string>
     <string name="onboarding_ssh_trust_add">Confiar y agregar</string>
     <string name="onboarding_connectors_title">Conectores</string>
     <string name="onboarding_connectors_body">Dale al agente búsqueda web y otros servicios con tus propias claves, o conecta un servidor MCP. Todo opcional.</string>
@@ -215,7 +215,7 @@
     <string name="onboarding_connectors_mcp_name">Nombre</string>
     <string name="onboarding_connectors_mcp_url">URL del servidor</string>
     <string name="onboarding_connectors_mcp_token">Token (opcional)</string>
-    <string name="onboarding_connectors_mcp_token_note">Déjalo vacío para servidores en los que inicias sesión; Al-Musaed abre la página de inicio de sesión si hace falta.</string>
+    <string name="onboarding_connectors_mcp_token_note">Déjalo vacío para servidores en los que inicias sesión; Zoor AI abre la página de inicio de sesión si hace falta.</string>
     <string name="onboarding_connectors_mcp_connecting">Conectando…</string>
     <string name="onboarding_connectors_mcp_add">Agregar servidor</string>
     <string name="onboarding_connectors_mcp_sign_in">Conectando. Si se abre una página de inicio de sesión, termina allí.</string>
@@ -283,5 +283,5 @@
     <string name="onboarding_test_linux_timed_out">Se agotó el tiempo</string>
     <string name="onboarding_test_linux_exited">Terminó con el código %1$s</string>
     <string name="onboarding_connectors_ntfy_problem">Eso no es una URL de tema como https://ntfy.sh/tu-tema (opcionalmente seguida de un token tk_).</string>
-    <string name="onboarding_connectors_email_problem">Eso no es una configuración de servidor de correo que Al-Musaed pueda leer.</string>
+    <string name="onboarding_connectors_email_problem">Eso no es una configuración de servidor de correo que Zoor AI pueda leer.</string>
 </resources>

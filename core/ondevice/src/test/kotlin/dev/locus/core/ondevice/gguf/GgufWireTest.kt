@@ -30,13 +30,13 @@ class GgufWireTest {
     )
 
     private fun body(withTools: Boolean = true) =
-        Json.parseToJsonElement(GgufWire.request(ChatRequest("You are Al-Musaed.", history, tools), withTools)).jsonObject
+        Json.parseToJsonElement(GgufWire.request(ChatRequest("You are Zoor AI.", history, tools), withTools)).jsonObject
 
     @Test
     fun messagesAreOpenAiChatJson() {
         val messages = body()["messages"]!!.jsonArray.map { it.jsonObject }
         assertEquals(listOf("system", "user", "assistant", "tool", "tool"), messages.map { it["role"]!!.jsonPrimitive.content })
-        assertEquals("You are Al-Musaed.", messages[0]["content"]!!.jsonPrimitive.content)
+        assertEquals("You are Zoor AI.", messages[0]["content"]!!.jsonPrimitive.content)
         val call = messages[2]["tool_calls"]!!.jsonArray.single().jsonObject
         assertEquals("call_1", call["id"]!!.jsonPrimitive.content)
         assertEquals("function", call["type"]!!.jsonPrimitive.content)

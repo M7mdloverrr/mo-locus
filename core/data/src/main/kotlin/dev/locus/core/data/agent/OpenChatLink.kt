@@ -7,13 +7,13 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 
 /**
- * "Open this chat" on the intents Al-Musaed's own notifications launch it with.
+ * "Open this chat" on the intents Zoor AI's own notifications launch it with.
  *
  * MainActivity is exported (it's the launcher and the share target), so any app can start it with
  * any extras. A chat id alone would let another app open a chat of its choosing. So the intent also
- * carries a token only Al-Musaed knows: random, made once per install, kept in no-backup storage, and
+ * carries a token only Zoor AI knows: random, made once per install, kept in no-backup storage, and
  * the chat opens only when it matches. It outlives the process, so a notification posted before
- * Al-Musaed was killed still opens its chat.
+ * Zoor AI was killed still opens its chat.
  */
 object OpenChatLink {
     /** The chat to show. */
@@ -23,11 +23,11 @@ object OpenChatLink {
 
     @Volatile private var cached: String? = null
 
-    /** Adds [conversationId] and the token to [intent], one Al-Musaed is about to wrap in a PendingIntent. */
+    /** Adds [conversationId] and the token to [intent], one Zoor AI is about to wrap in a PendingIntent. */
     fun attach(context: Context, intent: Intent, conversationId: String): Intent =
         intent.putExtra(EXTRA_CHAT, conversationId).putExtra(EXTRA_TOKEN, token(context))
 
-    /** The chat [intent] asks to open, only when it came from Al-Musaed; null otherwise. */
+    /** The chat [intent] asks to open, only when it came from Zoor AI; null otherwise. */
     fun chatId(context: Context, intent: Intent): String? =
         verified(intent.getStringExtra(EXTRA_CHAT), intent.getStringExtra(EXTRA_TOKEN), token(context))
 

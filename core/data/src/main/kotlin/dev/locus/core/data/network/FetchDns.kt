@@ -15,7 +15,7 @@ import java.net.Proxy
  * fetch_url's DNS (docs/design/network.md, "fetch_url and DNS rebinding"). Every answer OkHttp gets for a
  * host goes through [FetchGuard.checkAnswer] before it connects, so the address checked is the address
  * used: a name that answered with a public address when fetch_url checked the URL, and with 192.168.x.x
- * or 127.0.0.1 when the connection is made, fails instead of reaching the LAN or Al-Musaed's own listeners.
+ * or 127.0.0.1 when the connection is made, fails instead of reaching the LAN or Zoor AI's own listeners.
  * Each redirect hop is a new lookup through here too.
  */
 class FetchDns(

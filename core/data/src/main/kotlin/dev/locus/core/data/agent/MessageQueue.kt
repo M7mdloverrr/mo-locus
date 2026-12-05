@@ -26,7 +26,7 @@ data class QueuedMessage(
      */
     val note: String? = null,
     /**
-     * Outside text Al-Musaed adds to the message for the model, already marked ([dev.locus.core.model.ModeNote.result]
+     * Outside text Zoor AI adds to the message for the model, already marked ([dev.locus.core.model.ModeNote.result]
      * wraps it when it joins): an element the user picked in the browser. Never counts as the user's typing.
      */
     val result: String? = null,

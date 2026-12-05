@@ -103,7 +103,7 @@ internal fun ComposerPartsPreview() {
     LocusTheme {
         Column(Modifier.background(MaterialTheme.colorScheme.background).padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             Column(Modifier.fillMaxWidth().floatingSurface().padding(Spacing.lg)) {
-                SupportingText("Ask Al-Musaed anything", style = LocusType.body)
+                SupportingText("Ask Zoor AI anything", style = LocusType.body)
                 Row(Modifier.padding(top = Spacing.md), horizontalArrangement = Arrangement.spacedBy(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(ComposerSizes.control), contentAlignment = Alignment.Center) {
                         Icon(LocusIcons.Tool, contentDescription = "Tools", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(IconSize.medium))

@@ -24,7 +24,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Linux packages Al-Musaed offers to add (Alpine v3.24 package names, checked on pkgs.alpinelinux.org).
+ * Linux packages Zoor AI offers to add (Alpine v3.24 package names, checked on pkgs.alpinelinux.org).
  * [downloadMb] and [diskMb] are rough sizes with their main dependencies, for the install estimate:
  * the package pages list python3 7.9 MB (25 MB installed) and py3-pip 1.6 MB (5.4 MB), git 3.4 MB
  * (7 MB), nodejs 17.1 MB (46.7 MB) and npm 2.2 MB (7.5 MB), curl 0.2 MB (0.3 MB), each before
@@ -95,7 +95,7 @@ class EnvironmentLinuxOps(private val linux: LinuxEnvironment) : LinuxOps {
 }
 
 /**
- * Installs, repairs and removes Al-Musaed's Linux system and its packages: the one place this happens,
+ * Installs, repairs and removes Zoor AI's Linux system and its packages: the one place this happens,
  * shared by onboarding's Workspace step and the Workspace screen's Linux card (docs/design/linux-setup.md).
  *
  * Install and Reinstall download for minutes, so they run in [background] (a WorkManager job in the
@@ -275,7 +275,7 @@ class LinuxSetup(
     }
 
     /**
-     * Rewrites the files Al-Musaed manages in Linux and checks it starts (see [LinuxEnvironment.repair]);
+     * Rewrites the files Zoor AI manages in Linux and checks it starts (see [LinuxEnvironment.repair]);
      * packages and the workspace are kept.
      */
     fun repair() = quick(LinuxOperation.Repair, R.string.data_linux_phase_repairing) {

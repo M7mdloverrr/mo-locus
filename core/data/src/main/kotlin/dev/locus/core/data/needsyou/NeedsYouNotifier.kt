@@ -38,7 +38,7 @@ data class NeedsYouNotice(val count: Int, val lines: List<String>, val more: Int
  * The single "N things need you" notification (docs/design/needs-you.md): one for every proposal waiting, never one
  * per item. It alerts when a run has just proposed something, and otherwise only keeps an existing one up to date (or
  * removes it once nothing waits), so declining one doesn't bring back a notification the user swiped away. It has
- * no actions: a tap opens Al-Musaed, whose own lock applies, and approving happens on the card in Al-Musaed. With Lock Al-Musaed
+ * no actions: a tap opens Zoor AI, whose own lock applies, and approving happens on the card in Zoor AI. With Lock Zoor AI
  * on it is private, with a public version that says nothing.
  */
 @Singleton

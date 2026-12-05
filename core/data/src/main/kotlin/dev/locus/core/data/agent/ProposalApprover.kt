@@ -170,7 +170,7 @@ internal class ProposalApprover(
         return if (ran.isError) ProposalApproval.Failed(output) else ProposalApproval.Ran
     }
 
-    /** Al-Musaed's checks stopped it ([why], as the model reads it): it didn't run, and its chat is told. */
+    /** Zoor AI's checks stopped it ([why], as the model reads it): it didn't run, and its chat is told. */
     private suspend fun blocked(p: Proposal, why: String): ProposalApproval.Blocked {
         proposals.finish(p.id, ran = false, outcome = why)
         tell(p, Proposals.blockedNote(p.toolName, p.callId, why))

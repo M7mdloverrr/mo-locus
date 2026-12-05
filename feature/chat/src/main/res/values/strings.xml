@@ -20,13 +20,13 @@
     <string name="chat_error_server_error">%1$s had a server error (HTTP %2$s). This is usually temporary. Try again.</string>
     <string name="chat_error_status_title">%1$s returned HTTP %2$s (%3$s).</string>
     <string name="chat_error_status">%1$s returned HTTP %2$s.</string>
-    <string name="chat_error_billing">%1$s: %2$s\nThis is a billing or spend limit, not a rate limit, so Al-Musaed won\'t retry. Add credits or raise the limit in your %1$s account, then try again.</string>
+    <string name="chat_error_billing">%1$s: %2$s\nThis is a billing or spend limit, not a rate limit, so Zoor AI won\'t retry. Add credits or raise the limit in your %1$s account, then try again.</string>
     <string name="chat_error_out_of_credit">out of credit</string>
     <string name="chat_error_daily_quota">%1$s: %2$s\nThis is a daily quota, so retrying now won\'t help.</string>
     <string name="chat_error_daily_quota_reached">daily quota reached</string>
-    <string name="chat_error_chatgpt_limit">You\'ve reached your ChatGPT usage limit for Al-Musaed. Review it or raise the limit in ChatGPT Settings → Usage (%1$s).</string>
+    <string name="chat_error_chatgpt_limit">You\'ve reached your ChatGPT usage limit for Zoor AI. Review it or raise the limit in ChatGPT Settings → Usage (%1$s).</string>
     <string name="chat_error_chatgpt_resets">It resets at %1$s.</string>
-    <string name="chat_error_chatgpt_not_included">This ChatGPT plan doesn\'t include use in other apps like Al-Musaed. Check the plan in ChatGPT, or pick another model.</string>
+    <string name="chat_error_chatgpt_not_included">This ChatGPT plan doesn\'t include use in other apps like Zoor AI. Check the plan in ChatGPT, or pick another model.</string>
     <string name="chat_error_chatgpt_out_of_credit">ChatGPT: out of credit for this plan</string>
     <string name="chat_error_chatgpt_usage_unavailable">ChatGPT couldn\'t check your plan\'s usage right now. Try again in a moment.</string>
     <string name="chat_error_chatgpt_not_eligible">This ChatGPT account or workspace can\'t use its plan in other apps. ChatGPT plan use needs Plus or Pro.</string>
@@ -77,11 +77,11 @@
     <string name="chat_run_refused_detail">The model declined this request (%1$s).</string>
     <string name="chat_run_budget_go_on">Send a message to go on.</string>
     <string name="chat_run_branch_unfinished">This branch stopped before the agent finished. Continue where it left off?</string>
-    <string name="chat_run_closed_mid_task">This task stopped when Al-Musaed was closed. Continue where it left off?</string>
-    <string name="chat_run_background_helper">A helper finished while Al-Musaed was in the background. Continue with its report?</string>
-    <string name="chat_run_background_queued">Al-Musaed couldn\'t send your queued message while it was in the background. Continue?</string>
+    <string name="chat_run_closed_mid_task">This task stopped when Zoor AI was closed. Continue where it left off?</string>
+    <string name="chat_run_background_helper">A helper finished while Zoor AI was in the background. Continue with its report?</string>
+    <string name="chat_run_background_queued">Zoor AI couldn\'t send your queued message while it was in the background. Continue?</string>
     <string name="chat_run_tool_gone">Couldn\'t run it: that tool is no longer available.</string>
-    <string name="chat_run_busy_not_started">Al-Musaed is still working in this chat, so that wasn\'t sent. Try again when it\'s done.</string>
+    <string name="chat_run_busy_not_started">Zoor AI is still working in this chat, so that wasn\'t sent. Try again when it\'s done.</string>
     <string name="chat_run_no_provider">Add a model provider in Settings → Models first.</string>
     <string name="chat_budget_paused_reached">Paused: reached the %1$s budget for this task.</string>
     <string name="chat_budget_stopped_reached">Stopped: reached the %1$s budget for this task.</string>
@@ -173,8 +173,8 @@
         <item quantity="other">%1$d timed out</item>
     </plurals>
     <plurals name="chat_receipt_completion_items">
-        <item quantity="one">Al-Musaed asked it to finish %1$d open item</item>
-        <item quantity="other">Al-Musaed asked it to finish %1$d open items</item>
+        <item quantity="one">Zoor AI asked it to finish %1$d open item</item>
+        <item quantity="other">Zoor AI asked it to finish %1$d open items</item>
     </plurals>
     <plurals name="chat_receipt_summary_files">
         <item quantity="one">%1$d file</item>
@@ -204,8 +204,8 @@
     </plurals>
     <string name="chat_changes_lines_removed">%1$s removed</string>
     <string name="chat_changes_undo_all">Undo all</string>
-    <string name="chat_changes_blocked_file">The diff still shows every line that changed. Open it to put the file back by hand, or ask Al-Musaed in this chat to change it back.</string>
-    <string name="chat_changes_blocked_files">The diff still shows every line that changed. Open it to put the files back by hand, or ask Al-Musaed in this chat to change them back.</string>
+    <string name="chat_changes_blocked_file">The diff still shows every line that changed. Open it to put the file back by hand, or ask Zoor AI in this chat to change it back.</string>
+    <string name="chat_changes_blocked_files">The diff still shows every line that changed. Open it to put the files back by hand, or ask Zoor AI in this chat to change them back.</string>
     <string name="chat_changes_show_diff">Show diff and history</string>
     <string name="chat_changes_last_changed">last changed %1$s</string>
     <string name="chat_changes_undone_description">undone</string>
@@ -222,7 +222,7 @@
     <string name="chat_changes_skip_too_slow">A command\'s changes weren\'t tracked: reading the project took longer than %1$s seconds.</string>
     <string name="chat_changes_skip_too_many_changes">A command changed more than %1$s files, too many to track: its changes can\'t be undone here.</string>
     <string name="chat_changes_skip_busy">A command\'s changes weren\'t tracked: another command was running in this project.</string>
-    <string name="chat_changes_skip_failed">A command\'s changes weren\'t tracked: Al-Musaed couldn\'t read the project\'s folder.</string>
+    <string name="chat_changes_skip_failed">A command\'s changes weren\'t tracked: Zoor AI couldn\'t read the project\'s folder.</string>
     <plurals name="chat_changes_skip_times">
         <item quantity="one">%1$d command</item>
         <item quantity="other">%1$d commands</item>
@@ -238,7 +238,7 @@
         <item quantity="one">Edit history · edited %1$d time</item>
         <item quantity="other">Edit history · edited %1$d times</item>
     </plurals>
-    <string name="chat_changes_no_history">No per-edit history for this change: it was recorded before Al-Musaed kept one, or came back from a backup. The net change above is complete.</string>
+    <string name="chat_changes_no_history">No per-edit history for this change: it was recorded before Zoor AI kept one, or came back from a backup. The net change above is complete.</string>
     <string name="chat_changes_hide_edit">Hide this edit\'s diff</string>
     <string name="chat_changes_show_edit">Show this edit\'s diff</string>
     <string name="chat_changes_edit_outside">No per-edit detail: only the file tools record their own diffs</string>
@@ -272,7 +272,7 @@
     <string name="chat_budget_set_chat">Set for this chat</string>
     <string name="chat_budget_set_chat_hint">Its own limits, whatever the default.</string>
     <string name="chat_budget_change_default">Change the default in</string>
-    <string name="chat_budget_limit_note">When a task reaches a limit, Al-Musaed pauses between steps (never in the middle of an action) and asks. Continue allows one more of the same; Stop ends the task. Helpers count toward it.</string>
+    <string name="chat_budget_limit_note">When a task reaches a limit, Zoor AI pauses between steps (never in the middle of an action) and asks. Continue allows one more of the same; Stop ends the task. Helpers count toward it.</string>
     <string name="chat_budget_tokens_note">Tokens are what the model reads and writes; text it has already read in this chat counts at a tenth. Supported Claude models are also told the token budget so they pace themselves.</string>
     <string name="chat_effort_title">Thinking</string>
     <string name="chat_effort_subtitle_model">How hard %1$s thinks in this chat.</string>
@@ -283,7 +283,7 @@
     <string name="chat_effort_note_keeps_cache">On this model a change mid-chat keeps the chat\'s cache, so it costs nothing extra. It applies from your next message. On current Claude models “Off” means the lowest effort, since their thinking can\'t be switched off.</string>
     <string name="chat_effort_hint">A provider\'s default is set when you edit it in</string>
     <string name="chat_mode_title">Chat mode</string>
-    <string name="chat_mode_subtitle">What Al-Musaed may change in this chat.</string>
+    <string name="chat_mode_subtitle">What Zoor AI may change in this chat.</string>
     <string name="chat_mode_hint">A mode only narrows: the tools menu and your tool permissions still apply, and risky steps still ask. Helpers follow the chat\'s mode. Tool permissions are in</string>
     <string name="chat_controls_selected">Selected</string>
     <string name="chat_tools_title">Tools for this chat</string>
@@ -331,7 +331,7 @@
     <string name="chat_screen_add_to_project">Add to a project</string>
     <string name="chat_screen_no_project">No project</string>
     <string name="chat_screen_not_moved">Not moved</string>
-    <string name="chat_screen_stopped">Al-Musaed stopped.</string>
+    <string name="chat_screen_stopped">Zoor AI stopped.</string>
     <plurals name="chat_screen_queued_not_sent">
         <item quantity="one">%1$d queued message wasn\'t sent.</item>
         <item quantity="other">%1$d queued messages weren\'t sent.</item>
@@ -343,7 +343,7 @@
     <string name="chat_screen_send">Send</string>
     <string name="chat_screen_no_reply">No reply to your last message.</string>
     <string name="chat_screen_run_again">Run again</string>
-    <string name="chat_screen_browser_title">Al-Musaed needs you in the browser</string>
+    <string name="chat_screen_browser_title">Zoor AI needs you in the browser</string>
     <string name="chat_screen_open">Open</string>
     <string name="chat_screen_editing_body">Sending makes a new branch; the original and its replies stay. Close to send it as a new message instead.</string>
     <string name="chat_screen_editing_title">Editing a message</string>
@@ -370,13 +370,13 @@
     <string name="chat_screen_temporary_title">A temporary chat</string>
     <string name="chat_screen_welcome">What should we work on?</string>
     <string name="chat_screen_temporary_body">No memory, and it\'s deleted when you leave. Files it writes stay in the workspace; approvals work as usual.</string>
-    <string name="chat_screen_welcome_body">Al-Musaed can use the web, files, a Linux shell and your phone\'s apps. It asks before anything risky.</string>
+    <string name="chat_screen_welcome_body">Zoor AI can use the web, files, a Linux shell and your phone\'s apps. It asks before anything risky.</string>
     <string name="chat_screen_mid_task">Told while working</string>
     <string name="chat_screen_message_actions">Message actions</string>
     <string name="chat_screen_copy">Copy</string>
     <string name="chat_screen_edit">Edit</string>
     <string name="chat_screen_fork">Fork into new chat</string>
-    <string name="chat_screen_queued_running">Al-Musaed reads this after the current step</string>
+    <string name="chat_screen_queued_running">Zoor AI reads this after the current step</string>
     <string name="chat_screen_queued_idle">Not sent yet</string>
     <string name="chat_screen_cancel">Cancel</string>
     <string name="chat_screen_previous">Previous version</string>
@@ -409,7 +409,7 @@
     <string name="chat_tokens_of_window">" of %1$s tokens"</string>
     <string name="chat_tokens_unit">" tokens"</string>
     <string name="chat_tokens_used_description">Context used</string>
-    <string name="chat_tokens_nearly_full">The context is nearly full. Al-Musaed summarises older messages automatically before it runs out.</string>
+    <string name="chat_tokens_nearly_full">The context is nearly full. Zoor AI summarises older messages automatically before it runs out.</string>
     <string name="chat_tokens_percent_used">%1$d%% used. The whole chat is sent with every request; cached parts are cheaper and faster.</string>
     <string name="chat_tokens_unknown_window">This model\'s context window isn\'t known. To see how full it is, pick the model from the list or enter its window in</string>
     <string name="chat_tokens_this_chat">This chat</string>
@@ -428,21 +428,21 @@
     </plurals>
     <string name="chat_screen_hide">Hide</string>
     <string name="chat_screen_show">Show</string>
-    <string name="chat_screen_summary_note">Al-Musaed works from this summary now; the messages above are kept for you.</string>
+    <string name="chat_screen_summary_note">Zoor AI works from this summary now; the messages above are kept for you.</string>
     <string name="chat_screen_jump">Jump to latest</string>
     <string name="chat_screen_full_screen">Full screen</string>
     <string name="chat_screen_open_terminal">Open terminal</string>
     <string name="chat_screen_close_panel">Close panel</string>
-    <string name="chat_screen_browser_empty">The browser opens here when Al-Musaed visits a page.</string>
-    <string name="chat_screen_terminal_empty">Commands Al-Musaed runs in its Linux environment or on your SSH machines show up here, with their output.</string>
+    <string name="chat_screen_browser_empty">The browser opens here when Zoor AI visits a page.</string>
+    <string name="chat_screen_terminal_empty">Commands Zoor AI runs in its Linux environment or on your SSH machines show up here, with their output.</string>
     <string name="chat_screen_running">…running</string>
     <string name="chat_screen_not_run_paren">(not run)</string>
     <!-- ConversationsScreen -->
-    <string name="chat_brand" translatable="false">Al-Musaed</string>
+    <string name="chat_brand" translatable="false">Zoor AI</string>
     <string name="chat_home_search">Search chats</string>
     <string name="chat_home_settings">Settings</string>
     <string name="chat_home_connect_title">Connect a model</string>
-    <string name="chat_home_connect_body">Al-Musaed runs on your phone and talks to the model you choose: your own API key, a model server on your network, or a model that runs fully offline on this phone.</string>
+    <string name="chat_home_connect_body">Zoor AI runs on your phone and talks to the model you choose: your own API key, a model server on your network, or a model that runs fully offline on this phone.</string>
     <string name="chat_home_choose_model">Choose a model</string>
     <string name="chat_home_delete_title">Delete this chat?</string>
     <string name="chat_home_delete_body">“%1$s” and its history will be removed. Files in the workspace are not affected.</string>
@@ -463,7 +463,7 @@
     <string name="chat_home_recent">Recent</string>
     <string name="chat_home_recent_files">Recent files</string>
     <string name="chat_home_all">All</string>
-    <string name="chat_home_no_chats">No chats yet. Ask anything below; Al-Musaed can search the web, work with files, run Linux commands and open your phone\'s apps.</string>
+    <string name="chat_home_no_chats">No chats yet. Ask anything below; Zoor AI can search the web, work with files, run Linux commands and open your phone\'s apps.</string>
     <string name="chat_home_remote_on">Telegram remote on until %1$s</string>
     <string name="chat_home_remote_description">Telegram remote mode is on until %1$s. Opens Settings, Integrations.</string>
     <string name="chat_home_all_chats">All chats</string>
@@ -523,7 +523,7 @@
     <string name="chat_home_previous_7">Previous 7 days</string>
     <string name="chat_home_previous_30">Previous 30 days</string>
     <string name="chat_home_ask_temporary">Ask in a temporary chat</string>
-    <string name="chat_home_ask">Ask Al-Musaed anything</string>
+    <string name="chat_home_ask">Ask Zoor AI anything</string>
     <string name="chat_home_setup_identity_title">Name your agent</string>
     <string name="chat_home_setup_identity_body">Give it a name, a tone and a few facts about you, so its replies fit.</string>
     <string name="chat_home_setup_identity_action">Set up identity</string>
@@ -581,7 +581,7 @@
     <string name="chat_heat_title_battery_saver">Battery saver is on</string>
     <string name="chat_heat_body_hot">A reply from the on-device model works the processor hard for a while, so the phone will get hotter and Android will slow it down.</string>
     <string name="chat_heat_body_battery_saver">A reply from the on-device model uses a lot of battery.</string>
-    <string name="chat_heat_body_critical">At this temperature Al-Musaed stops on-device replies early to let the phone cool; what was written is kept.</string>
+    <string name="chat_heat_body_critical">At this temperature Zoor AI stops on-device replies early to let the phone cool; what was written is kept.</string>
     <plurals name="chat_heat_light_cpu">
         <item quantity="one">Light mode keeps replies to about %1$d tokens and runs the model on %2$d processor core, so it heats the phone more slowly but answers more slowly too. It turns itself off once the phone is back to normal.</item>
         <item quantity="other">Light mode keeps replies to about %1$d tokens and runs the model on %2$d processor cores, so it heats the phone more slowly but answers more slowly too. It turns itself off once the phone is back to normal.</item>
@@ -603,7 +603,7 @@
     <string name="chat_link_full_address">Full address</string>
     <string name="chat_link_copied">Copied</string>
     <string name="chat_link_copy">Copy link</string>
-    <string name="chat_link_why_outside">This reply was written after Al-Musaed read outside content (a page, a mail, a tool\'s reply), and you haven\'t named this site in the chat.</string>
+    <string name="chat_link_why_outside">This reply was written after Zoor AI read outside content (a page, a mail, a tool\'s reply), and you haven\'t named this site in the chat.</string>
     <plurals name="chat_link_why_long">
         <item quantity="one">The address carries %1$d character after its “?” or “#”, which could hold your data.</item>
         <item quantity="other">The address carries %1$d characters after its “?” or “#”, which could hold your data.</item>
@@ -611,11 +611,11 @@
     <string name="chat_link_why_not_web">It isn\'t a web link, so it may open another app.</string>
     <string name="chat_link_why_check">Check where it goes before you open it.</string>
     <!-- LocusComposer -->
-    <string name="chat_composer_placeholder">Message Al-Musaed</string>
+    <string name="chat_composer_placeholder">Message Zoor AI</string>
     <string name="chat_composer_placeholder_aside">Ask a side question…</string>
     <string name="chat_composer_placeholder_answer">Type your answer…</string>
-    <string name="chat_composer_placeholder_running">Tell Al-Musaed while it works…</string>
-    <string name="chat_composer_placeholder_plan">Describe the task; Al-Musaed plans first</string>
+    <string name="chat_composer_placeholder_running">Tell Zoor AI while it works…</string>
+    <string name="chat_composer_placeholder_plan">Describe the task; Zoor AI plans first</string>
     <string name="chat_composer_panel_open">Open</string>
     <string name="chat_composer_panel_closed">Closed</string>
     <string name="chat_composer_more">More options</string>
@@ -646,16 +646,16 @@
     <string name="chat_composer_speak">Speak</string>
     <string name="chat_composer_voice_mode">Voice mode</string>
     <string name="chat_composer_send_aside">Ask side question: answered apart, not added to the chat</string>
-    <string name="chat_composer_send_tell">Tell Al-Musaed: read after the current step, without stopping the task</string>
+    <string name="chat_composer_send_tell">Tell Zoor AI: read after the current step, without stopping the task</string>
     <string name="chat_composer_send">Send</string>
     <string name="chat_composer_options">Options</string>
-    <string name="chat_composer_voice_mode_hint">Talk with Al-Musaed hands-free; it reads replies aloud. Also: hold the mic.</string>
+    <string name="chat_composer_voice_mode_hint">Talk with Zoor AI hands-free; it reads replies aloud. Also: hold the mic.</string>
     <string name="chat_composer_photos">Photos</string>
     <string name="chat_composer_photos_hint">Pick photos or videos; only the ones you choose are shared.</string>
     <string name="chat_composer_camera">Camera</string>
     <string name="chat_composer_camera_hint">Take a photo with your camera app.</string>
     <string name="chat_composer_files">Files</string>
-    <string name="chat_composer_files_hint">Attach any file; Al-Musaed copies it into the workspace.</string>
+    <string name="chat_composer_files_hint">Attach any file; Zoor AI copies it into the workspace.</string>
     <string name="chat_composer_workflow">Run a workflow</string>
     <string name="chat_composer_workflow_hint">Start a task you saved, with new inputs.</string>
     <string name="chat_composer_plan_hint">Look first and propose a plan; nothing changes until you approve.</string>
@@ -673,13 +673,13 @@
     </plurals>
     <string name="chat_memory_show">Show memory notes</string>
     <string name="chat_memory_sheet_title">Memory this turn read</string>
-    <string name="chat_memory_sheet_subtitle">Forget a note to delete it from Al-Musaed\'s memory</string>
+    <string name="chat_memory_sheet_subtitle">Forget a note to delete it from Zoor AI\'s memory</string>
     <string name="chat_memory_label_general">%1$s · general memory</string>
     <string name="chat_memory_forgotten">Forgotten</string>
     <string name="chat_memory_forget">Forget</string>
     <string name="chat_memory_confirm_title">Forget “%1$s”?</string>
-    <string name="chat_memory_confirm_general">Al-Musaed deletes this note from your general memory, so no chat will know it from now on. This chat has already read it.</string>
-    <string name="chat_memory_confirm_project">Al-Musaed deletes this note from its memory and won\'t know it in new chats. This chat has already read it.</string>
+    <string name="chat_memory_confirm_general">Zoor AI deletes this note from your general memory, so no chat will know it from now on. This chat has already read it.</string>
+    <string name="chat_memory_confirm_project">Zoor AI deletes this note from its memory and won\'t know it in new chats. This chat has already read it.</string>
     <!-- ModelSheet -->
     <string name="chat_modelsheet_title">Model</string>
     <string name="chat_modelsheet_subtitle">For this chat only; other chats keep their own.</string>
@@ -709,7 +709,7 @@
     <string name="chat_modelsheet_unfavourite">Remove %1$s from favourites</string>
     <string name="chat_modelsheet_favourite">Add %1$s to favourites</string>
     <string name="chat_modelsheet_catalog_title">Show context sizes and abilities?</string>
-    <string name="chat_modelsheet_catalog_body">Al-Musaed can download the public models.dev catalogue (about 0.6 MB, at most once a day) to show each model\'s context window and whether it sees images, calls tools and reasons. Nothing about you or your chats is sent. You can turn it off again under Model details.</string>
+    <string name="chat_modelsheet_catalog_body">Zoor AI can download the public models.dev catalogue (about 0.6 MB, at most once a day) to show each model\'s context window and whether it sees images, calls tools and reasons. Nothing about you or your chats is sent. You can turn it off again under Model details.</string>
     <string name="chat_modelsheet_turn_on">Turn on</string>
     <string name="chat_modelsheet_default_is">Default: %1$s</string>
     <string name="chat_modelsheet_not_set">not set</string>
@@ -757,7 +757,7 @@
     <string name="chat_projecteditor_snapshots_title">Snapshot before shell commands</string>
     <string name="chat_projecteditor_snapshots_on">Files a command changes show under its turn, and can be undone.</string>
     <string name="chat_projecteditor_snapshots_off">Off: only the file tools\' changes can be undone.</string>
-    <string name="chat_projecteditor_snapshots_note">Before each command, Al-Musaed copies the project\'s files into its own storage; a file that didn\'t change is kept once. It skips the snapshot, and says so, when the folder has more than %1$s files or %2$s, or reading it takes over %3$s seconds. Left out: links, and folders such as .git, node_modules, build, dist, .venv and __pycache__. Snapshots are kept for the latest %4$s turns, up to %5$s days.</string>
+    <string name="chat_projecteditor_snapshots_note">Before each command, Zoor AI copies the project\'s files into its own storage; a file that didn\'t change is kept once. It skips the snapshot, and says so, when the folder has more than %1$s files or %2$s, or reading it takes over %3$s seconds. Left out: links, and folders such as .git, node_modules, build, dist, .venv and __pycache__. Snapshots are kept for the latest %4$s turns, up to %5$s days.</string>
     <string name="chat_projecteditor_permissions">Permissions</string>
     <string name="chat_projecteditor_permissions_hint">These can only make a tool stricter in this project; Allow needs your confirmation. Changes apply at once, also to running chats. Everywhere else, tools follow</string>
     <plurals name="chat_projecteditor_set">
@@ -895,16 +895,16 @@
     <string name="chat_remote_run_on">Run on %1$s</string>
     <string name="chat_remote_add_ssh">Add an SSH machine</string>
     <string name="chat_remote_add_ssh_hint">In Settings → SSH machines; confirm its host key there</string>
-    <string name="chat_remote_own_machine">Builds can run on a machine of your own once it\'s added and its host key is confirmed. There\'s no Al-Musaed server in between.</string>
-    <string name="chat_remote_own_machines_hint">Your own machines, with a confirmed host key. There\'s no Al-Musaed server in between. Add or change them in</string>
+    <string name="chat_remote_own_machine">Builds can run on a machine of your own once it\'s added and its host key is confirmed. There\'s no Zoor AI server in between.</string>
+    <string name="chat_remote_own_machines_hint">Your own machines, with a confirmed host key. There\'s no Zoor AI server in between. Add or change them in</string>
     <string name="chat_remote_folder_subtitle">Choose the folder this project is copied to.</string>
     <string name="chat_remote_preview">Preview what\'s copied</string>
-    <string name="chat_remote_leave_body">The project\'s files are copied to %1$s and its commands run there, so they leave the phone. Secrets never do: .env files, keys, credentials and any file holding an API key you saved in Al-Musaed. Approvals stay on this phone.</string>
+    <string name="chat_remote_leave_body">The project\'s files are copied to %1$s and its commands run there, so they leave the phone. Secrets never do: .env files, keys, credentials and any file holding an API key you saved in Zoor AI. Approvals stay on this phone.</string>
     <string name="chat_remote_leave_title">Files leave the phone</string>
     <string name="chat_remote_folder_fix">Choose another folder, or make this one writable on %1$s.</string>
     <string name="chat_remote_checking">Checking the folder</string>
     <string name="chat_remote_folder_label">Folder on %1$s</string>
-    <string name="chat_remote_folder_help">Absolute or under ~, e.g. ~/locus/app. Al-Musaed only deletes files there that it copied.</string>
+    <string name="chat_remote_folder_help">Absolute or under ~, e.g. ~/locus/app. Zoor AI only deletes files there that it copied.</string>
     <string name="chat_remote_copy_title">Copy to %1$s?</string>
     <string name="chat_remote_folder_exists">%1$s (exists)</string>
     <string name="chat_remote_folder_new">%1$s (will be made)</string>
@@ -927,7 +927,7 @@
     <string name="chat_remote_files_copied">Files copied</string>
     <string name="chat_remote_copying_note">Commands keep running on this phone until the copy finishes. Cancel leaves the files already copied on %1$s.</string>
     <string name="chat_remote_unlink_title">Run on this phone again?</string>
-    <string name="chat_remote_unlink_body">New commands run in Linux on the phone. The copy on %1$s stays there; Al-Musaed doesn\'t delete it.</string>
+    <string name="chat_remote_unlink_body">New commands run in Linux on the phone. The copy on %1$s stays there; Zoor AI doesn\'t delete it.</string>
     <string name="chat_remote_unlink_confirm">Run on this phone</string>
     <plurals name="chat_remote_and_more">
         <item quantity="one">…and %1$d more</item>
@@ -968,8 +968,8 @@
     <string name="chat_sent_title">What was sent</string>
     <string name="chat_sent_loading">Loading…</string>
     <plurals name="chat_sent_missing">
-        <item quantity="one">Not kept for this reply. Al-Musaed keeps the last %1$d request of recent chats in memory only, never on disk, so older replies and replies from before the app last started can\'t be shown.</item>
-        <item quantity="other">Not kept for this reply. Al-Musaed keeps the last %1$d requests of recent chats in memory only, never on disk, so older replies and replies from before the app last started can\'t be shown.</item>
+        <item quantity="one">Not kept for this reply. Zoor AI keeps the last %1$d request of recent chats in memory only, never on disk, so older replies and replies from before the app last started can\'t be shown.</item>
+        <item quantity="other">Not kept for this reply. Zoor AI keeps the last %1$d requests of recent chats in memory only, never on disk, so older replies and replies from before the app last started can\'t be shown.</item>
     </plurals>
     <string name="chat_sent_copied">Copied</string>
     <string name="chat_sent_copy_text">Copy text</string>
@@ -1046,7 +1046,7 @@
     <string name="chat_helper_failed">Failed</string>
     <!-- TemporaryChatUi -->
     <string name="chat_temporary_no_memory_title">No memory</string>
-    <string name="chat_temporary_no_memory_body">Al-Musaed doesn\'t read or save memory here, look at your other chats, or learn skills from it.</string>
+    <string name="chat_temporary_no_memory_body">Zoor AI doesn\'t read or save memory here, look at your other chats, or learn skills from it.</string>
     <string name="chat_temporary_deleted_title">Deleted when you leave</string>
     <string name="chat_temporary_deleted_body">It\'s not in your chat list or search. A task still running finishes first, for up to 24 hours.</string>
     <string name="chat_temporary_files_title">Files stay</string>
@@ -1097,20 +1097,20 @@
     <string name="chat_voice_deny">Deny</string>
     <string name="chat_voice_allow">Allow</string>
     <string name="chat_voice_needs_mic">Voice mode needs the microphone</string>
-    <string name="chat_voice_privacy">Al-Musaed listens only while this screen shows “Microphone on”, and only while Al-Musaed is open. Speech becomes text (on the phone when it can); no audio is kept.</string>
+    <string name="chat_voice_privacy">Zoor AI listens only while this screen shows “Microphone on”, and only while Zoor AI is open. Speech becomes text (on the phone when it can); no audio is kept.</string>
     <string name="chat_voice_allow_mic">Allow microphone</string>
     <string name="chat_voice_not_now">Not now</string>
     <string name="chat_voice_listening">Listening…</string>
     <string name="chat_voice_allow_or_deny">Allow or deny?</string>
     <string name="chat_voice_say_confirm">Say “confirm” to allow</string>
     <string name="chat_voice_speaking">Speaking</string>
-    <string name="chat_voice_locus" translatable="false">Al-Musaed</string>
-    <string name="chat_voice_locus_asks">Al-Musaed asks</string>
+    <string name="chat_voice_locus" translatable="false">Zoor AI</string>
+    <string name="chat_voice_locus_asks">Zoor AI asks</string>
     <string name="chat_voice_tap_answer">Tap to answer</string>
     <string name="chat_voice_paused">Paused</string>
     <string name="chat_voice_stopped">Voice mode stopped</string>
     <string name="chat_voice_ended">Ended</string>
-    <string name="chat_voice_working_hint">Tap to tell Al-Musaed something while it works.</string>
+    <string name="chat_voice_working_hint">Tap to tell Zoor AI something while it works.</string>
     <string name="chat_voice_tap_stop">Stop talking and listen</string>
     <string name="chat_voice_tap_done">Done talking</string>
     <string name="chat_voice_tap_go_on">Go on</string>
@@ -1369,14 +1369,14 @@
     <string name="chat_rewind_file_changed_since">Changed since: left as it is</string>
     <string name="chat_rewind_file_gone">Earlier version no longer in the trash</string>
     <string name="chat_rewind_trash_note">What\'s there now moves to the workspace trash first, so nothing is lost.</string>
-    <string name="chat_rewind_changed_since_title">Changed outside Al-Musaed since</string>
+    <string name="chat_rewind_changed_since_title">Changed outside Zoor AI since</string>
     <string name="chat_rewind_gone_title">Can\'t be put back</string>
     <string name="chat_rewind_effects_title">Stays as it is</string>
     <plurals name="chat_rewind_more">
         <item quantity="one">and %1$d more</item>
         <item quantity="other">and %1$d more</item>
     </plurals>
-    <string name="chat_rewind_agent_note">Al-Musaed tells the agent what changed before its next reply.</string>
+    <string name="chat_rewind_agent_note">Zoor AI tells the agent what changed before its next reply.</string>
     <string name="chat_rewind_action">Rewind</string>
     <string name="chat_later_branch">The later messages are on another branch.</string>
     <string name="chat_later_branch_show">Show them</string>
@@ -1394,8 +1394,8 @@
     <string name="chat_summary_empty">A summary can\'t be empty.</string>
     <string name="chat_summary_review">Review</string>
     <string name="chat_summary_pending_title">Summary ready to review</string>
-    <string name="chat_screen_summary_note_partial">Al-Musaed works from this summary for the messages it covers; the ones before them are still sent as they were.</string>
-    <string name="chat_screen_summary_note_kept_after">Al-Musaed works from this summary for the earlier messages; the latest ones above it, written while it was being prepared, are still sent as they were.</string>
+    <string name="chat_screen_summary_note_partial">Zoor AI works from this summary for the messages it covers; the ones before them are still sent as they were.</string>
+    <string name="chat_screen_summary_note_kept_after">Zoor AI works from this summary for the earlier messages; the latest ones above it, written while it was being prepared, are still sent as they were.</string>
     <string name="chat_screen_summary_edited">You edited this summary.</string>
     <string name="chat_screen_summary_edit">Edit summary</string>
     <string name="chat_run_summarising_from">Summarising from the chosen message</string>
@@ -1408,8 +1408,8 @@
         <item quantity="other">%1$d files go back</item>
     </plurals>
     <plurals name="chat_rewind_changed_since_body">
-        <item quantity="one">%1$d file changed after the agent left it (by you, a command or another app). Al-Musaed leaves it as it is.</item>
-        <item quantity="other">%1$d files changed after the agent left them (by you, a command or another app). Al-Musaed leaves them as they are.</item>
+        <item quantity="one">%1$d file changed after the agent left it (by you, a command or another app). Zoor AI leaves it as it is.</item>
+        <item quantity="other">%1$d files changed after the agent left them (by you, a command or another app). Zoor AI leaves them as they are.</item>
     </plurals>
     <plurals name="chat_rewind_effects_command">
         <item quantity="one">%1$d shell command ran after this; its effects stay.</item>
@@ -1476,7 +1476,7 @@
     <string name="chat_imported_marker">Imported from %1$s</string>
     <string name="chat_imported_title">Read-only archive</string>
     <string name="chat_imported_body">Imported from %1$s; it started on %2$s. It can\'t be continued here, but a new chat can read it.</string>
-    <string name="chat_imported_continue">Continue in Al-Musaed</string>
+    <string name="chat_imported_continue">Continue in Zoor AI</string>
     <string name="chat_imported_continue_draft">Continue from my chat “%1$s”, imported from %2$s (id %3$s): read it with chat_history_read first.</string>
     <!-- The "questions waiting" banner on home and in a chat: other chats waiting for the user. -->
     <plurals name="chat_waiting_title">
@@ -1525,7 +1525,7 @@
     <string name="chat_needs_you_dismiss">Dismiss</string>
     <string name="chat_needs_you_running">Running now</string>
     <string name="chat_needs_you_failed">Approved, but it failed or was stopped</string>
-    <string name="chat_needs_you_interrupted">Al-Musaed closed while it ran: check if it happened</string>
+    <string name="chat_needs_you_interrupted">Zoor AI closed while it ran: check if it happened</string>
     <string name="chat_needs_you_stale">From a restored backup: it won\'t run</string>
     <string name="chat_needs_you_result_new">New result</string>
     <string name="chat_needs_you_result_done">Done</string>
@@ -1538,7 +1538,7 @@
     <string name="chat_needs_you_show_less">Show less</string>
     <string name="chat_needs_you_ran">Done. Its chat has the result.</string>
     <string name="chat_needs_you_ran_failed">It ran but failed. Its chat has the error.</string>
-    <string name="chat_needs_you_blocked">Al-Musaed\'s checks stopped it, so it didn\'t run. Its chat says why.</string>
+    <string name="chat_needs_you_blocked">Zoor AI\'s checks stopped it, so it didn\'t run. Its chat says why.</string>
     <string name="chat_needs_you_expired_message">It expired, so it didn\'t run.</string>
     <string name="chat_needs_you_gone">It was already answered.</string>
     <string name="chat_needs_you_busy">Its chat is working. Try again when it\'s done.</string>
@@ -1550,13 +1550,13 @@
     <string name="chat_rule_finish_passed">Rule “%1$s” passed before finishing</string>
     <string name="chat_rule_after_edit_failed">Rule “%1$s” failed after an edit (exit code %2$d)</string>
     <string name="chat_rule_finish_failed">Rule “%1$s” failed before finishing (exit code %2$d)</string>
-    <string name="chat_rule_finish_failed_final">Rule “%1$s” still fails (exit code %2$d); Al-Musaed stopped sending the agent back</string>
+    <string name="chat_rule_finish_failed_final">Rule “%1$s” still fails (exit code %2$d); Zoor AI stopped sending the agent back</string>
     <string name="chat_rule_passed">Passed</string>
     <string name="chat_rule_failed">Failed</string>
     <string name="chat_rule_output">Output</string>
     <string name="chat_rules_title">Rules</string>
     <string name="chat_rules_add">Add a rule</string>
-    <string name="chat_rules_suspended_title">Rules changed outside Al-Musaed</string>
+    <string name="chat_rules_suspended_title">Rules changed outside Zoor AI</string>
     <string name="chat_rules_suspended_banner">Suspended rules do nothing. Open each one, read it, and resume it if it\'s yours.</string>
     <string name="chat_rules_no_linux">Linux isn\'t installed, so rules that run commands are inactive. Block rules still apply.</string>
     <string name="chat_rules_no_linux_short">Linux isn\'t installed: this rule won\'t run until it is.</string>
@@ -1569,7 +1569,7 @@
     <string name="chat_rules_trigger_after_edit_note">Runs a command after the agent changes matching files. The agent reads its output.</string>
     <string name="chat_rules_trigger_before_finish_note">Runs a command when the agent is about to finish a task. If it fails, the agent gets up to 2 more tries.</string>
     <string name="chat_rules_trigger_before_command_note">Blocks matching commands before they run, and tells the agent why.</string>
-    <string name="chat_rules_footer">Only you can add or change rules, here. The agent can\'t see or edit this list. A rule changed outside Al-Musaed is suspended until you check it.</string>
+    <string name="chat_rules_footer">Only you can add or change rules, here. The agent can\'t see or edit this list. A rule changed outside Zoor AI is suspended until you check it.</string>
     <string name="chat_rules_switch">Use rule “%1$s”</string>
     <string name="chat_rules_any_command">Every command</string>
     <string name="chat_rules_any_file">Any file</string>
@@ -1582,7 +1582,7 @@
     <string name="chat_rules_edit">Edit rule</string>
     <string name="chat_rules_save">Save</string>
     <string name="chat_rules_resume">Resume</string>
-    <string name="chat_rules_suspended_editor">This rule was changed outside Al-Musaed. Read it all before you resume it; delete it if you didn\'t write it.</string>
+    <string name="chat_rules_suspended_editor">This rule was changed outside Zoor AI. Read it all before you resume it; delete it if you didn\'t write it.</string>
     <string name="chat_rules_name">Name</string>
     <string name="chat_rules_name_hint">Lint after edit</string>
     <string name="chat_rules_when">When</string>
@@ -1655,7 +1655,7 @@
     <string name="chat_compare_confirm_cache">%1$s hasn\'t seen this chat, so its provider writes the whole prompt to its cache: it\'s priced as a cache write.</string>
     <string name="chat_run_compare_failed">%1$s couldn\'t answer the comparison: %2$s</string>
     <string name="chat_publish_title">Publish as a web page</string>
-    <string name="chat_publish_subtitle">A static page on your own hosting account. Nothing goes through a Al-Musaed server.</string>
+    <string name="chat_publish_subtitle">A static page on your own hosting account. Nothing goes through a Zoor AI server.</string>
     <string name="chat_publish_where">Where</string>
     <string name="chat_publish_selected">Selected</string>
     <string name="chat_publish_none_title">Nowhere to publish yet</string>
@@ -1678,7 +1678,7 @@
     <string name="chat_publish_sandboxed">Sandboxed · no network</string>
     <string name="chat_publish_removed_note">Replaced with [secret] before anything leaves the phone.</string>
     <string name="chat_publish_blocked_title">This page can\'t be published</string>
-    <string name="chat_publish_blocked">It still holds a value from your vault after scrubbing, so Al-Musaed won\'t upload it. Remove it from the chat or the page and try again.</string>
+    <string name="chat_publish_blocked">It still holds a value from your vault after scrubbing, so Zoor AI won\'t upload it. Remove it from the chat or the page and try again.</string>
     <string name="chat_publish_confirm_title">Publish this page?</string>
     <string name="chat_publish_public_title">Public page</string>
     <string name="chat_publish_public">Anyone with the link can see it. It isn\'t listed anywhere, but links get passed on.</string>
@@ -1707,9 +1707,9 @@
     <string name="chat_publish_page_meta">%1$s · %2$s</string>
     <string name="chat_publish_unpublish">Unpublish</string>
     <string name="chat_publish_unpublish_title">Unpublish this page?</string>
-    <string name="chat_publish_unpublish_netlify">Al-Musaed deletes the Netlify site it made for this page. %1$s stops working.</string>
-    <string name="chat_publish_unpublish_cloudflare">Al-Musaed deletes the Cloudflare Worker it made for this page. %1$s stops working.</string>
-    <string name="chat_publish_unpublish_vercel">Al-Musaed deletes the Vercel project it made for this page. %1$s stops working.</string>
+    <string name="chat_publish_unpublish_netlify">Zoor AI deletes the Netlify site it made for this page. %1$s stops working.</string>
+    <string name="chat_publish_unpublish_cloudflare">Zoor AI deletes the Cloudflare Worker it made for this page. %1$s stops working.</string>
+    <string name="chat_publish_unpublish_vercel">Zoor AI deletes the Vercel project it made for this page. %1$s stops working.</string>
     <string name="chat_publish_unpublished">Unpublished</string>
     <string name="chat_publish_unpublish_failed">Couldn\'t unpublish</string>
     <string name="chat_publish_remove_netlify">To remove it yourself: in Netlify, open the site %1$s, then Site configuration → Delete this site.</string>
@@ -1721,8 +1721,8 @@
     <string name="chat_share_publish_note">A page on your own Netlify, Cloudflare or Vercel account that anyone with the link can open.</string>
     <string name="chat_share_publish">Publish…</string>
     <string name="chat_publish_page_you">You</string>
-    <string name="chat_publish_page_subtitle">%1$s · Published from Al-Musaed</string>
-    <string name="chat_publish_page_no_date">Published from Al-Musaed</string>
+    <string name="chat_publish_page_subtitle">%1$s · Published from Zoor AI</string>
+    <string name="chat_publish_page_no_date">Published from Zoor AI</string>
     <string name="chat_publish_page_summarised">Earlier messages were summarised here.</string>
     <string name="chat_publish_page_attached">Attached: %1$s</string>
     <string name="chat_publish_page_sent">Sent %1$s</string>
@@ -1733,7 +1733,7 @@
     <string name="chat_publish_address_netlify" translatable="false">locus-….netlify.app</string>
     <string name="chat_publish_address_cloudflare" translatable="false">locus-….workers.dev</string>
     <string name="chat_publish_address_vercel" translatable="false">locus-….vercel.app</string>
-    <string name="chat_publish_page_locus" translatable="false">Al-Musaed</string>
+    <string name="chat_publish_page_locus" translatable="false">Zoor AI</string>
     <plurals name="chat_publish_removed">
         <item quantity="one">%1$d secret removed</item>
         <item quantity="other">%1$d secrets removed</item>
@@ -1766,24 +1766,24 @@
     <string name="chat_page_see">See the page</string>
     <string name="chat_page_title">The page at this step</string>
     <string name="chat_page_loading">Loading the page</string>
-    <string name="chat_page_failed">Al-Musaed couldn\'t read what it kept of this page.</string>
+    <string name="chat_page_failed">Zoor AI couldn\'t read what it kept of this page.</string>
     <string name="chat_page_retry">Try again</string>
     <string name="chat_page_no_picture">No picture: the browser wasn\'t on screen at this step.</string>
-    <string name="chat_page_text_label">What Al-Musaed read on the page</string>
+    <string name="chat_page_text_label">What Zoor AI read on the page</string>
     <string name="chat_page_private">Kept on this phone for you only, and deleted with the chat. It is never sent to the model again.</string>
     <string name="chat_page_not_kept_title">Not kept</string>
-    <string name="chat_page_not_kept_message">Al-Musaed has no copy of this page. It keeps the latest pages of each chat, not those from before this was added, from a restored backup or a copied chat. The step\'s details still show what it read.</string>
+    <string name="chat_page_not_kept_message">Zoor AI has no copy of this page. It keeps the latest pages of each chat, not those from before this was added, from a restored backup or a copied chat. The step\'s details still show what it read.</string>
     <string name="chat_page_when">Seen %1$s</string>
     <string name="chat_page_picture">The page as it looked</string>
     <!-- Clipboard labels: how a clipboard manager names what Copy put there. -->
-    <string name="chat_clip_request">Al-Musaed request</string>
+    <string name="chat_clip_request">Zoor AI request</string>
     <string name="chat_clip_code">Code</string>
-    <string name="chat_clip_error">Al-Musaed error</string>
+    <string name="chat_clip_error">Zoor AI error</string>
     <string name="chat_clip_link">Link</string>
-    <!-- Share chat → Markdown or PDF (ChatExport.kt): the export's own words. %1$s in dated is the chat's date; speaker takes "You" or "Al-Musaed"; field is a label and its value; provider_draft takes the provider's name, its address and the Settings page. -->
+    <!-- Share chat → Markdown or PDF (ChatExport.kt): the export's own words. %1$s in dated is the chat's date; speaker takes "You" or "Zoor AI"; field is a label and its value; provider_draft takes the provider's name, its address and the Settings page. -->
     <string name="chat_export_untitled">Chat</string>
-    <string name="chat_export_dated">%1$s · exported from Al-Musaed</string>
-    <string name="chat_export_undated">Exported from Al-Musaed</string>
+    <string name="chat_export_dated">%1$s · exported from Zoor AI</string>
+    <string name="chat_export_undated">Exported from Zoor AI</string>
     <string name="chat_export_speaker">%1$s:</string>
     <string name="chat_export_summarised">Earlier messages were summarised here to save space.</string>
     <string name="chat_export_ran_anyway">You ran the blocked call anyway: %1$s</string>
@@ -1801,13 +1801,13 @@
     <!-- Voice mode's own words (voice/VoiceWords.kt): the English is VoiceWords()'s, word for word (VoiceWordsTest). -->
     <string name="chat_voice_say_tap_to_talk">Tap to talk</string>
     <string name="chat_voice_say_nothing_heard">Didn\'t hear anything. Tap to talk</string>
-    <string name="chat_voice_say_note_ack">Got it. Al-Musaed will read that after this step.</string>
+    <string name="chat_voice_say_note_ack">Got it. Zoor AI will read that after this step.</string>
     <string name="chat_voice_say_no_reply">The task ended without a reply to read.</string>
     <string name="chat_voice_say_mic_needed">Voice mode needs the microphone. Allow it, then tap to try again.</string>
-    <string name="chat_voice_say_paused_transient">Paused while another app uses audio. Al-Musaed goes on when it\'s done.</string>
+    <string name="chat_voice_say_paused_transient">Paused while another app uses audio. Zoor AI goes on when it\'s done.</string>
     <string name="chat_voice_say_paused_focus">Paused because another app is playing audio. Tap to go on.</string>
-    <string name="chat_voice_say_paused_background">Paused while Al-Musaed was in the background. Tap to go on.</string>
-    <string name="chat_voice_say_did_not_start">Al-Musaed didn\'t start on that.</string>
+    <string name="chat_voice_say_paused_background">Paused while Zoor AI was in the background. Tap to go on.</string>
+    <string name="chat_voice_say_did_not_start">Zoor AI didn\'t start on that.</string>
     <string name="chat_voice_say_needs_screen">%1$s Check the chat, then tap to talk again.</string>
     <string name="chat_voice_say_recognizer_busy">Another app is using speech recognition. Tap to try again.</string>
     <string name="chat_voice_say_answering">Answering</string>
@@ -1820,14 +1820,14 @@
     <string name="chat_voice_say_went_wrong">Something went wrong. %1$s</string>
     <string name="chat_voice_say_first_status">Working on it. %1$s.</string>
     <string name="chat_voice_say_status">%1$s.</string>
-    <string name="chat_voice_say_tap_memory">This changes what Al-Musaed remembers, and the note is on the screen, so it needs a look and a tap.</string>
+    <string name="chat_voice_say_tap_memory">This changes what Zoor AI remembers, and the note is on the screen, so it needs a look and a tap.</string>
     <string name="chat_voice_say_tap_reviewer">The safety reviewer flagged this, so it needs a tap.</string>
     <string name="chat_voice_say_tap_unknown">This needs a tap.</string>
     <string name="chat_voice_say_tap_must_confirm">This looks like a payment or another action that must be confirmed, so it needs a tap.</string>
-    <string name="chat_voice_say_tap_tainted">Al-Musaed read outside content during this task, so this needs a tap.</string>
+    <string name="chat_voice_say_tap_tainted">Zoor AI read outside content during this task, so this needs a tap.</string>
     <string name="chat_voice_say_tap_private_data">This task read your private data and this opens a new address, so it needs a tap.</string>
     <string name="chat_voice_say_tap_scope">This goes beyond what the task was set up to do, so it needs a tap.</string>
-    <string name="chat_voice_say_locus_wants">Al-Musaed wants to: %1$s</string>
+    <string name="chat_voice_say_locus_wants">Zoor AI wants to: %1$s</string>
     <string name="chat_voice_say_helper_wants">%1$s wants to: %2$s</string>
     <string name="chat_voice_say_ask_prompt">%1$s. Say allow, or deny.</string>
     <string name="chat_voice_say_confirm_prompt">To allow it, say confirm. Or say no.</string>
@@ -1856,7 +1856,7 @@
     <string name="chat_voice_say_prefer_offline_note">Asked to stay on the phone; whether it does is up to that app.</string>
     <string name="chat_voice_say_online_note">This recognizer may send your voice to its own service.</string>
     <string name="chat_voice_say_blocked_model">The chat\'s model can\'t take that message.</string>
-    <string name="chat_voice_say_blocked_heat">The phone is hot or in battery saver, so Al-Musaed is asking before an on-device reply.</string>
+    <string name="chat_voice_say_blocked_heat">The phone is hot or in battery saver, so Zoor AI is asking before an on-device reply.</string>
     <!-- The words that answer an approval by voice, separated by spaces: what the recognizer writes when someone says them in this language. English is always understood too. Negators turn the allow or confirm word right after them into a no. -->
     <string name="chat_voice_answer_yes" tools:ignore="Typos">yes yeah yep yup allow allowed approve approved ok okay sure accept</string>
     <string name="chat_voice_answer_confirm" tools:ignore="Typos">confirm confirmed</string>

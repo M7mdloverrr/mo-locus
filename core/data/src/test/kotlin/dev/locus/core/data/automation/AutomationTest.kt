@@ -134,8 +134,8 @@ class AutomationTest {
     }
 
     @Test
-    fun `Al-Musaed never takes requests from itself`() {
-        assertIs<AccessDecision.Refuse>(decide(Caller("dev.locus", "Al-Musaed"), remembered = true))
+    fun `Zoor AI never takes requests from itself`() {
+        assertIs<AccessDecision.Refuse>(decide(Caller("dev.locus", "Zoor AI"), remembered = true))
     }
 
     @Test

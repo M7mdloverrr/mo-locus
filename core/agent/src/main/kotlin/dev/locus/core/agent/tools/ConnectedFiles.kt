@@ -196,7 +196,7 @@ class ConnectedFiles internal constructor(
     }
 
     private fun checkSegments(path: String, segments: List<String>): List<String> {
-        if (segments.any { it == ".." }) throw ToolException("'$path' climbs out of the connected folder with '..'. Al-Musaed never goes outside a folder the user granted.")
+        if (segments.any { it == ".." }) throw ToolException("'$path' climbs out of the connected folder with '..'. Zoor AI never goes outside a folder the user granted.")
         if (segments.any { '\\' in it || '\u0000' in it }) throw ToolException("'$path' has a backslash or a NUL in it, which no folder name can.")
         return segments
     }
@@ -206,7 +206,7 @@ class ConnectedFiles internal constructor(
     /** Why the agent may not change [t], or null. */
     fun writeProblem(t: Target): String? {
         if (t.folder.readOnly) {
-            return "${ConnectedFolders.pathOf(t.folder)} is read-only for Al-Musaed. The user can let Al-Musaed change it in Workspace → Connected folders."
+            return "${ConnectedFolders.pathOf(t.folder)} is read-only for Zoor AI. The user can let Zoor AI change it in Workspace → Connected folders."
         }
         val hidden = t.segments.firstOrNull { it.startsWith(".") }
         if (hidden != null && !t.folder.hiddenWritable) {
@@ -387,7 +387,7 @@ class ConnectedFiles internal constructor(
 
     /** Copies what's at [t] into the trash and deletes it. A folder is refused when it's too large to keep. */
     fun trash(t: Target, reason: TrashEntry.Reason): TrashEntry {
-        if (t.segments.isEmpty()) throw ToolException("A connected folder itself can't be deleted from Al-Musaed; the user can disconnect it in Workspace → Connected folders.")
+        if (t.segments.isEmpty()) throw ToolException("A connected folder itself can't be deleted from Zoor AI; the user can disconnect it in Workspace → Connected folders.")
         val e = existing(t)
         if (!e.canDelete) throw ToolException("The storage app that holds ${ConnectedFolders.pathOf(t.folder)} doesn't let apps delete '${t.path}'.")
         val entry = keep(t, e, reason)
@@ -528,7 +528,7 @@ class ConnectedFiles internal constructor(
         val top = ConnectedFolders.pathOf(t.folder)
         return when (e.problem) {
             DocTreeException.Problem.PERMISSION_LOST ->
-                "Al-Musaed no longer has access to $top (the permission was removed, or the folder was moved). Ask the user to reconnect it in Workspace → Connected folders."
+                "Zoor AI no longer has access to $top (the permission was removed, or the folder was moved). Ask the user to reconnect it in Workspace → Connected folders."
             DocTreeException.Problem.GONE ->
                 "$top is gone: the folder was deleted, or the storage it was on (an SD card) was removed. Ask the user to reconnect it in Workspace → Connected folders."
             DocTreeException.Problem.NOT_FOUND -> "'${t.path}' does not exist (any more). Another app may have moved or deleted it."

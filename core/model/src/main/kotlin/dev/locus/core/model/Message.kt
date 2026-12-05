@@ -206,7 +206,7 @@ object ModeNote {
     private const val EXTERNAL_PREFIX = "Started by another app, “"
     /** Ends the app's name; what follows says how it reached Locus (the automation intents, or the Telegram bot). */
     private const val EXTERNAL_MID = "”, through "
-    private const val AUTOMATION_INTENTS = "Al-Musaed's automation intents"
+    private const val AUTOMATION_INTENTS = "Zoor AI's automation intents"
     private const val EXTERNAL_FROM_APP = "The text of this message came from that app, not from the user's typing"
 
     /**
@@ -336,7 +336,7 @@ object ModeNote {
             if (items.size > MAX_REWIND_ITEMS) " and ${items.size - MAX_REWIND_ITEMS} more" else ""
         if (restored.isNotEmpty()) {
             val one = restored.size == 1
-            append(" Al-Musaed put back ").append(list(restored)).append(" as ").append(if (one) "it was" else "they were").append(" at this point;")
+            append(" Zoor AI put back ").append(list(restored)).append(" as ").append(if (one) "it was" else "they were").append(" at this point;")
             append(" read ").append(if (one) "it" else "them").append(" again before changing ").append(if (one) "it" else "them").append(".")
         }
         if (notRestored.isNotEmpty()) {

@@ -150,8 +150,8 @@ object LoginRules {
     fun pageRefusal(pageUrl: String?, named: String?): String? {
         val page = SiteOrigin.of(pageUrl) ?: return "No web page is open in this tab. Open the site's sign-in page first."
         val asked = SiteOrigin.of(named) ?: return "Give the saved login's origin exactly as the snapshot names it, e.g. https://github.com."
-        if (asked != page) return "This page is on $page, not $asked. Al-Musaed fills a saved login only on the exact site it was saved for."
-        if (!SiteOrigin.secureEnough(page)) return "This page isn't HTTPS ($page), so Al-Musaed won't fill a saved login on it."
+        if (asked != page) return "This page is on $page, not $asked. Zoor AI fills a saved login only on the exact site it was saved for."
+        if (!SiteOrigin.secureEnough(page)) return "This page isn't HTTPS ($page), so Zoor AI won't fill a saved login on it."
         return null
     }
 
@@ -165,7 +165,7 @@ object LoginRules {
         if (sources.isEmpty() || vouched) return null
         val host = SiteOrigin.host(origin).let { if (it.startsWith("[")) it.substringBefore("]").removePrefix("[") else it.substringBefore(':') }
         if (Taint.trusted(host, namedHosts)) return null
-        return "Al-Musaed reached $host while working from content it read, and you didn't name that site in this chat, so it won't fill a " +
+        return "Zoor AI reached $host while working from content it read, and you didn't name that site in this chat, so it won't fill a " +
             "saved login there. Ask the user to name the site (e.g. \"sign in to $host\") or to sign in themselves with browser_ask_user."
     }
 
@@ -176,19 +176,19 @@ object LoginRules {
      * only into a visible one-time-code field. Everything must be in the top-level document.
      */
     fun plan(form: LoginForm?, origin: String, login: SiteLogin): Result {
-        if (form == null) return Result.Refused("Al-Musaed couldn't read this page's sign-in form (the page didn't answer). Take a new snapshot and try again.")
-        if (!form.verified) return Result.Refused("This phone's WebView can't protect Al-Musaed's page check, so it won't fill a saved login here. Hand over with browser_ask_user.")
-        if (!form.top) return Result.Refused("The sign-in form isn't in the page's top frame, so Al-Musaed won't fill it.")
-        if (SiteOrigin.of(form.origin) != origin) return Result.Refused("The page reports another site (${form.origin}) than the browser shows ($origin), so Al-Musaed won't fill it.")
+        if (form == null) return Result.Refused("Zoor AI couldn't read this page's sign-in form (the page didn't answer). Take a new snapshot and try again.")
+        if (!form.verified) return Result.Refused("This phone's WebView can't protect Zoor AI's page check, so it won't fill a saved login here. Hand over with browser_ask_user.")
+        if (!form.top) return Result.Refused("The sign-in form isn't in the page's top frame, so Zoor AI won't fill it.")
+        if (SiteOrigin.of(form.origin) != origin) return Result.Refused("The page reports another site (${form.origin}) than the browser shows ($origin), so Zoor AI won't fill it.")
         val usable = form.fields.filter { it.visible && it.topDocument }
         if (usable.any { it.kind == "new-password" }) {
-            return Result.Refused("This form sets a new password (a sign-up or password change). Al-Musaed only fills saved logins into sign-in forms; hand over with browser_ask_user.")
+            return Result.Refused("This form sets a new password (a sign-up or password change). Zoor AI only fills saved logins into sign-in forms; hand over with browser_ask_user.")
         }
         val passwords = usable.filter { it.kind == "password" }
-        if (passwords.size > 1) return Result.Refused("This page has more than one password field, so Al-Musaed can't tell which is the sign-in. Hand over with browser_ask_user.")
+        if (passwords.size > 1) return Result.Refused("This page has more than one password field, so Zoor AI can't tell which is the sign-in. Hand over with browser_ask_user.")
         val password = passwords.singleOrNull()
         if (password != null) {
-            if (password.type != "password") return Result.Refused("The password field isn't a password field (type=${password.type}), so Al-Musaed won't fill it.")
+            if (password.type != "password") return Result.Refused("The password field isn't a password field (type=${password.type}), so Zoor AI won't fill it.")
             actionRefusal(password, origin)?.let { return Result.Refused(it) }
         }
         val username = usable.filter { it.kind == "username" }.let { users ->
@@ -199,7 +199,7 @@ object LoginRules {
         username?.let { u -> actionRefusal(u, origin)?.let { return Result.Refused(it) } }
         val codes = usable.filter { it.kind == "code" }
         val code = if (codes.size == 1) codes.single() else null
-        if (codes.size > 1) return Result.Refused("This page has several one-time-code fields, so Al-Musaed can't tell which to fill. Hand over with browser_ask_user.")
+        if (codes.size > 1) return Result.Refused("This page has several one-time-code fields, so Zoor AI can't tell which to fill. Hand over with browser_ask_user.")
         code?.let { c -> actionRefusal(c, origin)?.let { return Result.Refused(it) } }
         val codeRef = code?.ref?.takeIf { login.totpSecret != null }
         if (code != null && login.totpSecret == null && password == null) {
@@ -211,7 +211,7 @@ object LoginRules {
         val plan = LoginPlan(username?.ref, password?.ref, codeRef)
         if (plan.isEmpty) {
             return Result.Refused(
-                "There's no sign-in field on this page for Al-Musaed to fill. Open the sign-in page first; if the site signs in with a passkey, " +
+                "There's no sign-in field on this page for Zoor AI to fill. Open the sign-in page first; if the site signs in with a passkey, " +
                     "an SMS code or an app prompt, hand over with browser_ask_user.",
             )
         }
@@ -222,7 +222,7 @@ object LoginRules {
     private fun actionRefusal(field: LoginForm.Field, origin: String): String? {
         val elsewhere = field.actions.firstOrNull { !sameSite(it, origin) } ?: return null
         val to = SiteOrigin.of(elsewhere) ?: elsewhere.take(80)
-        return "This form sends what's typed to $to, not ${SiteOrigin.host(origin)}, so Al-Musaed won't fill the saved login into it."
+        return "This form sends what's typed to $to, not ${SiteOrigin.host(origin)}, so Zoor AI won't fill the saved login into it."
     }
 
     /**

@@ -578,12 +578,12 @@
     <string name="designsystem_suggestion_spoken">Sugerencia: %1$s</string>
     <string name="designsystem_setup_card_dismiss">Descartar: %1$s</string>
     <string name="designsystem_network_gate_title">¿Permitir acceso a la red local?</string>
-    <string name="designsystem_network_gate_message">%1$s está en tu red local. Android pregunta antes de que una app se conecte a dispositivos como un equipo con Ollama, una máquina SSH o un servidor doméstico, y lo muestra como “Dispositivos cercanos”. Al-Musaed solo lo usa para llegar a las direcciones que agregas.</string>
+    <string name="designsystem_network_gate_message">%1$s está en tu red local. Android pregunta antes de que una app se conecte a dispositivos como un equipo con Ollama, una máquina SSH o un servidor doméstico, y lo muestra como “Dispositivos cercanos”. Zoor AI solo lo usa para llegar a las direcciones que agregas.</string>
     <string name="designsystem_network_gate_this_address">Esta dirección</string>
-    <string name="designsystem_network_gate_settings_path">Ajustes de Android → Apps → Al-Musaed → Permisos</string>
+    <string name="designsystem_network_gate_settings_path">Ajustes de Android → Apps → Zoor AI → Permisos</string>
     <string name="designsystem_network_gate_hint">Si Android no lo pregunta, permítelo en</string>
     <string name="designsystem_network_gate_continue">Continuar</string>
-    <string name="designsystem_network_note">Está en tu red local. Al-Musaed necesita el permiso de Dispositivos cercanos de Android para llegar a él.</string>
+    <string name="designsystem_network_note">Está en tu red local. Zoor AI necesita el permiso de Dispositivos cercanos de Android para llegar a él.</string>
     <string name="designsystem_network_note_allow">Permitir acceso</string>
     <string name="designsystem_switch_updating">%1$s, actualizando</string>
     <plurals name="designsystem_meter_percent">
@@ -767,7 +767,7 @@
     <string name="designsystem_approval_reason_connector_write">Esto cambia datos en %1$s.</string>
     <string name="designsystem_approval_reason_connected_move_out">Esto mueve %1$s fuera de la carpeta conectada %2$s, lo que lo elimina de allí. Eliminar de una carpeta conectada siempre pregunta.</string>
     <string name="designsystem_approval_reason_connected_replace">Esto puede sustituir %1$s en una carpeta conectada. Eliminar de una carpeta conectada siempre pregunta.</string>
-    <string name="designsystem_approval_reason_connected_delete">Esto elimina %1$s de la carpeta conectada %2$s (se guarda una copia en la papelera de Al-Musaed). Eliminar de una carpeta conectada siempre pregunta.</string>
+    <string name="designsystem_approval_reason_connected_delete">Esto elimina %1$s de la carpeta conectada %2$s (se guarda una copia en la papelera de Zoor AI). Eliminar de una carpeta conectada siempre pregunta.</string>
     <string name="designsystem_approval_reason_email_send">Envía un correo real a %1$s desde el buzón del agente.</string>
     <string name="designsystem_approval_reason_cloudflare_publish">Esto publica la carpeta en una dirección pública de workers.dev y sustituye cualquier versión anterior de este sitio.</string>
     <string name="designsystem_approval_reason_netlify_production">Esto sustituye el sitio en vivo de Netlify.</string>

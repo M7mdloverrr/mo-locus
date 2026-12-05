@@ -23,7 +23,7 @@ import javax.inject.Singleton
  * OkHttp client with [FetchDns] (every DNS answer is checked at connect time, so a name that rebinds
  * to 192.168.x.x or 127.0.0.1 fails), no proxy and no automatic redirects; [refusal] is
  * [FetchGuard.refusal] with no allowed local hosts, so a pasted URL can never reach the phone's LAN,
- * a router, or a server running in Al-Musaed's Linux (docs/design/llamacpp.md, "Getting models").
+ * a router, or a server running in Zoor AI's Linux (docs/design/llamacpp.md, "Getting models").
  */
 class PublicModelNetwork(
     base: OkHttpClient,

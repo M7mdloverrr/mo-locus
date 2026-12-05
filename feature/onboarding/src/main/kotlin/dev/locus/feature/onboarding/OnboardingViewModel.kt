@@ -738,7 +738,7 @@ class OnboardingViewModel @Inject constructor(
         const val STEP = "step"
         const val CONSENT = "consent"
         const val ANSWERS_FILE = "persona-answers.properties"
-        const val TEST_PROMPT = "This is a connection test from the Al-Musaed app. Reply with one short friendly sentence saying you're ready."
+        const val TEST_PROMPT = "This is a connection test from the Zoor AI app. Reply with one short friendly sentence saying you're ready."
     }
 }
 

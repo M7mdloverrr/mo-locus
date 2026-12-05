@@ -131,7 +131,7 @@ class UsageWidgetTest {
     }
 
     @Test
-    fun `the usage widget names no chat and quotes no one, so Lock Al-Musaed doesn't change it`() {
+    fun `the usage widget names no chat and quotes no one, so Lock Zoor AI doesn't change it`() {
         val states = mapOf(
             "Salary talk" to RunState(
                 running = true,
@@ -142,7 +142,7 @@ class UsageWidgetTest {
         val model = usageWidgetModel(UsageToday(tokens = 2_000, requests = 1, cost = CostEstimate(usd = 0.01, priced = 1), pricesOn = true), taskBudget(states))
         val text = model.toString()
         assertFalse("Salary" in text || "boss" in text || "Email" in text, text)
-        // The model has no lock input: with Lock Al-Musaed on or off it reads the same (amounts aren't a chat's content).
+        // The model has no lock input: with Lock Zoor AI on or off it reads the same (amounts aren't a chat's content).
         assertEquals(model, usageWidgetModel(UsageToday(tokens = 2_000, requests = 1, cost = CostEstimate(usd = 0.01, priced = 1), pricesOn = true), taskBudget(states)))
     }
 

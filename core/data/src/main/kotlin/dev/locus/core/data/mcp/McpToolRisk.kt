@@ -12,7 +12,7 @@ import io.modelcontextprotocol.kotlin.sdk.types.ToolAnnotations
  *
  * - A tool whose name says it deletes ("delete_issue", "dropTable") is destructive whatever its hints
  *   say, on every server.
- * - On a server Al-Musaed doesn't recognise as the vendor's own ([trusted] false), a read-only claim on a
+ * - On a server Zoor AI doesn't recognise as the vendor's own ([trusted] false), a read-only claim on a
  *   tool whose name says it writes ("create_issue", "send_email") is ignored.
  */
 enum class McpToolRisk {
@@ -39,7 +39,7 @@ enum class McpToolRisk {
         ADDITIVE -> "This tool adds or changes something in $connector."
         DESTRUCTIVE -> "This tool may delete or overwrite something in $connector."
         UNKNOWN -> "$connector doesn't say what this tool does, so it may change or delete something."
-        MISSING -> "$connector doesn't list this tool, so Al-Musaed can't tell what it does."
+        MISSING -> "$connector doesn't list this tool, so Zoor AI can't tell what it does."
     }
 
     /** A short tag for the tool list the model reads. */

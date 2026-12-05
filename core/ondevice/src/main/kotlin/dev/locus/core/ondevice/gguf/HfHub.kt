@@ -61,7 +61,7 @@ sealed class HfError(message: String) : Exception(message) {
     class RateLimited(val retryAfterSeconds: Long?) : HfError(
         "Hugging Face is limiting requests from this network" + (retryAfterSeconds?.let { ". Try again in ${HfHub.waitLabel(it)}." } ?: ". Try again in a few minutes."),
     )
-    class Gated(repo: String) : HfError("$repo is gated: Hugging Face only lets accounts that accepted its terms download it, and Al-Musaed downloads without an account. Search for another upload of the same model.")
+    class Gated(repo: String) : HfError("$repo is gated: Hugging Face only lets accounts that accepted its terms download it, and Zoor AI downloads without an account. Search for another upload of the same model.")
     class NotFound(what: String) : HfError("$what wasn't found on Hugging Face. It may be private, renamed or deleted.")
     class Http(code: Int) : HfError("Hugging Face answered HTTP $code.")
     class Malformed(detail: String) : HfError("Hugging Face's answer wasn't understood: $detail")

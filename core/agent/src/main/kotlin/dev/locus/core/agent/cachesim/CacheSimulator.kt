@@ -110,7 +110,7 @@ object CacheSimulator {
             val serverOk = seq.format == ApiFormat.ANTHROPIC_MESSAGES && AnthropicChatModel.compactsOnServer(seq.model)
             kind = when {
                 seq.format == ApiFormat.ON_DEVICE -> CompactionKind.NONE.also { if (wanted != CompactionKind.NONE) notes += "On-device models don't compact; compaction is off." }
-                wanted == CompactionKind.SERVER && !serverOk -> CompactionKind.LOCUS.also { notes += "Server-side compaction isn't offered for ${seq.model}; Al-Musaed's own compaction is priced instead." }
+                wanted == CompactionKind.SERVER && !serverOk -> CompactionKind.LOCUS.also { notes += "Server-side compaction isn't offered for ${seq.model}; Zoor AI's own compaction is priced instead." }
                 else -> wanted
             }
             setup = if (kind == CompactionKind.LOCUS) {
@@ -129,7 +129,7 @@ object CacheSimulator {
             serverTrigger = policy.compactionLimitTokens
                 ?: (if (policy.compactBelowPriceStep) AnthropicChatModel.compactionTrigger(seq.model) else null)
                 ?: CachePolicy.SERVER_DEFAULT_TRIGGER
-            if (kind == CompactionKind.LOCUS && setup?.limit == null) notes += "No context window or price step is known for ${seq.model}, so Al-Musaed's compaction never starts."
+            if (kind == CompactionKind.LOCUS && setup?.limit == null) notes += "No context window or price step is known for ${seq.model}, so Zoor AI's compaction never starts."
             if (mode == CacheMode.EXPLICIT && !policy.firstParty && (policy.conversationTtl == CacheTtl.ONE_HOUR || policy.prefixTtl == CacheTtl.ONE_HOUR)) {
                 notes += "Only Anthropic's own API takes a 1-hour lifetime; through a gateway both entries are kept 5 minutes."
             }

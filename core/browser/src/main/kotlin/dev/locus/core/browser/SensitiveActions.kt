@@ -82,13 +82,13 @@ object SensitiveActions {
      * Shown when the page script gave no usable facts about the element: it didn't answer, answered
      * garbage, or the element is gone. The gate fails closed, so the user confirms instead.
      */
-    fun unverified(host: String) = "Al-Musaed couldn't check what this does on $host (the page didn't answer the check), so it needs your OK."
+    fun unverified(host: String) = "Zoor AI couldn't check what this does on $host (the page didn't answer the check), so it needs your OK."
 
     /**
      * Shown when the facts didn't come from Locus's own page helper: it couldn't run before this page's
      * scripts (an older WebView), so the page could have answered the check itself.
      */
-    fun untrusted(host: String) = "Al-Musaed can't verify what this does on $host (this phone's WebView can't protect the page check), so it needs your OK."
+    fun untrusted(host: String) = "Zoor AI can't verify what this does on $host (this phone's WebView can't protect the page check), so it needs your OK."
 
     /** [click] for facts that may be missing or unverified (the user confirms then). */
     fun clickGate(f: ElementFacts?, host: String): String? = if (f == null || !f.verified) trusted(f, host) else click(f, host)
@@ -157,7 +157,7 @@ object SensitiveActions {
      * password, card or one-time-code field are believed even when unverified.
      */
     fun refuseTyping(f: ElementFacts?, text: String): String? = refuseText(text) ?: when {
-        f == null -> "Al-Musaed couldn't check this field (it may be gone, or the page didn't answer). Take a new snapshot and try again; for a password or card field, use browser_ask_user."
+        f == null -> "Zoor AI couldn't check this field (it may be gone, or the page didn't answer). Take a new snapshot and try again; for a password or card field, use browser_ask_user."
         f.sensitive -> SENSITIVE_FIELD
         else -> null
     }

@@ -10,7 +10,7 @@ import javax.crypto.spec.SecretKeySpec
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The Telegram inbox survives the process, and an entry written from outside Al-Musaed is never run. */
+/** The Telegram inbox survives the process, and an entry written from outside Zoor AI is never run. */
 class TelegramInboxFileTest {
     private class Key(private val seed: Byte = 7) : IntegrityKey {
         override fun mac(data: ByteArray): ByteArray =

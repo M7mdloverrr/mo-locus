@@ -21,16 +21,16 @@
     <string name="workspace_files_folder_error_title">تعذّر فتح هذا المجلد</string>
     <string name="workspace_files_reconnect">إعادة الربط</string>
     <string name="workspace_files_folder_empty_title">هذا المجلد فارغ</string>
-    <string name="workspace_files_connected_empty_body">الملفات التي تضيفها أنت أو المساعد إلى %1$s تظهر هنا، وفي التطبيق الذي يحتفظ به.</string>
-    <string name="workspace_files_empty_body">الملفات التي ينشئها المساعد تظهر هنا. يمكنك أيضًا استيراد ملفات، أو فتح مساحة العمل من تطبيق الملفات في هاتفك ضمن «مساحة عمل المساعد».</string>
+    <string name="workspace_files_connected_empty_body">الملفات التي تضيفها أنت أو زور AI إلى %1$s تظهر هنا، وفي التطبيق الذي يحتفظ به.</string>
+    <string name="workspace_files_empty_body">الملفات التي ينشئها زور AI تظهر هنا. يمكنك أيضًا استيراد ملفات، أو فتح مساحة العمل من تطبيق الملفات في هاتفك ضمن «مساحة عمل زور AI».</string>
     <string name="workspace_files_workspace_empty_title">مساحة العمل فارغة</string>
-    <string name="workspace_files_connected_linux_note">لا يستطيع Linux رؤية المجلدات المربوطة. ينسخ المساعد الملفات إلى مساحة العمل عندما يحتاجها أمر ما.</string>
+    <string name="workspace_files_connected_linux_note">لا يستطيع Linux رؤية المجلدات المربوطة. ينسخ زور AI الملفات إلى مساحة العمل عندما يحتاجها أمر ما.</string>
     <string name="workspace_files_row_meta">%1$s · %2$s</string>
     <string name="workspace_heat_title">الهاتف شديد السخونة</string>
     <string name="workspace_heat_not_now">ليس الآن</string>
     <string name="workspace_heat_stop_services">إيقاف الخدمات</string>
     <string name="workspace_trash_empty_title">المهملات فارغة</string>
-    <string name="workspace_trash_empty_body">الملفات التي يحذفها المساعد أو يستبدلها تُحفظ هنا لتتمكن من التراجع عن تغييراته.</string>
+    <string name="workspace_trash_empty_body">الملفات التي يحذفها زور AI أو يستبدلها تُحفظ هنا لتتمكن من التراجع عن تغييراته.</string>
     <string name="workspace_trash_purge_title">حذف نهائي؟</string>
     <string name="workspace_trash_purge_message">لا يمكن استعادة %1$s بعد هذا.</string>
     <string name="workspace_trash_reason_overwritten">نسخة أقدم</string>
@@ -51,7 +51,7 @@
     <string name="workspace_connect_title">ربط مجلد</string>
     <string name="workspace_connect_action">ربط</string>
     <string name="workspace_connect_name">الاسم</string>
-    <string name="workspace_connect_name_hint">يجده المساعد في folders/%1$s.</string>
+    <string name="workspace_connect_name_hint">يجده زور AI في folders/%1$s.</string>
     <string name="workspace_connect_can_edit_summary">كل تغيير يسألك أولًا؛ والحذف يسأل دائمًا. المجلدات المخفية مثل .obsidian تبقى للقراءة فقط.</string>
     <string name="workspace_connect_linux_banner">لا يستطيع Linux رؤية المجلدات المربوطة: وصول Android إلى التخزين ليس مجلدًا يمكن لـ Linux فتحه. يمكن للمساعد نسخ الملفات إلى مساحة العمل عندما يحتاجها أمر ما.</string>
     <string name="workspace_folder_not_found">المجلد غير موجود</string>
@@ -59,7 +59,7 @@
     <string name="workspace_folder_can_edit">يمكن للمساعد تعديل الملفات</string>
     <string name="workspace_folder_provider_read_only">تطبيق التخزين الذي يحوي هذا المجلد لا يسمح للتطبيقات الأخرى بتغييره، لذا يمكن للمساعد قراءته فقط.</string>
     <string name="workspace_folder_disconnect_title">فصل %1$s؟</string>
-    <string name="workspace_folder_disconnect_message">يفقد المساعد الوصول إلى هذا المجلد وينسى إجابات «السماح دائمًا» له. تبقى الملفات في مكانها، وتبقى نسخها في مهملات المساعد.</string>
+    <string name="workspace_folder_disconnect_message">يفقد زور AI الوصول إلى هذا المجلد وينسى إجابات «السماح دائمًا» له. تبقى الملفات في مكانها، وتبقى نسخها في مهملات زور AI.</string>
     <string name="workspace_folder_disconnect">فصل</string>
     <string name="workspace_folder_gone_banner">حُذف المجلد أو نُقل، أو أُخرجت بطاقة SD التي كان عليها. اختره مجددًا لإعادة ربطه.</string>
     <string name="workspace_folder_access_lost_banner">لم يعد Android يسمح للمساعد بفتح هذا المجلد (أُزيل الإذن، أو انتقل المجلد). اختره مجددًا لإعادة ربطه.</string>
@@ -83,7 +83,7 @@
     <string name="workspace_linux_working_remove">إزالة</string>
     <string name="workspace_linux_working_description">%1$s Linux: %2$s</string>
     <string name="workspace_linux_working_note">يمكنك مغادرة هذه الشاشة؛ يستمر العمل مع إشعار.</string>
-    <string name="workspace_linux_intro">يتيح للمساعد والطرفية تشغيل البرامج هنا: Python وGit وNode.js وغيرها من apk. التثبيت ينزّل Alpine Linux والأدوات التي تختارها من alpinelinux.org. هذه البرامج لا تأتي من F-Droid ولا من إصدار هذا التطبيق، ولم يفحصها F-Droid. يتحقق المساعد من بصمة صورة Alpine قبل فك ضغطها.</string>
+    <string name="workspace_linux_intro">يتيح للمساعد والطرفية تشغيل البرامج هنا: Python وGit وNode.js وغيرها من apk. التثبيت ينزّل Alpine Linux والأدوات التي تختارها من alpinelinux.org. هذه البرامج لا تأتي من F-Droid ولا من إصدار هذا التطبيق، ولم يفحصها F-Droid. يتحقق زور AI من بصمة صورة Alpine قبل فك ضغطها.</string>
     <string name="workspace_linux_tools_to_add">أدوات للإضافة</string>
     <plurals name="workspace_linux_install_and_tools">
         <item quantity="zero">%1$s</item>
@@ -93,7 +93,7 @@
         <item quantity="many">%1$s و%2$d أداة</item>
         <item quantity="other">%1$s و%2$d أداة</item>
     </plurals>
-    <string name="workspace_linux_install_note">يستمر إن غادرت هذه الشاشة، مع إشعار. لا يثبّت المساعد Linux من تلقاء نفسه أبدًا.</string>
+    <string name="workspace_linux_install_note">يستمر إن غادرت هذه الشاشة، مع إشعار. لا يثبّت زور AI Linux من تلقاء نفسه أبدًا.</string>
     <string name="workspace_linux_cancel">إلغاء</string>
     <string name="workspace_linux_version">الإصدار</string>
     <string name="workspace_linux_alpine_version">Alpine Linux %1$s</string>
@@ -128,11 +128,11 @@
     <string name="workspace_linux_repair">إصلاح</string>
     <string name="workspace_linux_repair_summary">يعيد كتابة ملفات شبكة Linux ونظامه ويتحقق من بدئه. تبقى حزمك وملفاتك.</string>
     <string name="workspace_linux_reinstall">إعادة تثبيت</string>
-    <string name="workspace_linux_reinstall_summary">ينزّل Alpine مجددًا. تعود الأدوات التي أضافها المساعد؛ وتبقى ملفات مساحة عملك.</string>
+    <string name="workspace_linux_reinstall_summary">ينزّل Alpine مجددًا. تعود الأدوات التي أضافها زور AI؛ وتبقى ملفات مساحة عملك.</string>
     <string name="workspace_linux_remove">إزالة</string>
     <string name="workspace_linux_remove_summary">يحذف Linux وكل ما ثُبّت فيه. تبقى ملفات مساحة عملك.</string>
     <string name="workspace_linux_reinstall_title">إعادة تثبيت Linux؟</string>
-    <string name="workspace_linux_reinstall_message">ينزّل Alpine Linux مجددًا ويعيد تثبيت الأدوات التي أضافها المساعد. أي شيء آخر ثبّته بـ apk، والخدمات والطرفيات العاملة، تُزال. تبقى ملفات مساحة عملك.</string>
+    <string name="workspace_linux_reinstall_message">ينزّل Alpine Linux مجددًا ويعيد تثبيت الأدوات التي أضافها زور AI. أي شيء آخر ثبّته بـ apk، والخدمات والطرفيات العاملة، تُزال. تبقى ملفات مساحة عملك.</string>
     <string name="workspace_linux_remove_title">إزالة Linux؟</string>
     <string name="workspace_linux_remove_message">يحذف Linux وكل ما ثُبّت فيه، ويوقف خدماته وطرفياته. تبقى ملفات مساحة عملك. يمكنك تثبيته مجددًا لاحقًا.</string>
     <string name="workspace_linux_kill_message">أوقف Android %1$s (%2$s). %3$s %4$s</string>
@@ -162,7 +162,7 @@
     <string name="workspace_health_clean">تنظيف</string>
     <string name="workspace_health_clean_size">تنظيف %1$s</string>
     <string name="workspace_health_reinstall_title">إعادة تثبيت Linux؟</string>
-    <string name="workspace_health_reinstall_message">ينزّل Alpine Linux مجددًا ويعيد تثبيت الأدوات التي أضافها المساعد. أي شيء آخر ثبّته بـ apk، والخدمات والطرفيات العاملة، تُزال. تبقى ملفات مساحة عملك.</string>
+    <string name="workspace_health_reinstall_message">ينزّل Alpine Linux مجددًا ويعيد تثبيت الأدوات التي أضافها زور AI. أي شيء آخر ثبّته بـ apk، والخدمات والطرفيات العاملة، تُزال. تبقى ملفات مساحة عملك.</string>
     <string name="workspace_health_reinstall">إعادة تثبيت</string>
     <string name="workspace_health_checks">الفحوصات</string>
     <string name="workspace_health_storage">التخزين</string>
@@ -221,12 +221,12 @@
     <string name="workspace_health_service_stop">إيقاف</string>
     <string name="workspace_health_service_start">بدء</string>
     <string name="workspace_health_service_restart">إعادة تشغيل</string>
-    <string name="workspace_health_services_none">لا خدمات. اطلب من المساعد بدء خادم ويظهر هنا مع حالته.</string>
+    <string name="workspace_health_services_none">لا خدمات. اطلب من زور AI بدء خادم ويظهر هنا مع حالته.</string>
     <string name="workspace_health_service_description">%1$s: %2$s</string>
     <string name="workspace_health_service_working">جارٍ العمل على %1$s</string>
     <string name="workspace_health_service_action_description">%1$s %2$s</string>
-    <string name="workspace_health_autostart">البدء عند فتح المساعد</string>
-    <string name="workspace_health_autostart_summary">يعيد تشغيل أمره كل مرة تفتح فيها المساعد، بعد إعادة تشغيل التطبيق أو الهاتف.</string>
+    <string name="workspace_health_autostart">البدء عند فتح زور AI</string>
+    <string name="workspace_health_autostart_summary">يعيد تشغيل أمره كل مرة تفتح فيها زور AI، بعد إعادة تشغيل التطبيق أو الهاتف.</string>
     <string name="workspace_health_phantom_title">حد Android للعمليات الخلفية</string>
     <string name="workspace_health_phantom_copied">نُسخ</string>
     <string name="workspace_health_phantom_copy">نسخ الأمر</string>
@@ -251,7 +251,7 @@
     <string name="workspace_packages_error_title">تعذّر سرد الحزم</string>
     <string name="workspace_packages_no_match_all">لا نتائج لـ «%1$s».</string>
     <string name="workspace_packages_no_match_yours">لا حزمة ثبّتها تطابق «%1$s».</string>
-    <string name="workspace_packages_none_installed">لم تثبّت أي حزم بعد. اطلب من المساعد، أو نفّذ `apk add &lt;name&gt;` في الطرفية.</string>
+    <string name="workspace_packages_none_installed">لم تثبّت أي حزم بعد. اطلب من زور AI، أو نفّذ `apk add &lt;name&gt;` في الطرفية.</string>
     <string name="workspace_packages_show_all">إظهار الكل (%1$d)</string>
     <string name="workspace_packages_uninstall_title">إزالة تثبيت %1$s؟</string>
     <string name="workspace_packages_uninstall_message">ينفّذ `apk del %1$s`. الحزم التي جلبها ولا يحتاجها غيرها تُزال أيضًا. تبقى ملفات مساحة عملك، ويمكنك تثبيتها مجددًا.</string>
@@ -296,7 +296,7 @@
     <string name="workspace_packages_expanded">موسّع</string>
     <string name="workspace_packages_collapsed">مطوي</string>
     <string name="workspace_packages_no_description">لا وصف.</string>
-    <string name="workspace_packages_origin_user">ثبّتها أنت أو المساعد.</string>
+    <string name="workspace_packages_origin_user">ثبّتها أنت أو زور AI.</string>
     <string name="workspace_packages_origin_alpine">جزء من Alpine نفسه.</string>
     <string name="workspace_packages_origin_dependency">ثُبّتت كاعتمادية لحزمة أخرى.</string>
     <string name="workspace_packages_uninstalling">جارٍ إزالة تثبيت %1$s</string>
@@ -306,7 +306,7 @@
     <string name="workspace_terminal_status_exited">%1$s · خرج (%2$s)</string>
     <string name="workspace_terminal_new">طرفية جديدة</string>
     <string name="workspace_terminal_actions">إجراءات الطرفية</string>
-    <string name="workspace_terminal_ask_selection">اسأل المساعد عن التحديد</string>
+    <string name="workspace_terminal_ask_selection">اسأل زور AI عن التحديد</string>
     <string name="workspace_terminal_paste">لصق</string>
     <string name="workspace_terminal_bigger_text">نص أكبر</string>
     <string name="workspace_terminal_smaller_text">نص أصغر</string>
@@ -316,15 +316,15 @@
     <string name="workspace_terminal_not_installed_title">Linux غير مثبت</string>
     <string name="workspace_terminal_installing_body">تُفتح الطرفية عند انتهاء التثبيت: %1$s</string>
     <string name="workspace_terminal_failed_body">لم يكتمل آخر تثبيت: %1$s حاول مجددًا من بطاقة Linux في مساحة العمل.</string>
-    <string name="workspace_terminal_not_installed_body">تشغّل الطرفية صدفة في Alpine Linux الخاص بالمساعد، ومساحة عملك في /workspace. ثبّت Linux من بطاقة Linux في مساحة العمل أولًا.</string>
+    <string name="workspace_terminal_not_installed_body">تشغّل الطرفية صدفة في Alpine Linux الخاص بزور AI، ومساحة عملك في /workspace. ثبّت Linux من بطاقة Linux في مساحة العمل أولًا.</string>
     <string name="workspace_terminal_see_progress">عرض التقدم</string>
     <string name="workspace_terminal_set_up">إعداد Linux</string>
     <string name="workspace_terminal_none_title">لا طرفية مفتوحة</string>
-    <string name="workspace_terminal_none_body">كل طرفية هي صدفة في Alpine Linux الخاص بالمساعد، معزولة كأوامر المساعد، ومساحة عملك في /workspace. لا يُرسَل ما تكتبه هنا إلى النموذج أبدًا.</string>
+    <string name="workspace_terminal_none_body">كل طرفية هي صدفة في Alpine Linux الخاص بزور AI، معزولة كأوامر زور AI، ومساحة عملك في /workspace. لا يُرسَل ما تكتبه هنا إلى النموذج أبدًا.</string>
     <string name="workspace_terminal_open">فتح طرفية</string>
     <string name="workspace_terminal_tab_exited">%1$s (خرجت)</string>
     <string name="workspace_terminal_tab_close">إغلاق %1$s</string>
-    <string name="workspace_terminal_ask_this">اسأل المساعد عن هذا</string>
+    <string name="workspace_terminal_ask_this">اسأل زور AI عن هذا</string>
     <string name="workspace_terminal_key_ctrl">Control، للمفتاح التالي</string>
     <string name="workspace_terminal_key_alt">Alt، للمفتاح التالي</string>
     <string name="workspace_terminal_key_escape">Escape</string>
@@ -345,7 +345,7 @@
     <string name="workspace_preview_no_app_open">لا تطبيق هنا يمكنه فتح %1$s</string>
     <string name="workspace_preview_no_app_share">لا تطبيق هنا يمكنه مشاركة %1$s</string>
     <string name="workspace_preview_size_and_date">%1$s · %2$s</string>
-    <string name="workspace_preview_no_viewer">لا يستطيع المساعد معاينة هذا النوع من الملفات. افتحه في تطبيق آخر، أو شاركه أو صدّره.</string>
+    <string name="workspace_preview_no_viewer">لا يستطيع زور AI معاينة هذا النوع من الملفات. افتحه في تطبيق آخر، أو شاركه أو صدّره.</string>
     <string name="workspace_preview_kind_apk">حزمة تطبيق Android</string>
     <string name="workspace_preview_kind_archive">أرشيف %1$s</string>
     <string name="workspace_preview_kind_document">مستند</string>
@@ -419,7 +419,7 @@
     </plurals>
     <string name="workspace_preview_code_plain">كبير جدًا للتلوين؛ يُعرض بسيطًا.</string>
     <string name="workspace_files_reconnected">أُعيد الربط.</string>
-    <string name="workspace_files_connected_message">رُبط %1$s. يراه المساعد في folders/%1$s.</string>
+    <string name="workspace_files_connected_message">رُبط %1$s. يراه زور AI في folders/%1$s.</string>
     <string name="workspace_files_disconnected_message">فُصل %1$s. ملفاته لم تُمس.</string>
     <string name="workspace_files_gone">%1$s لم يعد في مساحة العمل. ربما نُقل أو حُذف.</string>
     <plurals name="workspace_files_imported">
@@ -433,7 +433,7 @@
     <string name="workspace_files_exported">صُدّر %1$s.</string>
     <string name="workspace_files_deleted_connected">حُذف من المجلد المربوط؛ نسخة في المهملات.</string>
     <string name="workspace_files_delete_connected_title">حذف %1$s؟</string>
-    <string name="workspace_files_delete_connected_message">يُحذف من %1$s على هذا الهاتف، ومن أي شيء يزامن ذلك المجلد. يحتفظ المساعد بنسخة في المهملات لتتمكن من إعادته.</string>
+    <string name="workspace_files_delete_connected_message">يُحذف من %1$s على هذا الهاتف، ومن أي شيء يزامن ذلك المجلد. يحتفظ زور AI بنسخة في المهملات لتتمكن من إعادته.</string>
     <string name="workspace_files_moved_to_trash">نُقل إلى المهملات. يمكنك استعادته من المهملات.</string>
     <string name="workspace_files_restored">استُعيد %1$s.</string>
     <string name="workspace_files_folder_unreadable">لا يمكن قراءة هذا المجلد.</string>
@@ -446,7 +446,7 @@
     <string name="workspace_health_service_gone">لا توجد خدمة «%1$s» بعد الآن.</string>
     <string name="workspace_health_service_started">بدأت «%1$s».</string>
     <string name="workspace_health_service_exited">خرجت «%1$s» فورًا. قد يوضح سجلها السبب.</string>
-    <string name="workspace_health_autostart_on">ستبدأ «%1$s» كل مرة يُفتح فيها المساعد.</string>
+    <string name="workspace_health_autostart_on">ستبدأ «%1$s» كل مرة يُفتح فيها زور AI.</string>
     <string name="workspace_health_autostart_off">لن تبدأ «%1$s» من تلقاء نفسها.</string>
     <string name="workspace_health_service_stopped">أُوقفت «%1$s».</string>
     <string name="workspace_health_service_already_stopped">كانت «%1$s» قد توقفت سلفًا.</string>
@@ -465,7 +465,7 @@
         <item quantity="other">%1$d ثبّتها · %2$d إجمالًا</item>
     </plurals>
     <string name="workspace_health_packages_unreadable">تعذّرت قراءة قاعدة حزم apk</string>
-    <string name="workspace_health_memory_low">%1$s من %2$s متاحة. قد يوقف Android برامج Linux، خاصة أثناء وجود المساعد في الخلفية.</string>
+    <string name="workspace_health_memory_low">%1$s من %2$s متاحة. قد يوقف Android برامج Linux، خاصة أثناء وجود زور AI في الخلفية.</string>
     <string name="workspace_health_processes_none">لا شيء يعمل</string>
     <plurals name="workspace_health_processes">
         <item quantity="zero">لا شيء يعمل</item>

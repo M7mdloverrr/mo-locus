@@ -22,7 +22,7 @@ import kotlin.coroutines.coroutineContext
 /**
  * Reads the Linux workspace's health and inventory for the health and packages screens
  * (docs/design/linux-health.md). Most of it is read from the host side, without starting Linux:
- * apk's database, the distro's files and sizes, `/proc` for Al-Musaed's Linux processes, and the phone's
+ * apk's database, the distro's files and sizes, `/proc` for Zoor AI's Linux processes, and the phone's
  * memory and storage, so it still answers when Linux itself is broken. Only the round trip (one
  * `echo`), the network check and the upgrade check start a process in Linux; the last two reach the
  * internet, so they run only when asked. Never installs anything and changes nothing except through
@@ -334,8 +334,8 @@ internal class AndroidDeviceFacts(private val context: Context) : LinuxProbe.Dev
 }
 
 /**
- * Al-Musaed's Linux processes, read from the host's /proc: every process of the app's [uid] that isn't
- * one of Al-Musaed's own (the same test as [AppProcesses]). These are what Android counts against the
+ * Zoor AI's Linux processes, read from the host's /proc: every process of the app's [uid] that isn't
+ * one of Zoor AI's own (the same test as [AppProcesses]). These are what Android counts against the
  * phantom process limit.
  */
 internal object GuestProcesses {

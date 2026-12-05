@@ -46,7 +46,7 @@ interface ReminderAlarms {
 
 /** Shows a due reminder as a notification with Snooze and Done. */
 interface ReminderNotifier {
-    /** Whether Al-Musaed may post notifications now. */
+    /** Whether Zoor AI may post notifications now. */
     fun canNotify(): Boolean
 
     /** [late]: it fires well after its time (the phone was off or asleep). */
@@ -205,7 +205,7 @@ internal class RemindMe(private val reminders: Reminders, private val zone: () -
 
     override val spec = ToolSpec(
         DeviceIntegrations.REMIND_ME,
-        "Remind the user at a time with a Al-Musaed notification (Snooze and Done on it). Nothing runs when it fires: it just " +
+        "Remind the user at a time with a Zoor AI notification (Snooze and Done on it). Nothing runs when it fires: it just " +
             "shows the text. Give either at (the phone's local time, 2026-11-10T17:00) or in_minutes.",
         ObjectSchema()
             .string("text", "What to remind them of, as they'd want to read it (\"Call mum\").")
@@ -226,7 +226,7 @@ internal class RemindMe(private val reminders: Reminders, private val zone: () -
             throw ToolException(e.message ?: "Couldn't set the reminder.")
         }
         val notes = buildList {
-            if (!reminders.canNotify()) add("Notifications for Al-Musaed are off, so it won't show until the user allows them (Settings → Phone).")
+            if (!reminders.canNotify()) add("Notifications for Zoor AI are off, so it won't show until the user allows them (Settings → Phone).")
             if (!reminders.exactTiming()) add("It may show up to about 10 minutes late, since exact alarms aren't allowed (Settings → Phone).")
         }
         return ToolResult("Reminder set for ${reminderTime(reminder.at, zone())} (${zone().id}), id ${reminder.id.take(8)}." + notes.joinToString("") { " $it" })
@@ -253,7 +253,7 @@ internal class RemindersList(private val reminders: Reminders, private val zone:
 
     override val spec = ToolSpec(
         DeviceIntegrations.REMINDERS_LIST,
-        "List the user's Al-Musaed reminders still to come, with their ids.",
+        "List the user's Zoor AI reminders still to come, with their ids.",
         ObjectSchema().build(),
     )
 
@@ -275,7 +275,7 @@ internal class ReminderCancel(private val reminders: Reminders, private val zone
 
     override val spec = ToolSpec(
         DeviceIntegrations.REMINDER_CANCEL,
-        "Cancel one of the user's Al-Musaed reminders by its id (from reminders_list or remind_me).",
+        "Cancel one of the user's Zoor AI reminders by its id (from reminders_list or remind_me).",
         ObjectSchema().string("id", "The reminder's id (its first 8 characters are enough).").build(),
     )
 

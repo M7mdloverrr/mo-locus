@@ -140,7 +140,7 @@ class TerminalSessions @Inject constructor(
         override fun onRemoteCopyToClipboard(session: TerminalSession, text: String?) {
             if (toldRemoteCopy) return
             toldRemoteCopy = true
-            _notices.trySend("A program in the terminal tried to set the clipboard. Al-Musaed ignored it: select the text and tap Copy instead.")
+            _notices.trySend("A program in the terminal tried to set the clipboard. Zoor AI ignored it: select the text and tap Copy instead.")
         }
 
         override fun onPasteTextFromClipboard(session: TerminalSession?) {

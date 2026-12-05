@@ -377,8 +377,8 @@ class TaskReceiptsTest {
             msg("a3", Role.ASSISTANT, 242_000, Part.Text("The test still fails."))
         val r = build(messages = messages).single()
         assertEquals(2, r.completionCheck)
-        assertEquals("Al-Musaed asked it to finish 2 open items", TaskReceipts.completionCheckLabel(r))
-        assertTrue("- Completion check: Al-Musaed asked it to finish 2 open items" in TaskReceipts.exportText(r))
+        assertEquals("Zoor AI asked it to finish 2 open items", TaskReceipts.completionCheckLabel(r))
+        assertTrue("- Completion check: Zoor AI asked it to finish 2 open items" in TaskReceipts.exportText(r))
         assertNull(build().single().completionCheck)
         assertNull(TaskReceipts.completionCheckLabel(build().single()))
     }

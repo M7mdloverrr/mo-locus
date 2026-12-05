@@ -61,7 +61,7 @@ class ProviderDraftTool(
 
     override val spec = ToolSpec(
         ProviderDrafts.TOOL,
-        "Draft a model provider (an AI API endpoint for Al-Musaed's chats) for the user to review in Settings → Models. Use this when the user " +
+        "Draft a model provider (an AI API endpoint for Zoor AI's chats) for the user to review in Settings → Models. Use this when the user " +
             "asks to add or set up a provider, a model API, a gateway or a local model server (Ollama, LM Studio, llama.cpp, vLLM); " +
             "don't tell them it can't be done. Give only non-secret details: a display name, the API type, the base URL, optionally " +
             "model ids and non-secret headers. There is no key argument, and any value that looks like an API key, token or password is " +

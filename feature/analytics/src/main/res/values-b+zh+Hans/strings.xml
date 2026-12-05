@@ -6,7 +6,7 @@
     <string name="analytics_period_month">30 天</string>
     <string name="analytics_period_all">全部时间</string>
     <string name="analytics_empty_title">暂无统计数据</string>
-    <string name="analytics_empty_body">在此时间段内与 Al-Musaed 对话后，这里会显示令牌用量、响应时间和工具调用。</string>
+    <string name="analytics_empty_body">在此时间段内与 Zoor AI 对话后，这里会显示令牌用量、响应时间和工具调用。</string>
     <string name="analytics_section_spend">预估花费</string>
     <string name="analytics_section_spend_models">按模型花费</string>
     <string name="analytics_section_spend_sources">按来源花费</string>

@@ -114,9 +114,9 @@ data class ApprovalRequest(
 /** [ApprovalRequest.inAppOnly]: the reviewer flagged it, its flags are unknown, or it has any. */
 fun inAppOnlyReason(flags: Set<ApprovalFlag>?, reviewerNote: String?): String? = when {
     reviewerNote != null -> "The safety reviewer flagged it."
-    flags == null -> "Al-Musaed can't tell why it asks."
+    flags == null -> "Zoor AI can't tell why it asks."
     flags.isEmpty() -> null
-    else -> "It has to be confirmed in Al-Musaed (" + flags.sorted().joinToString { it.label } + ")."
+    else -> "It has to be confirmed in Zoor AI (" + flags.sorted().joinToString { it.label } + ")."
 }
 
 /**
@@ -125,11 +125,11 @@ fun inAppOnlyReason(flags: Set<ApprovalFlag>?, reviewerNote: String?): String? =
  * ran without asking anyone (set to Allow) and for calls that didn't run, whose results already say why.
  */
 fun approvalLine(decision: ApprovalDecision?): String? = when (decision) {
-    ApprovalDecision.USER_APPROVED -> "[Al-Musaed: the user approved this call.]"
+    ApprovalDecision.USER_APPROVED -> "[Zoor AI: the user approved this call.]"
     ApprovalDecision.REVIEWER_ALLOWED ->
-        "[Al-Musaed: approved by the safety reviewer, not by the user; the user wasn't asked. Don't say the user approved it.]"
+        "[Zoor AI: approved by the safety reviewer, not by the user; the user wasn't asked. Don't say the user approved it.]"
     ApprovalDecision.REMEMBERED_ALLOWED ->
-        "[Al-Musaed: allowed by a rule the user saved earlier (\"Always\", \"This chat\" or \"Allow site\"); the user wasn't asked this time.]"
+        "[Zoor AI: allowed by a rule the user saved earlier (\"Always\", \"This chat\" or \"Allow site\"); the user wasn't asked this time.]"
     else -> null
 }
 
@@ -1042,7 +1042,7 @@ class AgentLoop(
 
         /** Shown on the approval card of a call the on-device adapter rebuilt from unparsed text (AssistantTurn.repairedCallIds). */
         const val REPAIRED_CALL_REASON =
-            "Rebuilt call: the on-device model's tool call was malformed and Al-Musaed reconstructed it from the text, " +
+            "Rebuilt call: the on-device model's tool call was malformed and Zoor AI reconstructed it from the text, " +
                 "which may include text copied from a page. Check the arguments before allowing it."
 
         /** The call id of the context [AgentConfig.atStepBoundary] runs with; see [ToolCallContext.forCall]. */
@@ -2118,7 +2118,7 @@ class AgentLoop(
         when {
             offer != null || approvals == null || heldBack || checked != null -> null
             projectAsks -> "This project is set to ask for this every time, so it can't be remembered here."
-            offPhone -> "It runs on another machine, so Al-Musaed asks every time."
+            offPhone -> "It runs on another machine, so Zoor AI asks every time."
             indirect != null -> "Its path goes through a link or ends up elsewhere, so it can't be remembered."
             derived == null -> ApprovalScopes.whyNot(tool.spec.name, args)?.replaceFirstChar { it.uppercase() }
             else -> "This chat has read outside content (from ${taint.outside.sorted().take(NOTE_SOURCES).joinToString()}), so only " +
@@ -2187,13 +2187,13 @@ class AgentLoop(
     /** The approval card's line for a command a remembered rule covers, asked anyway because the run is tainted. */
     private fun commandRuleHeldBack(rule: String, sources: Set<String>): String {
         val from = sources.sorted().let { s -> s.take(3).joinToString() + if (s.size > 3) " and ${s.size - 3} more" else "" }
-        return "You chose to always allow “$rule …”, but this task has read outside content (from $from), so Al-Musaed asks " +
+        return "You chose to always allow “$rule …”, but this task has read outside content (from $from), so Zoor AI asks " +
             "before running commands that rule covers: that content could have chosen the rest of the command."
     }
 
     /** The approval card's line for a command a remembered rule would cover, asked because the folder it runs in isn't plain. */
     private fun commandFolderHeldBack(rule: String, reason: String): String =
-        "You chose to always allow “$rule …”, but the folder it runs in isn't plainly inside the workspace: $reason So Al-Musaed asks."
+        "You chose to always allow “$rule …”, but the folder it runs in isn't plainly inside the workspace: $reason So Zoor AI asks."
 
     /** How the card names a scope the user would have to name themselves. */
     private fun scopeNoun(kind: ApprovalScopeKind) = when (kind) {
@@ -2207,7 +2207,7 @@ class AgentLoop(
     /** The approval card's line for a write a remembered folder rule would cover by name, asked because the real path differs. */
     private fun folderRuleHeldBack(folder: String, reason: String): String =
         "You chose to always allow changes in ${folder.ifEmpty { "the top folder" }}${if (folder.isEmpty()) "" else "/"}, but this path isn't " +
-            "plainly inside it: $reason So Al-Musaed asks."
+            "plainly inside it: $reason So Zoor AI asks."
 
     private fun approvalRequest(
         conversationId: String,
@@ -2506,7 +2506,7 @@ class AgentLoop(
 
     /** The answer for a call that was being handled when Locus itself failed: it may have run. */
     private fun internalError(e: Throwable) =
-        "Failed: Al-Musaed hit an internal error while handling this call, so the run stopped (${e.message ?: e::class.simpleName}). " +
+        "Failed: Zoor AI hit an internal error while handling this call, so the run stopped (${e.message ?: e::class.simpleName}). " +
             "It may have run: check before running it again."
 
     private suspend fun FlowCollector<AgentEvent>.appendAndEmit(message: Message, transcript: MutableList<Message>) {

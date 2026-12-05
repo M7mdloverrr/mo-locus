@@ -14,7 +14,7 @@ sealed interface ProposalApproval {
     /** It ran and failed; [message] is the tool's error, also in its chat. */
     data class Failed(val message: String) : ProposalApproval
 
-    /** Al-Musaed's checks stopped it as it was about to run ([reason], in English as the model reads it); it didn't run. */
+    /** Zoor AI's checks stopped it as it was about to run ([reason], in English as the model reads it); it didn't run. */
     data class Blocked(val reason: String) : ProposalApproval
 
     /** Past its expiry: it never runs. */

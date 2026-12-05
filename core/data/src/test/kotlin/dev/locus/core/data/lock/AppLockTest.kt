@@ -73,7 +73,7 @@ class AppLockTest {
     }
 
     @Test
-    fun `the system prompt is a trip Al-Musaed expects back from`() = runTest {
+    fun `the system prompt is a trip Zoor AI expects back from`() = runTest {
         val graph = TestGraph(backgroundScope)
         val lock = AppLock.forTest(graph.settingsRepository, FakeDevice(true), backgroundScope) { now }
         lock.setEnabled(true) // immediately, the default
@@ -104,7 +104,7 @@ class AppLockTest {
         assertTrue(lock.status.value!!.appLocked)
     }
 
-    // ---- Outside Al-Musaed: notifications, shortcuts, the widget --------------------------------------
+    // ---- Outside Zoor AI: notifications, shortcuts, the widget --------------------------------------
 
     @Test
     fun `with the lock on every notification action needs the phone unlocked, and below Android 12 there are none`() {
@@ -157,7 +157,7 @@ class AppLockTest {
     private fun chat(id: String, title: String, pinned: Boolean = false) = Conversation(id, title, null, "", createdAt = 0, updatedAt = id.hashCode().toLong(), pinned = pinned)
 
     @Test
-    fun `shortcuts leave locked chats out, and there are none with Lock Al-Musaed on`() {
+    fun `shortcuts leave locked chats out, and there are none with Lock Zoor AI on`() {
         val chats = listOf(chat("a", "Taxes", pinned = true), chat("b", "Trip"), chat("c", "Diary"))
         val plan = ChatShortcutPlan.plan(chats, lock = AppLockSettings(lockedChats = setOf("c")))
         assertEquals(setOf("a", "b"), plan.map { it.conversationId }.toSet())
@@ -166,7 +166,7 @@ class AppLockTest {
     }
 
     @Test
-    fun `the widget leaves out the task's answer and title while Lock Al-Musaed is on`() {
+    fun `the widget leaves out the task's answer and title while Lock Zoor AI is on`() {
         val run = WidgetRun("Backups", WidgetRunResult.DONE, "All pushed", 1)
         assertEquals(run, widgetModel(WidgetStatus.IDLE, run, null, appLocked = false).run)
         val locked = widgetModel(WidgetStatus.IDLE, run, null, appLocked = true).run

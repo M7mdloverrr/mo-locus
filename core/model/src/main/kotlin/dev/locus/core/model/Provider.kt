@@ -58,7 +58,7 @@ data class ProviderConfig(
     /** Extra headers, proxy and trusted certificates for this provider (Settings → Models → provider → Network). */
     val network: ProviderNetwork = ProviderNetwork(),
     /**
-     * Set when the settings were changed outside Al-Musaed ([EndpointSeal] broke): its key isn't sent
+     * Set when the settings were changed outside Zoor AI ([EndpointSeal] broke): its key isn't sent
      * until the user checks the address and saves the provider again.
      */
     val addressUnconfirmed: Boolean = false,

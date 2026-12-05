@@ -83,7 +83,7 @@ class DeviceIntegrationToolsTest {
     }
 
     @Test
-    fun `calendar_read says why when access is refused or Al-Musaed isn't on screen`() = runTest {
+    fun `calendar_read says why when access is refused or Zoor AI isn't on screen`() = runTest {
         val phone = FakePhone(events = UserPick.Cancelled)
         val tool = tools(phone).getValue(DeviceIntegrations.CALENDAR_READ)
         assertTrue(tool.execute(JsonObject(emptyMap())).let { it.isError && "didn't allow calendar access" in it.content })

@@ -61,7 +61,7 @@
     <string name="data_storage_browser_title">Browserdaten</string>
     <string name="data_storage_browser_note">Cookies, Anmeldungen und Seiten-Cache des Agenten-Browsers.</string>
     <string name="data_storage_caches_title">Caches</string>
-    <string name="data_storage_caches_note">Temporäre Dateien, die Al-Musaed bei Bedarf neu erzeugt.</string>
+    <string name="data_storage_caches_note">Temporäre Dateien, die Zoor AI bei Bedarf neu erzeugt.</string>
     <string name="data_storage_logs_title">Protokolle</string>
     <string name="data_storage_logs_note">Diagnoseeinträge auf diesem Handy.</string>
     <string name="data_storage_agent_home_title">Gedächtnis, Fähigkeiten und Einstellungen</string>
@@ -83,22 +83,22 @@
         <item quantity="other">Der Keystore-Schlüssel öffnet, verschlüsselt und entschlüsselt. %1$d gespeicherte Werte lassen sich entschlüsseln.</item>
     </plurals>
     <string name="data_selftest_vault_locked">Gespeicherte Schlüssel öffnen sich, nachdem du das Handy zum ersten Mal seit dem Neustart entsperrt hast.</string>
-    <string name="data_selftest_vault_needs_reset">Al-Musaed kann deine gespeicherten Schlüssel nicht öffnen (%1$s). Beim Zurücksetzen entstehen neue Schlüssel; eine Kopie der alten bleibt erhalten, falls sie sich retten lassen.</string>
-    <string name="data_selftest_vault_unavailable">Al-Musaed kann deine gespeicherten Schlüssel gerade nicht öffnen. Nichts wurde geändert; das kann von selbst vorbeigehen.</string>
-    <string name="data_selftest_vault_unavailable_reason">Al-Musaed kann deine gespeicherten Schlüssel gerade nicht öffnen (%1$s). Nichts wurde geändert; das kann von selbst vorbeigehen.</string>
+    <string name="data_selftest_vault_needs_reset">Zoor AI kann deine gespeicherten Schlüssel nicht öffnen (%1$s). Beim Zurücksetzen entstehen neue Schlüssel; eine Kopie der alten bleibt erhalten, falls sie sich retten lassen.</string>
+    <string name="data_selftest_vault_unavailable">Zoor AI kann deine gespeicherten Schlüssel gerade nicht öffnen. Nichts wurde geändert; das kann von selbst vorbeigehen.</string>
+    <string name="data_selftest_vault_unavailable_reason">Zoor AI kann deine gespeicherten Schlüssel gerade nicht öffnen (%1$s). Nichts wurde geändert; das kann von selbst vorbeigehen.</string>
     <string name="data_selftest_database_failed">Die Integritätsprüfung konnte nicht laufen.</string>
     <string name="data_selftest_database_failed_reason">Die Integritätsprüfung konnte nicht laufen (%1$s).</string>
     <string name="data_selftest_database_ok">Die Integritätsprüfung (quick_check) hat keine Probleme gefunden.</string>
     <plurals name="data_selftest_database_problems">
-        <item quantity="one">Die Integritätsprüfung hat %1$d Problem gefunden: %2$s. Speichere ein Backup unter Einstellungen → Backup &amp; Wiederherstellung, solange Al-Musaed deine Chats noch lesen kann.</item>
-        <item quantity="other">Die Integritätsprüfung hat %1$d Probleme gefunden: %2$s. Speichere ein Backup unter Einstellungen → Backup &amp; Wiederherstellung, solange Al-Musaed deine Chats noch lesen kann.</item>
+        <item quantity="one">Die Integritätsprüfung hat %1$d Problem gefunden: %2$s. Speichere ein Backup unter Einstellungen → Backup &amp; Wiederherstellung, solange Zoor AI deine Chats noch lesen kann.</item>
+        <item quantity="other">Die Integritätsprüfung hat %1$d Probleme gefunden: %2$s. Speichere ein Backup unter Einstellungen → Backup &amp; Wiederherstellung, solange Zoor AI deine Chats noch lesen kann.</item>
     </plurals>
     <string name="data_selftest_storage_unknown">Android hat nicht gesagt, wie viel Platz frei ist.</string>
     <string name="data_selftest_storage_ok">%1$s frei von %2$s.</string>
     <string name="data_selftest_storage_full">%1$s frei von %2$s. Das Speichern von Chats, Dateien und Downloads kann fehlschlagen.</string>
     <string name="data_selftest_storage_low">%1$s frei von %2$s. Große Downloads (ein Modell auf dem Gerät, Linux-Werkzeuge) passen vielleicht nicht.</string>
     <string name="data_selftest_notifications_on">An. Genehmigungen, Fragen und fertige Aufgaben können dich erreichen.</string>
-    <string name="data_selftest_notifications_off">Aus. Solange Al-Musaed nicht auf dem Bildschirm ist, warten Genehmigungen und Fragen ungesehen, und geplante Aufgaben können dir nicht sagen, dass sie fertig sind.</string>
+    <string name="data_selftest_notifications_off">Aus. Solange Zoor AI nicht auf dem Bildschirm ist, warten Genehmigungen und Fragen ungesehen, und geplante Aufgaben können dir nicht sagen, dass sie fertig sind.</string>
     <string name="data_selftest_linux_not_installed">Nicht installiert, deshalb nicht geprüft.</string>
     <string name="data_selftest_linux_failed">Die Zustandsprüfung von Linux konnte nicht laufen.</string>
     <plurals name="data_selftest_linux_passed">
@@ -123,27 +123,27 @@
         <item quantity="one">Keine Antwort in %1$d Sekunde.</item>
         <item quantity="other">Keine Antwort in %1$d Sekunden.</item>
     </plurals>
-    <string name="data_integrity_tool_permissions">Deine Werkzeugberechtigungen wurden außerhalb von Al-Musaed geändert, deshalb wurden sie auf sichere Einstellungen zurückgesetzt: Aktionen, die etwas ändern, fragen vorher bei dir nach, und der KI-Prüfer ist aus. Verbote wurden beibehalten. Prüfe Einstellungen → Berechtigungen.</string>
-    <string name="data_integrity_endpoints">Adressen von Modellanbietern, Proxys oder SSH-Rechner wurden außerhalb von Al-Musaed geändert. Al-Musaed sendet einem Anbieter seinen Schlüssel erst, wenn du seine Adresse prüfst und erneut speicherst (Einstellungen → Modelle); Proxys und importierte Zertifikate wurden entfernt, und der Host-Schlüssel jedes SSH-Rechners muss erneut bestätigt werden.</string>
+    <string name="data_integrity_tool_permissions">Deine Werkzeugberechtigungen wurden außerhalb von Zoor AI geändert, deshalb wurden sie auf sichere Einstellungen zurückgesetzt: Aktionen, die etwas ändern, fragen vorher bei dir nach, und der KI-Prüfer ist aus. Verbote wurden beibehalten. Prüfe Einstellungen → Berechtigungen.</string>
+    <string name="data_integrity_endpoints">Adressen von Modellanbietern, Proxys oder SSH-Rechner wurden außerhalb von Zoor AI geändert. Zoor AI sendet einem Anbieter seinen Schlüssel erst, wenn du seine Adresse prüfst und erneut speicherst (Einstellungen → Modelle); Proxys und importierte Zertifikate wurden entfernt, und der Host-Schlüssel jedes SSH-Rechners muss erneut bestätigt werden.</string>
     <plurals name="data_integrity_connectors">
-        <item quantity="one">Eine Verbindung wurde außerhalb von Al-Musaed hinzugefügt oder geändert (%1$s) und deshalb zurück in die Entwürfe verschoben. Prüfe sie in der Bibliothek, bevor du sie erneut genehmigst.</item>
-        <item quantity="other">Verbindungen wurden außerhalb von Al-Musaed hinzugefügt oder geändert (%1$s) und deshalb zurück in die Entwürfe verschoben. Prüfe sie in der Bibliothek, bevor du sie erneut genehmigst.</item>
+        <item quantity="one">Eine Verbindung wurde außerhalb von Zoor AI hinzugefügt oder geändert (%1$s) und deshalb zurück in die Entwürfe verschoben. Prüfe sie in der Bibliothek, bevor du sie erneut genehmigst.</item>
+        <item quantity="other">Verbindungen wurden außerhalb von Zoor AI hinzugefügt oder geändert (%1$s) und deshalb zurück in die Entwürfe verschoben. Prüfe sie in der Bibliothek, bevor du sie erneut genehmigst.</item>
     </plurals>
     <plurals name="data_integrity_skills">
-        <item quantity="one">Eine Fähigkeit wurde außerhalb von Al-Musaed geändert (%1$s). Al-Musaed nutzt die geänderte Version nicht: Sie wartet in Bibliothek → Fähigkeiten als Entwurf mit der Markierung „Außerhalb von Al-Musaed geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
-        <item quantity="other">Fähigkeiten wurden außerhalb von Al-Musaed geändert (%1$s). Al-Musaed nutzt die geänderten Versionen nicht: Sie warten in Bibliothek → Fähigkeiten als Entwürfe mit der Markierung „Außerhalb von Al-Musaed geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
+        <item quantity="one">Eine Fähigkeit wurde außerhalb von Zoor AI geändert (%1$s). Zoor AI nutzt die geänderte Version nicht: Sie wartet in Bibliothek → Fähigkeiten als Entwurf mit der Markierung „Außerhalb von Zoor AI geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
+        <item quantity="other">Fähigkeiten wurden außerhalb von Zoor AI geändert (%1$s). Zoor AI nutzt die geänderten Versionen nicht: Sie warten in Bibliothek → Fähigkeiten als Entwürfe mit der Markierung „Außerhalb von Zoor AI geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
     </plurals>
     <plurals name="data_integrity_helpers">
-        <item quantity="one">Ein Helfer wurde außerhalb von Al-Musaed geändert (%1$s). Al-Musaed nutzt die geänderte Version nicht: Sie wartet in Bibliothek → Helfer als Entwurf mit der Markierung „Außerhalb von Al-Musaed geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
-        <item quantity="other">Helfer wurden außerhalb von Al-Musaed geändert (%1$s). Al-Musaed nutzt die geänderten Versionen nicht: Sie warten in Bibliothek → Helfer als Entwürfe mit der Markierung „Außerhalb von Al-Musaed geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
+        <item quantity="one">Ein Helfer wurde außerhalb von Zoor AI geändert (%1$s). Zoor AI nutzt die geänderte Version nicht: Sie wartet in Bibliothek → Helfer als Entwurf mit der Markierung „Außerhalb von Zoor AI geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
+        <item quantity="other">Helfer wurden außerhalb von Zoor AI geändert (%1$s). Zoor AI nutzt die geänderten Versionen nicht: Sie warten in Bibliothek → Helfer als Entwürfe mit der Markierung „Außerhalb von Zoor AI geändert“, und die von dir genehmigte Version ist dort zurück, wo eine Kopie erhalten blieb. Genehmige eine Änderung nur, wenn du sie selbst gemacht hast.</item>
     </plurals>
-    <string name="data_integrity_persona">Die Persona deines Agenten (%1$s) wurde außerhalb von Al-Musaed geändert. Al-Musaed nutzt die Änderung nicht: Neue Chats bekommen die Version, die du gespeichert hast. Lies die Änderung unter Einstellungen → Agent → Identität des Agenten, dann behalte oder verwirf sie.</string>
-    <string name="data_notice_vault_reset">Al-Musaed konnte deine gespeicherten Schlüssel (API-Schlüssel, Passwörter und Anmeldungen) nicht entsperren, deshalb wurden sie gelöscht. Gib sie in den Einstellungen erneut ein. Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
-    <string name="data_notice_settings_reset">Al-Musaed konnte seine Einstellungsdatei nicht lesen, deshalb wurden die Einstellungen auf die Standardwerte zurückgesetzt. Eine Kopie der alten Datei blieb erhalten. Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
-    <string name="data_notice_keys_recovered">Al-Musaed konnte die Schlüssel öffnen, die es beim letzten Zurücksetzen beiseitegelegt hatte, und hat sie wiederhergestellt. Schlüssel, die du seitdem eingegeben hast, blieben erhalten. Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
+    <string name="data_integrity_persona">Die Persona deines Agenten (%1$s) wurde außerhalb von Zoor AI geändert. Zoor AI nutzt die Änderung nicht: Neue Chats bekommen die Version, die du gespeichert hast. Lies die Änderung unter Einstellungen → Agent → Identität des Agenten, dann behalte oder verwirf sie.</string>
+    <string name="data_notice_vault_reset">Zoor AI konnte deine gespeicherten Schlüssel (API-Schlüssel, Passwörter und Anmeldungen) nicht entsperren, deshalb wurden sie gelöscht. Gib sie in den Einstellungen erneut ein. Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
+    <string name="data_notice_settings_reset">Zoor AI konnte seine Einstellungsdatei nicht lesen, deshalb wurden die Einstellungen auf die Standardwerte zurückgesetzt. Eine Kopie der alten Datei blieb erhalten. Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
+    <string name="data_notice_keys_recovered">Zoor AI konnte die Schlüssel öffnen, die es beim letzten Zurücksetzen beiseitegelegt hatte, und hat sie wiederhergestellt. Schlüssel, die du seitdem eingegeben hast, blieben erhalten. Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
     <string name="data_service_passed">%1$s wurde erreicht und hat den Schlüssel akzeptiert (HTTP %2$d).</string>
-    <string name="data_service_redirect">%1$s leitet auf %2$s um. Al-Musaed folgt Weiterleitungen mit einem Schlüssel nicht: Nimm die Adresse, auf die weitergeleitet wird.</string>
-    <string name="data_service_redirect_elsewhere">%1$s leitet auf eine andere Adresse um. Al-Musaed folgt Weiterleitungen mit einem Schlüssel nicht: Nimm die Adresse, auf die weitergeleitet wird.</string>
+    <string name="data_service_redirect">%1$s leitet auf %2$s um. Zoor AI folgt Weiterleitungen mit einem Schlüssel nicht: Nimm die Adresse, auf die weitergeleitet wird.</string>
+    <string name="data_service_redirect_elsewhere">%1$s leitet auf eine andere Adresse um. Zoor AI folgt Weiterleitungen mit einem Schlüssel nicht: Nimm die Adresse, auf die weitergeleitet wird.</string>
     <string name="data_service_refused">%1$s hat den Schlüssel abgelehnt (HTTP 401). Prüfe, ob er vollständig kopiert wurde und nicht abgelaufen ist.</string>
     <string name="data_service_forbidden">%1$s hat den Schlüssel akzeptiert, aber ihm fehlt dafür die Berechtigung (HTTP 403). Prüfe die Berechtigungen des Schlüssels.</string>
     <string name="data_service_not_found">An dieser Adresse wurde nichts gefunden (HTTP 404). Prüfe sie, auch einen Unterpfad wie /miniflux.</string>
@@ -163,16 +163,16 @@
     <string name="data_service_home_assistant_no_token">Füge ein langlebiges Zugriffstoken ein.</string>
     <string name="data_service_home_assistant_passed">Home Assistant unter %1$s wurde erreicht und hat das Token akzeptiert.</string>
     <string name="data_lock_public_text">Entsperre dein Handy, um Details zu sehen</string>
-    <string name="data_lock_chat_waiting">Ein gesperrter Chat wartet auf dich. Öffne Al-Musaed, um ihn zu sehen.</string>
+    <string name="data_lock_chat_waiting">Ein gesperrter Chat wartet auf dich. Öffne Zoor AI, um ihn zu sehen.</string>
     <string name="data_lock_reminder_text">Erinnerung aus einem gesperrten Chat</string>
     <string name="data_reminder_snooze">10 Min. später</string>
     <string name="data_reminder_done">Erledigt</string>
     <string name="data_reachme_token_missing">Füge das Anwendungs-Token aus Gotify ein (Apps → Anwendung erstellen).</string>
     <string name="data_reachme_token_invalid">Das sieht nicht wie ein Gotify-Anwendungs-Token aus: Kopiere es vollständig, ohne Leerzeichen.</string>
-    <string name="data_reachme_token_again">Die Adresse hat sich geändert, füge das Token also erneut ein. Al-Musaed sendet ein gespeichertes Token nur an den Server, für den es gespeichert wurde.</string>
+    <string name="data_reachme_token_again">Die Adresse hat sich geändert, füge das Token also erneut ein. Zoor AI sendet ein gespeichertes Token nur an den Server, für den es gespeichert wurde.</string>
     <string name="data_reachme_secret_invalid">Ein Signaturgeheimnis braucht mindestens 16 Zeichen und keine Leerzeichen.</string>
-    <string name="data_reachme_secret_again">Die Adresse hat sich geändert, gib das Signaturgeheimnis also erneut ein oder schalte das Signieren aus. Al-Musaed nutzt ein gespeichertes Geheimnis nur für die Adresse, für die es gespeichert wurde.</string>
-    <string name="data_reachme_redirect">%1$s leitet auf eine andere Adresse um. Al-Musaed folgt Weiterleitungen nicht: Nimm die Adresse, auf die weitergeleitet wird.</string>
+    <string name="data_reachme_secret_again">Die Adresse hat sich geändert, gib das Signaturgeheimnis also erneut ein oder schalte das Signieren aus. Zoor AI nutzt ein gespeichertes Geheimnis nur für die Adresse, für die es gespeichert wurde.</string>
+    <string name="data_reachme_redirect">%1$s leitet auf eine andere Adresse um. Zoor AI folgt Weiterleitungen nicht: Nimm die Adresse, auf die weitergeleitet wird.</string>
     <string name="data_reachme_gotify_refused">%1$s hat das Token abgelehnt (HTTP %2$d). Nimm ein Anwendungs-Token (Apps), kein Client-Token, und kopiere es vollständig.</string>
     <string name="data_reachme_webhook_refused">%1$s hat die Anfrage abgelehnt (HTTP %2$d). Wenn es Signaturen prüft, achte darauf, dass es dasselbe Geheimnis hat.</string>
     <string name="data_reachme_not_found">An dieser Adresse wurde nichts gefunden (HTTP 404). Prüfe sie, auch einen Unterpfad.</string>
@@ -183,7 +183,7 @@
     <string name="data_reachme_matrix_alias_unknown">Der Homeserver kennt den Raum %1$s nicht. Prüfe die Adresse oder nimm die ID des Raums.</string>
     <string name="data_reachme_matrix_not_joined">%1$s ist noch nicht in diesem Raum. Lade es ein und nimm die Einladung dann vom Konto des Bots an.</string>
     <string name="data_reachme_matrix_not_member">Der Bot ist nicht in diesem Raum. Lade ihn ein und nimm die Einladung dann vom Konto des Bots an.</string>
-    <string name="data_reachme_matrix_encrypted">Dieser Raum ist Ende-zu-Ende-verschlüsselt. Al-Musaed kann Nachrichten nicht verschlüsseln und schreibt dort deshalb nicht. Nimm einen Raum ohne Verschlüsselung.</string>
+    <string name="data_reachme_matrix_encrypted">Dieser Raum ist Ende-zu-Ende-verschlüsselt. Zoor AI kann Nachrichten nicht verschlüsseln und schreibt dort deshalb nicht. Nimm einen Raum ohne Verschlüsselung.</string>
     <string name="data_reachme_matrix_forbidden">Der Raum erlaubt dem Bot nicht, Nachrichten zu schreiben. Erlaube ihm in den Berechtigungen des Raums, Nachrichten zu senden.</string>
     <string name="data_reachme_matrix_rate_limited">%1$s begrenzt, wie schnell der Bot senden darf. Warte eine Minute und versuche es erneut.</string>
     <string name="data_reachme_matrix_not_matrix">%1$s hat nicht wie ein Matrix-Homeserver geantwortet. Nimm die Adresse, mit der sich deine Matrix-App verbindet, etwa https://matrix-client.matrix.org.</string>
@@ -192,12 +192,12 @@
         <item quantity="one">%1$d Sache braucht dich</item>
         <item quantity="other">%1$d Sachen brauchen dich</item>
     </plurals>
-    <string name="data_needs_you_open">Öffne Al-Musaed, um zu sehen, was wartet.</string>
+    <string name="data_needs_you_open">Öffne Zoor AI, um zu sehen, was wartet.</string>
     <plurals name="data_needs_you_more">
         <item quantity="one">und %1$d weiteres</item>
         <item quantity="other">und %1$d weitere</item>
     </plurals>
-    <string name="data_integrity_rules">Projektregeln wurden außerhalb von Al-Musaed geändert. Jede Regel ist ausgesetzt, bis du sie unter den Regeln ihres Projekts prüfst und fortsetzt.</string>
+    <string name="data_integrity_rules">Projektregeln wurden außerhalb von Zoor AI geändert. Jede Regel ist ausgesetzt, bis du sie unter den Regeln ihres Projekts prüfst und fortsetzt.</string>
     <string name="data_notif_channel_status">Agentenaktivität</string>
     <string name="data_notif_channel_approvals">Genehmigungsanfragen</string>
     <string name="data_notif_channel_approvals_description">Fragt, bevor der Agent Dateien ändert, Befehle ausführt oder andere Dienste kontaktiert.</string>
@@ -206,16 +206,16 @@
     <string name="data_notif_channel_continue">Wartet auf Fortsetzung</string>
     <string name="data_notif_channel_continue_description">Wenn Android eine Aufgabe nicht im Hintergrund weiterlaufen lässt, tippe, um sie fortzusetzen.</string>
     <string name="data_notif_channel_finished">Fertige Recherchen</string>
-    <string name="data_notif_channel_finished_description">Wenn eine von dir gestartete Recherche fertig wird, während Al-Musaed im Hintergrund ist.</string>
+    <string name="data_notif_channel_finished_description">Wenn eine von dir gestartete Recherche fertig wird, während Zoor AI im Hintergrund ist.</string>
     <string name="data_notif_channel_tasks">Ergebnisse geplanter Aufgaben</string>
     <string name="data_notif_channel_reminders">Erinnerungen</string>
-    <string name="data_notif_channel_reminders_description">Erinnerungen, die du Al-Musaed einzurichten aufgetragen hast</string>
+    <string name="data_notif_channel_reminders_description">Erinnerungen, die du Zoor AI einzurichten aufgetragen hast</string>
     <string name="data_notif_channel_telegram">Telegram-Fernmodus</string>
     <string name="data_notif_channel_telegram_description">Wird angezeigt, solange Nachrichten an deinen Telegram-Bot Aufgaben starten können.</string>
     <string name="data_notif_channel_updates">App-Updates</string>
-    <string name="data_notif_channel_updates_description">Ein neueres Al-Musaed ist auf GitHub (nur wenn die Update-Prüfung an ist)</string>
-    <string name="data_notif_title_working">Al-Musaed arbeitet</string>
-    <string name="data_notif_title_needs_you">Al-Musaed braucht dich</string>
+    <string name="data_notif_channel_updates_description">Ein neueres Zoor AI ist auf GitHub (nur wenn die Update-Prüfung an ist)</string>
+    <string name="data_notif_title_working">Zoor AI arbeitet</string>
+    <string name="data_notif_title_needs_you">Zoor AI braucht dich</string>
     <string name="data_notif_status_approval">Wartet auf deine Genehmigung</string>
     <string name="data_notif_status_answer">Wartet auf deine Antwort</string>
     <string name="data_notif_status_paused">Beim Aufgabenbudget pausiert</string>
@@ -232,7 +232,7 @@
     <string name="data_notif_approval_label">%1$s?</string>
     <string name="data_notif_approval_origin">%1$s: %2$s</string>
     <string name="data_notif_question_title">%1$s fragt</string>
-    <string name="data_notif_question_title_locus">Al-Musaed fragt</string>
+    <string name="data_notif_question_title_locus">Zoor AI fragt</string>
     <string name="data_notif_question_choices">Antworte mit deiner Auswahl.</string>
     <string name="data_notif_action_deny">Ablehnen</string>
     <string name="data_notif_action_allow">Erlauben</string>
@@ -248,7 +248,7 @@
     <string name="data_notif_research_failed">Recherche wurde nicht fertig</string>
     <string name="data_notif_task_failed">%1$s: fehlgeschlagen</string>
     <string name="data_notif_task_stopped">%1$s: gestoppt</string>
-    <string name="data_notif_reminder_line">Erinnerung von Al-Musaed · %1$s</string>
+    <string name="data_notif_reminder_line">Erinnerung von Zoor AI · %1$s</string>
     <string name="data_notif_reminder_late">Verspätet: Sie war um %1$s fällig (das Handy war aus oder im Ruhezustand)</string>
     <string name="data_notif_telegram_title">Der Telegram-Fernmodus ist an</string>
     <string name="data_notif_telegram_text">Nachrichten an deinen Bot starten Aufgaben.</string>
@@ -259,9 +259,9 @@
     <string name="data_notif_update_text">Sieh unter Einstellungen → Über &amp; Datenschutz, was neu ist</string>
     <string name="data_provider_not_signed_in">%1$s ist nicht angemeldet. Mache mit ChatGPT weiter unter Einstellungen → Modelle.</string>
     <string name="data_provider_no_key">%1$s hat keinen API-Schlüssel. Füge ihn unter Einstellungen → Modelle hinzu.</string>
-    <string name="data_provider_unconfirmed">Die Einstellungen von %1$s wurden außerhalb von Al-Musaed geändert, deshalb wird sein Schlüssel erst gesendet, wenn du seine Adresse (%2$s) prüfst und unter Einstellungen → Modelle speicherst.</string>
-    <string name="data_vault_needs_reset">Al-Musaed kann deine gespeicherten Schlüssel nicht öffnen. Öffne Al-Musaed, um sie zurückzusetzen, oder sieh unter Einstellungen → Über &amp; Datenschutz → Diagnose nach.</string>
-    <string name="data_vault_unavailable">Al-Musaed kann deine gespeicherten Schlüssel gerade nicht öffnen. Versuche es gleich noch einmal; Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
+    <string name="data_provider_unconfirmed">Die Einstellungen von %1$s wurden außerhalb von Zoor AI geändert, deshalb wird sein Schlüssel erst gesendet, wenn du seine Adresse (%2$s) prüfst und unter Einstellungen → Modelle speicherst.</string>
+    <string name="data_vault_needs_reset">Zoor AI kann deine gespeicherten Schlüssel nicht öffnen. Öffne Zoor AI, um sie zurückzusetzen, oder sieh unter Einstellungen → Über &amp; Datenschutz → Diagnose nach.</string>
+    <string name="data_vault_unavailable">Zoor AI kann deine gespeicherten Schlüssel gerade nicht öffnen. Versuche es gleich noch einmal; Details stehen unter Einstellungen → Über &amp; Datenschutz → Diagnose.</string>
     <string name="data_address_empty">Gib die Adresse deines Servers ein.</string>
     <string name="data_address_spaces">Eine Adresse darf keine Leerzeichen enthalten.</string>
     <string name="data_address_not_https">Nimm eine https://-Adresse.</string>

@@ -191,11 +191,11 @@ enum class BackupError {
      * was already damaged when the backup was made.
      */
     DatabaseDamaged,
-    /** Made by a newer Al-Musaed whose file format this one doesn't know. */
+    /** Made by a newer Zoor AI whose file format this one doesn't know. */
     NewerFormat,
-    /** Its database is newer than this app's; update Al-Musaed first. */
+    /** Its database is newer than this app's; update Zoor AI first. */
     NewerSchema,
-    /** Same database version, but its settings or agent-home layout is newer than this app's; update Al-Musaed first. */
+    /** Same database version, but its settings or agent-home layout is newer than this app's; update Zoor AI first. */
     NewerContent,
     /** A task is running; restoring would pull its data from under it. */
     RunActive,

@@ -253,7 +253,7 @@ private fun ColumnScope.PrivacyStep(viewModel: OnboardingViewModel) {
 
 @Composable
 private fun ColumnScope.DoneStep(state: OnboardingUiState, viewModel: OnboardingViewModel, onOpenWorkspace: () -> Unit = {}) {
-    val agentName = viewModel.answers.agentName.trim().ifBlank { "Al-Musaed" }
+    val agentName = viewModel.answers.agentName.trim().ifBlank { "Zoor AI" }
     StepHeading(stringResource(R.string.onboarding_done_title, agentName), stringResource(R.string.onboarding_done_body))
     CardGroup {
         Summary(

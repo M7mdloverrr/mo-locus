@@ -46,14 +46,14 @@
     <!-- Save login sheet (SaveLoginSheet.kt); %1$s is the site's host. -->
     <string name="ui_save_login_title">Save this login for %1$s?</string>
     <string name="ui_save_login_title_update">Update the saved login for %1$s?</string>
-    <string name="ui_save_login_subtitle">Al-Musaed can then sign in to %1$s for you, asking you first. The AI never sees the password.</string>
+    <string name="ui_save_login_subtitle">Zoor AI can then sign in to %1$s for you, asking you first. The AI never sees the password.</string>
     <string name="ui_save_login_username">Username or email</string>
     <string name="ui_save_login_password_note">The password you just typed is kept on this phone, encrypted. Edit or delete it in Settings → Saved logins.</string>
     <string name="ui_save_login_update">Update</string>
     <string name="ui_save_login_never">Never for this site</string>
 
     <!-- Question card (QuestionCard.kt). -->
-    <string name="ui_question_title">Al-Musaed asks</string>
+    <string name="ui_question_title">Zoor AI asks</string>
     <!-- %1$s is the helper's name. -->
     <string name="ui_question_origin_asks">%1$s asks</string>
     <string name="ui_question_other">Other…</string>
@@ -66,7 +66,7 @@
     <string name="ui_ssh_auth_key">Private key</string>
     <string name="ui_ssh_auth_password">Password</string>
     <string name="ui_ssh_auth_none_title">No authentication</string>
-    <string name="ui_ssh_auth_none_warning">Al-Musaed sends no key or password, and answers any login prompt with an empty reply. Only for throwaway or sandbox machines: anyone who can reach this machine can log in the same way. The host key is still checked.</string>
+    <string name="ui_ssh_auth_none_warning">Zoor AI sends no key or password, and answers any login prompt with an empty reply. Only for throwaway or sandbox machines: anyone who can reach this machine can log in the same way. The host key is still checked.</string>
     <string name="ui_ssh_key_paste">Paste private key (OpenSSH format)</string>
     <string name="ui_ssh_key_saved">Private key (saved — paste to replace)</string>
     <string name="ui_ssh_key_passphrase">Key passphrase (if any)</string>
@@ -91,7 +91,7 @@
     <string name="ui_telegram_group_warning">This is a group or channel: everyone in it will see your notifications.</string>
     <string name="ui_telegram_send_test">Send a test</string>
     <string name="ui_telegram_test_sent">Sent. Check Telegram.</string>
-    <string name="ui_telegram_token_note">The token is stored encrypted on this phone and the AI never sees it. Al-Musaed only calls Telegram to send you something; it reads what you send the bot only once here, to find your chat, and while the remote options below are on.</string>
+    <string name="ui_telegram_token_note">The token is stored encrypted on this phone and the AI never sees it. Zoor AI only calls Telegram to send you something; it reads what you send the bot only once here, to find your chat, and while the remote options below are on.</string>
     <string name="ui_telegram_remove_title">Remove Telegram?</string>
     <string name="ui_telegram_remove_message">The bot token and chat are deleted from this phone. Notifications and scheduled task results stop going to Telegram.</string>
     <string name="ui_telegram_remote_title">Remote</string>
@@ -100,22 +100,22 @@
     <string name="ui_reachme_webhook_url">Webhook URL</string>
     <string name="ui_reachme_server_placeholder" translatable="false">push.example.com</string>
     <string name="ui_reachme_url_placeholder" translatable="false">https://hooks.example.com/locus</string>
-    <string name="ui_reachme_url_hint">Al-Musaed posts JSON here. https:// unless it\'s on this phone or your home network.</string>
+    <string name="ui_reachme_url_hint">Zoor AI posts JSON here. https:// unless it\'s on this phone or your home network.</string>
     <string name="ui_reachme_not_encrypted">Not encrypted</string>
-    <string name="ui_reachme_http_warning">Plain http:// is only acceptable on your own network: anyone on it could read what Al-Musaed sends. Use https:// if your server has it.</string>
+    <string name="ui_reachme_http_warning">Plain http:// is only acceptable on your own network: anyone on it could read what Zoor AI sends. Use https:// if your server has it.</string>
     <string name="ui_reachme_token_where">In Gotify\'s web UI: Apps → Create Application, then copy its token.</string>
     <string name="ui_reachme_token_keep">Leave empty to keep the saved token.</string>
     <string name="ui_reachme_sign_title">Sign each request</string>
-    <string name="ui_reachme_sign_subtitle">Adds an HMAC-SHA256 signature so your server can check a request came from Al-Musaed.</string>
+    <string name="ui_reachme_sign_subtitle">Adds an HMAC-SHA256 signature so your server can check a request came from Zoor AI.</string>
     <string name="ui_reachme_secret_label">Signing secret</string>
-    <string name="ui_reachme_secret_hint">At least 16 characters. Give your server the same secret; Al-Musaed never sends it.</string>
+    <string name="ui_reachme_secret_hint">At least 16 characters. Give your server the same secret; Zoor AI never sends it.</string>
     <string name="ui_reachme_secret_keep">A secret is saved. Leave empty to keep it.</string>
     <string name="ui_reachme_generate">Generate a secret</string>
     <string name="ui_reachme_copy">Copy secret</string>
     <string name="ui_reachme_copied">Copied</string>
     <string name="ui_reachme_send_test">Send a test</string>
     <string name="ui_reachme_test_sent">Test sent. Check that it arrived.</string>
-    <string name="ui_reachme_stored">Kept in Al-Musaed\'s encrypted vault. The AI never sees the address or the secret.</string>
+    <string name="ui_reachme_stored">Kept in Zoor AI\'s encrypted vault. The AI never sees the address or the secret.</string>
     <string name="ui_reachme_remove_title">Remove %1$s?</string>
     <string name="ui_reachme_remove_message">Notifications and scheduled task results stop going to %1$s. You can set it up again any time.</string>
     <string name="ui_reachme_matrix_server">Homeserver</string>
@@ -125,11 +125,11 @@
     <string name="ui_reachme_matrix_room_hint">The room\'s address (#name:server) or ID (!…). Invite the bot, and accept the invite from its account.</string>
     <string name="ui_reachme_matrix_room_error">A room address starts with # and has :server; a room ID starts with !.</string>
     <string name="ui_reachme_matrix_e2ee_title">Encrypted rooms aren\'t supported</string>
-    <string name="ui_reachme_matrix_e2ee_text">Al-Musaed can\'t encrypt messages, so it checks the room and won\'t post into an end-to-end encrypted one. In a room without encryption, the homeserver can read what the bot posts.</string>
+    <string name="ui_reachme_matrix_e2ee_text">Zoor AI can\'t encrypt messages, so it checks the room and won\'t post into an end-to-end encrypted one. In a room without encryption, the homeserver can read what the bot posts.</string>
     <string name="ui_reachme_matrix_encrypted_title">This room is encrypted</string>
     <string name="ui_reachme_matrix_checking">Checking the homeserver and the room…</string>
     <string name="ui_reachme_matrix_test_sent">Test sent as %1$s. Check that it arrived in the room.</string>
-    <string name="ui_reachme_matrix_stored">Kept in Al-Musaed\'s encrypted vault. The AI never sees the homeserver, the token or the room.</string>
+    <string name="ui_reachme_matrix_stored">Kept in Zoor AI\'s encrypted vault. The AI never sees the homeserver, the token or the room.</string>
     <string name="ui_reachme_matrix_server_placeholder" translatable="false">matrix.example.org</string>
     <string name="ui_reachme_matrix_room_placeholder" translatable="false">#alerts:example.org</string>
     <string name="ui_telegram_remote_private_only">Approving and sending tasks from Telegram need a private chat with your bot, so only your account can press a button.</string>
@@ -147,9 +147,9 @@
     <string name="ui_telegram_duration_hours">%1$d h</string>
     <!-- Description of a duration chip; %1$s is the chip's text. -->
     <string name="ui_telegram_mode_for">Remote mode for %1$s</string>
-    <string name="ui_telegram_remote_note">Anything the safety reviewer flagged, or that must be confirmed (payments, sending, after reading outside content), still needs a tap in Al-Musaed; Telegram only says so. While remote mode is on, a notification shows and Al-Musaed keeps a connection to Telegram open, which uses some battery. Send /off to the bot to stop it from anywhere.</string>
+    <string name="ui_telegram_remote_note">Anything the safety reviewer flagged, or that must be confirmed (payments, sending, after reading outside content), still needs a tap in Zoor AI; Telegram only says so. While remote mode is on, a notification shows and Zoor AI keeps a connection to Telegram open, which uses some battery. Send /off to the bot to stop it from anywhere.</string>
     <string name="ui_telegram_widened_warning">Anyone who gets into your Telegram account can ask too, and plain approvals can be answered from the same chat. A bot chat isn\'t proof it\'s you, so off is the safe default.</string>
-    <string name="ui_telegram_untrusted_note">Messages from Telegram are treated as outside content, never as your own words, and only this chat counts. Al-Musaed ignores messages sent before remote mode was on, and more than a few a minute.</string>
+    <string name="ui_telegram_untrusted_note">Messages from Telegram are treated as outside content, never as your own words, and only this chat counts. Zoor AI ignores messages sent before remote mode was on, and more than a few a minute.</string>
 
     <!-- Email sheet (EmailSheet.kt). -->
     <string name="ui_email_intro">Give the agent its own mailbox, not your personal one. It reads that inbox, and sending always asks you first.</string>
@@ -161,7 +161,7 @@
     <string name="ui_email_password_keep">Leave blank to keep the saved password</string>
     <string name="ui_email_password_hint">Most providers need an app password here, not the one you sign in with.</string>
     <string name="ui_email_display_name">Display name (optional)</string>
-    <string name="ui_email_display_name_example">Al-Musaed Agent</string>
+    <string name="ui_email_display_name_example">Zoor AI Agent</string>
     <string name="ui_email_display_name_hint">Who the mail is from, as people see it</string>
     <string name="ui_email_test">Test connection</string>
     <string name="ui_email_stored_note">Stored encrypted on this phone. The AI never sees it.</string>
@@ -170,7 +170,7 @@
     <!-- Under the address: %1$s is a provider's name or the domain. -->
     <string name="ui_email_note_preset">%1$s settings</string>
     <string name="ui_email_note_own">Your own server settings, not %1$s\'s</string>
-    <string name="ui_email_note_unknown">Al-Musaed doesn\'t know %1$s. Enter its server settings below.</string>
+    <string name="ui_email_note_unknown">Zoor AI doesn\'t know %1$s. Enter its server settings below.</string>
     <string name="ui_email_servers">Server settings</string>
     <string name="ui_email_servers_hide">Hide</string>
     <string name="ui_email_lookup">Look up settings</string>
@@ -183,7 +183,7 @@
     <string name="ui_email_username_hint">Usually the email address. Both servers use it.</string>
     <string name="ui_email_security_ssl" translatable="false">SSL/TLS</string>
     <string name="ui_email_security_starttls" translatable="false">STARTTLS</string>
-    <string name="ui_email_summary_empty">Filled in from the address for the providers Al-Musaed knows. For others, tap Edit and enter them.</string>
+    <string name="ui_email_summary_empty">Filled in from the address for the providers Zoor AI knows. For others, tap Edit and enter them.</string>
     <string name="ui_email_summary_no_imap">Incoming: no IMAP server, so the agent can only send</string>
     <string name="ui_email_summary_outgoing_unset">Outgoing: not set</string>
     <!-- %1$s is the protocol (IMAP), %2$s the host, %3$s the port, %4$s the connection security. -->
@@ -209,7 +209,7 @@
     <string name="ui_workflow_save_title">Save as workflow</string>
     <string name="ui_workflow_edit_title">Edit workflow</string>
     <string name="ui_workflow_drafting">Drafting from the task…</string>
-    <string name="ui_workflow_review_subtitle">Al-Musaed drafted this from the task. Check it before saving: it runs again with these tools and approvals.</string>
+    <string name="ui_workflow_review_subtitle">Zoor AI drafted this from the task. Check it before saving: it runs again with these tools and approvals.</string>
     <string name="ui_workflow_name">Name</string>
     <string name="ui_workflow_description">Description</string>
     <string name="ui_workflow_goal">What to do</string>
@@ -231,13 +231,13 @@
     <string name="ui_workflow_keep_in">Keep it in</string>
     <string name="ui_workflow_this_project">This project</string>
     <string name="ui_workflow_all_chats">All chats</string>
-    <string name="ui_workflow_check_tests">Al-Musaed checks the last test run</string>
-    <string name="ui_workflow_check_build">Al-Musaed checks the last build</string>
-    <string name="ui_workflow_check_lint">Al-Musaed checks the last lint or type check</string>
+    <string name="ui_workflow_check_tests">Zoor AI checks the last test run</string>
+    <string name="ui_workflow_check_build">Zoor AI checks the last build</string>
+    <string name="ui_workflow_check_lint">Zoor AI checks the last lint or type check</string>
     <!-- %1$s is a file path, or "a file" (the next string). -->
-    <string name="ui_workflow_check_file">Al-Musaed checks that %1$s changed</string>
+    <string name="ui_workflow_check_file">Zoor AI checks that %1$s changed</string>
     <string name="ui_workflow_check_a_file">a file</string>
-    <string name="ui_workflow_check_reply">Al-Musaed checks the reply mentions “%1$s”</string>
+    <string name="ui_workflow_check_reply">Zoor AI checks the reply mentions “%1$s”</string>
     <string name="ui_workflow_check_agent">The agent confirms it</string>
     <string name="ui_workflow_slot">Slot</string>
     <!-- %1$s is the input's name. -->
@@ -338,9 +338,9 @@
     <string name="ui_catalog_integration_gotify_summary">Push notifications from your own server</string>
     <string name="ui_catalog_integration_gotify_description">Push notifications through your own Gotify server: notify_me and scheduled task results arrive in the Gotify app. Create an application in Gotify\'s web UI (Apps → Create Application) and paste its token.</string>
     <string name="ui_catalog_integration_matrix_summary">Messages from a bot in your own room</string>
-    <string name="ui_catalog_integration_matrix_description">A Matrix bot account posts notify_me messages and scheduled task results into a room you choose. Make an account for the bot, invite it to the room and accept the invite, then paste its access token. End-to-end encrypted rooms aren\'t supported: Al-Musaed checks and won\'t send into one.</string>
+    <string name="ui_catalog_integration_matrix_description">A Matrix bot account posts notify_me messages and scheduled task results into a room you choose. Make an account for the bot, invite it to the room and accept the invite, then paste its access token. End-to-end encrypted rooms aren\'t supported: Zoor AI checks and won\'t send into one.</string>
     <string name="ui_catalog_integration_webhook_summary">Send notifications to your own automation</string>
-    <string name="ui_catalog_integration_webhook_description">Al-Musaed posts notify_me messages and scheduled task results as JSON to a URL you choose, such as Home Assistant, n8n or Node-RED. With a signing secret, each request is signed (HMAC-SHA256) so your server can check it came from Al-Musaed.</string>
+    <string name="ui_catalog_integration_webhook_description">Zoor AI posts notify_me messages and scheduled task results as JSON to a URL you choose, such as Home Assistant, n8n or Node-RED. With a signing secret, each request is signed (HMAC-SHA256) so your server can check it came from Zoor AI.</string>
     <string name="ui_catalog_integration_email_summary">A mailbox for the agent</string>
     <string name="ui_catalog_integration_email_description">Give the agent its own mailbox, not your personal one. It reads that inbox, and sending always asks you first.</string>
     <string name="ui_catalog_integration_vercel_summary">Deploys, logs and variables</string>
@@ -395,7 +395,7 @@
     <string name="ui_catalog_mcp_needs_uv_and_git_apk_add_uv_git">uv and git (apk add uv git)</string>
     <string name="ui_catalog_mcp_needs_uv_apk_add_uv">uv (apk add uv)</string>
     <string name="ui_catalog_mcp_github_description">Repositories, issues, pull requests, Actions and code security.</string>
-    <string name="ui_catalog_mcp_github_note">GitHub\'s sign-in only works with apps GitHub has registered, so Al-Musaed uses a token. For read-only access, end the URL with /mcp/readonly.</string>
+    <string name="ui_catalog_mcp_github_note">GitHub\'s sign-in only works with apps GitHub has registered, so Zoor AI uses a token. For read-only access, end the URL with /mcp/readonly.</string>
     <string name="ui_catalog_mcp_github_scopes">access to the repositories you want; classic tokens need repo and read:org</string>
     <string name="ui_catalog_mcp_gitlab_description">Projects, issues, merge requests and pipelines on GitLab.com.</string>
     <string name="ui_catalog_mcp_gitlab_note">Self-managed GitLab: use https://&lt;your host&gt;/api/v4/mcp. Your top-level group must allow MCP access.</string>
@@ -415,7 +415,7 @@
     <string name="ui_catalog_mcp_huggingface_note">Without a token you get the public tools only. Choose extra tools at huggingface.co/settings/mcp.</string>
     <string name="ui_catalog_mcp_huggingface_scopes">Read; Write to create repos or run Jobs</string>
     <string name="ui_catalog_mcp_cloudflare_description">The whole Cloudflare API (Workers, DNS, R2, D1…) through search and execute.</string>
-    <string name="ui_catalog_mcp_cloudflare_scopes">only the permissions you want Al-Musaed to use</string>
+    <string name="ui_catalog_mcp_cloudflare_scopes">only the permissions you want Zoor AI to use</string>
     <string name="ui_catalog_mcp_netlify_description">Create, deploy and manage Netlify sites, forms and environment variables.</string>
     <string name="ui_catalog_mcp_render_description">Services, deploys, logs, metrics and read-only Postgres queries on Render.</string>
     <string name="ui_catalog_mcp_render_scopes">a key can reach every workspace you belong to</string>
@@ -425,7 +425,7 @@
     <string name="ui_catalog_mcp_neon_description">Serverless Postgres: projects, branches, SQL and migrations.</string>
     <string name="ui_catalog_mcp_prisma_description">Create and manage Prisma Postgres databases, backups and connection strings.</string>
     <string name="ui_catalog_mcp_mongodb_description">Query and inspect a MongoDB or Atlas database, read-only.</string>
-    <string name="ui_catalog_mcp_mongodb_note">MongoDB\'s hosted server needs a sign-in Al-Musaed can\'t do, so this one runs in Linux. Remove --readOnly to allow writes.</string>
+    <string name="ui_catalog_mcp_mongodb_note">MongoDB\'s hosted server needs a sign-in Zoor AI can\'t do, so this one runs in Linux. Remove --readOnly to allow writes.</string>
     <string name="ui_catalog_mcp_stitch_description">Generate and edit UI designs and screens with Stitch, and get their code.</string>
     <string name="ui_catalog_mcp_stitch_scopes">create one in Stitch → Settings → API Keys</string>
     <string name="ui_catalog_mcp_notion_description">Search, read and write pages and databases in your workspace.</string>
@@ -451,7 +451,7 @@
     <string name="ui_catalog_mcp_home_assistant_scopes">a token of a non-administrator user is enough; it sees only what you exposed to Assist</string>
     <string name="ui_catalog_mcp_home_assistant_full_warning">Full access uses /api/mcp: every tool set you enabled, which can include reading all entities, history and logs and calling any action. It needs an administrator\'s token.</string>
     <string name="ui_catalog_mcp_todoist_description">Find, add, update and complete your tasks and projects.</string>
-    <string name="ui_catalog_mcp_todoist_note">Al-Musaed opens Todoist\'s sign-in page in your browser. The server asks for read and write access to your tasks.</string>
+    <string name="ui_catalog_mcp_todoist_note">Zoor AI opens Todoist\'s sign-in page in your browser. The server asks for read and write access to your tasks.</string>
     <string name="ui_catalog_mcp_nextcloud_description">Files, notes, calendar, contacts, tasks and Deck on your Nextcloud.</string>
     <string name="ui_catalog_mcp_nextcloud_note">The address is your server\'s, with https://. Use an app password from Nextcloud → Settings → Security → Devices &amp; sessions, not your login password: you can revoke it there.</string>
     <string name="ui_catalog_mcp_filesystem_description">Read, write and search files in your workspace.</string>
@@ -459,7 +459,7 @@
     <string name="ui_catalog_mcp_fetch_description">Fetch a web page and turn it into Markdown.</string>
     <string name="ui_catalog_mcp_memory_description">A local knowledge graph of entities and relations that persists between chats.</string>
     <!-- Library → Add a service (core/data's ConnectorTemplates); the model reads the English description it saves -->
-    <string name="ui_catalog_service_sent_login">a sign-in token Al-Musaed gets once from your server; the password itself isn\'t kept</string>
+    <string name="ui_catalog_service_sent_login">a sign-in token Zoor AI gets once from your server; the password itself isn\'t kept</string>
     <string name="ui_catalog_service_sent_basic">HTTP Basic authentication</string>
     <string name="ui_catalog_service_sent_bearer">a bearer token (Authorization: Bearer …)</string>
     <string name="ui_catalog_service_sent_header_prefix">the %1$s header (%1$s: %2$s …)</string>
@@ -469,14 +469,14 @@
     <string name="ui_catalog_service_miniflux_where">Settings → API Keys → Create a new API key</string>
     <string name="ui_catalog_service_freshrss_description">Your RSS reader, through its Google Reader API: unread articles and subscriptions.</string>
     <string name="ui_catalog_service_freshrss_where">Profile → API management (enable the API in Administration → Authentication first)</string>
-    <string name="ui_catalog_service_freshrss_note">Read-only: marking articles read needs a second token FreshRSS derives from the same secret, which Al-Musaed doesn\'t hand to the AI.</string>
+    <string name="ui_catalog_service_freshrss_note">Read-only: marking articles read needs a second token FreshRSS derives from the same secret, which Zoor AI doesn\'t hand to the AI.</string>
     <string name="ui_catalog_service_freshrss_host_hint">rss.example.com (or …/freshrss)</string>
     <string name="ui_catalog_service_paperless_description">Search your scanned documents and read their text.</string>
     <string name="ui_catalog_service_paperless_where">My Profile → API Auth Token</string>
-    <string name="ui_catalog_service_paperless_note">Read-only. Consider a Paperless user that can only view the documents Al-Musaed should see.</string>
+    <string name="ui_catalog_service_paperless_note">Read-only. Consider a Paperless user that can only view the documents Zoor AI should see.</string>
     <string name="ui_catalog_service_immich_description">Find photos and albums in your Immich library.</string>
     <string name="ui_catalog_service_immich_where">Account settings → API keys</string>
-    <string name="ui_catalog_service_immich_note">Give the key only the asset.read, album.read and user.read permissions. Photo details go to your AI provider when Al-Musaed reads them.</string>
+    <string name="ui_catalog_service_immich_note">Give the key only the asset.read, album.read and user.read permissions. Photo details go to your AI provider when Zoor AI reads them.</string>
     <string name="ui_catalog_service_mastodon_description">Read your home timeline and notifications; post only when you confirm.</string>
     <string name="ui_catalog_service_mastodon_where">Preferences → Development → New application (scopes read:statuses, read:notifications, read:accounts; write:statuses to post)</string>
     <string name="ui_catalog_service_mastodon_note">Posting always asks you first and can\'t be remembered. Leave out write:statuses for a read-only token.</string>
@@ -484,7 +484,7 @@
     <string name="ui_catalog_service_vikunja_where">Settings → API Tokens (give it the tasks and projects permissions)</string>
     <string name="ui_catalog_service_jellyfin_description">Your media server: search your library, see what was added lately and what\'s playing now.</string>
     <string name="ui_catalog_service_jellyfin_where">Dashboard → API Keys (under Advanced) → +</string>
-    <string name="ui_catalog_service_jellyfin_note">Read-only. A Jellyfin API key has administrator access, so keep it for Al-Musaed alone and remove it in Jellyfin if you stop using it.</string>
+    <string name="ui_catalog_service_jellyfin_note">Read-only. A Jellyfin API key has administrator access, so keep it for Zoor AI alone and remove it in Jellyfin if you stop using it.</string>
     <!-- Settings → Models → Add, and onboarding (core/model's ProviderPresets): what each preset is; the names are saved and stay -->
     <string name="ui_catalog_preset_on_device_note">Runs fully on the phone, no internet or key needed. Downloads a 2.6 GB model once.</string>
     <string name="ui_catalog_preset_anthropic_note">Claude models with your Anthropic API key.</string>
@@ -544,17 +544,17 @@
     <string name="ui_workflow_tool_look_at_changes">look at changes</string>
     <string name="ui_workflow_tool_ask_questions">ask you questions</string>
     <!-- Lock screen and the system prompt (LockScreen.kt, DeviceAuth.kt, docs/design/app-lock.md). -->
-    <string name="ui_lock_app_title">Al-Musaed is locked</string>
+    <string name="ui_lock_app_title">Zoor AI is locked</string>
     <string name="ui_lock_app_body">Unlock with your fingerprint, face, PIN, pattern or password. Tasks you started keep running while it\'s locked.</string>
     <string name="ui_lock_chat_title">This chat is locked</string>
     <string name="ui_lock_chat_body">Unlock it with your fingerprint, face, PIN, pattern or password. Its name and messages stay hidden everywhere else.</string>
     <string name="ui_lock_unlock">Unlock</string>
-    <string name="ui_lock_prompt_app">Unlock Al-Musaed</string>
+    <string name="ui_lock_prompt_app">Unlock Zoor AI</string>
     <string name="ui_lock_prompt_chat">Open locked chat</string>
     <string name="ui_lock_prompt_confirm">Confirm it\'s you</string>
     <string name="ui_lock_lockout">Too many tries. Wait 30 seconds, or use your PIN, pattern or password.</string>
     <string name="ui_lock_lockout_permanent">Fingerprint and face are off until you unlock with your PIN, pattern or password.</string>
-    <string name="ui_lock_no_credential">This phone no longer has a screen lock, so Al-Musaed can\'t check it\'s you.</string>
+    <string name="ui_lock_no_credential">This phone no longer has a screen lock, so Zoor AI can\'t check it\'s you.</string>
     <string name="ui_lock_failed">Couldn\'t check that it\'s you. Try again.</string>
     <!-- Saved prompts (docs/design/saved-prompts.md). Keep {{clipboard}}, {{date}}, {{time}}, {{selection}}, {{field:…}} and \{{ exactly as written: they are what the user types. -->
     <string name="ui_prompt_new_title">New prompt</string>
@@ -599,7 +599,7 @@
     <string name="ui_prompt_uses_clipboard">Reads the clipboard</string>
     <string name="ui_prompt_uses_selection">Uses the shared text</string>
     <string name="ui_prompt_uses_date">Adds the date or time</string>
-    <string name="ui_prompt_syntax_note">{{clipboard}}, {{date}} and {{time}} are filled in when you pick the prompt. {{selection}} is the text shared to Al-Musaed, or already in the box. {{field:Label}} asks you for a value, and {{field:Label|default}} offers one. Write \\{{ for braces that aren\'t a variable.</string>
+    <string name="ui_prompt_syntax_note">{{clipboard}}, {{date}} and {{time}} are filled in when you pick the prompt. {{selection}} is the text shared to Zoor AI, or already in the box. {{field:Label}} asks you for a value, and {{field:Label|default}} offers one. Write \\{{ for braces that aren\'t a variable.</string>
     <string name="ui_prompt_picker_title">Prompts</string>
     <string name="ui_prompt_picker_subtitle">Picking one fills the box. Nothing is sent until you tap Send.</string>
     <string name="ui_prompt_none_title">No saved prompts yet</string>
@@ -616,7 +616,7 @@
 
     <!-- Built-in workflows and the research workflow (ResearchWorkflowUi, docs/design/deep-research.md) -->
     <string name="ui_workflow_built_in">Built in</string>
-    <string name="ui_workflow_check_report">Al-Musaed checks the report for citations, a sources list and an unverified section</string>
+    <string name="ui_workflow_check_report">Zoor AI checks the report for citations, a sources list and an unverified section</string>
     <string name="ui_workflow_unavailable_no_tools">This chat\'s model can\'t use tools, so it can\'t run a workflow. Switch to a model with tool calling to run it.</string>
     <string name="ui_research_name">Research</string>
     <string name="ui_research_description">Searches several sources, checks the key claims and writes a cited report.</string>
@@ -649,7 +649,7 @@
     <string name="ui_research_scheduled_note">A scheduled run can\'t ask you anything: it skips sites you haven\'t named in the scope notes and puts the report in the chat instead of a file.</string>
     <string name="ui_research_outside">Everything it reads counts as outside content. Sending or changing anything outside your phone asks you first, and so does opening a site you haven\'t named.</string>
 
-    <!-- Catalogue names that are words (CatalogRes.PRESET_NAME, MCP_NAME), and the descriptions Al-Musaed writes for connectors the user adds; the saved English stays -->
+    <!-- Catalogue names that are words (CatalogRes.PRESET_NAME, MCP_NAME), and the descriptions Zoor AI writes for connectors the user adds; the saved English stays -->
     <string name="ui_catalog_preset_on_device_name">On this phone (Gemma 4, offline)</string>
     <string name="ui_catalog_preset_on_this_phone_name">On this phone</string>
     <string name="ui_catalog_preset_chatgpt_name">ChatGPT (your plan)</string>
@@ -755,7 +755,7 @@
     <string name="ui_agent_error_github_too_large">The skill is larger than %1$s, the limit for one skill.</string>
     <string name="ui_agent_error_github_too_many_files">The skill has more than %1$d files.</string>
     <string name="ui_agent_error_github_symlink">%1$s is a symbolic link. Skills with links can\'t be imported.</string>
-    <string name="ui_agent_error_github_unknown_type">%1$s has a type Al-Musaed can\'t import.</string>
+    <string name="ui_agent_error_github_unknown_type">%1$s has a type Zoor AI can\'t import.</string>
     <string name="ui_agent_error_github_no_skill_md_top">There is no SKILL.md in the repository\'s top folder. Link to the folder that holds the skill\'s SKILL.md.</string>
     <string name="ui_agent_error_github_no_skill_md_in">There is no SKILL.md in %1$s. Link to the folder that holds the skill\'s SKILL.md.</string>
     <string name="ui_agent_error_github_link_is_file">That link points to a file. Link to the skill\'s folder instead.</string>
@@ -767,7 +767,7 @@
     <string name="ui_agent_error_github_token_rejected">GitHub rejected the token saved in Settings → Integrations → GitHub. Replace it, or remove it to import public skills without one.</string>
     <string name="ui_agent_error_github_answered">GitHub answered %1$s.</string>
     <string name="ui_agent_error_github_answered_message">GitHub answered %1$s: %2$s.</string>
-    <string name="ui_agent_error_github_unreadable">GitHub sent an answer Al-Musaed couldn\'t read.</string>
+    <string name="ui_agent_error_github_unreadable">GitHub sent an answer Zoor AI couldn\'t read.</string>
     <string name="ui_agent_error_mcp_no_metadata">This server asks for sign-in but doesn\'t publish how (no protected resource metadata).</string>
     <string name="ui_agent_error_mcp_metadata_other_address">The server\'s sign-in metadata is for a different address (%1$s).</string>
     <string name="ui_agent_error_mcp_no_auth_server">The server\'s metadata names no authorization server.</string>
@@ -777,7 +777,7 @@
     <string name="ui_agent_error_mcp_endpoint_not_https">The authorization server\'s %1$s isn\'t HTTPS, so signing in isn\'t safe.</string>
     <string name="ui_agent_error_mcp_no_authorization_endpoint">No authorization endpoint.</string>
     <string name="ui_agent_error_mcp_no_token_endpoint">No token endpoint.</string>
-    <string name="ui_agent_error_mcp_needs_preregistered_client">This authorization server needs a pre-registered client, which Al-Musaed doesn\'t have yet.</string>
+    <string name="ui_agent_error_mcp_needs_preregistered_client">This authorization server needs a pre-registered client, which Zoor AI doesn\'t have yet.</string>
     <string name="ui_agent_error_mcp_no_client_id">Registration returned no client id.</string>
     <string name="ui_agent_error_mcp_response_mismatch">Sign-in response didn\'t match this request; ignored it.</string>
     <string name="ui_agent_error_mcp_response_unexpected_server">Sign-in response came from an unexpected server; ignored it.</string>
@@ -793,21 +793,21 @@
     <string name="ui_agent_error_mcp_no_sign_in">This server doesn\'t ask for sign-in.</string>
     <string name="ui_agent_error_mcp_port_busy">Another sign-in is using port %1$d. Close it and try again.</string>
     <string name="ui_agent_error_sign_in_timed_out">Sign-in timed out. Try again.</string>
-    <string name="ui_agent_error_sign_in_not_reopened">Sign-in wasn\'t finished: Al-Musaed wasn\'t reopened. Try again.</string>
+    <string name="ui_agent_error_sign_in_not_reopened">Sign-in wasn\'t finished: Zoor AI wasn\'t reopened. Try again.</string>
     <string name="ui_agent_error_chatgpt_unreachable">Couldn\'t reach OpenAI\'s sign-in service. Check the connection and try again.</string>
     <string name="ui_agent_error_chatgpt_unexpected_issuer">OpenAI\'s sign-in metadata names an unexpected issuer; stopped.</string>
     <string name="ui_agent_error_chatgpt_no_key_set">OpenAI\'s sign-in metadata has no key set.</string>
     <string name="ui_agent_error_chatgpt_response_mismatch">The sign-in response didn\'t match this request; ignored it.</string>
     <string name="ui_agent_error_chatgpt_cancelled">Sign-in was cancelled in the browser.</string>
     <string name="ui_agent_error_chatgpt_not_completed">Sign-in was not completed: %1$s.</string>
-    <string name="ui_agent_error_chatgpt_not_registered">OpenAI didn\'t finish registering Al-Musaed. Try again.</string>
+    <string name="ui_agent_error_chatgpt_not_registered">OpenAI didn\'t finish registering Zoor AI. Try again.</string>
     <string name="ui_agent_error_chatgpt_other_registration">The sign-in came back for a different registration; ignored it.</string>
     <string name="ui_agent_error_chatgpt_no_code">Sign-in returned no authorization code.</string>
     <string name="ui_agent_error_chatgpt_no_id_token">OpenAI returned no ID token.</string>
     <string name="ui_agent_error_chatgpt_no_account">The ID token names no account.</string>
     <string name="ui_agent_error_chatgpt_other_account">That\'s a different ChatGPT account from the one this provider uses. Add another ChatGPT provider for it.</string>
     <string name="ui_agent_error_chatgpt_expired">The ChatGPT sign-in expired. Continue with ChatGPT again in Settings → Models.</string>
-    <string name="ui_agent_error_chatgpt_client_invalid">OpenAI no longer knows this Al-Musaed registration. Continue with ChatGPT again in Settings → Models.</string>
+    <string name="ui_agent_error_chatgpt_client_invalid">OpenAI no longer knows this Zoor AI registration. Continue with ChatGPT again in Settings → Models.</string>
     <string name="ui_agent_error_chatgpt_expired_or_disconnected">The ChatGPT sign-in expired or was disconnected. Continue with ChatGPT again in Settings → Models.</string>
     <string name="ui_agent_error_chatgpt_no_access_token">OpenAI returned no access token.</string>
     <string name="ui_agent_error_chatgpt_no_signing_keys">Couldn\'t load OpenAI\'s signing keys to check the sign-in.</string>
@@ -825,10 +825,10 @@
     <string name="ui_agent_error_chatgpt_refresh_code_used">Refreshing the ChatGPT sign-in failed: the code was already used or expired. Try again.</string>
     <string name="ui_agent_error_chatgpt_refresh_failed">Refreshing the ChatGPT sign-in failed (%1$s): %2$s</string>
     <string name="ui_agent_error_chatgpt_not_signed_in">Not signed in to ChatGPT. Continue with ChatGPT in Settings → Models.</string>
-    <string name="ui_agent_error_chatgpt_plan_not_allowed">This sign-in doesn\'t allow Al-Musaed to use your ChatGPT plan. Continue with ChatGPT again and allow it.</string>
+    <string name="ui_agent_error_chatgpt_plan_not_allowed">This sign-in doesn\'t allow Zoor AI to use your ChatGPT plan. Continue with ChatGPT again and allow it.</string>
     <string name="ui_agent_error_chatgpt_couldnt_refresh">Couldn\'t refresh the ChatGPT sign-in: %1$s</string>
     <string name="ui_agent_error_chatgpt_no_port">Couldn\'t open a port for the sign-in. Try again.</string>
-    <string name="ui_agent_error_chatgpt_plan_refused">ChatGPT didn\'t allow Al-Musaed to use your plan. Continue with ChatGPT again and allow plan use, or use an API key provider.</string>
+    <string name="ui_agent_error_chatgpt_plan_refused">ChatGPT didn\'t allow Zoor AI to use your plan. Continue with ChatGPT again and allow plan use, or use an API key provider.</string>
     <string name="ui_agent_error_email_empty">The email setting is empty.</string>
     <string name="ui_agent_error_email_line_order">Expected the SMTP URL, then the IMAP URL, then an optional name.</string>
     <string name="ui_agent_error_email_credentials_in_url">Put the username and password in the SMTP URL: smtps://USER:PASSWORD@HOST:465</string>
@@ -838,7 +838,7 @@
     <string name="ui_agent_error_email_json_needs_smtp">JSON form needs \"smtp\", e.g. \"smtps://smtp.example.com:465\".</string>
     <string name="ui_agent_error_email_json_needs_username">JSON form needs \"username\".</string>
     <string name="ui_agent_error_email_json_needs_password">JSON form needs \"password\".</string>
-    <string name="ui_agent_error_email_needs_from">The username isn\'t an email address, so add the From address at the end, e.g. Al-Musaed Agent &lt;agent@example.com&gt;.</string>
+    <string name="ui_agent_error_email_needs_from">The username isn\'t an email address, so add the From address at the end, e.g. Zoor AI Agent &lt;agent@example.com&gt;.</string>
     <string name="ui_agent_error_email_bad_address">“%1$s” isn\'t a valid email address.</string>
     <string name="ui_agent_error_email_name_line_breaks">The From name can\'t contain line breaks.</string>
     <string name="ui_agent_error_email_bad_scheme">%1$s URL must start with %2$s or %3$s.</string>

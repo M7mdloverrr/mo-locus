@@ -96,7 +96,7 @@ class ChatGptSignIn @Inject constructor(
 
     /**
      * Signs out: revokes the renewable session, then clears the tokens either way. Returns false when
-     * OpenAI couldn't confirm the revocation (the user can disconnect Al-Musaed in ChatGPT settings).
+     * OpenAI couldn't confirm the revocation (the user can disconnect Zoor AI in ChatGPT settings).
      */
     suspend fun signOut(providerId: String): Boolean = withContext(Dispatchers.IO) {
         tokens.exclusive {

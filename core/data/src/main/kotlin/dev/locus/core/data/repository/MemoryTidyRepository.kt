@@ -38,7 +38,7 @@ enum class TidyFailure {
     /** The request failed or timed out, or the answer was empty. */
     NO_ANSWER,
 
-    /** The answer held no list of changes Al-Musaed could read. */
+    /** The answer held no list of changes Zoor AI could read. */
     MALFORMED,
 
     /** There are no notes to tidy. */

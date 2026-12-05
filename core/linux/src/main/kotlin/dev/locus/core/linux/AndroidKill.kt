@@ -8,7 +8,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
  * ("phantom processes") at 32 and kills the children of background apps that use a lot of CPU; both
  * kill with signal 9. A process killed by a signal exits with 128 + the signal number on Android's
  * `java.lang.Process` (as in shells), so 137. A command can also exit 137 on its own, or the kernel's
- * out-of-memory killer can send the same signal; only a kill while Al-Musaed is in the background is put
+ * out-of-memory killer can send the same signal; only a kill while Zoor AI is in the background is put
  * down to Android here. Sources and the fix: docs/design/stream-timeouts.md#linux-kill-reason.
  */
 object AndroidKill {
@@ -51,7 +51,7 @@ object AndroidKill {
     /** True when a process that exited with [exitCode] was most likely killed by Android. */
     fun applies(exitCode: Int?, inBackground: Boolean): Boolean = exitCode == SIGKILL_EXIT && inBackground
 
-    /** Whether Al-Musaed has no visible activity now; false where that can't be read (unit tests). */
+    /** Whether Zoor AI has no visible activity now; false where that can't be read (unit tests). */
     fun appInBackground(): Boolean = runCatching {
         !ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
     }.getOrDefault(false)
