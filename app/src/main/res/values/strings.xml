@@ -1,6 +1,6 @@
 <resources>
     <!-- The brand, never translated (docs/design/localization.md). -->
-    <string name="app_name" translatable="false">Locus</string>
+    <string name="app_name" translatable="false">المساعد</string>
     <!-- The name of the language these resources are in, in that language. It gives each language
          folder (values-es, values-pt, values-b+zh+Hans) a resource, so the generated LocaleConfig
          lists it; the app's own strings arrive in later batches. -->
@@ -8,21 +8,21 @@
     <!-- Launcher shortcuts (res/xml/shortcuts.xml); short labels fit the launcher's menu. -->
     <string name="shortcut_new_chat">New chat</string>
     <string name="shortcut_voice">Voice</string>
-    <string name="shortcut_voice_long">Talk with Locus (voice mode)</string>
+    <string name="shortcut_voice_long">Talk with Al-Musaed (voice mode)</string>
     <string name="shortcut_workspace">Workspace</string>
     <!-- Quick settings tile: at most 18 characters. -->
-    <string name="tile_ask">Ask Locus</string>
+    <string name="tile_ask">Ask Al-Musaed</string>
     <!-- The entry in other apps' text selection menu (ACTION_PROCESS_TEXT). -->
-    <string name="process_text_label">Ask Locus</string>
-    <string name="automation_label">Locus automation</string>
-    <string name="permission_run_task_label">start Locus tasks</string>
-    <string name="permission_run_task_description">Lets the app ask Locus to start chats, workflows and scheduled tasks. They run with your usual approvals, and Locus treats what the app sends as untrusted.</string>
+    <string name="process_text_label">Ask Al-Musaed</string>
+    <string name="automation_label">Al-Musaed automation</string>
+    <string name="permission_run_task_label">start Al-Musaed tasks</string>
+    <string name="permission_run_task_description">Lets the app ask Al-Musaed to start chats, workflows and scheduled tasks. They run with your usual approvals, and Al-Musaed treats what the app sends as untrusted.</string>
     <!-- Home-screen widget (LocusWidget). -->
-    <string name="widget_label">Locus status</string>
-    <string name="widget_description">What Locus is doing, approvals waiting, the latest scheduled task, and Ask Locus</string>
-    <string name="widget_ask">Ask Locus</string>
+    <string name="widget_label">Al-Musaed status</string>
+    <string name="widget_description">What Al-Musaed is doing, approvals waiting, the latest scheduled task, and Ask Al-Musaed</string>
+    <string name="widget_ask">Ask Al-Musaed</string>
     <!-- The usage widget (LocusUsageWidget). -->
-    <string name="widget_usage_label">Locus usage</string>
+    <string name="widget_usage_label">Al-Musaed usage</string>
     <string name="widget_usage_description">Today\'s spend and tokens across your providers, and the running task\'s budget</string>
     <!-- What the widgets say (LocusWidget, LocusUsageWidget; WidgetWords). -->
     <string name="widget_idle">Idle</string>
@@ -49,7 +49,7 @@
     <string name="widget_run_done">Done</string>
     <string name="widget_run_failed">Failed</string>
     <string name="widget_run_stopped">Stopped</string>
-    <string name="widget_run_hidden">Open Locus to read it.</string>
+    <string name="widget_run_hidden">Open Al-Musaed to read it.</string>
     <string name="widget_next">Next: %1$s · %2$s</string>
     <string name="widget_next_untitled">Next task: %1$s</string>
     <string name="widget_time_tomorrow">tomorrow %1$s</string>
@@ -75,38 +75,38 @@
     <string name="widget_usage_of">%1$s of %2$s</string>
     <string name="widget_usage_parts">%1$s · %2$s</string>
     <!-- The default-assistant entry (ACTION_ASSIST): the name in Settings → Default apps → Digital assistant app. -->
-    <string name="assist_label">Locus</string>
+    <string name="assist_label">Al-Musaed</string>
     <!-- Notices and sheets in the main window (MainActivity.kt). -->
     <string name="app_restore_unfinished_title">Restore didn\'t finish</string>
     <string name="app_restore_tasks_off_title">Scheduled tasks are off</string>
-    <string name="app_integrity_title">Settings were changed outside Locus</string>
+    <string name="app_integrity_title">Settings were changed outside Al-Musaed</string>
     <string name="app_storage_keys_locked_title">Enter your saved keys again</string>
     <string name="app_storage_keys_restored_title">Saved keys restored</string>
     <string name="app_storage_reset_title">Settings were reset</string>
     <string name="app_keys_reset_title">Can\'t open saved keys</string>
     <string name="app_keys_reset_action">Reset</string>
-    <string name="app_keys_reset_message">Locus can\'t open your saved keys. This can happen after changing the lock screen or restoring the phone. Reset and re-enter keys? (A copy is kept in case it can be recovered.)</string>
+    <string name="app_keys_reset_message">Al-Musaed can\'t open your saved keys. This can happen after changing the lock screen or restoring the phone. Reset and re-enter keys? (A copy is kept in case it can be recovered.)</string>
     <string name="app_keys_reset_failed">The reset didn\'t open new keys. Details are in Settings → About &amp; privacy → Diagnostics.</string>
     <string name="app_restore_rolled_back">Restoring the backup didn\'t finish; your data and saved keys are as they were before. Try again from Settings → Backup &amp; restore.</string>
-    <string name="app_restore_retrying">Restoring the backup didn\'t finish, and some of your data couldn\'t be put back yet. Locus tries again the next time it starts. Restart Locus before restoring again.</string>
-    <string name="app_restore_tasks_failed">Your scheduled tasks couldn\'t be set up again after the restore (%1$s). They won\'t run until they are; Locus tries again the next time it starts.</string>
+    <string name="app_restore_retrying">Restoring the backup didn\'t finish, and some of your data couldn\'t be put back yet. Al-Musaed tries again the next time it starts. Restart Al-Musaed before restoring again.</string>
+    <string name="app_restore_tasks_failed">Your scheduled tasks couldn\'t be set up again after the restore (%1$s). They won\'t run until they are; Al-Musaed tries again the next time it starts.</string>
     <plurals name="app_share_failures_title">
         <item quantity="one">A shared file wasn\'t imported</item>
         <item quantity="other">%1$d shared files weren\'t imported</item>
     </plurals>
-    <!-- Another app asks Locus to start a task (AutomationActivity.kt). %1$s is the app's name, %2$s what it asked for, in a few words. -->
-    <string name="app_automation_off_title">Let other apps start Locus tasks?</string>
+    <!-- Another app asks Al-Musaed to start a task (AutomationActivity.kt). %1$s is the app's name, %2$s what it asked for, in a few words. -->
+    <string name="app_automation_off_title">Let other apps start Al-Musaed tasks?</string>
     <string name="app_automation_turn_on">Turn on</string>
-    <string name="app_automation_off_message">%1$s asked Locus to %2$s. Automation is off, so apps can\'t start Locus tasks. Turn it on to review this request; you can turn it off again in Settings → Automation.</string>
+    <string name="app_automation_off_message">%1$s asked Al-Musaed to %2$s. Automation is off, so apps can\'t start Al-Musaed tasks. Turn it on to review this request; you can turn it off again in Settings → Automation.</string>
     <string name="app_automation_request_title">Allow this request?</string>
     <string name="app_automation_from">From %1$s</string>
     <string name="app_automation_run_once">Run once</string>
-    <string name="app_automation_asked">%1$s asked Locus to %2$s.</string>
-    <string name="app_automation_note">It runs in a new chat with your usual approvals. Locus treats what the app sent as untrusted, so anything that would send or change something outside the phone asks you first.</string>
+    <string name="app_automation_asked">%1$s asked Al-Musaed to %2$s.</string>
+    <string name="app_automation_note">It runs in a new chat with your usual approvals. Al-Musaed treats what the app sent as untrusted, so anything that would send or change something outside the phone asks you first.</string>
     <string name="app_automation_deny">Don\'t allow</string>
     <string name="app_automation_never">Never</string>
     <string name="app_automation_always">Always allow</string>
-    <string name="app_automation_unknown_caller">Android didn\'t say which app this is, so Locus asks every time. Apps that start Locus for a result, or share their identity when they start it (Android 14+), can be allowed always.</string>
+    <string name="app_automation_unknown_caller">Android didn\'t say which app this is, so Al-Musaed asks every time. Apps that start Al-Musaed for a result, or share their identity when they start it (Android 14+), can be allowed always.</string>
 
     <!-- Activity narrowed to a task that has no label -->
     <string name="app_activity_this_task">This task</string>

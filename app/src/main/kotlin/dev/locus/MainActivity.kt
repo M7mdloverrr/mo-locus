@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import dev.locus.core.data.diagnostics.StorageNotices
+import dev.locus.core.designsystem.AppLocale
 import dev.locus.core.designsystem.LocusFeedbackHost
 import dev.locus.core.designsystem.ProvideLocusFeedback
 import dev.locus.core.designsystem.asString
@@ -73,6 +74,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // المساعد is Arabic-first: with no per-app language chosen yet, default to Arabic.
+        if (AppLocale.supported && AppLocale.get(this).isEmpty()) AppLocale.set(this, "ar")
         setContent {
             LocusTheme {
                 ProvideSecureWindow(window) {

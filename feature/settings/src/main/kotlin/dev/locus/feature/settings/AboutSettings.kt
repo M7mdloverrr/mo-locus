@@ -102,6 +102,12 @@ internal fun AboutSettings(
                     leading = { IconTile(LocusIcons.Info) },
                     trailing = { if (version != null) SupportingText(version, style = LocusType.mono) },
                 )
+                GroupDivider(inset = Insets.iconRow)
+                ListRow(
+                    title = stringResource(R.string.settings_about_developer_title),
+                    subtitle = stringResource(R.string.settings_about_developer_name),
+                    leading = { IconTile(LocusIcons.Star) },
+                )
             }
         }
     }

@@ -17,7 +17,7 @@ android {
     namespace = "dev.locus"
 
     defaultConfig {
-        applicationId = "dev.locus"
+        applicationId = "com.mo.musaed"
         // The canonical version, read from source by every build (F-Droid's included). Bump both
         // before tagging; the release workflow fails if the tag isn't v<versionName>. See docs/RELEASING.md.
         // This is the base code: each APK gets versionCode * 10 + its ABI's digit (abiDigits above).
@@ -51,7 +51,7 @@ android {
     // many more, and Android would offer a language Locus's own screens don't speak.
     androidResources {
         generateLocaleConfig = true
-        localeFilters += listOf("en", "es", "pt", "b+zh+Hans")
+        localeFilters += listOf("en", "es", "pt", "b+zh+Hans", "ar", "de")
     }
 
     testOptions {

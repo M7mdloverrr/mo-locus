@@ -1,0 +1,26 @@
+<resources>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_ok">حسنًا</string>
+    <string name="common_retry">إعادة المحاولة</string>
+    <string name="common_try_again">حاول مجددًا</string>
+    <string name="common_back">رجوع</string>
+    <string name="common_close">إغلاق</string>
+    <string name="common_dismiss">إهمال</string>
+    <string name="common_save">حفظ</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_done">تم</string>
+    <string name="common_copy">نسخ</string>
+    <string name="common_share">مشاركة</string>
+    <string name="common_open">فتح</string>
+    <string name="common_remove">إزالة</string>
+    <string name="common_undo">تراجع</string>
+    <string name="common_edit">تعديل</string>
+    <string name="common_search">بحث</string>
+    <string name="common_loading">جارٍ التحميل…</string>
+    <string name="common_not_now">ليس الآن</string>
+    <string name="common_none">لا شيء</string>
+    <string name="common_saving">جارٍ الحفظ…</string>
+    <string name="common_error_generic">حدث خطأ ما.</string>
+    <string name="common_on">مفعَّل</string>
+    <string name="common_off">متوقف</string>
+</resources>

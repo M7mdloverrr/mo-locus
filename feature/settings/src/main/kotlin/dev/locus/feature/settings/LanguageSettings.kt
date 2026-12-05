@@ -27,7 +27,9 @@ internal data class AppLanguage(val tag: String, val name: String, @StringRes va
 internal val AppLanguages = listOf(
     // The name is only the fallback for code without a Context ([languageSummary]); screens show nameRes.
     AppLanguage("", "Same as phone", R.string.settings_language_same_as_phone),
+    AppLanguage("ar", "العربية"),
     AppLanguage("en-US", "English"),
+    AppLanguage("de", "Deutsch"),
     AppLanguage("es", "Español"),
     // values-pt holds Brazilian Portuguese.
     AppLanguage("pt", "Português (Brasil)"),
@@ -44,7 +46,9 @@ internal fun appLanguageFor(tags: String): AppLanguage? {
     if (first.isEmpty()) return AppLanguages.first()
     val locale = Locale.forLanguageTag(first)
     val tag = when (locale.language) {
+        "ar" -> "ar"
         "en" -> "en-US"
+        "de" -> "de"
         "es" -> "es"
         "pt" -> "pt"
         "zh" -> "zh-Hans".takeUnless { locale.script == "Hant" || (locale.script.isEmpty() && locale.country in TRADITIONAL_REGIONS) }

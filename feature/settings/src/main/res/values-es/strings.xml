@@ -198,6 +198,7 @@
     <string name="settings_about_setup_subtitle">Recorre de nuevo los pasos del primer uso</string>
     <string name="settings_about_section">Acerca de</string>
     <string name="settings_about_app_subtitle">Agente de código abierto y local primero</string>
+    <string name="settings_about_developer_title">Desarrollador</string>
 
     <!-- Settings → Helper prompts -->
     <string name="settings_helper_prompt_explain_title">Se envía al modelo auxiliar tras la primera respuesta de un chat. La primera línea de su respuesta pasa a ser el título del chat.</string>

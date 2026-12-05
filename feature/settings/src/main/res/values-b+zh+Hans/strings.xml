@@ -176,6 +176,7 @@
     <string name="settings_about_setup_subtitle">重新走一遍首次使用的步骤</string>
     <string name="settings_about_section">关于</string>
     <string name="settings_about_app_subtitle">开源、本地优先的智能体</string>
+    <string name="settings_about_developer_title">开发者</string>
 
     <!-- Settings → Helper prompts -->
     <string name="settings_helper_prompt_explain_title">在对话的第一条回复之后发送给辅助模型。其回答的第一行会成为对话标题。</string>

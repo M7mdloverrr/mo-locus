@@ -581,13 +581,13 @@
     <!-- Local network permission (LocalNetworkGate.kt). -->
     <string name="designsystem_network_gate_title">Allow local network access?</string>
     <!-- %1$s is the host, or the next string when there is none. -->
-    <string name="designsystem_network_gate_message">%1$s is on your local network. Android asks before an app connects to devices like a computer running Ollama, an SSH machine or a home server, and lists it as “Nearby devices”. Locus only uses it to reach the addresses you add.</string>
+    <string name="designsystem_network_gate_message">%1$s is on your local network. Android asks before an app connects to devices like a computer running Ollama, an SSH machine or a home server, and lists it as “Nearby devices”. Al-Musaed only uses it to reach the addresses you add.</string>
     <string name="designsystem_network_gate_this_address">This address</string>
     <!-- Where the permission is in Android's Settings; the arrows separate the pages. -->
-    <string name="designsystem_network_gate_settings_path">Android settings → Apps → Locus → Permissions</string>
+    <string name="designsystem_network_gate_settings_path">Android settings → Apps → Al-Musaed → Permissions</string>
     <string name="designsystem_network_gate_hint">If Android doesn\'t ask, allow it in</string>
     <string name="designsystem_network_gate_continue">Continue</string>
-    <string name="designsystem_network_note">This is on your local network. Locus needs Android\'s Nearby devices permission to reach it.</string>
+    <string name="designsystem_network_note">This is on your local network. Al-Musaed needs Android\'s Nearby devices permission to reach it.</string>
     <string name="designsystem_network_note_allow">Allow access</string>
 
     <!-- Switch row, while a change is applied (TalkBack): %1$s is On or Off. -->
@@ -800,7 +800,7 @@
     <string name="designsystem_approval_reason_connector_write">This changes data in %1$s.</string>
     <string name="designsystem_approval_reason_connected_move_out">This moves %1$s out of the connected folder %2$s, which deletes it there. Deleting from a connected folder always asks.</string>
     <string name="designsystem_approval_reason_connected_replace">This may replace %1$s in a connected folder. Deleting from a connected folder always asks.</string>
-    <string name="designsystem_approval_reason_connected_delete">This deletes %1$s from the connected folder %2$s (a copy is kept in Locus\'s trash). Deleting from a connected folder always asks.</string>
+    <string name="designsystem_approval_reason_connected_delete">This deletes %1$s from the connected folder %2$s (a copy is kept in Al-Musaed\'s trash). Deleting from a connected folder always asks.</string>
     <string name="designsystem_approval_reason_email_send">Sends a real email to %1$s from the agent\'s mailbox.</string>
     <string name="designsystem_approval_reason_cloudflare_publish">This publishes the folder on a public workers.dev address and replaces any earlier version of this site.</string>
     <string name="designsystem_approval_reason_netlify_production">This replaces the live Netlify site.</string>

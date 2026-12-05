@@ -69,7 +69,7 @@
     <string name="data_storage_browser_title">Browser data</string>
     <string name="data_storage_browser_note">The agent browser\'s cookies, sign-ins and page cache.</string>
     <string name="data_storage_caches_title">Caches</string>
-    <string name="data_storage_caches_note">Temporary files Locus makes again when needed.</string>
+    <string name="data_storage_caches_note">Temporary files Al-Musaed makes again when needed.</string>
     <string name="data_storage_logs_title">Logs</string>
     <string name="data_storage_logs_note">Diagnostics entries on this phone.</string>
     <string name="data_storage_agent_home_title">Memory, skills and settings</string>
@@ -93,22 +93,22 @@
         <item quantity="other">The Keystore key opens, encrypts and decrypts. %1$d saved values decrypt.</item>
     </plurals>
     <string name="data_selftest_vault_locked">Saved keys open after you unlock the phone for the first time since it restarted.</string>
-    <string name="data_selftest_vault_needs_reset">Locus can\'t open your saved keys (%1$s). Resetting makes new keys; a copy of the old ones is kept in case they can be recovered.</string>
-    <string name="data_selftest_vault_unavailable">Locus can\'t open your saved keys right now. Nothing was changed; this can pass on its own.</string>
-    <string name="data_selftest_vault_unavailable_reason">Locus can\'t open your saved keys right now (%1$s). Nothing was changed; this can pass on its own.</string>
+    <string name="data_selftest_vault_needs_reset">Al-Musaed can\'t open your saved keys (%1$s). Resetting makes new keys; a copy of the old ones is kept in case they can be recovered.</string>
+    <string name="data_selftest_vault_unavailable">Al-Musaed can\'t open your saved keys right now. Nothing was changed; this can pass on its own.</string>
+    <string name="data_selftest_vault_unavailable_reason">Al-Musaed can\'t open your saved keys right now (%1$s). Nothing was changed; this can pass on its own.</string>
     <string name="data_selftest_database_failed">The integrity check couldn\'t run.</string>
     <string name="data_selftest_database_failed_reason">The integrity check couldn\'t run (%1$s).</string>
     <string name="data_selftest_database_ok">The integrity check (quick_check) found no problems.</string>
     <plurals name="data_selftest_database_problems">
-        <item quantity="one">The integrity check found %1$d problem: %2$s. Save a backup in Settings → Backup &amp; restore while Locus still reads your chats.</item>
-        <item quantity="other">The integrity check found %1$d problems: %2$s. Save a backup in Settings → Backup &amp; restore while Locus still reads your chats.</item>
+        <item quantity="one">The integrity check found %1$d problem: %2$s. Save a backup in Settings → Backup &amp; restore while Al-Musaed still reads your chats.</item>
+        <item quantity="other">The integrity check found %1$d problems: %2$s. Save a backup in Settings → Backup &amp; restore while Al-Musaed still reads your chats.</item>
     </plurals>
     <string name="data_selftest_storage_unknown">Android didn\'t say how much space is free.</string>
     <string name="data_selftest_storage_ok">%1$s free of %2$s.</string>
     <string name="data_selftest_storage_full">%1$s free of %2$s. Saving chats, files and downloads may fail.</string>
     <string name="data_selftest_storage_low">%1$s free of %2$s. Large downloads (an on-device model, Linux tools) may not fit.</string>
     <string name="data_selftest_notifications_on">On. Approvals, questions and finished tasks can reach you.</string>
-    <string name="data_selftest_notifications_off">Off. While Locus isn\'t on screen, approvals and questions wait unseen and scheduled tasks can\'t tell you they\'re done.</string>
+    <string name="data_selftest_notifications_off">Off. While Al-Musaed isn\'t on screen, approvals and questions wait unseen and scheduled tasks can\'t tell you they\'re done.</string>
     <string name="data_selftest_linux_not_installed">Not installed, so not checked.</string>
     <string name="data_selftest_linux_failed">Linux\'s health check couldn\'t run.</string>
     <plurals name="data_selftest_linux_passed">
@@ -134,32 +134,32 @@
         <item quantity="other">No answer in %1$d seconds.</item>
     </plurals>
 
-    <!-- Settings changed outside Locus (PolicyIntegrity), shown once at start -->
-    <string name="data_integrity_tool_permissions">Your tool permissions were changed outside Locus, so they were reset to safe settings: actions that change something ask you first, and the AI reviewer is off. Deny settings were kept. Check Settings → Permissions.</string>
-    <string name="data_integrity_endpoints">Model provider addresses, proxies or SSH machines were changed outside Locus. Locus won\'t send a provider its key until you check its address and save it again (Settings → Models), proxies and imported certificates were removed, and each SSH machine\'s host key must be confirmed again.</string>
+    <!-- Settings changed outside Al-Musaed (PolicyIntegrity), shown once at start -->
+    <string name="data_integrity_tool_permissions">Your tool permissions were changed outside Al-Musaed, so they were reset to safe settings: actions that change something ask you first, and the AI reviewer is off. Deny settings were kept. Check Settings → Permissions.</string>
+    <string name="data_integrity_endpoints">Model provider addresses, proxies or SSH machines were changed outside Al-Musaed. Al-Musaed won\'t send a provider its key until you check its address and save it again (Settings → Models), proxies and imported certificates were removed, and each SSH machine\'s host key must be confirmed again.</string>
     <plurals name="data_integrity_connectors">
-        <item quantity="one">A connector was added or changed outside Locus (%1$s), so it was moved back to drafts. Review it in Library before approving again.</item>
-        <item quantity="other">Connectors were added or changed outside Locus (%1$s), so they were moved back to drafts. Review them in Library before approving again.</item>
+        <item quantity="one">A connector was added or changed outside Al-Musaed (%1$s), so it was moved back to drafts. Review it in Library before approving again.</item>
+        <item quantity="other">Connectors were added or changed outside Al-Musaed (%1$s), so they were moved back to drafts. Review them in Library before approving again.</item>
     </plurals>
     <plurals name="data_integrity_skills">
-        <item quantity="one">A skill was changed outside Locus (%1$s). Locus isn\'t using the changed version: it waits in Library → Skills as a draft marked “Changed outside Locus”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
-        <item quantity="other">Skills were changed outside Locus (%1$s). Locus isn\'t using the changed versions: they wait in Library → Skills as drafts marked “Changed outside Locus”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
+        <item quantity="one">A skill was changed outside Al-Musaed (%1$s). Al-Musaed isn\'t using the changed version: it waits in Library → Skills as a draft marked “Changed outside Al-Musaed”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
+        <item quantity="other">Skills were changed outside Al-Musaed (%1$s). Al-Musaed isn\'t using the changed versions: they wait in Library → Skills as drafts marked “Changed outside Al-Musaed”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
     </plurals>
     <plurals name="data_integrity_helpers">
-        <item quantity="one">A helper was changed outside Locus (%1$s). Locus isn\'t using the changed version: it waits in Library → Helpers as a draft marked “Changed outside Locus”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
-        <item quantity="other">Helpers were changed outside Locus (%1$s). Locus isn\'t using the changed versions: they wait in Library → Helpers as drafts marked “Changed outside Locus”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
+        <item quantity="one">A helper was changed outside Al-Musaed (%1$s). Al-Musaed isn\'t using the changed version: it waits in Library → Helpers as a draft marked “Changed outside Al-Musaed”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
+        <item quantity="other">Helpers were changed outside Al-Musaed (%1$s). Al-Musaed isn\'t using the changed versions: they wait in Library → Helpers as drafts marked “Changed outside Al-Musaed”, and the version you approved is back where a copy was kept. Approve a change only if you made it.</item>
     </plurals>
-    <string name="data_integrity_persona">Your agent\'s persona (%1$s) was changed outside Locus. Locus isn\'t using the change: new chats get the version you saved. Read the change in Settings → Agent → Agent identity, then keep or discard it.</string>
+    <string name="data_integrity_persona">Your agent\'s persona (%1$s) was changed outside Al-Musaed. Al-Musaed isn\'t using the change: new chats get the version you saved. Read the change in Settings → Agent → Agent identity, then keep or discard it.</string>
 
-    <!-- Stored data Locus had to reset or restore (StoreNotices), shown once at start -->
-    <string name="data_notice_vault_reset">Locus couldn\'t unlock your saved keys (API keys, passwords and sign-ins), so they were cleared. Enter them again in Settings. Details are in Settings → About &amp; privacy → Diagnostics.</string>
-    <string name="data_notice_settings_reset">Locus couldn\'t read its settings file, so settings were reset to the defaults. A copy of the old file was kept. Details are in Settings → About &amp; privacy → Diagnostics.</string>
-    <string name="data_notice_keys_recovered">Locus could open the saved keys it had set aside at the last reset, and restored them. Keys you entered since were kept. Details are in Settings → About &amp; privacy → Diagnostics.</string>
+    <!-- Stored data Al-Musaed had to reset or restore (StoreNotices), shown once at start -->
+    <string name="data_notice_vault_reset">Al-Musaed couldn\'t unlock your saved keys (API keys, passwords and sign-ins), so they were cleared. Enter them again in Settings. Details are in Settings → About &amp; privacy → Diagnostics.</string>
+    <string name="data_notice_settings_reset">Al-Musaed couldn\'t read its settings file, so settings were reset to the defaults. A copy of the old file was kept. Details are in Settings → About &amp; privacy → Diagnostics.</string>
+    <string name="data_notice_keys_recovered">Al-Musaed could open the saved keys it had set aside at the last reset, and restored them. Keys you entered since were kept. Details are in Settings → About &amp; privacy → Diagnostics.</string>
 
     <!-- Library → Add a service → Test connection (ServiceConnections, LibraryRepository) -->
     <string name="data_service_passed">Reached %1$s and it accepted the key (HTTP %2$d).</string>
-    <string name="data_service_redirect">%1$s redirects to %2$s. Locus doesn\'t follow redirects with a key: use the address it redirects to.</string>
-    <string name="data_service_redirect_elsewhere">%1$s redirects to another address. Locus doesn\'t follow redirects with a key: use the address it redirects to.</string>
+    <string name="data_service_redirect">%1$s redirects to %2$s. Al-Musaed doesn\'t follow redirects with a key: use the address it redirects to.</string>
+    <string name="data_service_redirect_elsewhere">%1$s redirects to another address. Al-Musaed doesn\'t follow redirects with a key: use the address it redirects to.</string>
     <string name="data_service_refused">%1$s refused the key (HTTP 401). Check it was copied whole and hasn\'t expired.</string>
     <string name="data_service_forbidden">%1$s accepted the key but it lacks permission for this (HTTP 403). Check the key\'s permissions.</string>
     <string name="data_service_not_found">Nothing found at that address (HTTP 404). Check it, including any sub-path like /miniflux.</string>
@@ -178,19 +178,19 @@
     <string name="data_service_home_assistant_missing">Home Assistant isn\'t in the catalogue.</string>
     <string name="data_service_home_assistant_no_token">Paste a long-lived access token.</string>
     <string name="data_service_home_assistant_passed">Reached Home Assistant at %1$s and it accepted the token.</string>
-    <!-- Lock Locus and locked chats in notifications (LockedNotifications, docs/design/app-lock.md) -->
-    <string name="data_lock_public_title" translatable="false">Locus</string>
+    <!-- Lock Al-Musaed and locked chats in notifications (LockedNotifications, docs/design/app-lock.md) -->
+    <string name="data_lock_public_title" translatable="false">Al-Musaed</string>
     <string name="data_lock_public_text">Unlock your phone to see details</string>
-    <string name="data_lock_chat_waiting">A locked chat is waiting for you. Open Locus to see it.</string>
+    <string name="data_lock_chat_waiting">A locked chat is waiting for you. Open Al-Musaed to see it.</string>
     <string name="data_lock_reminder_text">Reminder from a locked chat</string>
     <string name="data_reminder_snooze">Snooze 10 min</string>
     <string name="data_reminder_done">Done</string>
     <string name="data_reachme_token_missing">Paste the application token from Gotify (Apps → Create Application).</string>
     <string name="data_reachme_token_invalid">That doesn\'t look like a Gotify application token: copy it whole, without spaces.</string>
-    <string name="data_reachme_token_again">The address changed, so paste the token again. Locus only sends a saved token to the server it was saved for.</string>
+    <string name="data_reachme_token_again">The address changed, so paste the token again. Al-Musaed only sends a saved token to the server it was saved for.</string>
     <string name="data_reachme_secret_invalid">A signing secret needs at least 16 characters and no spaces.</string>
-    <string name="data_reachme_secret_again">The address changed, so enter the signing secret again, or turn signing off. Locus only uses a saved secret for the address it was saved for.</string>
-    <string name="data_reachme_redirect">%1$s redirects to another address. Locus doesn\'t follow redirects: use the address it redirects to.</string>
+    <string name="data_reachme_secret_again">The address changed, so enter the signing secret again, or turn signing off. Al-Musaed only uses a saved secret for the address it was saved for.</string>
+    <string name="data_reachme_redirect">%1$s redirects to another address. Al-Musaed doesn\'t follow redirects: use the address it redirects to.</string>
     <string name="data_reachme_gotify_refused">%1$s refused the token (HTTP %2$d). Use an application token (Apps), not a client token, and copy it whole.</string>
     <string name="data_reachme_webhook_refused">%1$s refused the request (HTTP %2$d). If it checks signatures, make sure it has the same secret.</string>
     <string name="data_reachme_not_found">Nothing found at that address (HTTP 404). Check it, including any sub-path.</string>
@@ -201,7 +201,7 @@
     <string name="data_reachme_matrix_alias_unknown">The homeserver doesn\'t know the room %1$s. Check the address, or use the room\'s ID.</string>
     <string name="data_reachme_matrix_not_joined">%1$s isn\'t in that room yet. Invite it, then accept the invite from the bot\'s account.</string>
     <string name="data_reachme_matrix_not_member">The bot isn\'t in that room. Invite it, then accept the invite from the bot\'s account.</string>
-    <string name="data_reachme_matrix_encrypted">That room is end-to-end encrypted. Locus can\'t encrypt messages, so it won\'t post there. Use a room with encryption turned off.</string>
+    <string name="data_reachme_matrix_encrypted">That room is end-to-end encrypted. Al-Musaed can\'t encrypt messages, so it won\'t post there. Use a room with encryption turned off.</string>
     <string name="data_reachme_matrix_forbidden">The room doesn\'t let the bot post messages. Allow it to send messages in the room\'s permissions.</string>
     <string name="data_reachme_matrix_rate_limited">%1$s is limiting how fast the bot can send. Wait a minute and try again.</string>
     <string name="data_reachme_matrix_not_matrix">%1$s didn\'t answer as a Matrix homeserver. Use the address your Matrix app connects to, such as https://matrix-client.matrix.org.</string>
@@ -210,13 +210,13 @@
         <item quantity="one">%1$d thing needs you</item>
         <item quantity="other">%1$d things need you</item>
     </plurals>
-    <string name="data_needs_you_open">Open Locus to see what\'s waiting.</string>
+    <string name="data_needs_you_open">Open Al-Musaed to see what\'s waiting.</string>
     <plurals name="data_needs_you_more">
         <item quantity="one">and %1$d more</item>
         <item quantity="other">and %1$d more</item>
     </plurals>
-    <string name="data_integrity_rules">Project rules were changed outside Locus. Every rule is suspended until you check it in its project\'s Rules and resume it.</string>
-    <!-- Notifications Locus posts (docs/design/localization.md, "Notifications"). Channel names show in Android's settings. -->
+    <string name="data_integrity_rules">Project rules were changed outside Al-Musaed. Every rule is suspended until you check it in its project\'s Rules and resume it.</string>
+    <!-- Notifications Al-Musaed posts (docs/design/localization.md, "Notifications"). Channel names show in Android's settings. -->
     <string name="data_notif_two_lines" translatable="false">%1$s\n%2$s</string>
     <string name="data_notif_channel_status">Agent activity</string>
     <string name="data_notif_channel_approvals">Approval requests</string>
@@ -226,16 +226,16 @@
     <string name="data_notif_channel_continue">Waiting to continue</string>
     <string name="data_notif_channel_continue_description">When Android won\'t let a task continue in the background, tap to pick it up.</string>
     <string name="data_notif_channel_finished">Finished research</string>
-    <string name="data_notif_channel_finished_description">When a research run you started finishes while Locus is in the background.</string>
+    <string name="data_notif_channel_finished_description">When a research run you started finishes while Al-Musaed is in the background.</string>
     <string name="data_notif_channel_tasks">Scheduled task results</string>
     <string name="data_notif_channel_reminders">Reminders</string>
-    <string name="data_notif_channel_reminders_description">Reminders you asked Locus to set</string>
+    <string name="data_notif_channel_reminders_description">Reminders you asked Al-Musaed to set</string>
     <string name="data_notif_channel_telegram">Telegram remote mode</string>
     <string name="data_notif_channel_telegram_description">Shown while messages to your Telegram bot can start tasks.</string>
     <string name="data_notif_channel_updates">App updates</string>
-    <string name="data_notif_channel_updates_description">A newer Locus is on GitHub (only when the update check is on)</string>
-    <string name="data_notif_title_working">Locus is working</string>
-    <string name="data_notif_title_needs_you">Locus needs you</string>
+    <string name="data_notif_channel_updates_description">A newer Al-Musaed is on GitHub (only when the update check is on)</string>
+    <string name="data_notif_title_working">Al-Musaed is working</string>
+    <string name="data_notif_title_needs_you">Al-Musaed needs you</string>
     <string name="data_notif_status_approval">Waiting for your approval</string>
     <string name="data_notif_status_answer">Waiting for your answer</string>
     <string name="data_notif_status_paused">Paused at the task budget</string>
@@ -255,7 +255,7 @@
     <!-- %1$s: the helper asking, such as "Researcher #2"; %2$s: the question above. -->
     <string name="data_notif_approval_origin">%1$s: %2$s</string>
     <string name="data_notif_question_title">%1$s asks</string>
-    <string name="data_notif_question_title_locus">Locus asks</string>
+    <string name="data_notif_question_title_locus">Al-Musaed asks</string>
     <string name="data_notif_question_choices">Reply with your choices.</string>
     <string name="data_notif_action_deny">Deny</string>
     <string name="data_notif_action_allow">Allow</string>
@@ -273,7 +273,7 @@
     <string name="data_notif_task_failed">%1$s: failed</string>
     <string name="data_notif_task_stopped">%1$s: stopped</string>
     <!-- %1$s: when the reminder was due, "17:00" or "Tue 3 Nov, 17:00". -->
-    <string name="data_notif_reminder_line">Reminder from Locus · %1$s</string>
+    <string name="data_notif_reminder_line">Reminder from Al-Musaed · %1$s</string>
     <string name="data_notif_reminder_late">Late: it was due at %1$s (the phone was off or asleep)</string>
     <string name="data_notif_telegram_title">Telegram remote mode is on</string>
     <string name="data_notif_telegram_text">Messages to your bot start tasks.</string>
@@ -287,9 +287,9 @@
     <!-- Why a provider can't answer yet (ProviderAccess.problem); the model and the run's state read the English in the code -->
     <string name="data_provider_not_signed_in">%1$s isn\'t signed in. Continue with ChatGPT in Settings → Models.</string>
     <string name="data_provider_no_key">%1$s has no API key. Add it in Settings → Models.</string>
-    <string name="data_provider_unconfirmed">%1$s\'s settings were changed outside Locus, so its key isn\'t sent until you check its address (%2$s) and save it in Settings → Models.</string>
-    <string name="data_vault_needs_reset">Locus can\'t open your saved keys. Open Locus to reset them, or see Settings → About &amp; privacy → Diagnostics.</string>
-    <string name="data_vault_unavailable">Locus can\'t open your saved keys right now. Try again in a moment; details are in Settings → About &amp; privacy → Diagnostics.</string>
+    <string name="data_provider_unconfirmed">%1$s\'s settings were changed outside Al-Musaed, so its key isn\'t sent until you check its address (%2$s) and save it in Settings → Models.</string>
+    <string name="data_vault_needs_reset">Al-Musaed can\'t open your saved keys. Open Al-Musaed to reset them, or see Settings → About &amp; privacy → Diagnostics.</string>
+    <string name="data_vault_unavailable">Al-Musaed can\'t open your saved keys right now. Try again in a moment; details are in Settings → About &amp; privacy → Diagnostics.</string>
 
     <!-- A server address the user typed (ServiceAddress.check); the agent reads the English in core/model -->
     <string name="data_address_empty">Enter your server\'s address.</string>

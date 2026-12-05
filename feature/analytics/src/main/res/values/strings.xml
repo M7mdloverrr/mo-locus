@@ -7,7 +7,7 @@
     <string name="analytics_period_month">30 days</string>
     <string name="analytics_period_all">All time</string>
     <string name="analytics_empty_title">Nothing to count yet</string>
-    <string name="analytics_empty_body">Token use, reply times and tool calls show up here once you\'ve chatted with Locus in this period.</string>
+    <string name="analytics_empty_body">Token use, reply times and tool calls show up here once you\'ve chatted with Al-Musaed in this period.</string>
 
     <!-- Section headers -->
     <string name="analytics_section_spend">Estimated spend</string>

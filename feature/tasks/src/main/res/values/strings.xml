@@ -18,7 +18,7 @@
     <string name="tasks_list_morning_subtitle">Every day at 7:00: today\'s calendar and what to prepare</string>
     <string name="tasks_list_news_title">News digest</string>
     <string name="tasks_list_news_subtitle">Every day at 7:00: unread articles from your Miniflux</string>
-    <string name="tasks_list_battery_hint">Tasks run read-only and need a network connection. Android may delay runs and event checks to save battery, and Locus holds a run while the phone is hot or low. What waits is set in</string>
+    <string name="tasks_list_battery_hint">Tasks run read-only and need a network connection. Android may delay runs and event checks to save battery, and Al-Musaed holds a run while the phone is hot or low. What waits is set in</string>
     <string name="tasks_feedback_open_chat">Open chat</string>
 
     <!-- A task row -->
@@ -45,7 +45,7 @@
     <string name="tasks_sheet_save">Save</string>
     <string name="tasks_sheet_create">Create</string>
     <string name="tasks_sheet_name">Name</string>
-    <string name="tasks_sheet_prompt">What should Locus do?</string>
+    <string name="tasks_sheet_prompt">What should Al-Musaed do?</string>
     <string name="tasks_sheet_starts">Starts</string>
     <string name="tasks_sheet_mode_schedule">On a schedule</string>
     <string name="tasks_sheet_mode_event">When…</string>
@@ -75,16 +75,16 @@
     <string name="tasks_trigger_source_ntfy" translatable="false">ntfy</string>
     <string name="tasks_trigger_source_mail">Mail</string>
     <string name="tasks_trigger_source_app">App</string>
-    <string name="tasks_trigger_help_calendar">Runs before an entry in your phone\'s calendar starts. Locus reads the calendar every 15 minutes and plans a run for the right time; Android can hold it back a few minutes while the phone is idle.</string>
-    <string name="tasks_trigger_help_ntfy">Runs when a message arrives on an ntfy topic. Anything that can send a web request can post to one (a server, a script, a webhook), on ntfy.sh or your own server. Locus checks every 15 minutes, or later while the phone is idle; it keeps no connection open.</string>
-    <string name="tasks_trigger_help_mail">Runs when mail arrives in the agent\'s own mailbox (forward or filter mail to it). Locus looks for new mail every 15 minutes, or later while the phone is idle, reading only the sender and subject.</string>
-    <string name="tasks_trigger_help_app">Runs when another app (Tasker, Automate, a script) sends Locus the event below. It arrives at once; Locus\'s automation settings and the list below decide who may send it.</string>
+    <string name="tasks_trigger_help_calendar">Runs before an entry in your phone\'s calendar starts. Al-Musaed reads the calendar every 15 minutes and plans a run for the right time; Android can hold it back a few minutes while the phone is idle.</string>
+    <string name="tasks_trigger_help_ntfy">Runs when a message arrives on an ntfy topic. Anything that can send a web request can post to one (a server, a script, a webhook), on ntfy.sh or your own server. Al-Musaed checks every 15 minutes, or later while the phone is idle; it keeps no connection open.</string>
+    <string name="tasks_trigger_help_mail">Runs when mail arrives in the agent\'s own mailbox (forward or filter mail to it). Al-Musaed looks for new mail every 15 minutes, or later while the phone is idle, reading only the sender and subject.</string>
+    <string name="tasks_trigger_help_app">Runs when another app (Tasker, Automate, a script) sends Al-Musaed the event below. It arrives at once; Al-Musaed\'s automation settings and the list below decide who may send it.</string>
     <string name="tasks_trigger_when">When</string>
     <string name="tasks_trigger_calendar_banner_title">Calendar access needed</string>
-    <string name="tasks_trigger_calendar_denied">%1$s Android said no; allow Calendar for Locus in its app settings.</string>
+    <string name="tasks_trigger_calendar_denied">%1$s Android said no; allow Calendar for Al-Musaed in its app settings.</string>
     <string name="tasks_trigger_open_app_settings">Open app settings</string>
     <string name="tasks_trigger_allow_calendar">Allow calendar access</string>
-    <string name="tasks_trigger_calendar_reason">Locus needs to read your calendar to see entries coming up.</string>
+    <string name="tasks_trigger_calendar_reason">Al-Musaed needs to read your calendar to see entries coming up.</string>
     <string name="tasks_trigger_calendar_lead">How long before it starts</string>
     <string name="tasks_trigger_calendar_lead_start">At start</string>
     <string name="tasks_trigger_calendar_lead_10m">10 min</string>
@@ -101,7 +101,7 @@
     <string name="tasks_trigger_ntfy_token_optional">Access token (optional)</string>
     <string name="tasks_trigger_ntfy_token_keep">Leave empty to keep it</string>
     <string name="tasks_trigger_ntfy_token_placeholder" translatable="false">tk_…</string>
-    <string name="tasks_trigger_ntfy_token_help">Kept in Locus\'s encrypted vault and sent only to this server.</string>
+    <string name="tasks_trigger_ntfy_token_help">Kept in Al-Musaed\'s encrypted vault and sent only to this server.</string>
     <string name="tasks_trigger_ntfy_token_remove">Remove the saved token</string>
     <string name="tasks_trigger_ntfy_priority">Lowest priority</string>
     <string name="tasks_trigger_ntfy_priority_any">Any</string>
@@ -159,7 +159,7 @@
         <item quantity="other">What reached “%1$s” and what it did. The latest %2$d events are kept.</item>
     </plurals>
     <string name="tasks_history_empty_app">Nothing yet. Events show here as another app sends them, whether or not they start a run.</string>
-    <string name="tasks_history_empty">Nothing yet. Events show here as Locus finds them, whether or not they start a run.</string>
+    <string name="tasks_history_empty">Nothing yet. Events show here as Al-Musaed finds them, whether or not they start a run.</string>
     <string name="tasks_history_event_done">%1$s · done</string>
     <string name="tasks_history_event_failed">%1$s · failed</string>
     <string name="tasks_history_event_stopped">%1$s · stopped</string>
@@ -175,8 +175,8 @@
     <string name="tasks_reminders_title">Reminders</string>
     <string name="tasks_reminders_cancel">Cancel reminder: %1$s</string>
     <string name="tasks_reminders_clear">Clear reminder: %1$s</string>
-    <string name="tasks_reminders_note">A reminder is a notification from Locus; nothing runs when it shows.</string>
-    <string name="tasks_reminders_note_inexact">A reminder is a notification from Locus; nothing runs when it shows. Without exact timing (Settings → Phone) it can show up to 10 minutes late.</string>
+    <string name="tasks_reminders_note">A reminder is a notification from Al-Musaed; nothing runs when it shows.</string>
+    <string name="tasks_reminders_note_inexact">A reminder is a notification from Al-Musaed; nothing runs when it shows. Without exact timing (Settings → Phone) it can show up to 10 minutes late.</string>
     <string name="tasks_reminders_shown">Shown at %1$s</string>
     <string name="tasks_reminders_today">Today %1$s</string>
     <string name="tasks_reminders_tomorrow">Tomorrow %1$s</string>
@@ -230,6 +230,6 @@
     <string name="tasks_test_unmatched">The test didn\'t match “%1$s”.</string>
     <string name="tasks_test_unmatched_reason">The test didn\'t match “%1$s”: %2$s.</string>
     <string name="tasks_test_matched">The test matched: “%1$s” is starting.</string>
-    <string name="tasks_test_matched_failed">The test matched, but Locus couldn\'t start the run.</string>
+    <string name="tasks_test_matched_failed">The test matched, but Al-Musaed couldn\'t start the run.</string>
     <string name="tasks_test_recorded">The test was recorded: %1$s.</string>
 </resources>
