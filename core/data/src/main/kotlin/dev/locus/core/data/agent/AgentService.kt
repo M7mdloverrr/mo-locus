@@ -59,7 +59,7 @@ class AgentService : LifecycleService() {
         val lock = wakeLock ?: getSystemService(android.os.PowerManager::class.java)
             ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "zoor:agent")?.also { it.setReferenceCounted(false); wakeLock = it }
         // Time-boxed (2 h) as a safety net; refreshed on every state change while a task is active.
-        runCatching { lock?.acquire(2 * 60 * 60 * 1000L) }
+        runCatching { lock?.acquire(WAKE_LOCK_TIMEOUT_MS) }
     }
 
     private fun releaseWake() {
@@ -366,6 +366,7 @@ class AgentService : LifecycleService() {
     }
 
     companion object {
+        private const val WAKE_LOCK_TIMEOUT_MS = 7_200_000L
         private const val STATUS_CHANNEL = "agent_status"
         private const val APPROVAL_CHANNEL = "agent_approvals"
         private const val NOTIFICATION_ID = 1

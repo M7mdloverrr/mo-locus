@@ -100,15 +100,16 @@ class MainActivity : ComponentActivity() {
     @android.annotation.SuppressLint("BatteryLife")
     private fun askToRunInBackground() {
         val prefs = getSharedPreferences("zoor_background", MODE_PRIVATE)
-        if (prefs.getBoolean("asked", false)) return
-        val power = getSystemService(android.os.PowerManager::class.java) ?: return
-        if (power.isIgnoringBatteryOptimizations(packageName)) { prefs.edit().putBoolean("asked", true).apply(); return }
-        prefs.edit().putBoolean("asked", true).apply()
-        runCatching {
-            startActivity(
-                Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                    .setData(android.net.Uri.parse("package:$packageName")),
-            )
+        val power = getSystemService(android.os.PowerManager::class.java)
+        val needed = !prefs.getBoolean("asked", false) && power != null && !power.isIgnoringBatteryOptimizations(packageName)
+        if (!prefs.getBoolean("asked", false)) prefs.edit().putBoolean("asked", true).apply()
+        if (needed) {
+            runCatching {
+                startActivity(
+                    Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                        .setData(android.net.Uri.parse("package:$packageName")),
+                )
+            }
         }
     }
 
