@@ -29,7 +29,7 @@ class ChatExportTest {
         )
         assertTrue(md.startsWith("# Fibonacci\n\n_31 October 2026"))
         assertTrue("**You:**\n\nWrite fib\n\nAttached: `notes.txt`" in md)
-        assertTrue("**Locus:**\n\n- Ran `python3 fib.py`\n\nHere it is:\n\n```python\nprint(1)\n```" in md)
+        assertTrue("**Al-Musaed:**\n\n- Ran `python3 fib.py`\n\nHere it is:\n\n```python\nprint(1)\n```" in md)
         assertFalse("secret thinking" in md, "reasoning is excluded")
         assertFalse("0 1 1 2 3" in md, "tool output is excluded")
     }

@@ -53,11 +53,11 @@ class VoiceApprovalsTest {
 
     @Test
     fun `the prompt reads the summary without markdown, and names a helper`() {
-        assertEquals("Locus wants to: Write notes.md. Say allow, or deny.", VoiceApprovals.askPrompt(request()))
+        assertEquals("Al-Musaed wants to: Write notes.md. Say allow, or deny.", VoiceApprovals.askPrompt(request()))
         val helper = request().copy(origin = ApprovalOrigin("a1", "Researcher #2"))
         assertTrue(VoiceApprovals.spokenSummary(helper).startsWith("Researcher #2 wants to:"))
         // Only the first line: the confirmation reasons under it aren't read as the action.
-        assertEquals("Locus wants to: Send it", VoiceApprovals.spokenSummary(request(summary = "Send it\nTainted run: read web_read")))
+        assertEquals("Al-Musaed wants to: Send it", VoiceApprovals.spokenSummary(request(summary = "Send it\nTainted run: read web_read")))
     }
 
     @Test

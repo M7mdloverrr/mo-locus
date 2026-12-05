@@ -129,7 +129,7 @@ data class LlmErrorText(val kind: Kind, val values: List<String> = emptyList(), 
             Kind.DAILY_QUOTA -> dailyQuota(v[0], v[1])
             Kind.DAILY_QUOTA_NO_DETAIL -> dailyQuota(v[0], "daily quota reached")
             Kind.CHATGPT_LIMIT -> ChatGptErrors.LIMIT_MESSAGE + ChatGptErrors.resetText(resetsAt)
-            Kind.CHATGPT_NOT_INCLUDED -> "This ChatGPT plan doesn't include use in other apps like Locus. Check the plan in ChatGPT, or pick another model."
+            Kind.CHATGPT_NOT_INCLUDED -> "This ChatGPT plan doesn't include use in other apps like Al-Musaed. Check the plan in ChatGPT, or pick another model."
             Kind.CHATGPT_OUT_OF_CREDIT -> "ChatGPT: out of credit for this plan"
             Kind.CHATGPT_USAGE_UNAVAILABLE -> "ChatGPT couldn't check your plan's usage right now. Try again in a moment."
             Kind.CHATGPT_NOT_ELIGIBLE -> "This ChatGPT account or workspace can't use its plan in other apps. ChatGPT plan use needs Plus or Pro."
@@ -158,7 +158,7 @@ data class LlmErrorText(val kind: Kind, val values: List<String> = emptyList(), 
         const val SIGN_IN_REFUSED = "ChatGPT didn't accept this sign-in. Sign in again in Settings → Models."
 
         fun billing(provider: String, detail: String) =
-            "$provider: $detail\nThis is a billing or spend limit, not a rate limit, so Locus won't retry. " +
+            "$provider: $detail\nThis is a billing or spend limit, not a rate limit, so Al-Musaed won't retry. " +
                 "Add credits or raise the limit in your $provider account, then try again."
 
         fun dailyQuota(provider: String, detail: String) = "$provider: $detail\nThis is a daily quota, so retrying now won't help."

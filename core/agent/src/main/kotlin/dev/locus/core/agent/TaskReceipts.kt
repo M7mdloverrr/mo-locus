@@ -26,7 +26,7 @@ import dev.locus.core.agent.workflow.WorkflowChecks
 import dev.locus.core.agent.workflow.WorkflowRender
 
 /**
- * Builds task receipts from what Locus already keeps (see docs/design/task-receipt.md): the stored
+ * Builds task receipts from what Al-Musaed already keeps (see docs/design/task-receipt.md): the stored
  * [TaskRecord] says when a task ran and how it ended; the rest comes from the chat's messages on the
  * shown branch, the audit log, tracked changes, helpers' messages and side requests within that time.
  * Pure, so every field is tested from fixtures. Receipts are UI only and never reach a model.
@@ -312,9 +312,9 @@ object TaskReceipts {
     /** "4m 12s", "42s". */
     fun duration(r: TaskReceipt): String = BudgetText.duration(r.durationMs)
 
-    /** "Locus asked it to finish 2 open items"; null when the completion check didn't fire. */
+    /** "Al-Musaed asked it to finish 2 open items"; null when the completion check didn't fire. */
     fun completionCheckLabel(r: TaskReceipt): String? =
-        r.completionCheck?.let { n -> "Locus asked it to finish $n open ${if (n == 1) "item" else "items"}" }
+        r.completionCheck?.let { n -> "Al-Musaed asked it to finish $n open ${if (n == 1) "item" else "items"}" }
 
     /** The sum of [prices] (null: unknown), a floor when some are missing; null when none is known. */
     private fun costOf(prices: List<Double?>): ReceiptCost? =

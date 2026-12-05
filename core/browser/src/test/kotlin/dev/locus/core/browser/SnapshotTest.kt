@@ -191,6 +191,6 @@ class SnapshotTest {
         val bidi = String(Character.toChars(0x202E))
         val wrapped = Untrusted.wrap("Welcome$tags to the ${bidi}shop")
         assertTrue(wrapped.startsWith("<untrusted_web_content>\nWelcome to the shop\n</untrusted_web_content>"), wrapped)
-        assertTrue(wrapped.endsWith("(Locus removed 10 hidden characters from the text above: text a person can't see.)"), wrapped)
+        assertTrue(wrapped.endsWith("(Al-Musaed removed 10 hidden characters from the text above: text a person can't see.)"), wrapped)
     }
 }

@@ -19,7 +19,7 @@ object ChatGptErrors {
     const val USAGE_LIMIT = "subscription_sharing_usage_limit_exceeded"
     const val USAGE_UNAVAILABLE = "subscription_sharing_usage_unavailable"
 
-    val LIMIT_MESSAGE = "You've reached your ChatGPT usage limit for Locus. Review it or raise the limit in ChatGPT Settings → Usage ($USAGE_URL)."
+    val LIMIT_MESSAGE = "You've reached your ChatGPT usage limit for Al-Musaed. Review it or raise the limit in ChatGPT Settings → Usage ($USAGE_URL)."
 
     /** Usage-limit codes and types: the plan's own (errors-and-recovery page) and the ChatGPT backend's (codex `api_bridge.rs`). */
     private val LIMIT_CODES = setOf(
