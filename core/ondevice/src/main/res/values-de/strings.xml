@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_download_channel">Modell-Downloads</string>
+    <string name="ondevice_download_title">%1$s wird heruntergeladen</string>
+    <string name="ondevice_download_starting">Wird gestartet…</string>
+    <string name="ondevice_download_megabytes">%1$d von %2$d MB</string>
+    <string name="ondevice_download_left">noch\u00A0%1$s</string>
+    <string name="ondevice_duration_seconds">%1$d\u00A0s</string>
+    <string name="ondevice_duration_minutes">%1$d\u00A0Min.</string>
+    <string name="ondevice_duration_hours">%1$d\u00A0Std. %2$d\u00A0Min.</string>
+</resources>

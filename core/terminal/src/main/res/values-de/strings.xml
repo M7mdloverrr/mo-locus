@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paste_text">Einfügen</string>
+    <string name="copy_text">Kopieren</string>
+    <string name="text_selection_more">Mehr…</string>
+    <plurals name="terminal_too_many_tabs">
+        <item quantity="one">Es kann höchstens %1$d Terminal geöffnet sein. Schließe zuerst eines.</item>
+        <item quantity="other">Es können höchstens %1$d Terminals geöffnet sein. Schließe zuerst eines.</item>
+    </plurals>
+</resources>

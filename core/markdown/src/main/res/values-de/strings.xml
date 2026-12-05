@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="markdown_mermaid_diagram">Diagramm</string>
+    <string name="markdown_mermaid_source">Quelle</string>
+    <string name="markdown_mermaid_drawing">Diagramm wird gezeichnet…</string>
+    <string name="markdown_mermaid_zoom_hint">Diagramm. Zum Vergrößern tippen.</string>
+    <string name="markdown_mermaid_copy">Diagrammquelle kopieren</string>
+    <string name="markdown_artifact_preview_title">Vorschau: %1$s</string>
+    <plurals name="markdown_artifact_requests_blocked">
+        <item quantity="one">%1$d Anfrage blockiert</item>
+        <item quantity="other">%1$d Anfragen blockiert</item>
+    </plurals>
+    <string name="markdown_artifact_too_large">Zu groß für die Vorschau (%1$s; das Limit liegt bei %2$s).</string>
+    <string name="markdown_artifact_view_source">Quelltext anzeigen</string>
+    <string name="markdown_artifact_show_preview">Vorschau anzeigen</string>
+    <string name="markdown_artifact_stopped_tap">Die Vorschau wurde angehalten. Tippe, um sie neu zu starten.</string>
+    <string name="markdown_artifact_stopped">Die Vorschau wurde angehalten.</string>
+    <string name="markdown_artifact_run">Vorschau starten</string>
+    <string name="markdown_artifact_tap_run">Tippen, um die Vorschau zu starten</string>
+    <string name="markdown_artifact_interact">Mit der Vorschau interagieren</string>
+    <string name="markdown_artifact_tap_interact">Tippen zum Interagieren</string>
+    <string name="markdown_artifact_snapshot">Momentaufnahme von %1$s</string>
+    <string name="markdown_artifact_the_preview">die Vorschau</string>
+    <string name="markdown_artifact_full_screen">Im Vollbild öffnen</string>
+    <string name="markdown_artifact_save">Im Arbeitsbereich speichern</string>
+    <string name="markdown_artifact_saved">Im Arbeitsbereich gespeichert als %1$s</string>
+    <string name="markdown_artifact_save_failed">Speichern im Arbeitsbereich ist fehlgeschlagen.</string>
+    <string name="markdown_artifact_share_image">Als Bild teilen</string>
+    <string name="markdown_artifact_run_first">Starte zuerst die Vorschau.</string>
+    <string name="markdown_artifact_sandboxed">In der Sandbox · kein Netzwerk</string>
+    <string name="markdown_artifact_open_elsewhere">In einer anderen App öffnen</string>
+    <string name="markdown_artifact_browser_title">Im Browser öffnen?</string>
+    <string name="markdown_artifact_browser_message">Die Vorschau verlinkt auf:\n%1$s</string>
+    <string name="markdown_artifact_no_browser">Kein Browser auf diesem Gerät kann den Link öffnen.</string>
+    <string name="markdown_artifact_blocked_styles_scripts">Stile und Skripte aus dem Web sind hier blockiert</string>
+    <string name="markdown_artifact_blocked_styles">Stile aus dem Web sind hier blockiert</string>
+    <string name="markdown_artifact_blocked_scripts">Skripte aus dem Web sind hier blockiert</string>
+    <string name="markdown_artifact_blocked_other">Bilder und Schriften aus dem Web sind hier blockiert</string>
+    <string name="markdown_artifact_publish">Als Webseite veröffentlichen</string>
+</resources>

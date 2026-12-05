@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analytics_screen_title">Einblicke</string>
+    <string name="analytics_screen_subtitle">Auf diesem Telefon aus deinen Chats gezählt</string>
+    <string name="analytics_period_week">7 Tage</string>
+    <string name="analytics_period_month">30 Tage</string>
+    <string name="analytics_period_all">Gesamte Zeit</string>
+    <string name="analytics_empty_title">Noch nichts zu zählen</string>
+    <string name="analytics_empty_body">Tokenverbrauch, Antwortzeiten und Werkzeugaufrufe erscheinen hier, sobald du in diesem Zeitraum mit Al-Musaed gechattet hast.</string>
+    <string name="analytics_section_spend">Geschätzte Ausgaben</string>
+    <string name="analytics_section_spend_models">Ausgaben nach Modell</string>
+    <string name="analytics_section_spend_sources">Ausgaben nach Quelle</string>
+    <string name="analytics_section_models">Nach Modell</string>
+    <string name="analytics_section_sources">Wohin die Tokens gingen</string>
+    <string name="analytics_section_tools">Werkzeuge</string>
+    <string name="analytics_section_slowest">Langsamste Werkzeuge</string>
+    <string name="analytics_section_slowest_note">Gemessen an Aufrufen, die ohne Nachfrage bei dir liefen.</string>
+    <string name="analytics_section_chats">Aktivste Chats</string>
+    <string name="analytics_section_tasks">Geplante Aufgaben</string>
+    <string name="analytics_tokens_title">Tokens</string>
+    <string name="analytics_tokens_input">ein %1$s</string>
+    <string name="analytics_tokens_output">aus %1$s</string>
+    <string name="analytics_tokens_cached">%1$d%% aus dem Cache</string>
+    <string name="analytics_tokens_cache">Cache: %1$s gelesen · %2$s geschrieben</string>
+    <string name="analytics_tokens_cache_1h">Cache: %1$s gelesen · %2$s geschrieben (%3$s für 1 Std.)</string>
+    <string name="analytics_tokens_thinking">davon %1$s Denken</string>
+    <string name="analytics_tokens_chart_day">Tokens pro Tag, insgesamt %1$s</string>
+    <string name="analytics_tokens_chart_week">Tokens pro Woche, insgesamt %1$s</string>
+    <plurals name="analytics_tokens_caption">
+        <item quantity="one">%1$s Tokens · %2$d Anfrage</item>
+        <item quantity="other">%1$s Tokens · %2$d Anfragen</item>
+    </plurals>
+    <string name="analytics_speed_requests">Anfragen</string>
+    <string name="analytics_speed_median">Mittlere Antwortzeit</string>
+    <string name="analytics_speed_slowest">Langsamste 5 %</string>
+    <string name="analytics_speed_first_token">Erstes Token nach %1$s</string>
+    <string name="analytics_speed_first_token_slowest">Erstes Token nach %1$s · langsamste 5%% %2$s</string>
+    <string name="analytics_cost_title">Ausgaben</string>
+    <string name="analytics_cost_estimate">Schätzung</string>
+    <string name="analytics_cost_today">Heute</string>
+    <string name="analytics_cost_week">7 Tage</string>
+    <string name="analytics_cost_month">30 Tage</string>
+    <string name="analytics_cost_turn_on">Preise aktivieren</string>
+    <string name="analytics_cost_try_again">Erneut versuchen</string>
+    <string name="analytics_cost_chart_day">Geschätzte Ausgaben pro Tag, in diesem Zeitraum %1$s</string>
+    <string name="analytics_cost_chart_week">Geschätzte Ausgaben pro Woche, in diesem Zeitraum %1$s</string>
+    <plurals name="analytics_cost_row_unpriced">
+        <item quantity="one">%1$d von %2$d ohne Preis</item>
+        <item quantity="other">%1$d von %2$d ohne Preis</item>
+    </plurals>
+    <plurals name="analytics_row_requests_short">
+        <item quantity="one">%1$d Anfr.</item>
+        <item quantity="other">%1$d Anfr.</item>
+    </plurals>
+    <string name="analytics_models_via">über %1$s</string>
+    <string name="analytics_share_description">Anteil am größten Wert</string>
+    <string name="analytics_source_chat">Chat-Antworten</string>
+    <string name="analytics_source_helper">Helfer</string>
+    <string name="analytics_source_title">Chat-Titel</string>
+    <string name="analytics_source_suggestions">Antwortvorschläge</string>
+    <string name="analytics_source_compaction">Zusammenfassungen</string>
+    <string name="analytics_source_reviewer">Sicherheitsprüfer</string>
+    <string name="analytics_source_reflection">Lehren fürs Gedächtnis</string>
+    <string name="analytics_source_side_question">Nebenfragen</string>
+    <string name="analytics_source_memory_tidy">Gedächtnis aufräumen</string>
+    <string name="analytics_source_memory_suggest">Gedächtnisvorschläge</string>
+    <string name="analytics_source_other">Sonstiges</string>
+    <string name="analytics_tools_calls">Aufrufe</string>
+    <string name="analytics_tools_succeeded">Erfolgreich</string>
+    <string name="analytics_tools_failed">Fehlgeschlagen</string>
+    <string name="analytics_tools_success_rate">%1$d%%</string>
+    <plurals name="analytics_tools_chart_day">
+        <item quantity="one">Werkzeugaufrufe pro Tag: %1$d, %2$d fehlgeschlagen</item>
+        <item quantity="other">Werkzeugaufrufe pro Tag: %1$d, %2$d fehlgeschlagen</item>
+    </plurals>
+    <plurals name="analytics_tools_chart_week">
+        <item quantity="one">Werkzeugaufrufe pro Woche: %1$d, %2$d fehlgeschlagen</item>
+        <item quantity="other">Werkzeugaufrufe pro Woche: %1$d, %2$d fehlgeschlagen</item>
+    </plurals>
+    <plurals name="analytics_tools_caption">
+        <item quantity="one">%1$d Aufruf</item>
+        <item quantity="other">%1$d Aufrufe</item>
+    </plurals>
+    <plurals name="analytics_tools_caption_failed">
+        <item quantity="one">%1$d Aufruf · %2$d fehlgeschlagen</item>
+        <item quantity="other">%1$d Aufrufe · %2$d fehlgeschlagen</item>
+    </plurals>
+    <string name="analytics_tools_approvals">Genehmigungen</string>
+    <string name="analytics_tools_auto">automatisch %1$d</string>
+    <string name="analytics_tools_approved">von dir genehmigt %1$d</string>
+    <string name="analytics_tools_blocked">blockiert %1$d</string>
+    <plurals name="analytics_slow_calls">
+        <item quantity="one">%1$s · %2$d Aufruf</item>
+        <item quantity="other">%1$s · %2$d Aufrufe</item>
+    </plurals>
+    <plurals name="analytics_slow_failed">
+        <item quantity="one">%1$d fehlgeschlagen</item>
+        <item quantity="other">%1$d fehlgeschlagen</item>
+    </plurals>
+    <string name="analytics_slow_average">Ø %1$s</string>
+    <plurals name="analytics_chats_summary">
+        <item quantity="one">%1$s Tokens · %2$d Anfr. · %3$d Werkzeug</item>
+        <item quantity="other">%1$s Tokens · %2$d Anfr. · %3$d Werkzeuge</item>
+    </plurals>
+    <plurals name="analytics_tasks_runs">
+        <item quantity="one">%1$d Lauf</item>
+        <item quantity="other">%1$d Läufe</item>
+    </plurals>
+    <string name="analytics_tasks_last_run">zuletzt %1$s</string>
+    <string name="analytics_tasks_paused">Pausiert</string>
+    <string name="analytics_tasks_removed">Entfernt</string>
+    <string name="analytics_chart_week_of">Woche vom %1$s</string>
+    <string name="analytics_chart_today">Heute</string>
+    <string name="analytics_cost_unknown">Unbekannt</string>
+    <string name="analytics_cost_note_fetching">Preise werden von models.dev abgerufen…</string>
+    <string name="analytics_cost_note_off">Die Ausgaben werden anhand der öffentlichen Preisliste von models.dev geschätzt, die ausgeschaltet ist. Beim Einschalten wird die Liste heruntergeladen (etwa 0,6 MB, höchstens einmal am Tag); es wird nichts über dich oder deine Chats gesendet.</string>
+    <string name="analytics_cost_note_failed">Die Preise konnten nicht von models.dev heruntergeladen werden. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="analytics_cost_note_not_loaded">Die Preise von models.dev sind noch nicht geladen, daher sind die Ausgaben unbekannt.</string>
+    <string name="analytics_cost_note_no_price">models.dev nennt keinen Preis für die verwendeten Modelle, daher sind die Ausgaben unbekannt.</string>
+    <plurals name="analytics_cost_note_unpriced">
+        <item quantity="one">Nach den Preisen von models.dev. %1$d von %2$d Anfrage in 30 Tagen hatte keinen Preis, daher sind mit + markierte Summen mindestens so hoch.</item>
+        <item quantity="other">Nach den Preisen von models.dev. %1$d von %2$d Anfragen in 30 Tagen hatten keinen Preis, daher sind mit + markierte Summen mindestens so hoch.</item>
+    </plurals>
+    <string name="analytics_cost_note_priced">Nach den Listenpreisen von models.dev; die Rechnung deines Anbieters kann abweichen.</string>
+    <string name="analytics_locked_chat">Gesperrter Chat</string>
+    <string name="analytics_section_picks">Deine Auswahl</string>
+    <string name="analytics_picks_note">Aus „Modelle vergleichen“ in Chats: wie oft du die Antwort eines Modells behalten hast. Nur auf diesem Telefon gespeichert, nie irgendwohin gesendet.</string>
+    <string name="analytics_picks_row_description">%1$s: %2$d behalten, %3$s: %4$d behalten</string>
+    <string name="analytics_updating">Wird aktualisiert…</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_screen_title">Aktivität</string>
+    <string name="activity_top_open_chat">Chat öffnen</string>
+    <plurals name="activity_top_status_chat">
+        <item quantity="one">%1$d Aktion in diesem Chat</item>
+        <item quantity="other">%1$d Aktionen in diesem Chat</item>
+    </plurals>
+    <plurals name="activity_top_status_today">
+        <item quantity="one">%1$d Aktion heute</item>
+        <item quantity="other">%1$d Aktionen heute</item>
+    </plurals>
+    <plurals name="activity_top_status_today_failed">
+        <item quantity="one">%1$d Aktion heute · %2$d fehlgeschlagen</item>
+        <item quantity="other">%1$d Aktionen heute · %2$d fehlgeschlagen</item>
+    </plurals>
+    <string name="activity_empty_nothing_title">Noch nichts</string>
+    <string name="activity_empty_chat_title">Keine Aktionen in diesem Chat</string>
+    <string name="activity_empty_message">Jedes Werkzeug, das der Agent benutzt, wird hier festgehalten: was er ausgeführt hat, ob du es genehmigt hast und was passiert ist.</string>
+    <string name="activity_no_results_period_title">Nichts in diesem Zeitraum</string>
+    <string name="activity_no_results_filtered_title">Keine passenden Aktionen</string>
+    <string name="activity_no_results_message">Wähle einen größeren Zeitraum oder weniger Filter.</string>
+    <string name="activity_no_results_clear">Filter löschen</string>
+    <string name="activity_list_load_older">Ältere Aktivität laden</string>
+    <string name="activity_filters_search_chat">Aktionen dieses Chats durchsuchen</string>
+    <string name="activity_filters_search_all">Aktionen und Chats durchsuchen</string>
+    <string name="activity_filters_task">Diese Aufgabe · %1$s</string>
+    <string name="activity_filters_range_today">Heute</string>
+    <string name="activity_filters_range_week">7 Tage</string>
+    <string name="activity_filters_range_all">Alle</string>
+    <string name="activity_filters_kind_files">Dateien</string>
+    <string name="activity_filters_kind_web">Web</string>
+    <string name="activity_filters_kind_linux">Linux &amp; SSH</string>
+    <string name="activity_filters_kind_memory">Gedächtnis</string>
+    <string name="activity_filters_kind_phone">Telefon</string>
+    <string name="activity_filters_kind_connectors">Konnektoren</string>
+    <string name="activity_filters_kind_agent">Helfer &amp; Pläne</string>
+    <string name="activity_filters_status_failed">Fehlgeschlagen</string>
+    <string name="activity_filters_status_approved">Von dir genehmigt</string>
+    <string name="activity_filters_status_declined">Abgelehnt</string>
+    <string name="activity_filters_status_blocked">Blockiert</string>
+    <string name="activity_filters_status_reviewer">Prüfer</string>
+    <string name="activity_day_today">Heute</string>
+    <string name="activity_day_yesterday">Gestern</string>
+    <plurals name="activity_run_show_earlier">
+        <item quantity="one">%1$d frühere Aktion anzeigen</item>
+        <item quantity="other">%1$d frühere Aktionen anzeigen</item>
+    </plurals>
+    <string name="activity_run_view_all">Alle in diesem Chat anzeigen</string>
+    <string name="activity_run_open_chat">Chat öffnen</string>
+    <string name="activity_run_collapse">Einklappen</string>
+    <string name="activity_run_expand">Ausklappen</string>
+    <plurals name="activity_run_actions">
+        <item quantity="one">%1$d Aktion</item>
+        <item quantity="other">%1$d Aktionen</item>
+    </plurals>
+    <plurals name="activity_run_failed">
+        <item quantity="one">%1$d fehlgeschlagen</item>
+        <item quantity="other">%1$d fehlgeschlagen</item>
+    </plurals>
+    <plurals name="activity_run_approvals">
+        <item quantity="one">%1$d Genehmigung</item>
+        <item quantity="other">%1$d Genehmigungen</item>
+    </plurals>
+    <string name="activity_run_last">Zuletzt: %1$s</string>
+    <string name="activity_decision_failed">Fehlgeschlagen</string>
+    <string name="activity_decision_approved">Genehmigt</string>
+    <string name="activity_decision_reviewer_allowed">Vom Prüfer erlaubt</string>
+    <string name="activity_decision_remembered_allowed">Gemerkte Genehmigung</string>
+    <string name="activity_decision_declined">Abgelehnt</string>
+    <string name="activity_decision_blocked">Blockiert</string>
+    <string name="activity_decision_reviewer_blocked">Vom Prüfer blockiert</string>
+    <string name="activity_decision_invalid">Ungültig</string>
+    <string name="activity_decision_automatic">Automatisch ausgeführt</string>
+    <string name="activity_detail_subtitle">%1$s · %2$s</string>
+    <string name="activity_detail_open_chat">Chat öffnen</string>
+    <string name="activity_detail_in_chat">In „%1$s“</string>
+    <string name="activity_detail_arguments">Argumente</string>
+    <string name="activity_detail_error">Fehler</string>
+    <string name="activity_detail_result">Ergebnis</string>
+    <string name="activity_detail_empty">(leer)</string>
+    <string name="activity_deleted_chat">Gelöschter Chat</string>
+    <string name="activity_helper_chat">Helfer %1$s · %2$s</string>
+    <string name="activity_helper_chat_untyped">Helfer · %1$s</string>
+    <string name="activity_decision_proposed">Vorgeschlagen</string>
+</resources>
