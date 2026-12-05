@@ -1,4 +1,4 @@
-@file:Suppress("MagicNumber", "CyclomaticComplexMethod", "LongMethod", "MatchingDeclarationName", "ThrowsCount")
+@file:Suppress("MagicNumber", "CyclomaticComplexMethod", "LongMethod", "MatchingDeclarationName", "ThrowsCount", "ReturnCount")
 
 package dev.locus.core.agent.integrations
 

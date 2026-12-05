@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package dev.locus.core.agent.integrations
 
 import dev.locus.core.agent.ToolException
