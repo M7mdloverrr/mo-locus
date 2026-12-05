@@ -130,11 +130,11 @@ class ChatItemsTest {
 
     @Test
     fun `while the agent works the composer says the message goes into the task`() {
-        assertEquals("Tell Locus while it works…", composerPlaceholder(testResources, asking = false, answering = false, running = true, planMode = false, idle = "Message Locus"))
-        assertEquals("Type your answer…", composerPlaceholder(testResources, asking = false, answering = true, running = true, planMode = false, idle = "Message Locus"))
-        assertEquals("Ask a side question…", composerPlaceholder(testResources, asking = true, answering = false, running = true, planMode = false, idle = "Message Locus"))
-        assertEquals("Describe the task; Locus plans first", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = true, idle = "Message Locus"))
-        assertEquals("Message Locus", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = false, idle = "Message Locus"))
+        assertEquals("Tell Al-Musaed while it works…", composerPlaceholder(testResources, asking = false, answering = false, running = true, planMode = false, idle = "Message Al-Musaed"))
+        assertEquals("Type your answer…", composerPlaceholder(testResources, asking = false, answering = true, running = true, planMode = false, idle = "Message Al-Musaed"))
+        assertEquals("Ask a side question…", composerPlaceholder(testResources, asking = true, answering = false, running = true, planMode = false, idle = "Message Al-Musaed"))
+        assertEquals("Describe the task; Al-Musaed plans first", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = true, idle = "Message Al-Musaed"))
+        assertEquals("Message Al-Musaed", composerPlaceholder(testResources, asking = false, answering = false, running = false, planMode = false, idle = "Message Al-Musaed"))
     }
 
     @Test

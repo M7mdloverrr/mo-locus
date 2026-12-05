@@ -197,8 +197,8 @@ class LinuxEngineTextTest {
             val rt = report.runtime
             if (!rt.prootPresent || !rt.prootExecutable || !rt.loaderPresent) out += Check(
                 "runtime", "Linux runtime is missing", HealthLevel.Problem,
-                "This copy of Locus can't run its Linux runtime (proot${if (!rt.prootPresent) " isn't there" else if (!rt.loaderPresent) "'s loader isn't there" else " can't be executed"}). " +
-                    "Reinstall Locus from the same source.",
+                "This copy of Al-Musaed can't run its Linux runtime (proot${if (!rt.prootPresent) " isn't there" else if (!rt.loaderPresent) "'s loader isn't there" else " can't be executed"}). " +
+                    "Reinstall Al-Musaed from the same source.",
             )
             report.roundTrip?.let { trip ->
                 out += when {
@@ -229,7 +229,7 @@ class LinuxEngineTextTest {
             }
             report.memory?.let { m ->
                 out += if (LinuxHealth.isLowMemory(m)) {
-                    Check("memory", "Phone is low on memory", HealthLevel.Warning, "${LinuxHealth.bytes(m.availableBytes)} available. Android may stop Linux programs, especially while Locus is in the background.")
+                    Check("memory", "Phone is low on memory", HealthLevel.Warning, "${LinuxHealth.bytes(m.availableBytes)} available. Android may stop Linux programs, especially while Al-Musaed is in the background.")
                 } else {
                     Check("memory", "Enough memory", HealthLevel.Ok, "${LinuxHealth.bytes(m.availableBytes)} of ${LinuxHealth.bytes(m.totalBytes)} available; Linux programs use ${LinuxHealth.bytes(report.guestRssBytes)}.")
                 }
@@ -242,11 +242,11 @@ class LinuxEngineTextTest {
                     p.monitorOff == true -> Check("phantom", "Background limit is off", HealthLevel.Ok, "Child process restrictions are turned off, so Android won't stop Linux for that reason.")
                     killed || report.processes.size >= LinuxHealth.PROCESS_WARNING -> Check(
                         "phantom", "Android may stop Linux in the background", HealthLevel.Warning,
-                        (report.lastKill?.let { "Android stopped ${it.what.replaceFirstChar(Char::lowercase)} while Locus was in the background. " }.orEmpty()) +
-                            "Android 12+ stops apps' extra processes (${report.processes.size} running for Locus now). You can turn this off.",
+                        (report.lastKill?.let { "Android stopped ${it.what.replaceFirstChar(Char::lowercase)} while Al-Musaed was in the background. " }.orEmpty()) +
+                            "Android 12+ stops apps' extra processes (${report.processes.size} running for Al-Musaed now). You can turn this off.",
                         "How to fix",
                     )
-                    else -> Check("phantom", "Background limit is on", HealthLevel.Ok, "Android 12+ may stop Linux programs while Locus is in the background${if (p.monitorOff == null) " (this phone doesn't let Locus check the setting)" else ""}.", "How to fix")
+                    else -> Check("phantom", "Background limit is on", HealthLevel.Ok, "Android 12+ may stop Linux programs while Al-Musaed is in the background${if (p.monitorOff == null) " (this phone doesn't let Al-Musaed check the setting)" else ""}.", "How to fix")
                 }
             }
             if (!integrity.resolvConfOk) out += Check("dns-config", "No DNS server set", HealthLevel.Problem, "Linux's /etc/resolv.conf names no nameserver, so it can't reach the internet.", "Reset DNS")
@@ -269,10 +269,10 @@ class LinuxEngineTextTest {
             return when (s.state) {
                 LinuxEnvironment.ServiceState.Running -> null
                 LinuxEnvironment.ServiceState.Crashed -> Check(id, "“${s.name}” crashed", HealthLevel.Problem, "It exited with ${LinuxHealth.exitDescription(s.exitCode)}. Its log may say why; ask the agent to check it.", "Restart")
-                LinuxEnvironment.ServiceState.KilledByAndroid -> Check(id, "Android stopped “${s.name}”", HealthLevel.Warning, "It was killed while Locus was in the background (phantom process limit).", "Restart")
+                LinuxEnvironment.ServiceState.KilledByAndroid -> Check(id, "Android stopped “${s.name}”", HealthLevel.Warning, "It was killed while Al-Musaed was in the background (phantom process limit).", "Restart")
                 LinuxEnvironment.ServiceState.StoppedByRestart, LinuxEnvironment.ServiceState.Finished -> if (s.autostart) Check(
                     id, "“${s.name}” isn't running", HealthLevel.Warning,
-                    "It's set to start when Locus opens, but it isn't running. Start it, or turn off Start when Locus opens under Services.", "Start",
+                    "It's set to start when Al-Musaed opens, but it isn't running. Start it, or turn off Start when Al-Musaed opens under Services.", "Start",
                 ) else null
             }
         }

@@ -66,7 +66,7 @@ class LocalizedFormatsTest {
         val md = plain(export())
         assertTrue(md.startsWith("# Fibonacci\n\n_31 de octubre de 2026, 12:00 · exportado desde Locus_\n"), md)
         assertTrue("**Tú:**\n\nWrite fib\n\nAdjuntos: `notes.txt`" in md, md)
-        assertTrue("**Locus:**\n\n- ${ran()}\n- Escribir en la página (no se ejecutó)\n\nHere it is." in md, md)
+        assertTrue("**Al-Musaed:**\n\n- ${ran()}\n- Escribir en la página (no se ejecutó)\n\nHere it is." in md, md)
         assertFalse("Ran " in md || "You:" in md || "Attached" in md, md)
         assertFalse("hunter2" in md, "what was typed into a page stays out in every language")
         assertEquals("Chat", export(title = " ").lineSequence().first().removePrefix("# "))

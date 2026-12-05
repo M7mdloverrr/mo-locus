@@ -40,7 +40,7 @@ class BackupSettingsTest {
         val other = backupFailure(java.io.IOException("EIO"))
         assertNull(other.link)
         assertEquals(
-            "Backup failed: Locus couldn't write the file. Try again, or save it in another folder. Delete the incomplete file where you saved it.",
+            "Backup failed: Al-Musaed couldn't write the file. Try again, or save it in another folder. Delete the incomplete file where you saved it.",
             other.text.asString(res),
         )
         assertEquals("1 entry", sectionSummary(res, "vault", 1, 0))

@@ -42,7 +42,7 @@ class EngineTextTest {
             StorageArea.Linux to ("Linux" to "Alpine Linux, its packages and its caches."),
             StorageArea.Models to ("On-device models" to "LiteRT and GGUF models, and unfinished downloads."),
             StorageArea.Browser to ("Browser data" to "The agent browser's cookies, sign-ins and page cache."),
-            StorageArea.Caches to ("Caches" to "Temporary files Locus makes again when needed."),
+            StorageArea.Caches to ("Caches" to "Temporary files Al-Musaed makes again when needed."),
             StorageArea.Logs to ("Logs" to "Diagnostics entries on this phone."),
             StorageArea.AgentHome to ("Memory, skills and settings" to "What the agent learned, your skills and connectors, settings and saved keys."),
         )
@@ -72,11 +72,11 @@ class EngineTextTest {
         assertEquals("The integrity check (quick_check) found no problems.", SelfTestRules.database(emptyList(), null).detail.en())
         val problems = listOf("row 3 missing from index idx_messages", "wrong # of entries")
         assertEquals(
-            "The integrity check found 2 problems: ${problems.joinToString("; ")}. Save a backup in Settings → Backup & restore while Locus still reads your chats.",
+            "The integrity check found 2 problems: ${problems.joinToString("; ")}. Save a backup in Settings → Backup & restore while Al-Musaed still reads your chats.",
             SelfTestRules.database(problems, null).detail.en(),
         )
         assertEquals(
-            "The integrity check found 1 problem: x. Save a backup in Settings → Backup & restore while Locus still reads your chats.",
+            "The integrity check found 1 problem: x. Save a backup in Settings → Backup & restore while Al-Musaed still reads your chats.",
             SelfTestRules.database(listOf("x"), null).detail.en(),
         )
 
@@ -93,7 +93,7 @@ class EngineTextTest {
 
         assertEquals("On. Approvals, questions and finished tasks can reach you.", SelfTestRules.notifications(true, true).detail.en())
         assertEquals(
-            "Off. While Locus isn't on screen, approvals and questions wait unseen and scheduled tasks can't tell you they're done.",
+            "Off. While Al-Musaed isn't on screen, approvals and questions wait unseen and scheduled tasks can't tell you they're done.",
             SelfTestRules.notifications(false, true).detail.en(),
         )
 

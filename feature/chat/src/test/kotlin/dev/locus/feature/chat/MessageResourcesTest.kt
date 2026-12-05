@@ -23,7 +23,7 @@ class MessageResourcesTest {
     }
 
     @Test fun `a queued message and the side question card say what happens to them`() {
-        assertEquals("Locus reads this after the current step", testResources.getString(R.string.chat_screen_queued_running))
+        assertEquals("Al-Musaed reads this after the current step", testResources.getString(R.string.chat_screen_queued_running))
         assertEquals("Not sent yet", testResources.getString(R.string.chat_screen_queued_idle))
         assertEquals("Not added to the chat. The task keeps going.", testResources.getString(R.string.chat_side_caption_running))
         assertEquals("Not added to the chat.", testResources.getString(R.string.chat_side_caption))
@@ -50,7 +50,7 @@ class MessageResourcesTest {
     }
 
     @Test fun `sentences join the way English writes them`() {
-        assertEquals("Locus stopped. Nothing was sent.", testResources.joinSentences(listOf("Locus stopped.", "Nothing was sent.")))
+        assertEquals("Al-Musaed stopped. Nothing was sent.", testResources.joinSentences(listOf("Al-Musaed stopped.", "Nothing was sent.")))
         assertEquals("", testResources.joinSentences(emptyList()))
     }
 
