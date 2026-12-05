@@ -41,8 +41,8 @@ sealed interface VaultState {
 fun VaultState.userMessage(): String? = when (this) {
     VaultState.Ready -> null
     VaultState.Locked -> "Saved keys open after you unlock the phone for the first time since it restarted."
-    is VaultState.NeedsReset -> "Locus can't open your saved keys. Open Locus to reset them, or see Settings → About & privacy → Diagnostics."
-    VaultState.NotOpened, is VaultState.Unavailable -> "Locus can't open your saved keys right now. Try again in a moment; details are in Settings → About & privacy → Diagnostics."
+    is VaultState.NeedsReset -> "Al-Musaed can't open your saved keys. Open Al-Musaed to reset them, or see Settings → About & privacy → Diagnostics."
+    VaultState.NotOpened, is VaultState.Unavailable -> "Al-Musaed can't open your saved keys right now. Try again in a moment; details are in Settings → About & privacy → Diagnostics."
 }
 
 /**
@@ -226,7 +226,7 @@ class VaultKeys internal constructor(
             DiagnosticsLog.Kind.STORAGE,
             "Saved keys were reset",
             "You chose Reset. The old keyset and vault file were kept as copies (.invalid.$at), and the old Keystore key " +
-                "\"$oldAlias\" was kept. Locus tries them again at each start.",
+                "\"$oldAlias\" was kept. Al-Musaed tries them again at each start.",
         )
         aead = null
         lastAttempt = null

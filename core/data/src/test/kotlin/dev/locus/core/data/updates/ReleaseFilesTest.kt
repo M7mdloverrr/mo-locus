@@ -52,7 +52,7 @@ class ReleaseFilesTest {
     @Test fun `the fixture parses with the fields the check uses`() {
         assertEquals("v0.1.5", release.tag)
         assertEquals("0.1.5", release.version)
-        assertEquals("Al-Musaed v0.1.5", release.name)
+        assertEquals("Locus v0.1.5", release.name)
         assertFalse(release.draft)
         assertFalse(release.prerelease)
         assertEquals("https://github.com/springmusk026/locus/releases/tag/v0.1.5", release.htmlUrl)
@@ -130,7 +130,7 @@ class ReleaseFilesTest {
 
     private val installed = ApkCheck.Facts("dev.locus", 53, setOf("key"))
 
-    @Test fun `a newer Al-Musaed signed with the same key passes`() {
+    @Test fun `a newer Locus signed with the same key passes`() {
         assertEquals(ApkCheck.Verdict.OK, ApkCheck.verdict(installed, ApkCheck.Facts("dev.locus", 63, setOf("key"))))
     }
 
@@ -147,7 +147,7 @@ class ReleaseFilesTest {
         assertEquals(ApkCheck.Verdict.OK, ApkCheck.verdict(installed, rotated))
     }
 
-    @Test fun `stores that update Al-Musaed themselves are recognised, sideloads aren't`() {
+    @Test fun `stores that update Locus themselves are recognised, sideloads aren't`() {
         assertEquals("F-Droid", StoreInstallers.nameOf("org.fdroid.fdroid"))
         assertEquals("Obtainium", StoreInstallers.nameOf("dev.imranr.obtainium"))
         assertNull(StoreInstallers.nameOf("com.google.android.packageinstaller"))

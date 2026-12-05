@@ -169,13 +169,13 @@ internal object DataStoreModule {
  */
 object StoreNotices {
     const val VAULT_RESET =
-        "Locus couldn't unlock your saved keys (API keys, passwords and sign-ins), so they were cleared. " +
+        "Al-Musaed couldn't unlock your saved keys (API keys, passwords and sign-ins), so they were cleared. " +
             "Enter them again in Settings. Details are in Settings → About & privacy → Diagnostics."
     const val SETTINGS_RESET =
-        "Locus couldn't read its settings file, so settings were reset to the defaults. A copy of the old file was kept. " +
+        "Al-Musaed couldn't read its settings file, so settings were reset to the defaults. A copy of the old file was kept. " +
             "Details are in Settings → About & privacy → Diagnostics."
     const val KEYS_RECOVERED =
-        "Locus could open the saved keys it had set aside at the last reset, and restored them. " +
+        "Al-Musaed could open the saved keys it had set aside at the last reset, and restored them. " +
             "Keys you entered since were kept. Details are in Settings → About & privacy → Diagnostics."
 }
 

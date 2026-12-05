@@ -95,7 +95,7 @@ class PublishFlowTest {
     fun `a page that would still hold a vault value can't be confirmed or published`() {
         keys.value = setOf("integration-netlify")
         // A value the scrubber doesn't find in the text but that ends up in the page: the guard still catches it.
-        vault = listOf("Locus</p>")
+        vault = listOf("Al-Musaed</p>")
         val vm = viewModel()
         vm.open(chat, PageLabels())
         vm.build()

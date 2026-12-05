@@ -33,7 +33,7 @@ fun recoverTranscript(
     val answered = history.flatMap { it.toolResults }.map { it.callId }.toSet()
     val missing = history.flatMap { m ->
         val calls = m.toolCalls
-        // The turn's first call without an audit entry: the one running when Locus was closed.
+        // The turn's first call without an audit entry: the one running when Al-Musaed was closed.
         val running = audited?.let { a -> calls.firstOrNull { it.id !in answered && it.id !in a }?.id }
         calls.filter { it.id !in answered }.map { call ->
             val text = resultFor(call) ?: when {
@@ -54,15 +54,15 @@ fun recoverTranscript(
 /** The generic answer for a call cut off by the process dying; a question left open says it wasn't answered. */
 private fun interruptedResult(call: Part.ToolCall): String =
     if (call.name == dev.locus.core.model.AgentControlTools.ASK_USER) dev.locus.core.agent.tools.AskUser.RESTARTED
-    else "Not run: Locus was closed before this ran."
+    else "Not run: Al-Musaed was closed before this ran."
 
 /** A dangling call the audit log says ran: only its result was lost. */
 internal const val RAN_BEFORE_CLOSE =
-    "Locus was closed after this ran, before its result was saved. It did run: check what it did instead of running it again."
+    "Al-Musaed was closed after this ran, before its result was saved. It did run: check what it did instead of running it again."
 
 /** The dangling call that was running when the process died: it may have taken effect. */
 internal const val CLOSED_WHILE_RUNNING =
-    "Locus was closed while this was running; it may have completed. Check before running it again."
+    "Al-Musaed was closed while this was running; it may have completed. Check before running it again."
 
 /** Tools with [Tool.endsTurn]; listed here because recovery sees only the transcript. */
 internal val TURN_ENDING_TOOLS = setOf(dev.locus.core.model.AgentControlTools.PLAN_PROPOSE)

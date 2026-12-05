@@ -162,7 +162,7 @@ class HelperModel @Inject constructor(
 
         private val SMALL_TALK = setOf(
             "hi", "hii", "hello", "hey", "heya", "hiya", "yo", "howdy", "sup", "gm", "hola", "bonjour", "hallo", "ciao", "namaste", "salut",
-            "there", "locus", "good", "morning", "afternoon", "evening", "night", "how", "are", "you", "u", "doing", "what's", "whats", "up",
+            "there", "locus", "al", "musaed", "good", "morning", "afternoon", "evening", "night", "how", "are", "you", "u", "doing", "what's", "whats", "up",
             "thanks", "thank", "thx", "ty", "ok", "okay", "cool", "nice", "great", "test", "testing", "ping",
         )
 
