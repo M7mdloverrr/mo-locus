@@ -9,7 +9,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import dev.locus.core.designsystem.CardGroup
 import dev.locus.core.designsystem.GroupDivider
 import dev.locus.core.designsystem.ListRow
@@ -17,6 +16,7 @@ import dev.locus.core.designsystem.Locus
 import dev.locus.core.designsystem.LocusIcons
 import dev.locus.core.designsystem.LocusSheet
 import dev.locus.core.designsystem.SectionLabel
+import dev.locus.core.designsystem.Spacing
 import dev.locus.core.designsystem.ThemeMode
 import dev.locus.core.designsystem.ThemePalette
 
@@ -71,7 +71,7 @@ internal fun ThemeSheet(
                     ListRow(
                         title = themePaletteName(p),
                         onClick = { onPick(mode, p) },
-                        leading = { androidx.compose.foundation.layout.Box(Modifier.size(20.dp).background(p.swatch(Locus.isDark), CircleShape)) },
+                        leading = { androidx.compose.foundation.layout.Box(Modifier.size(Spacing.xl).background(p.swatch(Locus.isDark), CircleShape)) },
                         trailing = {
                             if (p == palette) Icon(LocusIcons.Check, contentDescription = stringResource(R.string.settings_theme_selected), tint = MaterialTheme.colorScheme.primary)
                         },
