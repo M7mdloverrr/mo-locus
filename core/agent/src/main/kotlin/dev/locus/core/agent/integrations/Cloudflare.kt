@@ -407,6 +407,6 @@ private class CloudflarePagesDeploy(private val api: CloudflareApi) : Tool {
 
     private companion object {
         const val NOT_GIT_HINT = "This tool only rebuilds existing Pages projects connected to Git; it can't create a project or upload files. " +
-            "To publish a folder of built files (a new or non-Git site), use cloudflare_deploy_static. wrangler doesn't run in Locus's Linux."
+            "To publish a folder of built files (a new or non-Git site), use cloudflare_deploy_static. wrangler doesn't run in Al-Musaed's Linux."
     }
 }

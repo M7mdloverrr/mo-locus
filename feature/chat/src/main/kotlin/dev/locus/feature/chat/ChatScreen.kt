@@ -2010,7 +2010,7 @@ private fun UserBubble(
                             leadingIcon = { Icon(LocusIcons.Copy, null) },
                             onClick = {
                                 menu = false
-                                scope.launch { clipboard.setClipEntry(androidx.compose.ui.platform.ClipEntry(android.content.ClipData.newPlainText("Locus", text))) }
+                                scope.launch { clipboard.setClipEntry(androidx.compose.ui.platform.ClipEntry(android.content.ClipData.newPlainText("Al-Musaed", text))) }
                             },
                         )
                         if (!archive) {
@@ -2177,7 +2177,7 @@ private fun AssistantText(
                 stringResource(if (copied.shown) R.string.chat_screen_copied else R.string.chat_screen_copy_reply),
                 onClick = {
                     scope.launch {
-                        clipboard.setClipEntry(androidx.compose.ui.platform.ClipEntry(android.content.ClipData.newPlainText("Locus", text)))
+                        clipboard.setClipEntry(androidx.compose.ui.platform.ClipEntry(android.content.ClipData.newPlainText("Al-Musaed", text)))
                         copied.copied()
                     }
                 },

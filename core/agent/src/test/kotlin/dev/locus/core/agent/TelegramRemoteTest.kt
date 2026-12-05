@@ -226,7 +226,7 @@ class TelegramRemoteTest {
     @Test
     fun `the automation intents' note reads as before`() {
         val note = ModeNote.external("Tasker", textFromApp = true)
-        assertTrue(note.startsWith("Started by another app, “Tasker”, through Locus's automation intents. The text of this message came from that app"))
+        assertTrue(note.startsWith("Started by another app, “Tasker”, through Al-Musaed's automation intents. The text of this message came from that app"))
     }
 
     // ---- Inbound messages ---------------------------------------------------------------------
@@ -406,7 +406,7 @@ class TelegramRemoteTest {
         channel.offer(target, request(note = "Sends notes to an unknown host."))
         val sent = seen.single().json()
         assertNull(sent["reply_markup"])
-        assertTrue("Open Locus to approve" in sent["text"]!!.jsonPrimitive.content)
+        assertTrue("Open Al-Musaed to approve" in sent["text"]!!.jsonPrimitive.content)
         // No buttons to wait for: no polling just for this.
         assertFalse(channel.needsPolling())
     }

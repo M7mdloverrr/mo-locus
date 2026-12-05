@@ -278,7 +278,7 @@ class AgentHome(
         dir.mkdirs()
         val manifest = SkillManifestInference.infer(body, files)
         File(dir, "SKILL.md").writeText(skillMarkdown(name, description, body, manifest))
-        File(dir, INFERRED_FILE).writeText("Locus inferred this skill's manifest from its text.\n")
+        File(dir, INFERRED_FILE).writeText("Al-Musaed inferred this skill's manifest from its text.\n")
         files.forEach { (path, content) ->
             val target = File(dir, path).canonicalFile
             require(target.path.startsWith(dir.canonicalPath + File.separator) && !path.equals("SKILL.md", true)) { "Invalid file path $path" }
@@ -775,7 +775,7 @@ class AgentHome(
                 }
                 // A rename within agent-home: the changed version moves as it is, links unfollowed.
                 Files.move(live.toPath(), held.toPath())
-                if (set != InstructionSet.PERSONA) File(held, InstructionSeal.CHANGED_FILE).writeText("Changed outside Locus; found at ${clock()}.\n")
+                if (set != InstructionSet.PERSONA) File(held, InstructionSeal.CHANGED_FILE).writeText("Changed outside Al-Musaed; found at ${clock()}.\n")
             } else {
                 // A link, or the wrong kind of entry: nothing to review, and never followed.
                 archive(live, "${set.base(dir).name}-changed")
@@ -798,7 +798,7 @@ class AgentHome(
         val SKILL_NAME = Regex("^(?=.{1,64}$)[a-z0-9]+(-[a-z0-9]+)*$")
         val json = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true }
 
-        const val DEFAULT_NAME = "Locus"
+        const val DEFAULT_NAME = "Al-Musaed"
 
         /** The most of a project's instructions that goes into a prompt, before the budget. */
         const val PROJECT_INSTRUCTIONS_MAX = 16_000
@@ -878,7 +878,7 @@ class AgentHome(
         fun skillMarkdown(name: String, description: String, body: String, manifest: SkillManifest = SkillManifest.UNDECLARED) = buildString {
             append("---\nname: $name\ndescription: ${description.replace("\n", " ").trim()}\n")
             if (manifest.declared) {
-                append("# Inferred by Locus from what the instructions use; check it before approving.\n")
+                append("# Inferred by Al-Musaed from what the instructions use; check it before approving.\n")
                 manifest.version?.let { append("version: $it\n") }
                 append("capabilities: [${manifest.capabilities.joinToString(", ")}]\n")
                 append("network: [${manifest.network.joinToString(", ") { if (it.startsWith("*")) "\"$it\"" else it }}]\n")
@@ -1075,7 +1075,7 @@ data class Connector(
         require(local.env.size <= 32) { "Too many environment variables." }
         local.env.forEach { e ->
             require(Regex("^[A-Za-z_][A-Za-z0-9_]{0,63}$").matches(e.name)) { "Environment variable name “${e.name}” isn't valid." }
-            require(e.name.uppercase() !in RESERVED_ENV && !e.name.uppercase().startsWith("PROOT_")) { "${e.name} is set by Locus and can't be overridden." }
+            require(e.name.uppercase() !in RESERVED_ENV && !e.name.uppercase().startsWith("PROOT_")) { "${e.name} is set by Al-Musaed and can't be overridden." }
             require(e.secret.isNotBlank()) { "Name the vault secret for ${e.name}." }
         }
         require(local.env.map { it.name }.distinct().size == local.env.size) { "Each environment variable can be set once." }

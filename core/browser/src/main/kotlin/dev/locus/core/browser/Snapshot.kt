@@ -233,7 +233,7 @@ object SnapshotFormat {
             item.type?.let { add("type=$it") }
             when {
                 // Order matters: a saved login's fill, then secrets, then the user's own typing; each hides the value.
-                item.filled -> add("value=<filled by Locus>")
+                item.filled -> add("value=<filled by Al-Musaed>")
                 item.sensitive -> add(if (item.hasValue) "value=<hidden>" else "sensitive")
                 // Even if the page script sent a value along, it never reaches the model.
                 item.entered -> if (item.hasValue) add(TYPED_BY_USER)

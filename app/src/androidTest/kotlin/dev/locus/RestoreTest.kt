@@ -84,7 +84,7 @@ class RestoreTest : LocusTest() {
         assertFalse(PendingRestore.forApp(context).staged.parentFile!!.exists())
 
         launchHome()
-        compose.awaitText("Locus")
+        compose.awaitText("Al-Musaed")
         compose.waitForIdle()
         assertFalse(compose.shows("Restore didn't finish"))
     }

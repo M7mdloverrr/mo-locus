@@ -66,7 +66,7 @@ enum class SettingsDestination(val path: List<String>) {
             if (text.isNullOrBlank()) return null
             SETTINGS_PATH.findAll(text).forEach { match ->
                 val before = text.substring(0, match.range.first).trimEnd()
-                if (before.endsWith("→") && !before.endsWith("Locus →")) return@forEach
+                if (before.endsWith("→") && !before.endsWith("Al-Musaed →")) return@forEach
                 val parts = match.groupValues[1].split('→').map { it.trim().trimEnd('.', ',', ';', ':', ')').trim() }.filter { it.isNotEmpty() }
                 val found = parts.firstOrNull()?.let(::pageNamed) ?: return@forEach
                 return subPage(found, parts)

@@ -94,7 +94,7 @@ class VoiceWordsTest {
             summaryText = ApprovalLineText(ApprovalPhrase.RUN_COMMAND, "ls -la"),
         )
         assertEquals("Al-Musaed wants to: Run: ls -la. Say allow, or deny.", VoiceApprovals.askPrompt(request, english))
-        assertEquals("Locus quiere: Ejecutar: ls -la. Di permitir o rechazar.", VoiceApprovals.askPrompt(request, spanish))
+        assertEquals("Al-Musaed quiere: Ejecutar: ls -la. Di permitir o rechazar.", VoiceApprovals.askPrompt(request, spanish))
         assertEquals("Esto necesita un toque.", VoiceApprovals.tapReason(request.copy(flags = null), spanish))
     }
 

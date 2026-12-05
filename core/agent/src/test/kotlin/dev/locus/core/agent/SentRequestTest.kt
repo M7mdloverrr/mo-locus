@@ -49,7 +49,7 @@ class SentRequestTest {
         "sk-ant-api03-PROVIDERKEY0123456789abcdef",
         "ghp_ConnectorToken0123456789abcdefABCD",
         """{"access_token":"mcp-access-0123456789","refresh_token":"mcp-refresh-0123456789","token_type":"Bearer"}""",
-        "smtps://agent@example.com:app-pass-9876@smtp.example.com:465 imaps://imap.example.com:993 Locus Agent",
+        "smtps://agent@example.com:app-pass-9876@smtp.example.com:465 imaps://imap.example.com:993 Al-Musaed Agent",
         "https://ntfy.sh/my_topic-1 tk_abcdef123456",
     )
     private val scrubber = SecretScrubber(vault)

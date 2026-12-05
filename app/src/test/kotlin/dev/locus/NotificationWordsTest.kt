@@ -68,7 +68,7 @@ class NotificationWordsTest {
         assertEquals("Ejecutando un comando", AppNotificationPhrases.toolActivity(res, "run_command"))
         assertTrue(AppNotificationPhrases.toolLabel(res, "run_command", """{"command":"ls"}""") != toolLabel("run_command", """{"command":"ls"}""", done = false))
         assertTrue(AppNotificationPhrases.budgetReached(res, budgets.first()).startsWith("En pausa"))
-        assertEquals("Locus te necesita", res.getString(DataR.string.data_notif_title_needs_you))
+        assertEquals("Al-Musaed te necesita", res.getString(DataR.string.data_notif_title_needs_you))
         assertEquals("Trabajando · 2 ayudantes", res.getQuantityString(DataR.plurals.data_notif_status_helpers, 2, res.getString(DataR.string.data_notif_status_working), 2))
         assertEquals("Permitir", res.getString(DataR.string.data_notif_action_allow))
         assertEquals("Actividad del agente", res.getString(DataR.string.data_notif_channel_status))

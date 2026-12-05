@@ -137,7 +137,7 @@ class McpOAuth(private val http: HttpClient, private val now: () -> Long = Syste
         val endpoint = server.registrationEndpoint
             ?: throw McpAuthException(AgentErrorPhrase.MCP_NEEDS_PREREGISTERED_CLIENT)
         val body = buildJsonObject {
-            put("client_name", "Locus")
+            put("client_name", "Al-Musaed")
             putJsonArray("redirect_uris") { add(redirectUri) }
             putJsonArray("grant_types") { add("authorization_code"); add("refresh_token") }
             putJsonArray("response_types") { add("code") }

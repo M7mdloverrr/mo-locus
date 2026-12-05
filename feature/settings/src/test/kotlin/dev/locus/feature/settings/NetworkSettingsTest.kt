@@ -44,7 +44,7 @@ class NetworkSettingsTest {
     @Test
     fun `the draft keeps values out of the settings and asks before replacing the key header`() {
         val draft = NetworkDraft(ProviderNetwork())
-        draft.headers.add(HeaderDraft("X-Title", "Locus"))
+        draft.headers.add(HeaderDraft("X-Title", "Al-Musaed"))
         draft.headers.add(HeaderDraft("Authorization", "Bearer gw-123"))
         assertNotNull(draft.problem, "a credential header needs the explicit override")
         draft.allowAuthOverride = true
@@ -53,8 +53,8 @@ class NetworkSettingsTest {
         val network = draft.network()
         assertEquals(listOf("X-Title", "Authorization"), network.headerNames)
         assertTrue(network.allowAuthOverride)
-        assertFalse("Locus" in network.toString() || "gw-123" in network.toString())
-        assertEquals(mapOf("X-Title" to "Locus", "Authorization" to "Bearer gw-123"), draft.secrets().headerValues)
+        assertFalse("Al-Musaed" in network.toString() || "gw-123" in network.toString())
+        assertEquals(mapOf("X-Title" to "Al-Musaed", "Authorization" to "Bearer gw-123"), draft.secrets().headerValues)
         assertFalse("gw-123" in draft.secrets().toString())
     }
 

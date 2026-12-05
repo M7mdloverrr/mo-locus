@@ -18,7 +18,7 @@
     <string name="tasks_list_morning_subtitle">Cada día a las 7:00: el calendario de hoy y qué preparar</string>
     <string name="tasks_list_news_title">Resumen de noticias</string>
     <string name="tasks_list_news_subtitle">Cada día a las 7:00: artículos sin leer de tu Miniflux</string>
-    <string name="tasks_list_battery_hint">Las tareas se ejecutan en solo lectura y necesitan conexión a internet. Android puede retrasar ejecuciones y comprobaciones de eventos para ahorrar batería, y Locus pausa una ejecución mientras el teléfono está caliente o con poca batería. Lo que queda en espera se define en</string>
+    <string name="tasks_list_battery_hint">Las tareas se ejecutan en solo lectura y necesitan conexión a internet. Android puede retrasar ejecuciones y comprobaciones de eventos para ahorrar batería, y Al-Musaed pausa una ejecución mientras el teléfono está caliente o con poca batería. Lo que queda en espera se define en</string>
     <string name="tasks_feedback_open_chat">Abrir chat</string>
     <string name="tasks_row_delete_title">¿Eliminar “%1$s”?</string>
     <string name="tasks_row_delete_message_event">Deja de escuchar eventos y se borra su historial. Se conservan los chats de sus ejecuciones anteriores.</string>
@@ -41,7 +41,7 @@
     <string name="tasks_sheet_save">Guardar</string>
     <string name="tasks_sheet_create">Crear</string>
     <string name="tasks_sheet_name">Nombre</string>
-    <string name="tasks_sheet_prompt">¿Qué debe hacer Locus?</string>
+    <string name="tasks_sheet_prompt">¿Qué debe hacer Al-Musaed?</string>
     <string name="tasks_sheet_starts">Inicio</string>
     <string name="tasks_sheet_mode_schedule">Con horario</string>
     <string name="tasks_sheet_mode_event">Cuando…</string>
@@ -68,16 +68,16 @@
     <string name="tasks_trigger_source_calendar">Calendario</string>
     <string name="tasks_trigger_source_mail">Correo</string>
     <string name="tasks_trigger_source_app">App</string>
-    <string name="tasks_trigger_help_calendar">Se ejecuta antes de que empiece un evento del calendario del teléfono. Locus lee el calendario cada 15 minutos y programa una ejecución para el momento justo; Android puede retenerla unos minutos mientras el teléfono está inactivo.</string>
-    <string name="tasks_trigger_help_ntfy">Se ejecuta cuando llega un mensaje a un tema de ntfy. Cualquier cosa que pueda enviar una solicitud web puede publicar en uno (un servidor, un script, un webhook), en ntfy.sh o en tu propio servidor. Locus comprueba cada 15 minutos, o más tarde mientras el teléfono está inactivo; no mantiene ninguna conexión abierta.</string>
-    <string name="tasks_trigger_help_mail">Se ejecuta cuando llega correo al buzón propio del agente (reenvía o filtra correo hacia él). Locus busca correo nuevo cada 15 minutos, o más tarde mientras el teléfono está inactivo, y lee solo el remitente y el asunto.</string>
-    <string name="tasks_trigger_help_app">Se ejecuta cuando otra app (Tasker, Automate, un script) envía a Locus el evento indicado abajo. Llega al instante; los ajustes de automatización de Locus y la lista de abajo deciden quién puede enviarlo.</string>
+    <string name="tasks_trigger_help_calendar">Se ejecuta antes de que empiece un evento del calendario del teléfono. Al-Musaed lee el calendario cada 15 minutos y programa una ejecución para el momento justo; Android puede retenerla unos minutos mientras el teléfono está inactivo.</string>
+    <string name="tasks_trigger_help_ntfy">Se ejecuta cuando llega un mensaje a un tema de ntfy. Cualquier cosa que pueda enviar una solicitud web puede publicar en uno (un servidor, un script, un webhook), en ntfy.sh o en tu propio servidor. Al-Musaed comprueba cada 15 minutos, o más tarde mientras el teléfono está inactivo; no mantiene ninguna conexión abierta.</string>
+    <string name="tasks_trigger_help_mail">Se ejecuta cuando llega correo al buzón propio del agente (reenvía o filtra correo hacia él). Al-Musaed busca correo nuevo cada 15 minutos, o más tarde mientras el teléfono está inactivo, y lee solo el remitente y el asunto.</string>
+    <string name="tasks_trigger_help_app">Se ejecuta cuando otra app (Tasker, Automate, un script) envía a Al-Musaed el evento indicado abajo. Llega al instante; los ajustes de automatización de Al-Musaed y la lista de abajo deciden quién puede enviarlo.</string>
     <string name="tasks_trigger_when">Cuando</string>
     <string name="tasks_trigger_calendar_banner_title">Se necesita acceso al calendario</string>
-    <string name="tasks_trigger_calendar_denied">%1$s Android lo denegó; permite Calendario para Locus en los ajustes de la app.</string>
+    <string name="tasks_trigger_calendar_denied">%1$s Android lo denegó; permite Calendario para Al-Musaed en los ajustes de la app.</string>
     <string name="tasks_trigger_open_app_settings">Abrir ajustes de la app</string>
     <string name="tasks_trigger_allow_calendar">Permitir acceso al calendario</string>
-    <string name="tasks_trigger_calendar_reason">Locus necesita leer tu calendario para ver los eventos próximos.</string>
+    <string name="tasks_trigger_calendar_reason">Al-Musaed necesita leer tu calendario para ver los eventos próximos.</string>
     <string name="tasks_trigger_calendar_lead">Cuánto antes de que empiece</string>
     <string name="tasks_trigger_calendar_lead_start">Al empezar</string>
     <string name="tasks_trigger_calendar_lead_10m">10 min</string>
@@ -92,7 +92,7 @@
     <string name="tasks_trigger_ntfy_token_saved">Token de acceso (guardado)</string>
     <string name="tasks_trigger_ntfy_token_optional">Token de acceso (opcional)</string>
     <string name="tasks_trigger_ntfy_token_keep">Déjalo vacío para conservarlo</string>
-    <string name="tasks_trigger_ntfy_token_help">Se guarda en la bóveda cifrada de Locus y solo se envía a este servidor.</string>
+    <string name="tasks_trigger_ntfy_token_help">Se guarda en la bóveda cifrada de Al-Musaed y solo se envía a este servidor.</string>
     <string name="tasks_trigger_ntfy_token_remove">Quitar el token guardado</string>
     <string name="tasks_trigger_ntfy_priority">Prioridad mínima</string>
     <string name="tasks_trigger_ntfy_priority_any">Cualquiera</string>
@@ -143,7 +143,7 @@
         <item quantity="other">Lo que llegó a “%1$s” y qué hizo. Se conservan los últimos %2$d eventos.</item>
     </plurals>
     <string name="tasks_history_empty_app">Aún no hay nada. Los eventos aparecen aquí cuando otra app los envía, inicien o no una ejecución.</string>
-    <string name="tasks_history_empty">Aún no hay nada. Los eventos aparecen aquí cuando Locus los encuentra, inicien o no una ejecución.</string>
+    <string name="tasks_history_empty">Aún no hay nada. Los eventos aparecen aquí cuando Al-Musaed los encuentra, inicien o no una ejecución.</string>
     <string name="tasks_history_event_done">%1$s · completado</string>
     <string name="tasks_history_event_failed">%1$s · con error</string>
     <string name="tasks_history_event_stopped">%1$s · detenido</string>
@@ -157,8 +157,8 @@
     <string name="tasks_reminders_title">Recordatorios</string>
     <string name="tasks_reminders_cancel">Cancelar recordatorio: %1$s</string>
     <string name="tasks_reminders_clear">Borrar recordatorio: %1$s</string>
-    <string name="tasks_reminders_note">Un recordatorio es una notificación de Locus; al mostrarse no se ejecuta nada.</string>
-    <string name="tasks_reminders_note_inexact">Un recordatorio es una notificación de Locus; al mostrarse no se ejecuta nada. Sin precisión exacta (Ajustes → Teléfono) puede aparecer hasta 10 minutos tarde.</string>
+    <string name="tasks_reminders_note">Un recordatorio es una notificación de Al-Musaed; al mostrarse no se ejecuta nada.</string>
+    <string name="tasks_reminders_note_inexact">Un recordatorio es una notificación de Al-Musaed; al mostrarse no se ejecuta nada. Sin precisión exacta (Ajustes → Teléfono) puede aparecer hasta 10 minutos tarde.</string>
     <string name="tasks_reminders_shown">Mostrado a las %1$s</string>
     <string name="tasks_reminders_today">Hoy %1$s</string>
     <string name="tasks_reminders_tomorrow">Mañana %1$s</string>
@@ -210,6 +210,6 @@
     <string name="tasks_test_unmatched">La prueba no coincidió con “%1$s”.</string>
     <string name="tasks_test_unmatched_reason">La prueba no coincidió con “%1$s”: %2$s.</string>
     <string name="tasks_test_matched">La prueba coincidió: “%1$s” está empezando.</string>
-    <string name="tasks_test_matched_failed">La prueba coincidió, pero Locus no pudo iniciar la ejecución.</string>
+    <string name="tasks_test_matched_failed">La prueba coincidió, pero Al-Musaed no pudo iniciar la ejecución.</string>
     <string name="tasks_test_recorded">La prueba se registró: %1$s.</string>
 </resources>

@@ -190,7 +190,7 @@ object Telegram {
 
     private fun explain(status: Int, description: String, retryAfter: Long?): String = when {
         status == 401 || status == 404 -> "Telegram rejected the bot token. Check it in Settings → Integrations → Telegram."
-        status == 409 -> "This bot is set up with a webhook elsewhere, so Locus can't read its messages. Use a bot made just for Locus, or remove the webhook."
+        status == 409 -> "This bot is set up with a webhook elsewhere, so Al-Musaed can't read its messages. Use a bot made just for Al-Musaed, or remove the webhook."
         status == 429 -> "Telegram rate limit reached" + (retryAfter?.let { "; try again in $it seconds." } ?: ".")
         status == 403 || description.contains("chat not found", ignoreCase = true) ->
             "Telegram can't reach that chat ($description). Open the bot in Telegram, press Start, and check the chat in Settings → Integrations → Telegram."

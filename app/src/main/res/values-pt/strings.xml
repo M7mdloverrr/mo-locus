@@ -3,17 +3,17 @@
     <string name="locale_name">Português (Brasil)</string>
     <string name="shortcut_new_chat">Novo chat</string>
     <string name="shortcut_voice">Voz</string>
-    <string name="shortcut_voice_long">Falar com o Locus (modo de voz)</string>
+    <string name="shortcut_voice_long">Falar com o Al-Musaed (modo de voz)</string>
     <string name="shortcut_workspace">Espaço de trabalho</string>
-    <string name="tile_ask">Perguntar ao Locus</string>
-    <string name="process_text_label">Perguntar ao Locus</string>
-    <string name="automation_label">Automação do Locus</string>
-    <string name="permission_run_task_label">iniciar tarefas do Locus</string>
-    <string name="permission_run_task_description">Permite que o app peça ao Locus para iniciar chats, fluxos de trabalho e tarefas agendadas. Eles rodam com suas aprovações de sempre, e o Locus trata o que o app envia como não confiável.</string>
-    <string name="widget_label">Status do Locus</string>
-    <string name="widget_description">O que o Locus está fazendo, aprovações pendentes, a última tarefa agendada e Perguntar ao Locus</string>
-    <string name="widget_ask">Perguntar ao Locus</string>
-    <string name="widget_usage_label">Uso do Locus</string>
+    <string name="tile_ask">Perguntar ao Al-Musaed</string>
+    <string name="process_text_label">Perguntar ao Al-Musaed</string>
+    <string name="automation_label">Automação do Al-Musaed</string>
+    <string name="permission_run_task_label">iniciar tarefas do Al-Musaed</string>
+    <string name="permission_run_task_description">Permite que o app peça ao Al-Musaed para iniciar chats, fluxos de trabalho e tarefas agendadas. Eles rodam com suas aprovações de sempre, e o Al-Musaed trata o que o app envia como não confiável.</string>
+    <string name="widget_label">Status do Al-Musaed</string>
+    <string name="widget_description">O que o Al-Musaed está fazendo, aprovações pendentes, a última tarefa agendada e Perguntar ao Al-Musaed</string>
+    <string name="widget_ask">Perguntar ao Al-Musaed</string>
+    <string name="widget_usage_label">Uso do Al-Musaed</string>
     <string name="widget_usage_description">Gasto e tokens de hoje em todos os seus provedores, e o orçamento da tarefa em andamento</string>
     <!-- What the widgets say (LocusWidget, LocusUsageWidget; WidgetWords). -->
     <string name="widget_idle">Inativo</string>
@@ -43,7 +43,7 @@
     <string name="widget_run_done">Concluída</string>
     <string name="widget_run_failed">Falhou</string>
     <string name="widget_run_stopped">Interrompida</string>
-    <string name="widget_run_hidden">Abra o Locus para ler.</string>
+    <string name="widget_run_hidden">Abra o Al-Musaed para ler.</string>
     <string name="widget_next">Próxima: %1$s · %2$s</string>
     <string name="widget_next_untitled">Próxima tarefa: %1$s</string>
     <string name="widget_time_tomorrow">amanhã %1$s</string>
@@ -70,37 +70,37 @@
     <string name="widget_usage_of_tokens">%1$s de %2$s tokens</string>
     <string name="widget_usage_of">%1$s de %2$s</string>
     <string name="widget_usage_parts">%1$s · %2$s</string>
-    <string name="assist_label">Locus</string>
+    <string name="assist_label">Al-Musaed</string>
     <string name="app_restore_unfinished_title">A restauração não foi concluída</string>
     <string name="app_restore_tasks_off_title">As tarefas agendadas estão desativadas</string>
-    <string name="app_integrity_title">As configurações foram alteradas fora do Locus</string>
+    <string name="app_integrity_title">As configurações foram alteradas fora do Al-Musaed</string>
     <string name="app_storage_keys_locked_title">Digite suas chaves salvas de novo</string>
     <string name="app_storage_keys_restored_title">Chaves salvas restauradas</string>
     <string name="app_storage_reset_title">As configurações foram redefinidas</string>
     <string name="app_keys_reset_title">Não é possível abrir as chaves salvas</string>
     <string name="app_keys_reset_action">Redefinir</string>
-    <string name="app_keys_reset_message">O Locus não consegue abrir suas chaves salvas. Isso pode acontecer depois de trocar o bloqueio de tela ou restaurar o telefone. Redefinir e digitar as chaves de novo? (Uma cópia é mantida caso seja possível recuperá-las.)</string>
+    <string name="app_keys_reset_message">O Al-Musaed não consegue abrir suas chaves salvas. Isso pode acontecer depois de trocar o bloqueio de tela ou restaurar o telefone. Redefinir e digitar as chaves de novo? (Uma cópia é mantida caso seja possível recuperá-las.)</string>
     <string name="app_keys_reset_failed">A redefinição não abriu chaves novas. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
     <string name="app_restore_rolled_back">A restauração do backup não terminou; seus dados e chaves salvas continuam como estavam. Tente de novo em Configurações → Backup e restauração.</string>
-    <string name="app_restore_retrying">A restauração do backup não terminou, e alguns dos seus dados ainda não puderam ser recuperados. O Locus tenta de novo na próxima vez que iniciar. Reinicie o Locus antes de restaurar de novo.</string>
-    <string name="app_restore_tasks_failed">Suas tarefas agendadas não puderam ser configuradas de novo após a restauração (%1$s). Elas não vão rodar até isso acontecer; o Locus tenta de novo na próxima vez que iniciar.</string>
+    <string name="app_restore_retrying">A restauração do backup não terminou, e alguns dos seus dados ainda não puderam ser recuperados. O Al-Musaed tenta de novo na próxima vez que iniciar. Reinicie o Al-Musaed antes de restaurar de novo.</string>
+    <string name="app_restore_tasks_failed">Suas tarefas agendadas não puderam ser configuradas de novo após a restauração (%1$s). Elas não vão rodar até isso acontecer; o Al-Musaed tenta de novo na próxima vez que iniciar.</string>
     <plurals name="app_share_failures_title" tools:ignore="ImpliedQuantity">
         <item quantity="one">Um arquivo compartilhado não foi importado</item>
         <item quantity="many">%1$d arquivos compartilhados não foram importados</item>
         <item quantity="other">%1$d arquivos compartilhados não foram importados</item>
     </plurals>
-    <string name="app_automation_off_title">Permitir que outros apps iniciem tarefas do Locus?</string>
+    <string name="app_automation_off_title">Permitir que outros apps iniciem tarefas do Al-Musaed?</string>
     <string name="app_automation_turn_on">Ativar</string>
-    <string name="app_automation_off_message">%1$s pediu ao Locus para %2$s. A automação está desativada, então os apps não podem iniciar tarefas do Locus. Ative-a para analisar este pedido; você pode desativá-la de novo em Configurações → Automação.</string>
+    <string name="app_automation_off_message">%1$s pediu ao Al-Musaed para %2$s. A automação está desativada, então os apps não podem iniciar tarefas do Al-Musaed. Ative-a para analisar este pedido; você pode desativá-la de novo em Configurações → Automação.</string>
     <string name="app_automation_request_title">Permitir este pedido?</string>
     <string name="app_automation_from">De %1$s</string>
     <string name="app_automation_run_once">Executar uma vez</string>
-    <string name="app_automation_asked">%1$s pediu ao Locus para %2$s.</string>
-    <string name="app_automation_note">Roda em um novo chat com suas aprovações de sempre. O Locus trata o que o app enviou como não confiável, então tudo que enviar ou alterar algo fora do telefone pergunta a você antes.</string>
+    <string name="app_automation_asked">%1$s pediu ao Al-Musaed para %2$s.</string>
+    <string name="app_automation_note">Roda em um novo chat com suas aprovações de sempre. O Al-Musaed trata o que o app enviou como não confiável, então tudo que enviar ou alterar algo fora do telefone pergunta a você antes.</string>
     <string name="app_automation_deny">Não permitir</string>
     <string name="app_automation_never">Nunca</string>
     <string name="app_automation_always">Sempre permitir</string>
-    <string name="app_automation_unknown_caller">O Android não informou qual é este app, então o Locus pergunta toda vez. Apps que iniciam o Locus para obter um resultado, ou que compartilham a identidade ao iniciá-lo (Android 14+), podem ser sempre permitidos.</string>
+    <string name="app_automation_unknown_caller">O Android não informou qual é este app, então o Al-Musaed pergunta toda vez. Apps que iniciam o Al-Musaed para obter um resultado, ou que compartilham a identidade ao iniciá-lo (Android 14+), podem ser sempre permitidos.</string>
 
     <!-- Activity narrowed to a task that has no label -->
     <string name="app_activity_this_task">Esta tarefa</string>

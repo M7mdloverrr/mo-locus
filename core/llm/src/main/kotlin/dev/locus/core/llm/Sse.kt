@@ -101,7 +101,7 @@ data class StreamLimits(
 
 /** The error for a stream past one of [StreamLimits]: [what] ("a line", "a tool call's arguments") was over [limit] units. */
 internal fun streamTooLarge(what: String, limit: Long, unit: String = "characters"): LlmException = LlmException(
-    "The model's stream sent $what over ${limit / StreamLimits.MB} MB ($limit $unit), more than any real reply, so Locus stopped reading it.",
+    "The model's stream sent $what over ${limit / StreamLimits.MB} MB ($limit $unit), more than any real reply, so Al-Musaed stopped reading it.",
     retryable = true,
 )
 

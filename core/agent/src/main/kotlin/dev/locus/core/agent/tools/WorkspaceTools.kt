@@ -162,7 +162,7 @@ private abstract class ChangingTool(ws: Workspace, protected val reads: FileRead
     /** Why [chat] may not change [target] yet, or null. */
     protected fun readProblem(chat: String, target: EditTarget): String? = when (target.state(chat)) {
         FileReads.State.NOT_READ ->
-            "This chat hasn't read ${target.display} yet (or Locus restarted since it did). Read it with read_file first, then make the change with text copied from what you read."
+            "This chat hasn't read ${target.display} yet (or Al-Musaed restarted since it did). Read it with read_file first, then make the change with text copied from what you read."
         FileReads.State.REVERTED ->
             "The user undid changes to ${target.display} since this chat read it, so what you read is out of date. Read it again with read_file before changing it."
         FileReads.State.CHANGED -> if (staleAllowed) null else
@@ -1034,7 +1034,7 @@ private class DeletePath(ws: Workspace) : WorkspaceTool(ws) {
             c.requireWritable(t)
             val entry = c.trash(t, TrashEntry.Reason.DELETED)
             changes += Touched(entry.originalPath, existedBefore = true, beforeTrashId = entry.id, isDirectory = entry.isDirectory)
-            return ToolResult("Deleted ${t.path} from the connected folder; a copy is in Locus's trash.")
+            return ToolResult("Deleted ${t.path} from the connected folder; a copy is in Al-Musaed's trash.")
         }
         val file = ws.existing(arg(args, "path"))
         if (file == ws.resolve(".")) throw ToolException("The workspace root cannot be deleted.")

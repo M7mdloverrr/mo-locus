@@ -31,7 +31,7 @@ class PersonaTemplatesTest {
     }
 
     @Test fun `blank name falls back to Locus`() {
-        assertEquals("Locus", AgentHome.nameIn(PersonaTemplates.identity(PersonaAnswers(agentName = "  "))))
+        assertEquals("Al-Musaed", AgentHome.nameIn(PersonaTemplates.identity(PersonaAnswers(agentName = "  "))))
     }
 
     @Test fun `user file lists only answered fields, areas in a stable order`() {

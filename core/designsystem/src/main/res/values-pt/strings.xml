@@ -578,12 +578,12 @@
     <string name="designsystem_suggestion_spoken">Sugestão: %1$s</string>
     <string name="designsystem_setup_card_dismiss">Dispensar: %1$s</string>
     <string name="designsystem_network_gate_title">Permitir acesso à rede local?</string>
-    <string name="designsystem_network_gate_message">%1$s está na sua rede local. O Android pergunta antes de um app se conectar a dispositivos como um computador com Ollama, uma máquina SSH ou um servidor doméstico, e mostra isso como “Dispositivos por perto”. O Locus só usa isso para chegar aos endereços que você adiciona.</string>
+    <string name="designsystem_network_gate_message">%1$s está na sua rede local. O Android pergunta antes de um app se conectar a dispositivos como um computador com Ollama, uma máquina SSH ou um servidor doméstico, e mostra isso como “Dispositivos por perto”. O Al-Musaed só usa isso para chegar aos endereços que você adiciona.</string>
     <string name="designsystem_network_gate_this_address">Este endereço</string>
-    <string name="designsystem_network_gate_settings_path">Configurações do Android → Apps → Locus → Permissões</string>
+    <string name="designsystem_network_gate_settings_path">Configurações do Android → Apps → Al-Musaed → Permissões</string>
     <string name="designsystem_network_gate_hint">Se o Android não perguntar, permita em</string>
     <string name="designsystem_network_gate_continue">Continuar</string>
-    <string name="designsystem_network_note">Está na sua rede local. O Locus precisa da permissão de Dispositivos por perto do Android para chegar até ele.</string>
+    <string name="designsystem_network_note">Está na sua rede local. O Al-Musaed precisa da permissão de Dispositivos por perto do Android para chegar até ele.</string>
     <string name="designsystem_network_note_allow">Permitir acesso</string>
     <string name="designsystem_switch_updating">%1$s, atualizando</string>
     <plurals name="designsystem_meter_percent">
@@ -767,7 +767,7 @@
     <string name="designsystem_approval_reason_connector_write">Isto altera dados em %1$s.</string>
     <string name="designsystem_approval_reason_connected_move_out">Isto move %1$s para fora da pasta conectada %2$s, o que o exclui de lá. Excluir de uma pasta conectada sempre pergunta.</string>
     <string name="designsystem_approval_reason_connected_replace">Isto pode substituir %1$s em uma pasta conectada. Excluir de uma pasta conectada sempre pergunta.</string>
-    <string name="designsystem_approval_reason_connected_delete">Isto exclui %1$s da pasta conectada %2$s (uma cópia fica na lixeira do Locus). Excluir de uma pasta conectada sempre pergunta.</string>
+    <string name="designsystem_approval_reason_connected_delete">Isto exclui %1$s da pasta conectada %2$s (uma cópia fica na lixeira do Al-Musaed). Excluir de uma pasta conectada sempre pergunta.</string>
     <string name="designsystem_approval_reason_email_send">Envia um e-mail de verdade para %1$s a partir da caixa de correio do agente.</string>
     <string name="designsystem_approval_reason_cloudflare_publish">Isto publica a pasta em um endereço público workers.dev e substitui qualquer versão anterior deste site.</string>
     <string name="designsystem_approval_reason_netlify_production">Isto substitui o site ao vivo da Netlify.</string>

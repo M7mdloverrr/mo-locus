@@ -277,7 +277,7 @@ class OpenAiResponsesModel(
                     add(buildJsonObject {
                         put("type", "namespace")
                         put("name", NAMESPACE)
-                        put("description", "Locus's tools on the user's phone: files, shell, browser, apps, memory and connectors.")
+                        put("description", "Al-Musaed's tools on the user's phone: files, shell, browser, apps, memory and connectors.")
                         put("tools", JsonArray(functions))
                     })
                 } else {
@@ -536,10 +536,10 @@ class OpenAiResponsesModel(
          */
         internal fun namespaceDescription(space: String, tools: List<String>): String = when {
             space.startsWith("mcp_") -> "Tools of the user's MCP server “${space.removePrefix("mcp_")}” (${tools.size})."
-            space == "discovery" -> "Locus's own tool finder; tool_search already does its job."
+            space == "discovery" -> "Al-Musaed's own tool finder; tool_search already does its job."
             space == "device" -> "The phone's own apps: calendar, alarms, timers, SMS and email drafts, calls, directions, sharing."
             space == "quick" -> "Weather, Wikipedia and push notifications."
-            else -> "Locus's ${space.replaceFirstChar { it.uppercase() }} tools (${tools.count { it !in QUIET_IN_CONNECTOR }})."
+            else -> "Al-Musaed's ${space.replaceFirstChar { it.uppercase() }} tools (${tools.count { it !in QUIET_IN_CONNECTOR }})."
         }
 
         /** Tools added to existing chats' deferred sets after namespaces shipped: they join a namespace without changing its line. */

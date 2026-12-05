@@ -228,7 +228,7 @@ class ToolReviewerTest {
         val broken = FakeReviewer { throw ReviewerUnavailable("invalid reply") }
         val (store, _) = run(tool, ToolPolicy.ASK, broken, gate)
         assertEquals(0, tool.runs)
-        assertEquals("Reviewer's reply wasn't a verdict Locus could read, so you decide.", gate.requests.single().reviewerNote)
+        assertEquals("Reviewer's reply wasn't a verdict Al-Musaed could read, so you decide.", gate.requests.single().reviewerNote)
         assertEquals(dev.locus.core.model.SettingsDestination.Extras, gate.requests.single().reviewerFix?.destination)
         assertEquals(ApprovalDecision.USER_DENIED, store.audit.single().decision)
 

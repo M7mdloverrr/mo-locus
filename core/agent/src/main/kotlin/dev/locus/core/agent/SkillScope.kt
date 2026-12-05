@@ -36,7 +36,7 @@ object SkillScope {
         "web" to "Can search the web and look things up",
         "browser" to "Can use the browser, including clicking and typing on pages",
         "ssh" to "Can run commands on your SSH machines",
-        "memory" to "Can read and change what Locus remembers",
+        "memory" to "Can read and change what Al-Musaed remembers",
         "mcp" to "Can use any MCP server you've added",
         "connectors" to "Can call any connector you've added",
         "library" to "Can draft new skills, connectors and helpers",

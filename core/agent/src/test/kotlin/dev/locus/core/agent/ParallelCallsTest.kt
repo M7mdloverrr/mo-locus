@@ -224,7 +224,7 @@ class ParallelCallsTest {
         val results = store.results
         assertEquals(listOf("k0", "k1", "k2", "k3"), results.map { it.callId })
         assertEquals("result of read_a", results[0].content)
-        assertTrue(results[1].isError && results[1].content.startsWith("Failed: Locus hit an internal error"), results[1].content)
+        assertTrue(results[1].isError && results[1].content.startsWith("Failed: Al-Musaed hit an internal error"), results[1].content)
         assertTrue("No space left on device" in results[1].content && "may have run" in results[1].content)
         // read_c finished beside it: its real result.
         assertEquals("result of read_c", results[2].content)

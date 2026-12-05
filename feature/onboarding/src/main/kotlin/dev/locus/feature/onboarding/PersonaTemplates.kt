@@ -118,7 +118,7 @@ object PersonaTemplates {
         appendLine()
         appendLine("- Name: ${a.agentName.oneLine().take(40).ifBlank { AgentHome.DEFAULT_NAME }}")
         appendLine("- Vibe: ${a.style.vibe}")
-        append("- Role: ${possessive(a.addressee)} personal AI agent, running on their phone in the Locus app")
+        append("- Role: ${possessive(a.addressee)} personal AI agent, running on their phone in the Al-Musaed app")
     }
 
     fun soul(a: PersonaAnswers) = buildString {
@@ -187,7 +187,7 @@ object PersonaTemplates {
         p["always"] = a.always
         p["never"] = a.never
         p["fingerprint"] = written.fingerprint()
-        return StringWriter().also { p.store(it, "Locus persona answers") }.toString()
+        return StringWriter().also { p.store(it, "Al-Musaed persona answers") }.toString()
     }
 
     /** Reads [encode]'s output: the answers and the fingerprint, or null if unreadable. */

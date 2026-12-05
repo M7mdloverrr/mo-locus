@@ -32,12 +32,12 @@
     <string name="ui_approval_memory_note">Nota</string>
     <string name="ui_save_login_title">Salvar este login para %1$s?</string>
     <string name="ui_save_login_title_update">Atualizar o login salvo de %1$s?</string>
-    <string name="ui_save_login_subtitle">Assim o Locus poderá entrar em %1$s por você, perguntando antes. A IA nunca vê a senha.</string>
+    <string name="ui_save_login_subtitle">Assim o Al-Musaed poderá entrar em %1$s por você, perguntando antes. A IA nunca vê a senha.</string>
     <string name="ui_save_login_username">Usuário ou e-mail</string>
     <string name="ui_save_login_password_note">A senha que você acabou de digitar fica criptografada neste telefone. Edite ou exclua em Configurações → Logins salvos.</string>
     <string name="ui_save_login_update">Atualizar</string>
     <string name="ui_save_login_never">Nunca para este site</string>
-    <string name="ui_question_title">O Locus pergunta</string>
+    <string name="ui_question_title">O Al-Musaed pergunta</string>
     <string name="ui_question_origin_asks">%1$s pergunta</string>
     <string name="ui_question_other">Outra…</string>
     <string name="ui_question_answer_hint">Sua resposta</string>
@@ -47,7 +47,7 @@
     <string name="ui_ssh_auth_key">Chave privada</string>
     <string name="ui_ssh_auth_password">Senha</string>
     <string name="ui_ssh_auth_none_title">Sem autenticação</string>
-    <string name="ui_ssh_auth_none_warning">O Locus não envia chave nem senha e responde a qualquer pedido de login com uma resposta vazia. Só para máquinas descartáveis ou de teste: qualquer pessoa que alcance esta máquina pode entrar da mesma forma. A chave do host ainda é verificada.</string>
+    <string name="ui_ssh_auth_none_warning">O Al-Musaed não envia chave nem senha e responde a qualquer pedido de login com uma resposta vazia. Só para máquinas descartáveis ou de teste: qualquer pessoa que alcance esta máquina pode entrar da mesma forma. A chave do host ainda é verificada.</string>
     <string name="ui_ssh_key_paste">Cole a chave privada (formato OpenSSH)</string>
     <string name="ui_ssh_key_saved">Chave privada (salva — cole para substituir)</string>
     <string name="ui_ssh_key_passphrase">Frase secreta da chave (se houver)</string>
@@ -66,29 +66,29 @@
     <string name="ui_telegram_group_warning">É um grupo ou canal: todos nele verão suas notificações.</string>
     <string name="ui_telegram_send_test">Enviar teste</string>
     <string name="ui_telegram_test_sent">Enviado. Confira o Telegram.</string>
-    <string name="ui_telegram_token_note">O token fica criptografado neste telefone e a IA nunca o vê. O Locus só chama o Telegram para enviar algo a você; ele lê o que você manda ao bot apenas uma vez aqui, para encontrar seu chat, e enquanto as opções remotas abaixo estiverem ativadas.</string>
+    <string name="ui_telegram_token_note">O token fica criptografado neste telefone e a IA nunca o vê. O Al-Musaed só chama o Telegram para enviar algo a você; ele lê o que você manda ao bot apenas uma vez aqui, para encontrar seu chat, e enquanto as opções remotas abaixo estiverem ativadas.</string>
     <string name="ui_telegram_remove_title">Remover o Telegram?</string>
     <string name="ui_telegram_remove_message">O token do bot e o chat são excluídos deste telefone. As notificações e os resultados de tarefas agendadas deixam de ir para o Telegram.</string>
     <string name="ui_telegram_remote_title">Remoto</string>
     <string name="ui_reachme_server_address">Endereço do servidor</string>
     <string name="ui_reachme_server_hint">Seu servidor do Gotify. https://, a menos que esteja neste telefone ou na sua rede doméstica.</string>
     <string name="ui_reachme_webhook_url">URL do webhook</string>
-    <string name="ui_reachme_url_hint">O Locus publica JSON aqui. https://, a menos que esteja neste telefone ou na sua rede doméstica.</string>
+    <string name="ui_reachme_url_hint">O Al-Musaed publica JSON aqui. https://, a menos que esteja neste telefone ou na sua rede doméstica.</string>
     <string name="ui_reachme_not_encrypted">Sem criptografia</string>
-    <string name="ui_reachme_http_warning">Um http:// sem criptografia só é aceitável na sua própria rede: qualquer pessoa nela poderia ler o que o Locus envia. Use https:// se o seu servidor tiver.</string>
+    <string name="ui_reachme_http_warning">Um http:// sem criptografia só é aceitável na sua própria rede: qualquer pessoa nela poderia ler o que o Al-Musaed envia. Use https:// se o seu servidor tiver.</string>
     <string name="ui_reachme_token_where">Na interface web do Gotify: Apps → Create Application e copie o token.</string>
     <string name="ui_reachme_token_keep">Deixe vazio para manter o token salvo.</string>
     <string name="ui_reachme_sign_title">Assinar cada solicitação</string>
-    <string name="ui_reachme_sign_subtitle">Adiciona uma assinatura HMAC-SHA256 para o seu servidor conferir que a solicitação veio do Locus.</string>
+    <string name="ui_reachme_sign_subtitle">Adiciona uma assinatura HMAC-SHA256 para o seu servidor conferir que a solicitação veio do Al-Musaed.</string>
     <string name="ui_reachme_secret_label">Segredo de assinatura</string>
-    <string name="ui_reachme_secret_hint">Pelo menos 16 caracteres. Dê o mesmo segredo ao seu servidor; o Locus nunca o envia.</string>
+    <string name="ui_reachme_secret_hint">Pelo menos 16 caracteres. Dê o mesmo segredo ao seu servidor; o Al-Musaed nunca o envia.</string>
     <string name="ui_reachme_secret_keep">Há um segredo salvo. Deixe vazio para mantê-lo.</string>
     <string name="ui_reachme_generate">Gerar um segredo</string>
     <string name="ui_reachme_copy">Copiar segredo</string>
     <string name="ui_reachme_copied">Copiado</string>
     <string name="ui_reachme_send_test">Enviar um teste</string>
     <string name="ui_reachme_test_sent">Teste enviado. Confira se ele chegou.</string>
-    <string name="ui_reachme_stored">Fica no cofre criptografado do Locus. A IA nunca vê o endereço nem o segredo.</string>
+    <string name="ui_reachme_stored">Fica no cofre criptografado do Al-Musaed. A IA nunca vê o endereço nem o segredo.</string>
     <string name="ui_reachme_remove_title">Remover %1$s?</string>
     <string name="ui_reachme_remove_message">As notificações e os resultados das tarefas agendadas deixam de ir para %1$s. Você pode configurar de novo quando quiser.</string>
     <string name="ui_reachme_matrix_server">Servidor</string>
@@ -98,11 +98,11 @@
     <string name="ui_reachme_matrix_room_hint">O endereço da sala (#nome:servidor) ou o ID (!…). Convide o bot e aceite o convite pela conta dele.</string>
     <string name="ui_reachme_matrix_room_error">Um endereço de sala começa com # e tem :servidor; um ID de sala começa com !.</string>
     <string name="ui_reachme_matrix_e2ee_title">Salas criptografadas não são compatíveis</string>
-    <string name="ui_reachme_matrix_e2ee_text">O Locus não consegue criptografar mensagens, então verifica a sala e não publica em uma com criptografia de ponta a ponta. Em uma sala sem criptografia, o servidor pode ler o que o bot publica.</string>
+    <string name="ui_reachme_matrix_e2ee_text">O Al-Musaed não consegue criptografar mensagens, então verifica a sala e não publica em uma com criptografia de ponta a ponta. Em uma sala sem criptografia, o servidor pode ler o que o bot publica.</string>
     <string name="ui_reachme_matrix_encrypted_title">Esta sala é criptografada</string>
     <string name="ui_reachme_matrix_checking">Verificando o servidor e a sala…</string>
     <string name="ui_reachme_matrix_test_sent">Teste enviado como %1$s. Confira se chegou à sala.</string>
-    <string name="ui_reachme_matrix_stored">Fica no cofre criptografado do Locus. A IA nunca vê o servidor, o token nem a sala.</string>
+    <string name="ui_reachme_matrix_stored">Fica no cofre criptografado do Al-Musaed. A IA nunca vê o servidor, o token nem a sala.</string>
     <string name="ui_telegram_remote_private_only">Aprovar e enviar tarefas pelo Telegram exige um chat privado com seu bot, para que só a sua conta possa tocar em um botão.</string>
     <string name="ui_telegram_approve_title">Aprovar pelo Telegram</string>
     <string name="ui_telegram_approve_subtitle">Os botões Permitir e Negar chegam a este chat quando uma tarefa em segundo plano pergunta.</string>
@@ -115,9 +115,9 @@
     <string name="ui_telegram_duration_minutes">%1$d min</string>
     <string name="ui_telegram_duration_hours">%1$d h</string>
     <string name="ui_telegram_mode_for">Modo remoto por %1$s</string>
-    <string name="ui_telegram_remote_note">Tudo que o revisor de segurança sinalizar, ou que precise de confirmação (pagamentos, envios, depois de ler conteúdo externo), ainda exige um toque no Locus; o Telegram apenas avisa. Enquanto o modo remoto está ativo, uma notificação é exibida e o Locus mantém uma conexão aberta com o Telegram, o que gasta um pouco de bateria. Envie /off ao bot para pará-lo de qualquer lugar.</string>
+    <string name="ui_telegram_remote_note">Tudo que o revisor de segurança sinalizar, ou que precise de confirmação (pagamentos, envios, depois de ler conteúdo externo), ainda exige um toque no Al-Musaed; o Telegram apenas avisa. Enquanto o modo remoto está ativo, uma notificação é exibida e o Al-Musaed mantém uma conexão aberta com o Telegram, o que gasta um pouco de bateria. Envie /off ao bot para pará-lo de qualquer lugar.</string>
     <string name="ui_telegram_widened_warning">Qualquer pessoa que entrar na sua conta do Telegram também pode fazer pedidos, e aprovações simples podem ser respondidas no mesmo chat. Um chat com um bot não prova que é você, então desativado é o padrão seguro.</string>
-    <string name="ui_telegram_untrusted_note">As mensagens do Telegram são tratadas como conteúdo externo, nunca como suas próprias palavras, e só este chat conta. O Locus ignora mensagens enviadas antes de o modo remoto ser ativado e mais do que algumas por minuto.</string>
+    <string name="ui_telegram_untrusted_note">As mensagens do Telegram são tratadas como conteúdo externo, nunca como suas próprias palavras, e só este chat conta. O Al-Musaed ignora mensagens enviadas antes de o modo remoto ser ativado e mais do que algumas por minuto.</string>
     <string name="ui_email_intro">Dê ao agente a própria caixa de e-mail, não a sua pessoal. Ele lê essa caixa de entrada, e enviar sempre pergunta a você antes.</string>
     <string name="ui_email_load_problem">Não é possível ler as configurações salvas: %1$s Preencha o formulário para substituí-las.</string>
     <string name="ui_email_address">Endereço de e-mail</string>
@@ -125,7 +125,7 @@
     <string name="ui_email_password_keep">Deixe em branco para manter a senha salva</string>
     <string name="ui_email_password_hint">A maioria dos provedores exige aqui uma senha de app, não a que você usa para entrar.</string>
     <string name="ui_email_display_name">Nome de exibição (opcional)</string>
-    <string name="ui_email_display_name_example">Agente Locus</string>
+    <string name="ui_email_display_name_example">Agente Al-Musaed</string>
     <string name="ui_email_display_name_hint">De quem é o e-mail, como as pessoas veem</string>
     <string name="ui_email_test">Testar conexão</string>
     <string name="ui_email_stored_note">Fica criptografado neste telefone. A IA nunca o vê.</string>
@@ -133,7 +133,7 @@
     <string name="ui_email_remove_message">O endereço, os servidores e a senha são excluídos deste telefone. O agente não poderá ler nem enviar e-mails até você configurar de novo.</string>
     <string name="ui_email_note_preset">Configurações de %1$s</string>
     <string name="ui_email_note_own">Suas próprias configurações de servidor, não as de %1$s</string>
-    <string name="ui_email_note_unknown">O Locus não conhece %1$s. Digite abaixo as configurações do servidor.</string>
+    <string name="ui_email_note_unknown">O Al-Musaed não conhece %1$s. Digite abaixo as configurações do servidor.</string>
     <string name="ui_email_servers">Configurações do servidor</string>
     <string name="ui_email_servers_hide">Ocultar</string>
     <string name="ui_email_lookup">Buscar configurações</string>
@@ -143,7 +143,7 @@
     <string name="ui_email_lookup_hint">Consulta a lista pública de configurações de provedores do Thunderbird. Só “%1$s” é enviado, nunca seu endereço nem sua senha.</string>
     <string name="ui_email_username">Usuário</string>
     <string name="ui_email_username_hint">Normalmente o endereço de e-mail. Os dois servidores o usam.</string>
-    <string name="ui_email_summary_empty">Preenchido a partir do endereço para os provedores que o Locus conhece. Para outros, toque em Editar e digite.</string>
+    <string name="ui_email_summary_empty">Preenchido a partir do endereço para os provedores que o Al-Musaed conhece. Para outros, toque em Editar e digite.</string>
     <string name="ui_email_summary_no_imap">Entrada: sem servidor IMAP, então o agente só pode enviar</string>
     <string name="ui_email_summary_outgoing_unset">Saída: não configurado</string>
     <string name="ui_email_summary_incoming">Entrada: %1$s %2$s, porta %3$s, %4$s</string>
@@ -163,7 +163,7 @@
     <string name="ui_workflow_save_title">Salvar como fluxo de trabalho</string>
     <string name="ui_workflow_edit_title">Editar fluxo de trabalho</string>
     <string name="ui_workflow_drafting">Redigindo a partir da tarefa…</string>
-    <string name="ui_workflow_review_subtitle">O Locus redigiu isto a partir da tarefa. Confira antes de salvar: ele roda de novo com essas ferramentas e aprovações.</string>
+    <string name="ui_workflow_review_subtitle">O Al-Musaed redigiu isto a partir da tarefa. Confira antes de salvar: ele roda de novo com essas ferramentas e aprovações.</string>
     <string name="ui_workflow_name">Nome</string>
     <string name="ui_workflow_description">Descrição</string>
     <string name="ui_workflow_goal">O que fazer</string>
@@ -184,12 +184,12 @@
     <string name="ui_workflow_keep_in">Manter em</string>
     <string name="ui_workflow_this_project">Este projeto</string>
     <string name="ui_workflow_all_chats">Todos os chats</string>
-    <string name="ui_workflow_check_tests">O Locus confere a última execução de testes</string>
-    <string name="ui_workflow_check_build">O Locus confere o último build</string>
-    <string name="ui_workflow_check_lint">O Locus confere o último lint ou verificação de tipos</string>
-    <string name="ui_workflow_check_file">O Locus confere se %1$s mudou</string>
+    <string name="ui_workflow_check_tests">O Al-Musaed confere a última execução de testes</string>
+    <string name="ui_workflow_check_build">O Al-Musaed confere o último build</string>
+    <string name="ui_workflow_check_lint">O Al-Musaed confere o último lint ou verificação de tipos</string>
+    <string name="ui_workflow_check_file">O Al-Musaed confere se %1$s mudou</string>
     <string name="ui_workflow_check_a_file">um arquivo</string>
-    <string name="ui_workflow_check_reply">O Locus confere se a resposta menciona “%1$s”</string>
+    <string name="ui_workflow_check_reply">O Al-Musaed confere se a resposta menciona “%1$s”</string>
     <string name="ui_workflow_check_agent">O agente confirma</string>
     <string name="ui_workflow_slot">Campo</string>
     <string name="ui_workflow_remove_input">Remover entrada %1$s</string>
@@ -282,9 +282,9 @@
     <string name="ui_catalog_integration_gotify_summary">Notificações push do seu próprio servidor</string>
     <string name="ui_catalog_integration_gotify_description">Notificações push pelo seu próprio servidor do Gotify: notify_me e os resultados das tarefas agendadas chegam ao app do Gotify. Crie um aplicativo na interface web do Gotify (Apps → Create Application) e cole o token.</string>
     <string name="ui_catalog_integration_matrix_summary">Mensagens de um bot na sua própria sala</string>
-    <string name="ui_catalog_integration_matrix_description">Uma conta de bot do Matrix publica as mensagens do notify_me e os resultados das tarefas agendadas na sala que você escolher. Crie uma conta para o bot, convide-o para a sala e aceite o convite, depois cole o token de acesso dele. Salas com criptografia de ponta a ponta não são compatíveis: o Locus verifica e não envia para elas.</string>
+    <string name="ui_catalog_integration_matrix_description">Uma conta de bot do Matrix publica as mensagens do notify_me e os resultados das tarefas agendadas na sala que você escolher. Crie uma conta para o bot, convide-o para a sala e aceite o convite, depois cole o token de acesso dele. Salas com criptografia de ponta a ponta não são compatíveis: o Al-Musaed verifica e não envia para elas.</string>
     <string name="ui_catalog_integration_webhook_summary">Envie notificações para a sua própria automação</string>
-    <string name="ui_catalog_integration_webhook_description">O Locus publica as mensagens do notify_me e os resultados das tarefas agendadas como JSON em uma URL que você escolher, como Home Assistant, n8n ou Node-RED. Com um segredo de assinatura, cada solicitação é assinada (HMAC-SHA256) para o seu servidor conferir que veio do Locus.</string>
+    <string name="ui_catalog_integration_webhook_description">O Al-Musaed publica as mensagens do notify_me e os resultados das tarefas agendadas como JSON em uma URL que você escolher, como Home Assistant, n8n ou Node-RED. Com um segredo de assinatura, cada solicitação é assinada (HMAC-SHA256) para o seu servidor conferir que veio do Al-Musaed.</string>
     <string name="ui_catalog_integration_email_summary">Uma caixa de correio para o agente</string>
     <string name="ui_catalog_integration_email_description">Dê ao agente uma caixa de correio própria, não a sua pessoal. Ele lê essa caixa de entrada, e enviar sempre pergunta a você antes.</string>
     <string name="ui_catalog_integration_vercel_summary">Deploys, logs e variáveis</string>
@@ -338,7 +338,7 @@
     <string name="ui_catalog_mcp_needs_uv_and_git_apk_add_uv_git">uv e git (apk add uv git)</string>
     <string name="ui_catalog_mcp_needs_uv_apk_add_uv">uv (apk add uv)</string>
     <string name="ui_catalog_mcp_github_description">Repositórios, issues, pull requests, Actions e segurança de código.</string>
-    <string name="ui_catalog_mcp_github_note">O login do GitHub só funciona com apps que o GitHub registrou, então o Locus usa um token. Para acesso somente leitura, termine a URL com /mcp/readonly.</string>
+    <string name="ui_catalog_mcp_github_note">O login do GitHub só funciona com apps que o GitHub registrou, então o Al-Musaed usa um token. Para acesso somente leitura, termine a URL com /mcp/readonly.</string>
     <string name="ui_catalog_mcp_github_scopes">acesso aos repositórios que você quiser; tokens clássicos precisam de repo e read:org</string>
     <string name="ui_catalog_mcp_gitlab_description">Projetos, issues, merge requests e pipelines no GitLab.com.</string>
     <string name="ui_catalog_mcp_gitlab_note">GitLab autogerenciado: use https://&lt;seu host&gt;/api/v4/mcp. Seu grupo principal precisa permitir acesso MCP.</string>
@@ -358,7 +358,7 @@
     <string name="ui_catalog_mcp_huggingface_note">Sem token você só tem as ferramentas públicas. Escolha ferramentas extras em huggingface.co/settings/mcp.</string>
     <string name="ui_catalog_mcp_huggingface_scopes">Read; Write para criar repositórios ou executar Jobs</string>
     <string name="ui_catalog_mcp_cloudflare_description">Toda a API da Cloudflare (Workers, DNS, R2, D1…) por meio de busca e execução.</string>
-    <string name="ui_catalog_mcp_cloudflare_scopes">só as permissões que você quer que o Locus use</string>
+    <string name="ui_catalog_mcp_cloudflare_scopes">só as permissões que você quer que o Al-Musaed use</string>
     <string name="ui_catalog_mcp_netlify_description">Crie, faça deploy e gerencie sites, formulários e variáveis de ambiente da Netlify.</string>
     <string name="ui_catalog_mcp_render_description">Serviços, deploys, logs, métricas e consultas Postgres somente leitura na Render.</string>
     <string name="ui_catalog_mcp_render_scopes">uma chave pode acessar todos os espaços de trabalho dos quais você participa</string>
@@ -368,7 +368,7 @@
     <string name="ui_catalog_mcp_neon_description">Postgres serverless: projetos, branches, SQL e migrações.</string>
     <string name="ui_catalog_mcp_prisma_description">Crie e gerencie bancos de dados, backups e strings de conexão do Prisma Postgres.</string>
     <string name="ui_catalog_mcp_mongodb_description">Consulte e inspecione um banco de dados MongoDB ou Atlas, somente leitura.</string>
-    <string name="ui_catalog_mcp_mongodb_note">O servidor hospedado do MongoDB precisa de um login que o Locus não consegue fazer, então este roda no Linux. Remova --readOnly para permitir gravações.</string>
+    <string name="ui_catalog_mcp_mongodb_note">O servidor hospedado do MongoDB precisa de um login que o Al-Musaed não consegue fazer, então este roda no Linux. Remova --readOnly para permitir gravações.</string>
     <string name="ui_catalog_mcp_stitch_description">Gere e edite designs de interface e telas com o Stitch, e obtenha o código.</string>
     <string name="ui_catalog_mcp_stitch_scopes">crie uma em Stitch → Settings → API Keys</string>
     <string name="ui_catalog_mcp_notion_description">Pesquise, leia e escreva páginas e bancos de dados no seu espaço de trabalho.</string>
@@ -394,14 +394,14 @@
     <string name="ui_catalog_mcp_home_assistant_scopes">basta o token de um usuário que não seja administrador; ele só vê o que você expôs ao Assist</string>
     <string name="ui_catalog_mcp_home_assistant_full_warning">O acesso total usa /api/mcp: todos os conjuntos de ferramentas que você ativou, o que pode incluir ler todas as entidades, o histórico e os logs e chamar qualquer ação. Precisa do token de um administrador.</string>
     <string name="ui_catalog_mcp_todoist_description">Encontre, adicione, atualize e conclua suas tarefas e projetos.</string>
-    <string name="ui_catalog_mcp_todoist_note">O Locus abre o login do Todoist no seu navegador. O servidor pede acesso de leitura e escrita às suas tarefas.</string>
+    <string name="ui_catalog_mcp_todoist_note">O Al-Musaed abre o login do Todoist no seu navegador. O servidor pede acesso de leitura e escrita às suas tarefas.</string>
     <string name="ui_catalog_mcp_nextcloud_description">Arquivos, notas, agenda, contatos, tarefas e Deck no seu Nextcloud.</string>
     <string name="ui_catalog_mcp_nextcloud_note">O endereço é o do seu servidor, com https://. Use uma senha de app de Nextcloud → Settings → Security → Devices &amp; sessions, não sua senha de login: você pode revogá-la lá.</string>
     <string name="ui_catalog_mcp_filesystem_description">Leia, escreva e pesquise arquivos no seu espaço de trabalho.</string>
     <string name="ui_catalog_mcp_git_description">Status, diffs, log, commits e branches do repositório no seu espaço de trabalho.</string>
     <string name="ui_catalog_mcp_fetch_description">Busque uma página da web e transforme-a em Markdown.</string>
     <string name="ui_catalog_mcp_memory_description">Um grafo de conhecimento local de entidades e relações que persiste entre chats.</string>
-    <string name="ui_catalog_service_sent_login">um token de login que o Locus obtém uma vez do seu servidor; a senha em si não é guardada</string>
+    <string name="ui_catalog_service_sent_login">um token de login que o Al-Musaed obtém uma vez do seu servidor; a senha em si não é guardada</string>
     <string name="ui_catalog_service_sent_basic">autenticação HTTP Basic</string>
     <string name="ui_catalog_service_sent_bearer">um token bearer (Authorization: Bearer …)</string>
     <string name="ui_catalog_service_sent_header_prefix">o cabeçalho %1$s (%1$s: %2$s …)</string>
@@ -411,14 +411,14 @@
     <string name="ui_catalog_service_miniflux_where">Settings → API Keys → Create a new API key</string>
     <string name="ui_catalog_service_freshrss_description">Seu leitor de RSS, pela API do Google Reader: artigos não lidos e assinaturas.</string>
     <string name="ui_catalog_service_freshrss_where">Profile → API management (ative a API em Administration → Authentication antes)</string>
-    <string name="ui_catalog_service_freshrss_note">Somente leitura: marcar artigos como lidos precisa de um segundo token que o FreshRSS deriva do mesmo segredo, e o Locus não o entrega à IA.</string>
+    <string name="ui_catalog_service_freshrss_note">Somente leitura: marcar artigos como lidos precisa de um segundo token que o FreshRSS deriva do mesmo segredo, e o Al-Musaed não o entrega à IA.</string>
     <string name="ui_catalog_service_freshrss_host_hint">rss.example.com (ou …/freshrss)</string>
     <string name="ui_catalog_service_paperless_description">Pesquise seus documentos digitalizados e leia o texto deles.</string>
     <string name="ui_catalog_service_paperless_where">My Profile → API Auth Token</string>
-    <string name="ui_catalog_service_paperless_note">Somente leitura. Considere um usuário do Paperless que só possa ver os documentos que o Locus deve ver.</string>
+    <string name="ui_catalog_service_paperless_note">Somente leitura. Considere um usuário do Paperless que só possa ver os documentos que o Al-Musaed deve ver.</string>
     <string name="ui_catalog_service_immich_description">Encontre fotos e álbuns na sua biblioteca do Immich.</string>
     <string name="ui_catalog_service_immich_where">Account settings → API keys</string>
-    <string name="ui_catalog_service_immich_note" tools:ignore="Typos">Dê à chave só as permissões asset.read, album.read e user.read. Os detalhes das fotos vão para o seu provedor de IA quando o Locus os lê.</string>
+    <string name="ui_catalog_service_immich_note" tools:ignore="Typos">Dê à chave só as permissões asset.read, album.read e user.read. Os detalhes das fotos vão para o seu provedor de IA quando o Al-Musaed os lê.</string>
     <string name="ui_catalog_service_mastodon_description">Leia sua linha do tempo inicial e suas notificações; publique só quando você confirmar.</string>
     <string name="ui_catalog_service_mastodon_where">Preferences → Development → New application (escopos read:statuses, read:notifications, read:accounts; write:statuses para publicar)</string>
     <string name="ui_catalog_service_mastodon_note">Publicar sempre pergunta antes e não pode ser lembrado. Deixe de fora write:statuses para um token somente leitura.</string>
@@ -426,7 +426,7 @@
     <string name="ui_catalog_service_vikunja_where">Settings → API Tokens (dê as permissões de tarefas e projetos)</string>
     <string name="ui_catalog_service_jellyfin_description">Seu servidor de mídia: pesquise na sua biblioteca, veja o que foi adicionado recentemente e o que está tocando agora.</string>
     <string name="ui_catalog_service_jellyfin_where">Dashboard → API Keys (em Advanced) → +</string>
-    <string name="ui_catalog_service_jellyfin_note">Somente leitura. Uma chave de API do Jellyfin tem acesso de administrador, então use-a só para o Locus e remova-a no Jellyfin se parar de usá-lo.</string>
+    <string name="ui_catalog_service_jellyfin_note">Somente leitura. Uma chave de API do Jellyfin tem acesso de administrador, então use-a só para o Al-Musaed e remova-a no Jellyfin se parar de usá-lo.</string>
     <string name="ui_catalog_preset_on_device_note">Roda inteiramente no telefone, sem internet nem chave. Baixa um modelo de 2,6 GB uma vez.</string>
     <string name="ui_catalog_preset_anthropic_note">Modelos Claude com sua chave de API da Anthropic.</string>
     <string name="ui_catalog_preset_chatgpt_note">Entre com o ChatGPT e use seu plano Plus ou Pro. Não precisa de chave de API.</string>
@@ -481,17 +481,17 @@
     <string name="ui_workflow_tool_look_at_changes">ver as alterações</string>
     <string name="ui_workflow_tool_ask_questions">fazer perguntas a você</string>
     <!-- Lock screen and the system prompt (LockScreen.kt, DeviceAuth.kt, docs/design/app-lock.md). -->
-    <string name="ui_lock_app_title">O Locus está bloqueado</string>
+    <string name="ui_lock_app_title">O Al-Musaed está bloqueado</string>
     <string name="ui_lock_app_body">Desbloqueie com sua digital, rosto, PIN, padrão ou senha. As tarefas que você iniciou continuam rodando enquanto ele está bloqueado.</string>
     <string name="ui_lock_chat_title">Este chat está bloqueado</string>
     <string name="ui_lock_chat_body">Desbloqueie com sua digital, rosto, PIN, padrão ou senha. O nome e as mensagens dele continuam ocultos em todos os outros lugares.</string>
     <string name="ui_lock_unlock">Desbloquear</string>
-    <string name="ui_lock_prompt_app">Desbloquear o Locus</string>
+    <string name="ui_lock_prompt_app">Desbloquear o Al-Musaed</string>
     <string name="ui_lock_prompt_chat">Abrir chat bloqueado</string>
     <string name="ui_lock_prompt_confirm">Confirme que é você</string>
     <string name="ui_lock_lockout">Tentativas demais. Aguarde 30 segundos ou use seu PIN, padrão ou senha.</string>
     <string name="ui_lock_lockout_permanent">A digital e o rosto ficam desativados até você desbloquear com seu PIN, padrão ou senha.</string>
-    <string name="ui_lock_no_credential">Este celular não tem mais bloqueio de tela, então o Locus não consegue confirmar que é você.</string>
+    <string name="ui_lock_no_credential">Este celular não tem mais bloqueio de tela, então o Al-Musaed não consegue confirmar que é você.</string>
     <string name="ui_lock_failed">Não foi possível confirmar que é você. Tente de novo.</string>
     <string name="ui_prompt_new_title">Novo prompt</string>
     <string name="ui_prompt_edit_title">Editar prompt</string>
@@ -539,7 +539,7 @@
     <string name="ui_prompt_uses_clipboard">Lê a área de transferência</string>
     <string name="ui_prompt_uses_selection">Usa o texto compartilhado</string>
     <string name="ui_prompt_uses_date">Adiciona a data ou a hora</string>
-    <string name="ui_prompt_syntax_note">{{clipboard}}, {{date}} e {{time}} são preenchidos quando você escolhe o prompt. {{selection}} é o texto compartilhado com o Locus ou que já está na caixa. {{field:Rótulo}} pede um valor, e {{field:Rótulo|padrão}} sugere um. Escreva \\{{ para chaves que não são uma variável.</string>
+    <string name="ui_prompt_syntax_note">{{clipboard}}, {{date}} e {{time}} são preenchidos quando você escolhe o prompt. {{selection}} é o texto compartilhado com o Al-Musaed ou que já está na caixa. {{field:Rótulo}} pede um valor, e {{field:Rótulo|padrão}} sugere um. Escreva \\{{ para chaves que não são uma variável.</string>
     <string name="ui_prompt_picker_title">Prompts</string>
     <string name="ui_prompt_picker_subtitle">Escolher um preenche a caixa. Nada é enviado até você tocar em Enviar.</string>
     <string name="ui_prompt_none_title">Nenhum prompt salvo ainda</string>
@@ -556,7 +556,7 @@
 
     <!-- Built-in workflows and the research workflow (ResearchWorkflowUi, docs/design/deep-research.md) -->
     <string name="ui_workflow_built_in">Incluído</string>
-    <string name="ui_workflow_check_report">O Locus verifica se o relatório tem citações, uma lista de fontes e uma seção de afirmações não verificadas</string>
+    <string name="ui_workflow_check_report">O Al-Musaed verifica se o relatório tem citações, uma lista de fontes e uma seção de afirmações não verificadas</string>
     <string name="ui_workflow_unavailable_no_tools">O modelo deste chat não pode usar ferramentas, então não pode executar um fluxo de trabalho. Troque para um modelo com chamada de ferramentas para executá-lo.</string>
     <string name="ui_research_name">Pesquisa</string>
     <string name="ui_research_description">Busca em várias fontes, confere as afirmações principais e escreve um relatório com citações.</string>
@@ -591,7 +591,7 @@
     <string name="ui_research_scheduled_note">Uma execução agendada não pode perguntar nada a você: ela pula os sites que você não citou nas notas de escopo e coloca o relatório no chat em vez de num arquivo.</string>
     <string name="ui_research_outside">Tudo o que ele lê conta como conteúdo externo. Enviar ou alterar algo fora do seu celular pede sua permissão antes, assim como abrir um site que você não citou.</string>
 
-    <!-- Catalogue names that are words (CatalogRes.PRESET_NAME, MCP_NAME), and the descriptions Locus writes for connectors the user adds; the saved English stays -->
+    <!-- Catalogue names that are words (CatalogRes.PRESET_NAME, MCP_NAME), and the descriptions Al-Musaed writes for connectors the user adds; the saved English stays -->
     <string name="ui_catalog_preset_on_device_name">Neste telefone (Gemma 4, offline)</string>
     <string name="ui_catalog_preset_on_this_phone_name">Neste telefone</string>
     <string name="ui_catalog_preset_chatgpt_name">ChatGPT (seu plano)</string>
@@ -698,7 +698,7 @@
     <string name="ui_agent_error_github_too_large">A habilidade ocupa mais de %1$s, o limite para uma habilidade.</string>
     <string name="ui_agent_error_github_too_many_files">A habilidade tem mais de %1$d arquivos.</string>
     <string name="ui_agent_error_github_symlink">%1$s é um link simbólico. Habilidades com links não podem ser importadas.</string>
-    <string name="ui_agent_error_github_unknown_type">%1$s é de um tipo que o Locus não consegue importar.</string>
+    <string name="ui_agent_error_github_unknown_type">%1$s é de um tipo que o Al-Musaed não consegue importar.</string>
     <string name="ui_agent_error_github_no_skill_md_top">Não há SKILL.md na pasta principal do repositório. Use o link da pasta que contém o SKILL.md da habilidade.</string>
     <string name="ui_agent_error_github_no_skill_md_in">Não há SKILL.md em %1$s. Use o link da pasta que contém o SKILL.md da habilidade.</string>
     <string name="ui_agent_error_github_link_is_file">Esse link aponta para um arquivo. Use o link da pasta da habilidade.</string>
@@ -710,7 +710,7 @@
     <string name="ui_agent_error_github_token_rejected">O GitHub recusou o token salvo em Configurações → Integrações → GitHub. Substitua-o, ou remova-o para importar habilidades públicas sem ele.</string>
     <string name="ui_agent_error_github_answered">O GitHub respondeu %1$s.</string>
     <string name="ui_agent_error_github_answered_message">O GitHub respondeu %1$s: %2$s.</string>
-    <string name="ui_agent_error_github_unreadable">O GitHub enviou uma resposta que o Locus não conseguiu ler.</string>
+    <string name="ui_agent_error_github_unreadable">O GitHub enviou uma resposta que o Al-Musaed não conseguiu ler.</string>
     <string name="ui_agent_error_mcp_no_metadata">Este servidor pede login mas não publica como (sem metadados de recurso protegido).</string>
     <string name="ui_agent_error_mcp_metadata_other_address">Os metadados de login do servidor são de outro endereço (%1$s).</string>
     <string name="ui_agent_error_mcp_no_auth_server">Os metadados do servidor não indicam nenhum servidor de autorização.</string>
@@ -720,7 +720,7 @@
     <string name="ui_agent_error_mcp_endpoint_not_https">O %1$s do servidor de autorização não usa HTTPS, então entrar não é seguro.</string>
     <string name="ui_agent_error_mcp_no_authorization_endpoint">Não há endpoint de autorização.</string>
     <string name="ui_agent_error_mcp_no_token_endpoint">Não há endpoint de token.</string>
-    <string name="ui_agent_error_mcp_needs_preregistered_client">Este servidor de autorização precisa de um cliente pré-registrado, que o Locus ainda não tem.</string>
+    <string name="ui_agent_error_mcp_needs_preregistered_client">Este servidor de autorização precisa de um cliente pré-registrado, que o Al-Musaed ainda não tem.</string>
     <string name="ui_agent_error_mcp_no_client_id">O registro não retornou nenhum id de cliente.</string>
     <string name="ui_agent_error_mcp_response_mismatch">A resposta de login não correspondia a esta solicitação; foi ignorada.</string>
     <string name="ui_agent_error_mcp_response_unexpected_server">A resposta de login veio de um servidor inesperado; foi ignorada.</string>
@@ -736,21 +736,21 @@
     <string name="ui_agent_error_mcp_no_sign_in">Este servidor não pede login.</string>
     <string name="ui_agent_error_mcp_port_busy">Outro login está usando a porta %1$d. Feche-o e tente de novo.</string>
     <string name="ui_agent_error_sign_in_timed_out">O tempo para entrar esgotou. Tente de novo.</string>
-    <string name="ui_agent_error_sign_in_not_reopened">O login não terminou: o Locus não foi reaberto. Tente de novo.</string>
+    <string name="ui_agent_error_sign_in_not_reopened">O login não terminou: o Al-Musaed não foi reaberto. Tente de novo.</string>
     <string name="ui_agent_error_chatgpt_unreachable">Não foi possível acessar o serviço de login da OpenAI. Verifique a conexão e tente de novo.</string>
     <string name="ui_agent_error_chatgpt_unexpected_issuer">Os metadados de login da OpenAI indicam um emissor inesperado; parado.</string>
     <string name="ui_agent_error_chatgpt_no_key_set">Os metadados de login da OpenAI não têm conjunto de chaves.</string>
     <string name="ui_agent_error_chatgpt_response_mismatch">A resposta de login não correspondia a esta solicitação; foi ignorada.</string>
     <string name="ui_agent_error_chatgpt_cancelled">O login foi cancelado no navegador.</string>
     <string name="ui_agent_error_chatgpt_not_completed">O login não foi concluído: %1$s.</string>
-    <string name="ui_agent_error_chatgpt_not_registered">A OpenAI não terminou de registrar o Locus. Tente de novo.</string>
+    <string name="ui_agent_error_chatgpt_not_registered">A OpenAI não terminou de registrar o Al-Musaed. Tente de novo.</string>
     <string name="ui_agent_error_chatgpt_other_registration">O login voltou para outro registro; foi ignorado.</string>
     <string name="ui_agent_error_chatgpt_no_code">O login não retornou nenhum código de autorização.</string>
     <string name="ui_agent_error_chatgpt_no_id_token">A OpenAI não retornou nenhum token de ID.</string>
     <string name="ui_agent_error_chatgpt_no_account">O token de ID não indica nenhuma conta.</string>
     <string name="ui_agent_error_chatgpt_other_account">Essa é outra conta do ChatGPT, não a que este provedor usa. Adicione outro provedor do ChatGPT para ela.</string>
     <string name="ui_agent_error_chatgpt_expired">O login do ChatGPT expirou. Continue com o ChatGPT de novo em Configurações → Modelos.</string>
-    <string name="ui_agent_error_chatgpt_client_invalid">A OpenAI não reconhece mais este registro do Locus. Continue com o ChatGPT de novo em Configurações → Modelos.</string>
+    <string name="ui_agent_error_chatgpt_client_invalid">A OpenAI não reconhece mais este registro do Al-Musaed. Continue com o ChatGPT de novo em Configurações → Modelos.</string>
     <string name="ui_agent_error_chatgpt_expired_or_disconnected">O login do ChatGPT expirou ou foi desconectado. Continue com o ChatGPT de novo em Configurações → Modelos.</string>
     <string name="ui_agent_error_chatgpt_no_access_token">A OpenAI não retornou nenhum token de acesso.</string>
     <string name="ui_agent_error_chatgpt_no_signing_keys">Não foi possível carregar as chaves de assinatura da OpenAI para verificar o login.</string>
@@ -768,10 +768,10 @@
     <string name="ui_agent_error_chatgpt_refresh_code_used">A renovação do login do ChatGPT falhou: o código já foi usado ou expirou. Tente de novo.</string>
     <string name="ui_agent_error_chatgpt_refresh_failed">A renovação do login do ChatGPT falhou (%1$s): %2$s</string>
     <string name="ui_agent_error_chatgpt_not_signed_in">Você não entrou no ChatGPT. Continue com o ChatGPT em Configurações → Modelos.</string>
-    <string name="ui_agent_error_chatgpt_plan_not_allowed">Este login não permite que o Locus use seu plano do ChatGPT. Continue com o ChatGPT de novo e permita.</string>
+    <string name="ui_agent_error_chatgpt_plan_not_allowed">Este login não permite que o Al-Musaed use seu plano do ChatGPT. Continue com o ChatGPT de novo e permita.</string>
     <string name="ui_agent_error_chatgpt_couldnt_refresh">Não foi possível renovar o login do ChatGPT: %1$s</string>
     <string name="ui_agent_error_chatgpt_no_port">Não foi possível abrir uma porta para o login. Tente de novo.</string>
-    <string name="ui_agent_error_chatgpt_plan_refused">O ChatGPT não permitiu que o Locus use seu plano. Continue com o ChatGPT de novo e permita o uso do plano, ou use um provedor com chave de API.</string>
+    <string name="ui_agent_error_chatgpt_plan_refused">O ChatGPT não permitiu que o Al-Musaed use seu plano. Continue com o ChatGPT de novo e permita o uso do plano, ou use um provedor com chave de API.</string>
     <string name="ui_agent_error_email_empty">A configuração de e-mail está vazia.</string>
     <string name="ui_agent_error_email_line_order">Era esperada a URL SMTP, depois a URL IMAP e depois um nome opcional.</string>
     <string name="ui_agent_error_email_credentials_in_url">Coloque o usuário e a senha na URL SMTP: smtps://USER:PASSWORD@HOST:465</string>
@@ -781,7 +781,7 @@
     <string name="ui_agent_error_email_json_needs_smtp">O formato JSON precisa de \"smtp\", por ex. \"smtps://smtp.example.com:465\".</string>
     <string name="ui_agent_error_email_json_needs_username">O formato JSON precisa de \"username\".</string>
     <string name="ui_agent_error_email_json_needs_password">O formato JSON precisa de \"password\".</string>
-    <string name="ui_agent_error_email_needs_from">O usuário não é um endereço de e-mail, então adicione o endereço do remetente no fim, por ex. Locus Agent &lt;agent@example.com&gt;.</string>
+    <string name="ui_agent_error_email_needs_from">O usuário não é um endereço de e-mail, então adicione o endereço do remetente no fim, por ex. Al-Musaed Agent &lt;agent@example.com&gt;.</string>
     <string name="ui_agent_error_email_bad_address">“%1$s” não é um endereço de e-mail válido.</string>
     <string name="ui_agent_error_email_name_line_breaks">O nome do remetente não pode ter quebras de linha.</string>
     <string name="ui_agent_error_email_bad_scheme">A URL %1$s deve começar com %2$s ou %3$s.</string>

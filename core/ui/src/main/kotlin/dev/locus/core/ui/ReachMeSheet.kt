@@ -220,7 +220,7 @@ fun ReachMeSheet(
                     TextButton(onClick = { secret = actions.newSecret(); edited() }, enabled = !busy) { Text(stringResource(R.string.ui_reachme_generate)) }
                     if (secret.isNotBlank()) {
                         TextButton(onClick = {
-                            runCatching { context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(PhoneIntents.sensitiveClip("Locus", secret.trim())) }
+                            runCatching { context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(PhoneIntents.sensitiveClip("Al-Musaed", secret.trim())) }
                             copied.copied()
                         }) { Text(stringResource(if (copied.shown) R.string.ui_reachme_copied else R.string.ui_reachme_copy)) }
                     }

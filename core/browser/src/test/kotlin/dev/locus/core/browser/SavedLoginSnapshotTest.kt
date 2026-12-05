@@ -45,7 +45,7 @@ class SavedLoginSnapshotTest {
     @Test
     fun `fields Locus filled never show their values`() {
         val lines = SnapshotFormat.body(signIn)
-        assertEquals(3, lines.count { "value=<filled by Locus>" in it })
+        assertEquals(3, lines.count { "value=<filled by Al-Musaed>" in it })
         assertFalse(lines.any { "123456" in it })
     }
 }

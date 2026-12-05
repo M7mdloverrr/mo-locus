@@ -133,7 +133,7 @@ internal fun ErrorStateRetryingPreview() = PreviewSurface {
 @Composable
 internal fun ConfirmSheetPreview() = PreviewSurface {
     Text("Clear browsing data?", style = LocusType.screenTitle)
-    SupportingText("Signs Locus's browser out of every site.", style = LocusType.rowSupporting)
+    SupportingText("Signs Al-Musaed's browser out of every site.", style = LocusType.rowSupporting)
     ConfirmSheetBody("Clear", {}, {}, Tone.Critical, "Cancel", confirmEnabled = true, busy = false, error = null, content = null)
     ConfirmSheetBody(
         "OK", {}, {}, Tone.Brand, "Cancel", confirmEnabled = true, busy = true,

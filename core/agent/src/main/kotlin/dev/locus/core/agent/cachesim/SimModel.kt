@@ -201,7 +201,7 @@ data class CachePolicy(
             format: ApiFormat,
             model: String,
             firstParty: Boolean = true,
-            label: String = "Locus today",
+            label: String = "Al-Musaed today",
         ): CachePolicy = CachePolicy(
             label = label,
             firstParty = firstParty,

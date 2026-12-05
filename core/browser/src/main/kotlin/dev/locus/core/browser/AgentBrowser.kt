@@ -444,12 +444,12 @@ class AgentBrowser @Inject constructor(
      */
     suspend fun fillLogin(origin: String, plan: LoginPlan, doc: String?, username: String?, password: String?, code: String?): String? = action {
         ensurePage()
-        if (doc == null) return@action "Locus couldn't check this page, so it didn't fill anything."
+        if (doc == null) return@action "Al-Musaed couldn't check this page, so it didn't fill anything."
         val planJson = "{username:${plan.usernameRef?.let(::quote) ?: "null"},password:${plan.passwordRef?.let(::quote) ?: "null"},code:${plan.codeRef?.let(::quote) ?: "null"}}"
         val values = "{username:${username?.let(::quote) ?: "null"},password:${password?.let(::quote) ?: "null"},code:${code?.let(::quote) ?: "null"}}"
         orDialog {
             val reply = reply(sameDocument(doc, "__locus.fillLogin(${quote(origin)}, $planJson, $values)"))
-            if (!reply.verified) return@orDialog "Locus couldn't verify the page's answer, so the fill may not have happened. Take a new snapshot."
+            if (!reply.verified) return@orDialog "Al-Musaed couldn't verify the page's answer, so the fill may not have happened. Take a new snapshot."
             (reply.value as? JsonObject)?.string("error")?.let { return@orDialog it }
             afterAction()
             null
@@ -1272,7 +1272,7 @@ class AgentBrowser @Inject constructor(
     private fun makeRoom(s: Session) {
         val evict = sessionsBook.evictFor(s.key, 1, focused.value)
             ?: throw ToolException(
-                "Locus's browser already has ${BrowserSessions.MAX_LIVE_TABS} tabs open across chats, all in use. " +
+                "Al-Musaed's browser already has ${BrowserSessions.MAX_LIVE_TABS} tabs open across chats, all in use. " +
                     "Close tabs you no longer need with browser_tabs, or try again when another chat's task has finished.",
             )
         evict.forEach(::closeSession)
@@ -1502,7 +1502,7 @@ class AgentBrowser @Inject constructor(
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             runCatching {
                 WebViewCompat.addDocumentStartJavaScript(view, agentSource.replace(PageReply.SECRET_PLACEHOLDER, tab.secret), setOf("*"))
-            }.onFailure { s.event("Locus's page helper couldn't be set up to run first in this tab (${it.javaClass.simpleName}); clicks and typing will ask the user.") }
+            }.onFailure { s.event("Al-Musaed's page helper couldn't be set up to run first in this tab (${it.javaClass.simpleName}); clicks and typing will ask the user.") }
         }
         view.settings.apply {
             javaScriptEnabled = true

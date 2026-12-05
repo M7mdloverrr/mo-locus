@@ -86,7 +86,7 @@ class ApprovalTest : LocusTest() {
         compose.awaitText("Allow this?")
 
         device.pressHome()
-        waitUntil("Locus to go to the background") { !appVisible() }
+        waitUntil("Al-Musaed to go to the background") { !appVisible() }
         waitUntil("the approval notification") { approvalNotification() != null }
         val actions = approvalNotification()!!.notification.actions.orEmpty().map { it.title.toString() }
         assertEquals(listOf("Deny", "Allow"), actions)

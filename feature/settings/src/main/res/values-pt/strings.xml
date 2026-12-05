@@ -12,7 +12,7 @@
     <string name="settings_hub_pill_no_key">Sem chave</string>
     <string name="settings_hub_extras_title">Modelo auxiliar e extras</string>
     <string name="settings_hub_network_title">Rede</string>
-    <string name="settings_hub_section_how_it_works">Como o Locus funciona</string>
+    <string name="settings_hub_section_how_it_works">Como o Al-Musaed funciona</string>
     <string name="settings_hub_agent_title">Agente</string>
     <string name="settings_hub_permissions_title">Permissões</string>
     <string name="settings_hub_battery_title">Bateria e calor</string>
@@ -20,7 +20,7 @@
     <string name="settings_hub_voice_title">Voz</string>
     <string name="settings_hub_voice_summary">Velocidade da leitura em voz alta e modo de voz</string>
     <string name="settings_hub_automation_title">Automação</string>
-    <string name="settings_hub_automation_summary">Outros apps e o Locus como seu assistente</string>
+    <string name="settings_hub_automation_summary">Outros apps e o Al-Musaed como seu assistente</string>
     <string name="settings_hub_phone_title">Telefone</string>
     <string name="settings_hub_phone_summary">Alterações no calendário e lembretes</string>
     <string name="settings_hub_section_connections">Conexões</string>
@@ -29,7 +29,7 @@
     <string name="settings_hub_remote_on_description">O modo remoto do Telegram está ativado</string>
     <string name="settings_hub_ssh_title">Máquinas SSH</string>
     <string name="settings_hub_logins_title">Logins salvos</string>
-    <string name="settings_hub_logins_summary">Sites em que o Locus pode entrar por você</string>
+    <string name="settings_hub_logins_summary">Sites em que o Al-Musaed pode entrar por você</string>
     <string name="settings_hub_section_data">Dados</string>
     <string name="settings_hub_backup_title">Backup e restauração</string>
     <string name="settings_hub_backup_summary">Backups criptografados; importar do ChatGPT e Claude</string>
@@ -98,7 +98,7 @@
     <string name="settings_permissions_remembered_empty_title">Nada lembrado</string>
     <string name="settings_permissions_remembered_empty_subtitle">Toda ação em Perguntar pergunta a você.</string>
     <string name="settings_permissions_revoke">Revogar</string>
-    <string name="settings_permissions_revoked">Revogado. O Locus vai perguntar de novo.</string>
+    <string name="settings_permissions_revoked">Revogado. O Al-Musaed vai perguntar de novo.</string>
     <string name="settings_permissions_reviewer_off">Não</string>
     <string name="settings_permissions_reviewer_asks">Ações a perguntar</string>
     <string name="settings_permissions_reviewer_all">Todas as alterações</string>
@@ -154,14 +154,14 @@
     <string name="settings_agent_identity_title">Identidade do agente</string>
     <string name="settings_agent_identity_subtitle">Nome e personalidade, da configuração inicial</string>
     <string name="settings_agent_instructions_section">Instruções personalizadas</string>
-    <string name="settings_agent_instructions_note">Adicionadas a cada novo chat. Mantenha curto; o Locus também aprende com a memória e as habilidades.</string>
+    <string name="settings_agent_instructions_note">Adicionadas a cada novo chat. Mantenha curto; o Al-Musaed também aprende com a memória e as habilidades.</string>
     <string name="settings_agent_budget_section">Orçamento de tarefas</string>
-    <string name="settings_agent_budget_note">O limite padrão de cada tarefa e dos ajudantes que ela inicia. Ao atingir um limite, o Locus pausa entre as etapas e pergunta se deve continuar. A entrada em cache conta um décimo, e o tempo de espera por você não conta. Um chat pode definir o seu nas opções do campo de mensagem.</string>
+    <string name="settings_agent_budget_note">O limite padrão de cada tarefa e dos ajudantes que ela inicia. Ao atingir um limite, o Al-Musaed pausa entre as etapas e pergunta se deve continuar. A entrada em cache conta um décimo, e o tempo de espera por você não conta. Um chat pode definir o seu nas opções do campo de mensagem.</string>
     <string name="settings_agent_memory_section">Memória</string>
     <string name="settings_agent_memory_ask_title">Perguntar antes de salvar na memória</string>
     <string name="settings_agent_memory_ask_outside">Após conteúdo externo</string>
     <string name="settings_agent_memory_ask_always">Sempre</string>
-    <string name="settings_agent_memory_note_outside">O Locus pergunta antes de salvar ou esquecer uma nota só depois que o chat leu conteúdo externo (uma página web, um e-mail, a saída de um comando), que pode tê-la plantado. As outras notas são salvas sozinhas; confira-as em Biblioteca → Memória.</string>
+    <string name="settings_agent_memory_note_outside">O Al-Musaed pergunta antes de salvar ou esquecer uma nota só depois que o chat leu conteúdo externo (uma página web, um e-mail, a saída de um comando), que pode tê-la plantado. As outras notas são salvas sozinhas; confira-as em Biblioteca → Memória.</string>
     <string name="settings_agent_memory_note_always">Cada vez que salvar ou esquecer algo na memória, pergunta antes, com a nota inteira no cartão, também nos projetos. Aprender após as tarefas não salva nada então, porque não há ninguém para aprovar. Os chats mantêm as mesmas ferramentas e o mesmo prompt.</string>
     <string name="settings_agent_long_chats_section">Chats longos</string>
     <string name="settings_agent_cold_clearing_title">Limpar resultados de ferramentas antigos após uma pausa longa</string>
@@ -169,7 +169,7 @@
     <string name="settings_agent_cold_clearing_note">Depois de um dia, o cache de prompts do provedor já expirou, então isso nunca custa um acerto de cache, e o agente pode executar uma ferramenta de novo quando precisar de um resultado. Ainda não é usado com modelos da Anthropic nem com a API Responses da OpenAI (incluindo Entrar com o ChatGPT). Uma mudança vale a partir da próxima solicitação, que então pode perder o cache uma vez.</string>
     <string name="settings_agent_helpers_section">Ajudantes</string>
     <string name="settings_agent_helper_reports_title">Continuar quando um ajudante reportar</string>
-    <string name="settings_agent_helper_reports_subtitle">Quando um ajudante em segundo plano termina depois da resposta, o Locus retoma o chat com o relatório dele</string>
+    <string name="settings_agent_helper_reports_subtitle">Quando um ajudante em segundo plano termina depois da resposta, o Al-Musaed retoma o chat com o relatório dele</string>
     <string name="settings_agent_time_limit_section">Limite de tempo do ajudante</string>
     <string name="settings_agent_time_limit_note">Quanto tempo um ajudante pode trabalhar, incluindo a espera pela sua aprovação. Quando o tempo acaba, ou você o interrompe, ele devolve o que tinha: a última resposta, os resultados das ferramentas e os arquivos que alterou, marcado como resultado parcial. O agente pode continuar a partir daí. Vale para ajudantes iniciados a partir de agora.</string>
     <string name="settings_agent_instructions_placeholder">p. ex. Responda de forma breve. Guarde as notas em notes/. Trabalho em UTC+5:45.</string>
@@ -185,11 +185,11 @@
     <string name="settings_about_privacy_web_title">Web, integrações e máquinas</string>
     <string name="settings_about_privacy_web_body">Somente quando uma tarefa os usa, e só para aquele serviço ou máquina.</string>
     <string name="settings_about_privacy_files_title">Arquivos, memória e chats</string>
-    <string name="settings_about_privacy_files_body">Ficam neste telefone. O Locus não tem conta nem servidor próprio.</string>
+    <string name="settings_about_privacy_files_body">Ficam neste telefone. O Al-Musaed não tem conta nem servidor próprio.</string>
     <string name="settings_about_privacy_updates_title">Verificação de atualizações</string>
     <string name="settings_about_privacy_updates_body">Desativada, a menos que você ative: então, cerca de uma vez por dia, uma solicitação ao GitHub pela versão mais recente, sem nada sobre você. Verificar agora faz isso uma vez.</string>
     <string name="settings_about_activity_name">Atividade</string>
-    <string name="settings_about_activity_hint">Cada ação que o Locus realizou está em</string>
+    <string name="settings_about_activity_hint">Cada ação que o Al-Musaed realizou está em</string>
     <string name="settings_about_reliability_section">Confiabilidade</string>
     <string name="settings_about_diagnostics_title">Diagnóstico</string>
     <string name="settings_about_diagnostics_subtitle">Autoteste, armazenamento e falhas e encerramentos recentes</string>
@@ -208,7 +208,7 @@
     <string name="settings_helper_prompt_length">%1$d / %2$d</string>
     <string name="settings_helper_prompt_reset">Restaurar padrão</string>
     <string name="settings_helper_prompt_placeholders">Marcadores</string>
-    <string name="settings_helper_prompt_placeholders_none">Nenhum: o próprio chat vem logo antes deste prompt. O Locus sempre começa a mensagem com uma linha dizendo que é uma solicitação automática e que o modelo não deve chamar ferramentas.</string>
+    <string name="settings_helper_prompt_placeholders_none">Nenhum: o próprio chat vem logo antes deste prompt. O Al-Musaed sempre começa a mensagem com uma linha dizendo que é uma solicitação automática e que o modelo não deve chamar ferramentas.</string>
     <string name="settings_helper_prompt_required">"%1$s  ·  obrigatório"</string>
     <string name="settings_helper_prompt_placeholders_note">Substituídos quando o prompt é enviado. Para salvar, são necessários todos os marcadores obrigatórios.</string>
     <string name="settings_helper_prompt_reset_note">Restaurar coloca o prompt integrado de volta no editor; use Salvar para aplicar.</string>
@@ -225,11 +225,11 @@
     <string name="settings_extras_suggest_title">Sugerir continuações</string>
     <string name="settings_extras_suggest_subtitle">Mostra algumas coisas que você poderia dizer em seguida, abaixo de cada resposta</string>
     <string name="settings_extras_reflect_title">Aprender após as tarefas</string>
-    <string name="settings_extras_reflect_subtitle">Após uma tarefa mais longa, o Locus pode salvar uma breve lição na memória</string>
+    <string name="settings_extras_reflect_subtitle">Após uma tarefa mais longa, o Al-Musaed pode salvar uma breve lição na memória</string>
     <string name="settings_extras_prompts_section">Prompts</string>
     <string name="settings_extras_prompt_edited">Editado</string>
     <string name="settings_extras_prompt_default">Padrão</string>
-    <string name="settings_extras_prompts_note">O que o Locus pede para títulos, sugestões e resumos de chats longos. O prompt do revisor de segurança não pode ser editado: ele decide quais ações são executadas sem perguntar a você, então um prompt alterado poderia enfraquecer as aprovações sem que ninguém perceba.</string>
+    <string name="settings_extras_prompts_note">O que o Al-Musaed pede para títulos, sugestões e resumos de chats longos. O prompt do revisor de segurança não pode ser editado: ele decide quais ações são executadas sem perguntar a você, então um prompt alterado poderia enfraquecer as aprovações sem que ninguém perceba.</string>
     <string name="settings_extras_sheet_title">Modelo auxiliar</string>
     <string name="settings_extras_sheet_subtitle">Escreve os títulos dos chats e as sugestões de continuação. Os ajudantes pesquisador e explorador também o usam, e o revisor de segurança, se você escolher um modelo aqui.</string>
     <string name="settings_extras_sheet_save">Salvar</string>
@@ -253,7 +253,7 @@
     <string name="settings_battery_pause_subtitle">Títulos, sugestões, lições e o catálogo de modelos esperam; tarefas agendadas esperam enquanto está quente. Um chat mostra Executar mesmo assim</string>
     <string name="settings_battery_ask_title">Perguntar antes de respostas no dispositivo</string>
     <string name="settings_battery_ask_subtitle">Oferece o modo leve (respostas mais curtas, menos núcleos do processador) ou esperar o telefone esfriar</string>
-    <string name="settings_battery_hot_note">“Quente” significa que o Android já está reduzindo o desempenho do telefone. Mais quente ainda, o Locus encerra uma resposta no dispositivo mais cedo e mantém o que escreveu. Um modelo no dispositivo sem uso é descarregado mais cedo quando está quente ou falta memória. Uma tarefa que você está acompanhando nunca é pausada.</string>
+    <string name="settings_battery_hot_note">“Quente” significa que o Android já está reduzindo o desempenho do telefone. Mais quente ainda, o Al-Musaed encerra uma resposta no dispositivo mais cedo e mantém o que escreveu. Um modelo no dispositivo sem uso é descarregado mais cedo quando está quente ou falta memória. Uma tarefa que você está acompanhando nunca é pausada.</string>
     <string name="settings_battery_tasks_section">Novas tarefas agendadas são executadas somente</string>
     <string name="settings_battery_not_low_title">Quando a bateria não está baixa</string>
     <string name="settings_battery_not_low_subtitle">Pula o período em que o Android mostra o aviso de bateria baixa.</string>
@@ -281,72 +281,72 @@
     <string name="settings_voice_status_title">Dizer o que está fazendo</string>
     <string name="settings_voice_status_subtitle">Um breve status falado enquanto as ferramentas são executadas, como “Estou nisso. Executando um comando.”</string>
     <string name="settings_voice_interrupt_title">Interromper falando</string>
-    <string name="settings_voice_interrupt_subtitle">Fale por cima do Locus para pará-lo e ser ouvido. Desative se ele continuar se ouvindo pelo alto-falante; tocar sempre funciona.</string>
-    <string name="settings_voice_note_on_device">Reconhecimento de fala: neste telefone (o reconhecedor no dispositivo do Android). Nenhum áudio é guardado, e o microfone só fica ligado enquanto o modo de voz mostra “Microfone ligado”. Aprovações só podem ser respondidas por voz para ações em Perguntar; pagamentos, qualquer coisa depois que o Locus leu conteúdo externo e tudo o que o revisor de segurança sinalizar exigem um toque.</string>
-    <string name="settings_voice_note_service">Reconhecimento de fala: o reconhecedor do telefone, configurado para ficar offline; ele pode usar o próprio serviço quando não conseguir. Nenhum áudio é guardado, e o microfone só fica ligado enquanto o modo de voz mostra “Microfone ligado”. Aprovações só podem ser respondidas por voz para ações em Perguntar; pagamentos, qualquer coisa depois que o Locus leu conteúdo externo e tudo o que o revisor de segurança sinalizar exigem um toque.</string>
-    <string name="settings_voice_note_none">Nenhum áudio é guardado, e o microfone só fica ligado enquanto o modo de voz mostra “Microfone ligado”. Aprovações só podem ser respondidas por voz para ações em Perguntar; pagamentos, qualquer coisa depois que o Locus leu conteúdo externo e tudo o que o revisor de segurança sinalizar exigem um toque.</string>
+    <string name="settings_voice_interrupt_subtitle">Fale por cima do Al-Musaed para pará-lo e ser ouvido. Desative se ele continuar se ouvindo pelo alto-falante; tocar sempre funciona.</string>
+    <string name="settings_voice_note_on_device">Reconhecimento de fala: neste telefone (o reconhecedor no dispositivo do Android). Nenhum áudio é guardado, e o microfone só fica ligado enquanto o modo de voz mostra “Microfone ligado”. Aprovações só podem ser respondidas por voz para ações em Perguntar; pagamentos, qualquer coisa depois que o Al-Musaed leu conteúdo externo e tudo o que o revisor de segurança sinalizar exigem um toque.</string>
+    <string name="settings_voice_note_service">Reconhecimento de fala: o reconhecedor do telefone, configurado para ficar offline; ele pode usar o próprio serviço quando não conseguir. Nenhum áudio é guardado, e o microfone só fica ligado enquanto o modo de voz mostra “Microfone ligado”. Aprovações só podem ser respondidas por voz para ações em Perguntar; pagamentos, qualquer coisa depois que o Al-Musaed leu conteúdo externo e tudo o que o revisor de segurança sinalizar exigem um toque.</string>
+    <string name="settings_voice_note_none">Nenhum áudio é guardado, e o microfone só fica ligado enquanto o modo de voz mostra “Microfone ligado”. Aprovações só podem ser respondidas por voz para ações em Perguntar; pagamentos, qualquer coisa depois que o Al-Musaed leu conteúdo externo e tudo o que o revisor de segurança sinalizar exigem um toque.</string>
 
     <!-- Settings → Automation -->
     <string name="settings_automation_title">Automação</string>
     <string name="settings_automation_enable_title">Deixar outros apps iniciarem tarefas</string>
-    <string name="settings_automation_enable_subtitle">Tasker, Automate e apps semelhantes podem pedir ao Locus que inicie um chat, execute um fluxo de trabalho ou execute agora uma tarefa agendada.</string>
-    <string name="settings_automation_enable_note">Cada solicitação é mostrada a você primeiro, a menos que o Android identifique o app e você tenha escolhido Sempre permitir, ou concedido a ele “iniciar tarefas do Locus” em Informações do app → Permissões. O que um app envia é tratado como não confiável: qualquer coisa que envie ou altere algo fora do telefone pergunta a você, como em qualquer chat.</string>
+    <string name="settings_automation_enable_subtitle">Tasker, Automate e apps semelhantes podem pedir ao Al-Musaed que inicie um chat, execute um fluxo de trabalho ou execute agora uma tarefa agendada.</string>
+    <string name="settings_automation_enable_note">Cada solicitação é mostrada a você primeiro, a menos que o Android identifique o app e você tenha escolhido Sempre permitir, ou concedido a ele “iniciar tarefas do Al-Musaed” em Informações do app → Permissões. O que um app envia é tratado como não confiável: qualquer coisa que envie ou altere algo fora do telefone pergunta a você, como em qualquer chat.</string>
     <string name="settings_automation_assistant_section">Assistente</string>
     <string name="settings_automation_assistant_title">Assistente digital padrão</string>
-    <string name="settings_automation_assistant_is_locus">Locus. O gesto do assistente abre a barra de perguntas.</string>
-    <string name="settings_automation_assistant_pick_default_apps">Escolha o Locus em Apps padrão do Android para abrir a barra de perguntas com o gesto do assistente.</string>
-    <string name="settings_automation_assistant_pick_settings">Escolha o Locus nas configurações do Android para abrir a barra de perguntas com o gesto do assistente.</string>
-    <string name="settings_automation_assistant_note">O gesto do assistente do Android (pressionar e segurar o botão home, deslizar de um canto inferior ou segurar o botão liga/desliga onde ele estiver definido como assistente) então abre a barra de perguntas do Locus. O Locus não vê a tela em que você estava.</string>
+    <string name="settings_automation_assistant_is_locus">Al-Musaed. O gesto do assistente abre a barra de perguntas.</string>
+    <string name="settings_automation_assistant_pick_default_apps">Escolha o Al-Musaed em Apps padrão do Android para abrir a barra de perguntas com o gesto do assistente.</string>
+    <string name="settings_automation_assistant_pick_settings">Escolha o Al-Musaed nas configurações do Android para abrir a barra de perguntas com o gesto do assistente.</string>
+    <string name="settings_automation_assistant_note">O gesto do assistente do Android (pressionar e segurar o botão home, deslizar de um canto inferior ou segurar o botão liga/desliga onde ele estiver definido como assistente) então abre a barra de perguntas do Al-Musaed. O Al-Musaed não vê a tela em que você estava.</string>
     <string name="settings_automation_apps_section">Apps para os quais você respondeu</string>
     <string name="settings_automation_app_allowed">Sempre permitido</string>
     <string name="settings_automation_app_denied">Nunca permitido</string>
     <string name="settings_automation_forget">Esquecer</string>
-    <string name="settings_automation_forgotten">Resposta para %1$s esquecida: o Locus vai perguntar na próxima vez.</string>
+    <string name="settings_automation_forgotten">Resposta para %1$s esquecida: o Al-Musaed vai perguntar na próxima vez.</string>
     <string name="settings_automation_developers_section">Para desenvolvedores de apps</string>
     <string name="settings_automation_developers_permission">Permissão</string>
     <string name="settings_automation_developers_intents">Intents</string>
 
     <!-- Settings → Phone -->
-    <string name="settings_phone_rationale_title">Deixar o Locus alterar seu calendário?</string>
-    <string name="settings_phone_rationale_text">O Locus precisa de acesso ao calendário para adicionar, alterar ou excluir eventos quando você pedir. Ele só grava no calendário que você escolher aqui, e cada alteração mostra o evento antes. Os eventos são sincronizados com a conta desse calendário.</string>
+    <string name="settings_phone_rationale_title">Deixar o Al-Musaed alterar seu calendário?</string>
+    <string name="settings_phone_rationale_text">O Al-Musaed precisa de acesso ao calendário para adicionar, alterar ou excluir eventos quando você pedir. Ele só grava no calendário que você escolher aqui, e cada alteração mostra o evento antes. Os eventos são sincronizados com a conta desse calendário.</string>
     <string name="settings_phone_rationale_continue">Continuar</string>
     <string name="settings_phone_not_now">Agora não</string>
     <string name="settings_phone_blocked_title">Desativado no Android</string>
     <string name="settings_phone_blocked_open">Abrir Informações do app</string>
     <string name="settings_phone_title">Telefone</string>
-    <string name="settings_phone_calendar_section">Calendário que o Locus pode alterar</string>
+    <string name="settings_phone_calendar_section">Calendário que o Al-Musaed pode alterar</string>
     <string name="settings_phone_checking">Verificando o acesso ao calendário…</string>
     <string name="settings_phone_allow_title">Permitir acesso ao calendário</string>
-    <string name="settings_phone_allow_subtitle">Depois escolha o calendário ao qual o Locus adiciona eventos.</string>
+    <string name="settings_phone_allow_subtitle">Depois escolha o calendário ao qual o Al-Musaed adiciona eventos.</string>
     <string name="settings_phone_off_title">O acesso ao calendário está desativado</string>
     <string name="settings_phone_off_subtitle">O Android não vai perguntar de novo. Abra Informações do app → Permissões → Agenda para permitir.</string>
     <string name="settings_phone_none_title">Nenhum calendário pode ser alterado</string>
     <string name="settings_phone_none_subtitle">Todos os calendários deste telefone são somente leitura ou não estão sincronizados. Adicione uma conta no seu app de calendário e volte.</string>
     <string name="settings_phone_calendar_default">padrão</string>
-    <string name="settings_phone_gone_note">“%1$s” não pode mais ser alterado. Escolha outro, ou o Locus não gravará no calendário.</string>
+    <string name="settings_phone_gone_note">“%1$s” não pode mais ser alterado. Escolha outro, ou o Al-Musaed não gravará no calendário.</string>
     <string name="settings_phone_gone_name">O calendário que você escolheu</string>
-    <string name="settings_phone_calendar_note">O Locus adiciona e altera eventos somente neste calendário; os outros ficam somente leitura para ele. Adicionar ou alterar um evento pergunta antes (você pode dizer “não perguntar de novo” para este calendário). Excluir um evento ou convidar pessoas sempre pergunta, porque o servidor do calendário envia e-mails aos convidados.</string>
+    <string name="settings_phone_calendar_note">O Al-Musaed adiciona e altera eventos somente neste calendário; os outros ficam somente leitura para ele. Adicionar ou alterar um evento pergunta antes (você pode dizer “não perguntar de novo” para este calendário). Excluir um evento ou convidar pessoas sempre pergunta, porque o servidor do calendário envia e-mails aos convidados.</string>
     <string name="settings_phone_reminders_section">Lembretes</string>
     <string name="settings_phone_exact_title">Horário exato</string>
     <string name="settings_phone_exact_on">Ativado: os lembretes aparecem no minuto certo.</string>
-    <string name="settings_phone_exact_off">Desativado: os lembretes podem aparecer até 10 minutos atrasados. Ative Alarmes e lembretes para o Locus.</string>
+    <string name="settings_phone_exact_off">Desativado: os lembretes podem aparecer até 10 minutos atrasados. Ative Alarmes e lembretes para o Al-Musaed.</string>
     <string name="settings_phone_notifications_title">Notificações</string>
     <string name="settings_phone_notifications_on">Ativadas: os lembretes aparecem com Soneca e Concluído.</string>
-    <string name="settings_phone_notifications_off">Desativadas: os lembretes não serão exibidos até você permitir as notificações do Locus.</string>
-    <string name="settings_phone_reminders_note">Um lembrete é uma notificação do Locus: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</string>
+    <string name="settings_phone_notifications_off">Desativadas: os lembretes não serão exibidos até você permitir as notificações do Al-Musaed.</string>
+    <string name="settings_phone_reminders_note">Um lembrete é uma notificação do Al-Musaed: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</string>
     <plurals name="settings_phone_reminders_note_upcoming">
-        <item quantity="one">%1$d lembrete pendente; veja e cancele em Tarefas agendadas. Um lembrete é uma notificação do Locus: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</item>
-        <item quantity="many">%1$d lembretes pendentes; veja e cancele em Tarefas agendadas. Um lembrete é uma notificação do Locus: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</item>
-        <item quantity="other">%1$d lembretes pendentes; veja e cancele em Tarefas agendadas. Um lembrete é uma notificação do Locus: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</item>
+        <item quantity="one">%1$d lembrete pendente; veja e cancele em Tarefas agendadas. Um lembrete é uma notificação do Al-Musaed: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</item>
+        <item quantity="many">%1$d lembretes pendentes; veja e cancele em Tarefas agendadas. Um lembrete é uma notificação do Al-Musaed: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</item>
+        <item quantity="other">%1$d lembretes pendentes; veja e cancele em Tarefas agendadas. Um lembrete é uma notificação do Al-Musaed: nada é executado quando ele aparece. O horário exato usa o acesso “Alarmes e lembretes” do Android; sem ele, o Android pode segurar um lembrete por até 10 minutos para economizar bateria.</item>
     </plurals>
 
     <!-- Settings → Saved logins -->
     <string name="settings_logins_title">Logins salvos</string>
     <string name="settings_logins_section">Logins</string>
     <string name="settings_logins_add">Adicionar um login</string>
-    <string name="settings_logins_note">O Locus preenche um login salvo somente no site exato, e só depois que você aprovar (ou escolher Sempre para aquele site). A IA nunca vê a senha nem os códigos de uso único, e entrar continua perguntando a você. Os logins são criptografados neste telefone; um backup só os inclui quando você inclui as chaves salvas.</string>
+    <string name="settings_logins_note">O Al-Musaed preenche um login salvo somente no site exato, e só depois que você aprovar (ou escolher Sempre para aquele site). A IA nunca vê a senha nem os códigos de uso único, e entrar continua perguntando a você. Os logins são criptografados neste telefone; um backup só os inclui quando você inclui as chaves salvas.</string>
     <string name="settings_logins_codes">códigos</string>
-    <string name="settings_logins_editor_subtitle">O Locus preenche somente neste site exato, nunca em subdomínios ou sites parecidos.</string>
+    <string name="settings_logins_editor_subtitle">O Al-Musaed preenche somente neste site exato, nunca em subdomínios ou sites parecidos.</string>
     <string name="settings_logins_saving">Salvando…</string>
     <string name="settings_logins_save">Salvar</string>
     <string name="settings_logins_site">Endereço do site</string>
@@ -356,10 +356,10 @@
     <string name="settings_logins_keep_saved">Salva. Deixe em branco para mantê-la.</string>
     <string name="settings_logins_totp">Chave do autenticador (opcional)</string>
     <string name="settings_logins_totp_removed">Será removida ao salvar.</string>
-    <string name="settings_logins_totp_hint">Para sites que pedem um código de um app autenticador. O Locus então gera os códigos por conta própria, e assim este telefone guarda as duas etapas do login.</string>
+    <string name="settings_logins_totp_hint">Para sites que pedem um código de um app autenticador. O Al-Musaed então gera os códigos por conta própria, e assim este telefone guarda as duas etapas do login.</string>
     <string name="settings_logins_totp_remove">Remover chave do autenticador</string>
     <string name="settings_logins_name">Nome (opcional)</string>
-    <string name="settings_logins_delete_message">Excluir o login de %1$s? O Locus não poderá mais entrar lá por você.</string>
+    <string name="settings_logins_delete_message">Excluir o login de %1$s? O Al-Musaed não poderá mais entrar lá por você.</string>
     <string name="settings_logins_delete_title">Excluir login</string>
     <string name="settings_logins_delete_cancel">Cancelar</string>
     <string name="settings_logins_delete_confirm">Excluir</string>
@@ -368,16 +368,16 @@
     <string name="settings_ssh_title">Máquinas SSH</string>
     <string name="settings_ssh_section">Máquinas</string>
     <string name="settings_ssh_add">Adicionar uma máquina</string>
-    <string name="settings_ssh_note">Cada comando que o Locus executa em uma máquina pergunta a você antes. A execução de comandos em máquinas pode ser alterada em Permissões.</string>
+    <string name="settings_ssh_note">Cada comando que o Al-Musaed executa em uma máquina pergunta a você antes. A execução de comandos em máquinas pode ser alterada em Permissões.</string>
     <string name="settings_ssh_editor_title">Adicionar máquina SSH</string>
-    <string name="settings_ssh_editor_subtitle">O Locus verifica uma vez a chave de host da máquina e recusa qualquer outra chave depois.</string>
+    <string name="settings_ssh_editor_subtitle">O Al-Musaed verifica uma vez a chave de host da máquina e recusa qualquer outra chave depois.</string>
     <string name="settings_ssh_trust_and_save">Confiar e salvar</string>
     <string name="settings_ssh_name">Nome, p. ex. home-server</string>
     <string name="settings_ssh_host">Host ou IP</string>
     <string name="settings_ssh_port">Porta</string>
     <string name="settings_ssh_user">Usuário</string>
     <string name="settings_ssh_host_key">Chave de host</string>
-    <string name="settings_ssh_host_key_hint">Confira se corresponde ao servidor (ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub). O Locus recusará qualquer outra chave.</string>
+    <string name="settings_ssh_host_key_hint">Confira se corresponde ao servidor (ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub). O Al-Musaed recusará qualquer outra chave.</string>
     <string name="settings_ssh_checking">Verificando…</string>
     <string name="settings_ssh_check">Verificar chave de host</string>
     <string name="settings_ssh_remove">Remover máquina</string>
@@ -386,7 +386,7 @@
 
     <!-- Settings → ChatGPT sign-in -->
     <string name="settings_chatgpt_signin_failed">O login não foi concluído. Tente Continuar com o ChatGPT de novo.</string>
-    <string name="settings_chatgpt_signout_unconfirmed">Você saiu neste telefone, mas a OpenAI não confirmou. Você também pode desconectar o Locus nas configurações do ChatGPT.</string>
+    <string name="settings_chatgpt_signout_unconfirmed">Você saiu neste telefone, mas a OpenAI não confirmou. Você também pode desconectar o Al-Musaed nas configurações do ChatGPT.</string>
     <string name="settings_chatgpt_account">Conta do ChatGPT</string>
     <string name="settings_chatgpt_using_plan">Usando seu plano do ChatGPT</string>
     <string name="settings_chatgpt_signed_in">Conectado</string>
@@ -399,39 +399,39 @@
     <string name="settings_chatgpt_failed_title">Não foi possível entrar</string>
     <string name="settings_chatgpt_unconfirmed_title">Saída não confirmada</string>
     <string name="settings_chatgpt_confirm_title">Sair do ChatGPT?</string>
-    <string name="settings_chatgpt_confirm_message">O Locus exclui o login deste telefone e pede à OpenAI que o revogue. Este provedor deixa de funcionar até você entrar de novo.</string>
+    <string name="settings_chatgpt_confirm_message">O Al-Musaed exclui o login deste telefone e pede à OpenAI que o revogue. Este provedor deixa de funcionar até você entrar de novo.</string>
     <string name="settings_chatgpt_welcome_title">Você está usando seu plano do ChatGPT</string>
     <string name="settings_chatgpt_welcome_body">As solicitações a este provedor agora usam seu plano do ChatGPT. Você pode revisar e gerenciar esse uso nas configurações do ChatGPT.</string>
     <string name="settings_chatgpt_got_it">Entendi</string>
 
     <!-- Settings → Diagnostics -->
-    <string name="settings_diagnostics_share_subject">Diagnóstico do Locus</string>
+    <string name="settings_diagnostics_share_subject">Diagnóstico do Al-Musaed</string>
     <string name="settings_diagnostics_share_title">Compartilhar diagnóstico</string>
     <string name="settings_diagnostics_title">Diagnóstico</string>
     <string name="settings_diagnostics_tools_section">Ferramentas</string>
     <string name="settings_diagnostics_self_test_title">Autoteste</string>
     <string name="settings_diagnostics_self_test_subtitle">Verifica chaves, banco de dados, armazenamento, notificações e Linux</string>
     <string name="settings_diagnostics_storage_title">Armazenamento</string>
-    <string name="settings_diagnostics_storage_subtitle">O que cada parte do Locus usa, e limpeza</string>
+    <string name="settings_diagnostics_storage_subtitle">O que cada parte do Al-Musaed usa, e limpeza</string>
     <string name="settings_diagnostics_problems_section">Problemas recentes</string>
-    <string name="settings_diagnostics_problems_note">Falhas, vezes em que o Android encerrou o Locus e problemas de armazenamento, guardados somente neste telefone. Nada é enviado, a menos que você compartilhe. Chaves e senhas são removidas antes de qualquer coisa ser exibida ou compartilhada.</string>
+    <string name="settings_diagnostics_problems_note">Falhas, vezes em que o Android encerrou o Al-Musaed e problemas de armazenamento, guardados somente neste telefone. Nada é enviado, a menos que você compartilhe. Chaves e senhas são removidas antes de qualquer coisa ser exibida ou compartilhada.</string>
     <string name="settings_diagnostics_empty_title">Nenhum problema registrado</string>
-    <string name="settings_diagnostics_empty_body">Falhas e vezes em que o Android encerrou o Locus aparecem aqui.</string>
+    <string name="settings_diagnostics_empty_body">Falhas e vezes em que o Android encerrou o Al-Musaed aparecem aqui.</string>
     <string name="settings_diagnostics_share_row_title">Compartilhar relatório</string>
     <string name="settings_diagnostics_share_row_subtitle">Abre a folha de compartilhamento com estas entradas</string>
     <string name="settings_diagnostics_clear">Limpar</string>
     <string name="settings_diagnostics_clear_subtitle">Exclui todas as entradas desta página</string>
     <string name="settings_diagnostics_clear_title">Limpar o diagnóstico?</string>
     <string name="settings_diagnostics_clear_message">Exclui todas as entradas desta página.</string>
-    <string name="settings_diagnostics_kind_crash">O Locus parou com um erro</string>
-    <string name="settings_diagnostics_kind_exit">O Android encerrou o Locus</string>
+    <string name="settings_diagnostics_kind_crash">O Al-Musaed parou com um erro</string>
+    <string name="settings_diagnostics_kind_exit">O Android encerrou o Al-Musaed</string>
     <string name="settings_diagnostics_kind_error">Uma solicitação ou tarefa falhou</string>
     <string name="settings_diagnostics_kind_storage">Armazenamento</string>
 
     <!-- Settings → Self-test -->
-    <string name="settings_selftest_settings_failed">Não foi possível abrir as configurações do Android. Ative as notificações em Configurações → Apps → Locus.</string>
+    <string name="settings_selftest_settings_failed">Não foi possível abrir as configurações do Android. Ative as notificações em Configurações → Apps → Al-Musaed.</string>
     <string name="settings_selftest_reset_title">Redefinir as chaves salvas?</string>
-    <string name="settings_selftest_reset_message">O Locus cria novas chaves e começa com um cofre vazio, então você vai precisar inserir suas chaves de API e senhas de novo. Uma cópia das chaves antigas é mantida e restaurada automaticamente se elas voltarem a ser legíveis.</string>
+    <string name="settings_selftest_reset_message">O Al-Musaed cria novas chaves e começa com um cofre vazio, então você vai precisar inserir suas chaves de API e senhas de novo. Uma cópia das chaves antigas é mantida e restaurada automaticamente se elas voltarem a ser legíveis.</string>
     <string name="settings_selftest_reset_confirm">Redefinir</string>
     <string name="settings_selftest_title">Autoteste</string>
     <string name="settings_selftest_error_title">Não foi possível iniciar o autoteste</string>
@@ -493,7 +493,7 @@
     <string name="settings_integrations_add_key">Adicionar chave</string>
     <string name="settings_integrations_connectors_section">Conectores</string>
     <string name="settings_integrations_connectors_title">Conectores e servidores MCP</string>
-    <string name="settings_integrations_connectors_subtitle">Adicione servidores MCP e revise os conectores que o Locus rascunhou</string>
+    <string name="settings_integrations_connectors_subtitle">Adicione servidores MCP e revise os conectores que o Al-Musaed rascunhou</string>
     <string name="settings_integrations_home_title">Casa e serviços self-hosted</string>
     <string name="settings_integrations_home_subtitle">Home Assistant, Miniflux, Paperless, Immich, Mastodon, Todoist e mais</string>
     <string name="settings_integrations_use_builtin">Usar as ferramentas integradas</string>
@@ -563,7 +563,7 @@
     <string name="settings_pnet_header_add">Adicionar um cabeçalho</string>
     <string name="settings_pnet_headers_note">Por exemplo HTTP-Referer e X-Title para o OpenRouter, ou cf-aig-authorization para o Cloudflare AI Gateway. Os valores são criptografados como as chaves e nunca são exibidos de novo. Redirecionamentos não são seguidos enquanto houver cabeçalhos definidos, para que não cheguem a outro servidor.</string>
     <string name="settings_pnet_override_title">Substituir o cabeçalho da chave?</string>
-    <string name="settings_pnet_override_text">Um cabeçalho chamado Authorization ou x-api-key substitui a chave que o Locus envia para este provedor. Ative somente para um gateway que assine as solicitações por conta própria; caso contrário, sua chave e este valor vão para o mesmo servidor.</string>
+    <string name="settings_pnet_override_text">Um cabeçalho chamado Authorization ou x-api-key substitui a chave que o Al-Musaed envia para este provedor. Ative somente para um gateway que assine as solicitações por conta própria; caso contrário, sua chave e este valor vão para o mesmo servidor.</string>
     <string name="settings_pnet_override_switch">Substituir a chave por este cabeçalho</string>
     <string name="settings_pnet_proxy_section">Proxy</string>
     <string name="settings_pnet_proxy_default">Padrão</string>
@@ -599,21 +599,21 @@
     <string name="settings_storage_nothing_to_clear">Nenhum cache para limpar (arquivos em uso foram mantidos).</string>
     <string name="settings_storage_failed">Não foi possível concluir: %1$s</string>
     <string name="settings_storage_clear_title">Limpar os caches?</string>
-    <string name="settings_storage_clear_message">Exclui arquivos temporários: chats exportados aguardando compartilhamento, detalhes de modelos baixados e similares. O Locus os recria quando necessário. Arquivos modificados nos últimos 10 minutos são mantidos, caso estejam em uso. Seus chats, arquivos, memória e chaves não são afetados.</string>
+    <string name="settings_storage_clear_message">Exclui arquivos temporários: chats exportados aguardando compartilhamento, detalhes de modelos baixados e similares. O Al-Musaed os recria quando necessário. Arquivos modificados nos últimos 10 minutos são mantidos, caso estejam em uso. Seus chats, arquivos, memória e chaves não são afetados.</string>
     <string name="settings_storage_clear">Limpar</string>
     <string name="settings_storage_trash_title">Esvaziar a lixeira?</string>
     <string name="settings_storage_trash_message">Exclui permanentemente todos os arquivos da lixeira do espaço de trabalho. Depois não poderão ser restaurados, e Desfazer deixa de funcionar para alterações anteriores de arquivos cuja versão antiga era mantida lá.</string>
     <string name="settings_storage_trash_confirm">Esvaziar lixeira</string>
     <string name="settings_storage_snapshots_title">Limpar os snapshots de comandos?</string>
-    <string name="settings_storage_snapshots_message">Exclui as cópias dos arquivos do projeto que o Locus salvou antes dos comandos de shell. As alterações desses comandos continuam aparecendo nos chats, mas Desfazer e Voltar até aqui não conseguem mais revertê-las. Seus arquivos, chats e a lixeira do espaço de trabalho não são afetados. Novos snapshots continuam sendo feitos nos projetos que os têm ativados.</string>
+    <string name="settings_storage_snapshots_message">Exclui as cópias dos arquivos do projeto que o Al-Musaed salvou antes dos comandos de shell. As alterações desses comandos continuam aparecendo nos chats, mas Desfazer e Voltar até aqui não conseguem mais revertê-las. Seus arquivos, chats e a lixeira do espaço de trabalho não são afetados. Novos snapshots continuam sendo feitos nos projetos que os têm ativados.</string>
     <string name="settings_storage_snapshots_confirm">Limpar snapshots</string>
     <string name="settings_storage_snapshots_cleared">%1$s de snapshots de comandos limpos.</string>
     <string name="settings_storage_title">Armazenamento</string>
     <string name="settings_storage_error_title">Não foi possível medir o armazenamento</string>
-    <string name="settings_storage_measuring">Medindo cada parte do Locus…</string>
+    <string name="settings_storage_measuring">Medindo cada parte do Al-Musaed…</string>
     <string name="settings_storage_uses_section">O que ocupa espaço</string>
     <string name="settings_storage_note">Os tamanhos são medidos neste telefone sem seguir links, então um link dentro do espaço de trabalho ou do Linux nunca conta (nem alcança) nada fora dele. Os logs são limpos na página Diagnóstico.</string>
-    <string name="settings_storage_locus_uses">O Locus usa %1$s</string>
+    <string name="settings_storage_locus_uses">O Al-Musaed usa %1$s</string>
     <string name="settings_storage_phone_full">Telefone %1$d%% cheio: %2$s livres de %3$s</string>
     <string name="settings_storage_phone_description">Armazenamento do telefone, %1$s usados</string>
     <string name="settings_storage_measuring_again">Medindo de novo…</string>
@@ -627,7 +627,7 @@
     <string name="settings_storage_action_manage">Gerenciar</string>
     <string name="settings_storage_working">%1$s: em andamento</string>
     <string name="settings_storage_action_description">%1$s: %2$s</string>
-    <string name="settings_storage_error_message">O Locus não conseguiu ler o tamanho de uma de suas pastas. Tente de novo; se continuar falhando, reinicie o Locus.\n\nDetalhes: %1$s</string>
+    <string name="settings_storage_error_message">O Al-Musaed não conseguiu ler o tamanho de uma de suas pastas. Tente de novo; se continuar falhando, reinicie o Al-Musaed.\n\nDetalhes: %1$s</string>
     <plurals name="settings_storage_trash_emptied">
         <item quantity="one">Lixeira esvaziada: %1$d item excluído.</item>
         <item quantity="many">Lixeira esvaziada: %1$d itens excluídos.</item>
@@ -642,7 +642,7 @@
     <string name="settings_updates_beta_subtitle">Também oferece pré-lançamentos do GitHub, para testar mudanças antecipadamente. Podem ter bugs. Nunca oferece uma versão mais antiga.</string>
     <string name="settings_updates_check_now">Verificar agora</string>
     <string name="settings_updates_checking_description">Verificando atualizações</string>
-    <string name="settings_updates_skipped_note">Você ignorou %1$s. O Locus não vai mencioná-la de novo; uma versão mais recente será exibida.</string>
+    <string name="settings_updates_skipped_note">Você ignorou %1$s. O Al-Musaed não vai mencioná-la de novo; uma versão mais recente será exibida.</string>
     <string name="settings_updates_show_again">Mostrar %1$s de novo</string>
     <string name="settings_updates_beta_available">Beta disponível: %1$s</string>
     <string name="settings_updates_beta_pill">Beta</string>
@@ -652,9 +652,9 @@
     <string name="settings_updates_progress_description">Progresso do download</string>
     <string name="settings_updates_cancel">Cancelar</string>
     <string name="settings_updates_verifying">Verificando o SHA-256 e a assinatura do download…</string>
-    <string name="settings_updates_verified">Verificada: o checksum corresponde ao lançamento e está assinada com a mesma chave deste Locus. O Android vai pedir sua confirmação.</string>
+    <string name="settings_updates_verified">Verificada: o checksum corresponde ao lançamento e está assinada com a mesma chave deste Al-Musaed. O Android vai pedir sua confirmação.</string>
     <string name="settings_updates_install">Instalar atualização</string>
-    <string name="settings_updates_installing">Aguardando o instalador do Android. O Locus reinicia assim que a atualização for instalada.</string>
+    <string name="settings_updates_installing">Aguardando o instalador do Android. O Al-Musaed reinicia assim que a atualização for instalada.</string>
     <string name="settings_updates_debug_note">Build de depuração: as atualizações vêm dos seus próprios builds, então não há nada para instalar aqui.</string>
     <string name="settings_updates_download">Baixar e verificar</string>
     <string name="settings_updates_skip">Ignorar esta versão</string>
@@ -667,7 +667,7 @@
     <string name="settings_updates_by_app_store">Atualizado pela sua loja de apps</string>
     <string name="settings_updates_problem_signature">Assinada com outra chave</string>
     <string name="settings_updates_problem_checksum">O checksum não corresponde</string>
-    <string name="settings_updates_problem_not_allowed">Permita que o Locus instale apps</string>
+    <string name="settings_updates_problem_not_allowed">Permita que o Al-Musaed instale apps</string>
     <string name="settings_updates_problem_network">Sem conexão</string>
     <string name="settings_updates_problem_cancelled">Atualização cancelada</string>
     <string name="settings_updates_problem_update">Não foi possível atualizar para %1$s</string>
@@ -695,11 +695,11 @@
     <string name="settings_backup_dismiss">Dispensar</string>
     <string name="settings_backup_try_again">Tentar de novo</string>
     <string name="settings_backup_ok">OK</string>
-    <string name="settings_backup_note">O arquivo é criptografado com a sua senha (AES-256). O Locus não tem servidor e não pode abrir um backup sem a senha, nem recuperar uma esquecida. Logins do navegador (cookies) não entram no backup; com chaves e senhas incluídas, seus logins salvos entram, para que o agente possa entrar de novo por você.</string>
+    <string name="settings_backup_note">O arquivo é criptografado com a sua senha (AES-256). O Al-Musaed não tem servidor e não pode abrir um backup sem a senha, nem recuperar uma esquecida. Logins do navegador (cookies) não entram no backup; com chaves e senhas incluídas, seus logins salvos entram, para que o agente possa entrar de novo por você.</string>
     <string name="settings_backup_restore_section">Restaurar</string>
     <string name="settings_backup_restore_title">Restaurar de um backup</string>
     <string name="settings_backup_restore_subtitle">Substitui os chats, configurações, memória e habilidades deste telefone</string>
-    <string name="settings_backup_restore_note">Você verá o que há no backup antes de qualquer mudança. O Locus reinicia ao terminar.</string>
+    <string name="settings_backup_restore_note">Você verá o que há no backup antes de qualquer mudança. O Al-Musaed reinicia ao terminar.</string>
     <string name="settings_backup_progress_amount">%1$s de %2$s</string>
     <string name="settings_backup_progress_working">Processando…</string>
     <string name="settings_backup_progress_label_amount">%1$s · %2$s</string>
@@ -737,11 +737,11 @@
     <string name="settings_backup_run_active_text">Pare-a primeiro e depois restaure.</string>
     <string name="settings_backup_restore_confirm">Restaurar e reiniciar</string>
     <string name="settings_backup_restoring_title">Restaurando</string>
-    <string name="settings_backup_restoring_subtitle">O Locus reinicia em instantes.</string>
+    <string name="settings_backup_restoring_subtitle">O Al-Musaed reinicia em instantes.</string>
     <string name="settings_backup_no_space_title">Espaço insuficiente</string>
-    <string name="settings_backup_no_space_hint">Veja o que o Locus usa e libere espaço em</string>
+    <string name="settings_backup_no_space_hint">Veja o que o Al-Musaed usa e libere espaço em</string>
     <string name="settings_backup_made">Criado %1$s</string>
-    <string name="settings_backup_made_version">Locus %1$s</string>
+    <string name="settings_backup_made_version">Al-Musaed %1$s</string>
     <string name="settings_backup_section_database">Chats e atividade</string>
     <string name="settings_backup_section_settings">Configurações</string>
     <string name="settings_backup_section_agent_home">Memória, habilidades, fluxos de trabalho, ajudantes e persona</string>
@@ -761,7 +761,7 @@
     <string name="settings_draft_subtitle">Rascunhado pelo agente em “%1$s”. Não faz nada até você aprovar.</string>
     <string name="settings_draft_a_chat">um chat</string>
     <string name="settings_draft_approve">Aprovar</string>
-    <string name="settings_draft_unfamiliar_text">%1$s não é um provedor que o Locus conhece, e você não o citou no chat. Aprovar envia sua chave e seus chats para lá. Só prossiga se for o endereço que você queria.</string>
+    <string name="settings_draft_unfamiliar_text">%1$s não é um provedor que o Al-Musaed conhece, e você não o citou no chat. Aprovar envia sua chave e seus chats para lá. Só prossiga se for o endereço que você queria.</string>
     <string name="settings_draft_unfamiliar_title">Confira o endereço</string>
     <string name="settings_draft_tainted_text">O agente rascunhou isto depois de ler %1$s, que pode dizer a ele o que adicionar. Confira se o endereço e o nome são os que você pediu.</string>
     <string name="settings_draft_tainted_title">Rascunhado após ler conteúdo externo</string>
@@ -829,11 +829,11 @@
     <string name="settings_models_providers_note">As solicitações vão direto deste telefone ao provedor. Chaves e logins são criptografados com uma chave guardada no hardware seguro do Android. Abra um provedor para torná-lo o padrão.</string>
     <string name="settings_models_providers_note_drafts">As solicitações vão direto deste telefone ao provedor. Chaves e logins são criptografados com uma chave guardada no hardware seguro do Android. Abra um provedor para torná-lo o padrão. Provedores rascunhados pelo agente nunca são usados até você revisar e aprovar.</string>
     <string name="settings_models_backup_section">Modelos de backup</string>
-    <string name="settings_models_backup_note">Quando o modelo de um chat fica sem cota, sua chave é recusada ou ele continua ocupado após algumas tentativas, o Locus consulta o próximo modelo daqui, pelo resto daquele turno. Uma resposta nunca mistura dois modelos, e a resposta indica qual deles respondeu. Trocar para outro provedor começa o cache de prompts dele do zero, então essa primeira resposta custa mais.</string>
+    <string name="settings_models_backup_note">Quando o modelo de um chat fica sem cota, sua chave é recusada ou ele continua ocupado após algumas tentativas, o Al-Musaed consulta o próximo modelo daqui, pelo resto daquele turno. Uma resposta nunca mistura dois modelos, e a resposta indica qual deles respondeu. Trocar para outro provedor começa o cache de prompts dele do zero, então essa primeira resposta custa mais.</string>
     <string name="settings_models_details_section">Detalhes do modelo</string>
     <string name="settings_models_catalog_title">Tamanhos de contexto e capacidades</string>
     <string name="settings_models_catalog_subtitle">Do catálogo público do models.dev, exibido no seletor de modelos.</string>
-    <string name="settings_models_catalog_note">Quando ativado, o Locus baixa o catálogo do models.dev no máximo uma vez por dia e guarda uma cópia no telefone, para o seletor funcionar offline. O download não leva chaves, chats nem identificadores.</string>
+    <string name="settings_models_catalog_note">Quando ativado, o Al-Musaed baixa o catálogo do models.dev no máximo uma vez por dia e guarda uma cópia no telefone, para o seletor funcionar offline. O download não leva chaves, chats nem identificadores.</string>
     <string name="settings_models_phone_section">Neste telefone</string>
     <string name="settings_models_on_device_title">Modelos no dispositivo</string>
     <string name="settings_models_none_installed">Nenhum instalado</string>
@@ -860,7 +860,7 @@
     <string name="settings_models_save">Salvar</string>
     <string name="settings_models_name">Nome</string>
     <string name="settings_models_base_url">URL base</string>
-    <string name="settings_models_address_changed">Este endereço foi alterado fora do Locus. Confira: o Locus não enviará sua chave até você salvar.</string>
+    <string name="settings_models_address_changed">Este endereço foi alterado fora do Al-Musaed. Confira: o Al-Musaed não enviará sua chave até você salvar.</string>
     <string name="settings_models_api_key_saved">Chave de API (salva — digite para substituir)</string>
     <string name="settings_models_api_key">Chave de API</string>
     <string name="settings_models_backup_keys_saved">Chaves de backup (salvas — digite para substituir)</string>
@@ -880,13 +880,13 @@
     <string name="settings_models_effort_note">Padrão deixa o modelo usar o próprio nível. Um esforço maior pensa por mais tempo e custa mais.</string>
     <string name="settings_models_effort_offer_title">Salvo em Alto, o padrão anterior</string>
     <string name="settings_models_effort_offer_title_named">%1$s ainda está em Alto</string>
-    <string name="settings_models_effort_offer_text">Alto era o padrão de todos os provedores antes do Locus 0.1.7. O nível próprio deste modelo é %1$s: as respostas começam antes e usam menos tokens de raciocínio, então custam menos, embora tarefas difíceis possam ter respostas menos minuciosas. As conversas que você já tem continuam em Alto, então o prompt em cache delas continua valendo; conversas novas usam o padrão do modelo. Você pode mudar isso quando quiser em Esforço, neste provedor.</string>
+    <string name="settings_models_effort_offer_text">Alto era o padrão de todos os provedores antes do Al-Musaed 0.1.7. O nível próprio deste modelo é %1$s: as respostas começam antes e usam menos tokens de raciocínio, então custam menos, embora tarefas difíceis possam ter respostas menos minuciosas. As conversas que você já tem continuam em Alto, então o prompt em cache delas continua valendo; conversas novas usam o padrão do modelo. Você pode mudar isso quando quiser em Esforço, neste provedor.</string>
     <string name="settings_models_effort_offer_keep">Manter Alto</string>
     <string name="settings_models_effort_offer_use">Usar o padrão do modelo</string>
     <string name="settings_models_make_default">Tornar padrão</string>
     <string name="settings_models_remove_provider">Remover provedor</string>
     <string name="settings_models_remove_title">Remover %1$s?</string>
-    <string name="settings_models_remove_message_chatgpt">O Locus sai do ChatGPT neste telefone. Os chats que o usavam passam para o seu provedor padrão.</string>
+    <string name="settings_models_remove_message_chatgpt">O Al-Musaed sai do ChatGPT neste telefone. Os chats que o usavam passam para o seu provedor padrão.</string>
     <string name="settings_models_remove_message_key">A chave de API salva dele é excluída deste telefone. Os chats que o usavam passam para o seu provedor padrão.</string>
     <string name="settings_models_remove_confirm">Remover</string>
     <string name="settings_models_load_failed">Não foi possível carregar os modelos: %1$s</string>
@@ -955,8 +955,8 @@
     <string name="settings_ondevice_offer_failed">Não é possível baixar isto</string>
     <string name="settings_ondevice_download">Baixar</string>
     <string name="settings_ondevice_download_anyway">Baixar mesmo assim</string>
-    <string name="settings_ondevice_offer_unverified_text">Este arquivo não é do Hugging Face, então o Locus não consegue conferir se é o arquivo que o autor publicou, apenas que é um modelo GGUF. Baixe somente de uma fonte em que você confie.</string>
-    <string name="settings_ondevice_offer_cant_run">O Locus não consegue executar este arquivo</string>
+    <string name="settings_ondevice_offer_unverified_text">Este arquivo não é do Hugging Face, então o Al-Musaed não consegue conferir se é o arquivo que o autor publicou, apenas que é um modelo GGUF. Baixe somente de uma fonte em que você confie.</string>
+    <string name="settings_ondevice_offer_cant_run">O Al-Musaed não consegue executar este arquivo</string>
     <string name="settings_ondevice_offer_download">Baixar</string>
     <string name="settings_ondevice_offer_size_unknown">Tamanho não informado</string>
     <string name="settings_ondevice_offer_memory">Memória</string>
@@ -984,9 +984,9 @@
     <string name="settings_ondevice_learn_engines_title">Dois mecanismos</string>
     <string name="settings_ondevice_learn_engines_body">O LiteRT executa os modelos Gemma do Google e pode usar a GPU. O llama.cpp executa arquivos GGUF do Hugging Face na CPU; um modelo instruct pequeno com quantização Q4_K_M é um bom começo.</string>
     <string name="settings_ondevice_learn_tools_title">Ferramentas</string>
-    <string name="settings_ondevice_learn_tools_body">Os modelos marcados como Ferramentas podem ler arquivos, pesquisar e agir. Os modelos Somente chat só respondem: o modelo de chat deles não tem ferramentas, ou eles têm menos de 1 bilhão de parâmetros, poucos para usar ferramentas com confiabilidade. Novos chats com eles começam sem ferramentas, e o Locus avisa antes de dar a eles uma tarefa que precise de ferramentas.</string>
+    <string name="settings_ondevice_learn_tools_body">Os modelos marcados como Ferramentas podem ler arquivos, pesquisar e agir. Os modelos Somente chat só respondem: o modelo de chat deles não tem ferramentas, ou eles têm menos de 1 bilhão de parâmetros, poucos para usar ferramentas com confiabilidade. Novos chats com eles começam sem ferramentas, e o Al-Musaed avisa antes de dar a eles uma tarefa que precise de ferramentas.</string>
     <string name="settings_ondevice_learn_sources_title">De onde vêm os arquivos</string>
-    <string name="settings_ondevice_learn_sources_body">Os modelos recomendados e os links do Hugging Face são conferidos com o arquivo exato que o Hugging Face lista antes de serem usados. A pesquisa e os downloads contatam apenas huggingface.co e o servidor de download para o qual ele direciona o Locus, sem conta, chave ou qualquer coisa sobre você. Os downloads esperam o Wi-Fi, a menos que você permita dados móveis em Configurações → Bateria e calor.</string>
+    <string name="settings_ondevice_learn_sources_body">Os modelos recomendados e os links do Hugging Face são conferidos com o arquivo exato que o Hugging Face lista antes de serem usados. A pesquisa e os downloads contatam apenas huggingface.co e o servidor de download para o qual ele direciona o Al-Musaed, sem conta, chave ou qualquer coisa sobre você. Os downloads esperam o Wi-Fi, a menos que você permita dados móveis em Configurações → Bateria e calor.</string>
 
     <!-- Settings → Models → On-device models -->
     <string name="settings_ondevice_library_open">Abrir</string>
@@ -1023,7 +1023,7 @@
     <!-- Settings → Models → On-device models → Search -->
     <string name="settings_ondevice_search_title">Pesquisar no Hugging Face</string>
     <string name="settings_ondevice_search_placeholder">Nome do modelo, p. ex. qwen 2b</string>
-    <string name="settings_ondevice_search_note">Somente modelos com arquivos que o Locus consegue executar são listados. Abra um para escolher um tamanho. A pesquisa envia apenas suas palavras ao huggingface.co.</string>
+    <string name="settings_ondevice_search_note">Somente modelos com arquivos que o Al-Musaed consegue executar são listados. Abra um para escolher um tamanho. A pesquisa envia apenas suas palavras ao huggingface.co.</string>
     <string name="settings_ondevice_search_searching">Pesquisando “%1$s”</string>
     <string name="settings_ondevice_search_spinner">Pesquisando</string>
     <string name="settings_ondevice_search_failed">A pesquisa não funcionou</string>
@@ -1038,15 +1038,15 @@
     <!-- Settings → Models → On-device models → Model -->
     <string name="settings_ondevice_fit_fits_figures">Cabe neste telefone: precisa de cerca de %1$s GB dos %2$s GB dele.</string>
     <string name="settings_ondevice_fit_fits">Cabe neste telefone.</string>
-    <string name="settings_ondevice_fit_tight_figures">Bem justo: precisa de cerca de %1$s GB dos %2$s GB deste telefone. Pode ficar lento, ou o Android pode encerrar o Locus para liberar memória.</string>
-    <string name="settings_ondevice_fit_tight">Bem justo. Pode ficar lento, ou o Android pode encerrar o Locus para liberar memória.</string>
+    <string name="settings_ondevice_fit_tight_figures">Bem justo: precisa de cerca de %1$s GB dos %2$s GB deste telefone. Pode ficar lento, ou o Android pode encerrar o Al-Musaed para liberar memória.</string>
+    <string name="settings_ondevice_fit_tight">Bem justo. Pode ficar lento, ou o Android pode encerrar o Al-Musaed para liberar memória.</string>
     <string name="settings_ondevice_fit_too_large_figures">Grande demais para este telefone: precisa de cerca de %1$s GB e ele tem %2$s GB. Escolha um arquivo menor.</string>
     <string name="settings_ondevice_fit_too_large">Grande demais para este telefone. Escolha um arquivo menor.</string>
-    <string name="settings_ondevice_fit_unknown">O Locus não conseguiu ler a memória deste telefone, então não sabe dizer se isto cabe.</string>
+    <string name="settings_ondevice_fit_unknown">O Al-Musaed não conseguiu ler a memória deste telefone, então não sabe dizer se isto cabe.</string>
     <string name="settings_ondevice_detail_model">Modelo</string>
     <string name="settings_ondevice_detail_this_model">Este modelo</string>
     <string name="settings_ondevice_detail_gated_title">Exige login no Hugging Face</string>
-    <string name="settings_ondevice_detail_gated_message">Somente contas do Hugging Face que aceitaram a licença podem baixá-lo, e o Locus não usa uma conta. Muitas vezes outro publicador tem uma cópia que qualquer pessoa pode baixar.</string>
+    <string name="settings_ondevice_detail_gated_message">Somente contas do Hugging Face que aceitaram a licença podem baixá-lo, e o Al-Musaed não usa uma conta. Muitas vezes outro publicador tem uma cópia que qualquer pessoa pode baixar.</string>
     <string name="settings_ondevice_detail_gated_search">Pesquisar %1$s</string>
     <string name="settings_ondevice_detail_error">Não foi possível abrir este modelo</string>
     <string name="settings_ondevice_detail_on_phone">Neste telefone</string>
@@ -1064,12 +1064,12 @@
     <string name="settings_ondevice_detail_listing">Listando outras quantizações</string>
     <string name="settings_ondevice_detail_loading">Carregando</string>
     <string name="settings_ondevice_detail_listing_failed">Não foi possível listar outras quantizações</string>
-    <string name="settings_ondevice_detail_no_file">Aqui não há nenhum arquivo que o Locus consiga executar</string>
+    <string name="settings_ondevice_detail_no_file">Aqui não há nenhum arquivo que o Al-Musaed consiga executar</string>
     <string name="settings_ondevice_detail_pick_file">Escolha um arquivo</string>
     <string name="settings_ondevice_detail_download_size">Baixar %1$s</string>
     <string name="settings_ondevice_detail_note_too_large">Grande demais para este telefone. Escolha um arquivo menor.</string>
-    <string name="settings_ondevice_detail_note_checked">O Locus confere se o arquivo é exatamente o que o publicador lançou antes de usá-lo.</string>
-    <string name="settings_ondevice_detail_crashed_text">O Android encerrou o Locus enquanto ele carregava este modelo da última vez, provavelmente por falta de memória. Feche outros apps e tente de novo, ou escolha uma quantização menor.</string>
+    <string name="settings_ondevice_detail_note_checked">O Al-Musaed confere se o arquivo é exatamente o que o publicador lançou antes de usá-lo.</string>
+    <string name="settings_ondevice_detail_crashed_text">O Android encerrou o Al-Musaed enquanto ele carregava este modelo da última vez, provavelmente por falta de memória. Feche outros apps e tente de novo, ou escolha uma quantização menor.</string>
     <string name="settings_ondevice_detail_crashed_title">O último carregamento não terminou</string>
     <string name="settings_ondevice_detail_new_chat">Usar em um novo chat</string>
     <string name="settings_ondevice_detail_is_default">Padrão para novos chats</string>
@@ -1103,9 +1103,9 @@
     <string name="settings_ondevice_detail_source">Origem</string>
     <string name="settings_ondevice_detail_model_card">Model card</string>
     <plurals name="settings_ondevice_detail_hidden_files">
-        <item quantity="one">%1$d arquivo a mais não está listado: um projetor de visão ou uma parte dividida, que o Locus não consegue executar sozinho.</item>
-        <item quantity="many">%1$d arquivos a mais não estão listados: projetores de visão ou partes divididas, que o Locus não consegue executar sozinhos.</item>
-        <item quantity="other">%1$d arquivos a mais não estão listados: projetores de visão ou partes divididas, que o Locus não consegue executar sozinhos.</item>
+        <item quantity="one">%1$d arquivo a mais não está listado: um projetor de visão ou uma parte dividida, que o Al-Musaed não consegue executar sozinho.</item>
+        <item quantity="many">%1$d arquivos a mais não estão listados: projetores de visão ou partes divididas, que o Al-Musaed não consegue executar sozinhos.</item>
+        <item quantity="other">%1$d arquivos a mais não estão listados: projetores de visão ou partes divididas, que o Al-Musaed não consegue executar sozinhos.</item>
     </plurals>
 
     <!-- Settings → Models → On-device models → Model (messages) -->
@@ -1197,19 +1197,19 @@
     <string name="settings_backup_saved">Backup salvo: %1$s antes da compactação.</string>
     <string name="settings_backup_saved_with_keys">Backup salvo: %1$s antes da compactação, com chaves.</string>
     <string name="settings_backup_cancelled">Backup cancelado. Exclua o arquivo incompleto.</string>
-    <string name="settings_backup_error_not_a_backup">Este não é um arquivo de backup do Locus.</string>
+    <string name="settings_backup_error_not_a_backup">Este não é um arquivo de backup do Al-Musaed.</string>
     <string name="settings_backup_error_wrong_password">Essa senha não abre este backup.</string>
-    <string name="settings_backup_error_damaged">Este arquivo está danificado ou foi alterado depois de criado, então o Locus não vai restaurá-lo.</string>
-    <string name="settings_backup_error_database_damaged">O banco de dados deste backup (chats, tarefas e projetos) está danificado, então o Locus não vai restaurá-lo. Nada mudou neste telefone. Tente um backup mais antigo.</string>
-    <string name="settings_backup_error_newer_format">Este backup foi feito por uma versão mais nova do Locus. Atualize o Locus e tente de novo.</string>
-    <string name="settings_backup_error_newer_schema">Os dados deste backup são de uma versão mais nova do Locus. Atualize o Locus e tente de novo.</string>
-    <string name="settings_backup_error_newer_content">As configurações e os arquivos deste backup são de uma versão mais nova do Locus, que perderia alguns deles. Atualize o Locus e tente de novo.</string>
+    <string name="settings_backup_error_damaged">Este arquivo está danificado ou foi alterado depois de criado, então o Al-Musaed não vai restaurá-lo.</string>
+    <string name="settings_backup_error_database_damaged">O banco de dados deste backup (chats, tarefas e projetos) está danificado, então o Al-Musaed não vai restaurá-lo. Nada mudou neste telefone. Tente um backup mais antigo.</string>
+    <string name="settings_backup_error_newer_format">Este backup foi feito por uma versão mais nova do Al-Musaed. Atualize o Al-Musaed e tente de novo.</string>
+    <string name="settings_backup_error_newer_schema">Os dados deste backup são de uma versão mais nova do Al-Musaed. Atualize o Al-Musaed e tente de novo.</string>
+    <string name="settings_backup_error_newer_content">As configurações e os arquivos deste backup são de uma versão mais nova do Al-Musaed, que perderia alguns deles. Atualize o Al-Musaed e tente de novo.</string>
     <string name="settings_backup_error_run_active">Uma tarefa está em execução. Pare-a primeiro e depois restaure.</string>
     <string name="settings_backup_error_no_space">Não há espaço livre suficiente neste telefone para restaurar este backup. Libere espaço e tente de novo.</string>
     <string name="settings_backup_error_read">Não foi possível ler o arquivo: %1$s</string>
     <string name="settings_backup_error_unknown">erro desconhecido</string>
-    <string name="settings_backup_failed_no_space">O backup falhou: o telefone ficou sem espaço. Libere espaço e faça o backup de novo; Configurações → Sobre e privacidade → Diagnóstico → Armazenamento mostra o que o Locus usa. Exclua o arquivo incompleto onde você o salvou.</string>
-    <string name="settings_backup_failed_write">O backup falhou: o Locus não conseguiu gravar o arquivo. Tente de novo ou salve em outra pasta. Exclua o arquivo incompleto onde você o salvou.</string>
+    <string name="settings_backup_failed_no_space">O backup falhou: o telefone ficou sem espaço. Libere espaço e faça o backup de novo; Configurações → Sobre e privacidade → Diagnóstico → Armazenamento mostra o que o Al-Musaed usa. Exclua o arquivo incompleto onde você o salvou.</string>
+    <string name="settings_backup_failed_write">O backup falhou: o Al-Musaed não conseguiu gravar o arquivo. Tente de novo ou salve em outra pasta. Exclua o arquivo incompleto onde você o salvou.</string>
     <string name="settings_backup_no_space_text">Não há espaço livre suficiente para restaurar este backup. Ele precisa de cerca de %1$s e há %2$s livres: libere pelo menos %3$s e tente de novo.</string>
     <plurals name="settings_backup_section_entries">
         <item quantity="one">%1$d entrada</item>
@@ -1227,7 +1227,7 @@
     <string name="settings_backup_restore_warning_workspace_kept">Os arquivos do seu espaço de trabalho ficam como estão.</string>
     <string name="settings_backup_restore_warning_keys">As chaves salvas são substituídas pelas do backup.</string>
     <string name="settings_backup_restore_warning_keys_kept">As chaves salvas neste telefone são mantidas; adicione as que faltarem.</string>
-    <string name="settings_backup_restore_warning_restarts">Depois, o Locus reinicia.</string>
+    <string name="settings_backup_restore_warning_restarts">Depois, o Al-Musaed reinicia.</string>
 
     <!-- Settings → About & privacy → Updates: status lines and problems -->
     <string name="settings_updates_status_checked">verificado %1$s</string>
@@ -1241,20 +1241,20 @@
     <string name="settings_updates_status_updating">Atualizando para %1$s</string>
     <string name="settings_updates_status_not_checked">Ainda não verificado</string>
     <string name="settings_updates_status_waiting_wifi">Aguardando Wi-Fi para verificar</string>
-    <string name="settings_updates_note_disabled">Esta versão não procura atualizações. Elas vêm de onde você instalou o Locus (F-Droid ou IzzyOnDroid).</string>
+    <string name="settings_updates_note_disabled">Esta versão não procura atualizações. Elas vêm de onde você instalou o Al-Musaed (F-Droid ou IzzyOnDroid).</string>
     <string name="settings_updates_note_debug">Versão de depuração: as atualizações vêm das suas próprias compilações. Verificar agora ainda mostra a versão mais recente.</string>
-    <string name="settings_updates_note_store">Instalado pelo %1$s, que mantém o Locus atualizado.</string>
+    <string name="settings_updates_note_store">Instalado pelo %1$s, que mantém o Al-Musaed atualizado.</string>
     <string name="settings_updates_problem_no_network">Não foi possível acessar o GitHub. Verifique sua conexão e tente de novo.</string>
     <string name="settings_updates_problem_rate_limited">O GitHub limita quantas vezes uma rede pode consultar sem login, e esta consultou vezes demais. Tente de novo depois das %1$s.</string>
     <string name="settings_updates_problem_unreadable">Não foi possível ler a resposta do GitHub. Tente de novo mais tarde.</string>
     <string name="settings_updates_problem_server">O GitHub respondeu com um erro (HTTP %1$d). Tente de novo mais tarde.</string>
     <string name="settings_updates_problem_no_apk">Esta versão não tem um APK para este telefone (%1$s). Veja a página da versão.</string>
     <string name="settings_updates_problem_unknown_abi">ABI desconhecida</string>
-    <string name="settings_updates_problem_no_checksum">Esta versão não publica um checksum SHA-256 com o qual o Locus possa verificar o APK, então o Locus não vai instalá-la. Você pode baixá-la na página da versão.</string>
-    <string name="settings_updates_problem_checksum_mismatch">O download não correspondeu ao checksum SHA-256 da versão, então o Locus o excluiu. Tente de novo; se acontecer outra vez, relate no GitHub.</string>
-    <string name="settings_updates_problem_signature_mismatch">Este APK foi assinado com uma chave diferente da do Locus neste telefone, então o Android não vai instalá-lo como atualização. Para trocar, faça um backup em Configurações → Backup e restauração, desinstale o Locus, instale o novo APK e restaure o backup.</string>
-    <string name="settings_updates_problem_bad_apk">O download não é um Locus mais novo, então o Locus o excluiu.</string>
-    <string name="settings_updates_problem_install_not_allowed">O Android precisa da sua permissão para o Locus instalar apps. Ative \"Permitir desta fonte\" para o Locus e volte aqui.</string>
+    <string name="settings_updates_problem_no_checksum">Esta versão não publica um checksum SHA-256 com o qual o Al-Musaed possa verificar o APK, então o Al-Musaed não vai instalá-la. Você pode baixá-la na página da versão.</string>
+    <string name="settings_updates_problem_checksum_mismatch">O download não correspondeu ao checksum SHA-256 da versão, então o Al-Musaed o excluiu. Tente de novo; se acontecer outra vez, relate no GitHub.</string>
+    <string name="settings_updates_problem_signature_mismatch">Este APK foi assinado com uma chave diferente da do Al-Musaed neste telefone, então o Android não vai instalá-lo como atualização. Para trocar, faça um backup em Configurações → Backup e restauração, desinstale o Al-Musaed, instale o novo APK e restaure o backup.</string>
+    <string name="settings_updates_problem_bad_apk">O download não é um Al-Musaed mais novo, então o Al-Musaed o excluiu.</string>
+    <string name="settings_updates_problem_install_not_allowed">O Android precisa da sua permissão para o Al-Musaed instalar apps. Ative \"Permitir desta fonte\" para o Al-Musaed e volte aqui.</string>
     <string name="settings_updates_problem_install_cancelled">A atualização foi cancelada no instalador do Android. O download verificado foi mantido.</string>
     <string name="settings_updates_problem_storage">Não há espaço livre suficiente para a atualização. Libere espaço e tente de novo.</string>
     <string name="settings_updates_problem_install_failed">O Android não conseguiu instalar a atualização.</string>
@@ -1303,7 +1303,7 @@
     <string name="settings_ondevice_problem_offline">Offline</string>
     <string name="settings_ondevice_problem_rate_limited">Solicitações demais</string>
     <string name="settings_ondevice_problem_gated">Requer login no Hugging Face</string>
-    <string name="settings_ondevice_problem_gated_advice">O Locus baixa sem conta. Procure o mesmo modelo de outro publicador (unsloth, bartowski e ggml-org costumam ter cópias sem restrição) ou baixe o arquivo em um computador e importe-o.</string>
+    <string name="settings_ondevice_problem_gated_advice">O Al-Musaed baixa sem conta. Procure o mesmo modelo de outro publicador (unsloth, bartowski e ggml-org costumam ter cópias sem restrição) ou baixe o arquivo em um computador e importe-o.</string>
     <string name="settings_ondevice_problem_other">Algo deu errado: %1$s</string>
     <string name="settings_ondevice_url_warning_http">Só endereços https://: um download por http simples pode ser alterado no caminho.</string>
     <string name="settings_ondevice_url_warning_full">Cole um endereço completo começando com https://.</string>
@@ -1324,19 +1324,19 @@
     <string name="settings_ondevice_kind_projector">Projetor de visão</string>
     <string name="settings_ondevice_kind_draft">Cabeça de rascunho</string>
     <string name="settings_ondevice_kind_other">Não é um modelo</string>
-    <!-- Lock Locus (AppLockSettings.kt, docs/design/app-lock.md). -->
+    <!-- Lock Al-Musaed (AppLockSettings.kt, docs/design/app-lock.md). -->
     <string name="settings_lock_section">Bloqueio</string>
-    <string name="settings_lock_title">Bloquear o Locus</string>
+    <string name="settings_lock_title">Bloquear o Al-Musaed</string>
     <string name="settings_lock_subtitle">Pedir sua digital, rosto ou bloqueio de tela antes de mostrar qualquer coisa</string>
     <string name="settings_lock_subtitle_no_screen_lock">Precisa de um bloqueio de tela neste celular</string>
     <string name="settings_lock_after_title">Bloquear após</string>
-    <string name="settings_lock_after_subtitle">Quanto tempo o Locus pode ficar em segundo plano antes de pedir de novo</string>
+    <string name="settings_lock_after_subtitle">Quanto tempo o Al-Musaed pode ficar em segundo plano antes de pedir de novo</string>
     <string name="settings_lock_after_now">Já</string>
     <string name="settings_lock_after_minutes">%1$d min</string>
-    <string name="settings_lock_needs_screen_lock">Defina um PIN, padrão ou senha neste celular para bloquear o Locus ou um chat. O Locus usa o bloqueio do próprio celular e não guarda nenhum PIN próprio.</string>
-    <string name="settings_lock_suspended">Este celular está sem bloqueio de tela, então o Locus e os chats bloqueados abrem sem pedir nada. Defina um PIN, padrão ou senha para bloqueá-los de novo.</string>
+    <string name="settings_lock_needs_screen_lock">Defina um PIN, padrão ou senha neste celular para bloquear o Al-Musaed ou um chat. O Al-Musaed usa o bloqueio do próprio celular e não guarda nenhum PIN próprio.</string>
+    <string name="settings_lock_suspended">Este celular está sem bloqueio de tela, então o Al-Musaed e os chats bloqueados abrem sem pedir nada. Defina um PIN, padrão ou senha para bloqueá-los de novo.</string>
     <string name="settings_lock_open_security">Abrir configurações de segurança</string>
-    <string name="settings_lock_note">O bloqueio esconde o que o Locus mostra neste celular: chats, arquivos, configurações e os detalhes das notificações na tela de bloqueio. Tarefas, execuções agendadas e automações que você configurou continuam rodando enquanto ele está bloqueado. Para esconder um chat mesmo com o Locus aberto, use Bloquear este chat no menu dele.</string>
+    <string name="settings_lock_note">O bloqueio esconde o que o Al-Musaed mostra neste celular: chats, arquivos, configurações e os detalhes das notificações na tela de bloqueio. Tarefas, execuções agendadas e automações que você configurou continuam rodando enquanto ele está bloqueado. Para esconder um chat mesmo com o Al-Musaed aberto, use Bloquear este chat no menu dele.</string>
     <plurals name="settings_lock_locked_chats">
         <item quantity="one">%1$d chat está bloqueado. Desbloqueie pelo menu dele.</item>
         <item quantity="many">%1$d chats estão bloqueados. Desbloqueie um pelo menu dele.</item>
@@ -1366,7 +1366,7 @@
     <string name="settings_import_preview_title">Importar chats</string>
     <string name="settings_import_truncated">O arquivo termina antes do esperado ou está danificado em parte. Os chats antes desse ponto ainda podem ser importados.</string>
     <string name="settings_import_none_found">Nenhum chat com texto nesta exportação</string>
-    <string name="settings_import_skipped_subtitle">Não é uma conversa que o Locus consiga ler</string>
+    <string name="settings_import_skipped_subtitle">Não é uma conversa que o Al-Musaed consiga ler</string>
     <string name="settings_import_already_subtitle">Importados antes e sem mudanças desde então: ignorados</string>
     <string name="settings_import_files_left_subtitle">Só o texto é importado; os nomes ficam no chat</string>
     <string name="settings_import_which">Quais chats</string>
@@ -1428,9 +1428,9 @@
         <item quantity="other">%1$s chats vazios deixados de fora</item>
     </plurals>
     <plurals name="settings_import_already">
-        <item quantity="one">%1$s já está no Locus</item>
-        <item quantity="many">%1$s já estão no Locus</item>
-        <item quantity="other">%1$s já estão no Locus</item>
+        <item quantity="one">%1$s já está no Al-Musaed</item>
+        <item quantity="many">%1$s já estão no Al-Musaed</item>
+        <item quantity="other">%1$s já estão no Al-Musaed</item>
     </plurals>
     <plurals name="settings_import_files_left">
         <item quantity="one">%1$s arquivo ou imagem não importado</item>

@@ -54,10 +54,10 @@ object GgufMemory {
         memory.totalBytes <= 0 -> null
         needBytes > memory.totalBytes ->
             "$name needs about ${MemoryGate.gb(needBytes / MemoryGate.GIB)} GB of memory and this phone has " +
-                "${MemoryGate.gb(memory.totalBytes / MemoryGate.GIB)} GB. Android would stop Locus while loading it. Pick a smaller model or quantisation."
+                "${MemoryGate.gb(memory.totalBytes / MemoryGate.GIB)} GB. Android would stop Al-Musaed while loading it. Pick a smaller model or quantisation."
         needBytes > memory.totalBytes * BUDGET_SHARE || memory.lowMemory ->
             "$name needs about ${MemoryGate.gb(needBytes / MemoryGate.GIB)} GB of this phone's ${MemoryGate.gb(memory.totalBytes / MemoryGate.GIB)} GB. " +
-                "It may be slow, or Android may stop Locus to free memory. Close other apps first."
+                "It may be slow, or Android may stop Al-Musaed to free memory. Close other apps first."
         else -> null
     }
 

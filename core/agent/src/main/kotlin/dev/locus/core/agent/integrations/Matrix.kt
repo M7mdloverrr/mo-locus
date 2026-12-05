@@ -281,7 +281,7 @@ object Matrix {
 
     fun encrypted() = Failure(
         Problem.ENCRYPTED, 200, null,
-        "The Matrix room is end-to-end encrypted, and Locus can't encrypt messages, so nothing was sent there. Ask the user to pick a room without encryption in Settings → Integrations → Matrix.",
+        "The Matrix room is end-to-end encrypted, and Al-Musaed can't encrypt messages, so nothing was sent there. Ask the user to pick a room without encryption in Settings → Integrations → Matrix.",
     )
 
     private fun JsonArray?.orEmpty(): List<kotlinx.serialization.json.JsonElement> = this ?: emptyList()

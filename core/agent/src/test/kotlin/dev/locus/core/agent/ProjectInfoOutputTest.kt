@@ -244,7 +244,7 @@ class ProjectInfoOutputTest {
                 "## Gradle (Android)\n" +
                 "- Toolchain: apk add openjdk21-jdk\n" +
                 "- Build: cd /workspace/droid && ./gradlew build    Test: cd /workspace/droid && ./gradlew test (gradle is slow on a phone: give run_command a long timeout_seconds)\n" +
-                "- Android apps need the Android SDK, which isn't available in Locus's Linux; edit the code here, and build it on a computer or in CI.\n" +
+                "- Android apps need the Android SDK, which isn't available in Al-Musaed's Linux; edit the code here, and build it on a computer or in CI.\n" +
                 "\n" +
                 "## Version control\n" +
                 "- Not a git repository.\n" +
@@ -262,7 +262,7 @@ class ProjectInfoOutputTest {
                 "## Gradle (Android)\n" +
                 "- Toolchain: apk add openjdk21-jdk gradle\n" +
                 "- Build: cd /workspace/droidapp && gradle build    Test: cd /workspace/droidapp && gradle test (gradle is slow on a phone: give run_command a long timeout_seconds)\n" +
-                "- Android apps need the Android SDK, which isn't available in Locus's Linux; edit the code here, and build it on a computer or in CI.\n" +
+                "- Android apps need the Android SDK, which isn't available in Al-Musaed's Linux; edit the code here, and build it on a computer or in CI.\n" +
                 "\n" +
                 "## Version control\n" +
                 "- Not a git repository.\n" +
@@ -349,13 +349,13 @@ class ProjectInfoOutputTest {
                 "- Dependencies: composer install\n" +
                 "\n" +
                 "## Deno\n" +
-                "- Deno has no official musl build; it may not run in Locus's Linux.\n" +
+                "- Deno has no official musl build; it may not run in Al-Musaed's Linux.\n" +
                 "\n" +
                 "## Cloudflare (wrangler)\n" +
-                "- wrangler needs Cloudflare's workerd, which is built for glibc, so wrangler deploy, dev and pages deploy fail in Locus's Alpine Linux. Build the site here, then publish the output folder with cloudflare_deploy_static.\n" +
+                "- wrangler needs Cloudflare's workerd, which is built for glibc, so wrangler deploy, dev and pages deploy fail in Al-Musaed's Alpine Linux. Build the site here, then publish the output folder with cloudflare_deploy_static.\n" +
                 "\n" +
                 "## Dart / Flutter\n" +
-                "- The Flutter and Dart SDKs need glibc and don't run in Locus's Alpine Linux; edit the code here and build it elsewhere.\n" +
+                "- The Flutter and Dart SDKs need glibc and don't run in Al-Musaed's Alpine Linux; edit the code here and build it elsewhere.\n" +
                 "\n" +
                 "## .NET\n" +
                 "- Toolchain: apk add dotnet8-sdk (not available on every architecture)\n" +
@@ -430,7 +430,7 @@ class ProjectInfoOutputTest {
                 "Files by extension (dependency and build folders skipped): jsonc 1\n" +
                 "\n" +
                 "## Deno\n" +
-                "- Deno has no official musl build; it may not run in Locus's Linux.\n" +
+                "- Deno has no official musl build; it may not run in Al-Musaed's Linux.\n" +
                 "\n" +
                 "## Version control\n" +
                 "- Not a git repository.\n" +
@@ -445,7 +445,7 @@ class ProjectInfoOutputTest {
                 "Files by extension (dependency and build folders skipped): yaml 1\n" +
                 "\n" +
                 "## Dart / Flutter\n" +
-                "- The Flutter and Dart SDKs need glibc and don't run in Locus's Alpine Linux; edit the code here and build it elsewhere.\n" +
+                "- The Flutter and Dart SDKs need glibc and don't run in Al-Musaed's Alpine Linux; edit the code here and build it elsewhere.\n" +
                 "\n" +
                 "## Version control\n" +
                 "- Not a git repository.\n" +
@@ -476,7 +476,7 @@ class ProjectInfoOutputTest {
                 "Files by extension (dependency and build folders skipped): json 1\n" +
                 "\n" +
                 "## Cloudflare (wrangler)\n" +
-                "- wrangler needs Cloudflare's workerd, which is built for glibc, so wrangler deploy, dev and pages deploy fail in Locus's Alpine Linux. Build the site here, then publish the output folder with cloudflare_deploy_static.\n" +
+                "- wrangler needs Cloudflare's workerd, which is built for glibc, so wrangler deploy, dev and pages deploy fail in Al-Musaed's Alpine Linux. Build the site here, then publish the output folder with cloudflare_deploy_static.\n" +
                 "\n" +
                 "## Version control\n" +
                 "- Not a git repository.\n" +

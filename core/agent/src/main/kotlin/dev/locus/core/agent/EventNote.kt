@@ -19,6 +19,6 @@ object EventNote {
     /** The note for an event from [source] ("ntfy message on ntfy.sh/alerts") with [details], scrubbed with [scrubber]. */
     fun of(source: String, details: String, scrubber: SecretScrubber = SecretScrubber()): String {
         val clean = scrubber.scrub(details).let { if (it.length > MAX_CHARS) it.take(MAX_CHARS) + "\n[cut: the event was longer]" else it }
-        return ModeNote.event(source, UntrustedContent.wrap(clean, UntrustedContent.note("an event from $source, written outside Locus")))
+        return ModeNote.event(source, UntrustedContent.wrap(clean, UntrustedContent.note("an event from $source, written outside Al-Musaed")))
     }
 }

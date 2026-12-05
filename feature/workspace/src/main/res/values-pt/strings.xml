@@ -21,16 +21,16 @@
     <string name="workspace_files_folder_error_title">Não é possível abrir esta pasta</string>
     <string name="workspace_files_reconnect">Reconectar</string>
     <string name="workspace_files_folder_empty_title">Esta pasta está vazia</string>
-    <string name="workspace_files_connected_empty_body">Os arquivos que você ou o Locus adicionarem a %1$s aparecem aqui e no app que a mantém.</string>
-    <string name="workspace_files_empty_body">Os arquivos que o Locus cria aparecem aqui. Você também pode importar arquivos ou abrir o espaço de trabalho pelo app Arquivos do telefone, em “Locus workspace”.</string>
+    <string name="workspace_files_connected_empty_body">Os arquivos que você ou o Al-Musaed adicionarem a %1$s aparecem aqui e no app que a mantém.</string>
+    <string name="workspace_files_empty_body">Os arquivos que o Al-Musaed cria aparecem aqui. Você também pode importar arquivos ou abrir o espaço de trabalho pelo app Arquivos do telefone, em “Al-Musaed workspace”.</string>
     <string name="workspace_files_workspace_empty_title">O espaço de trabalho está vazio</string>
-    <string name="workspace_files_connected_linux_note">O Linux não enxerga as pastas conectadas. O Locus copia arquivos para o espaço de trabalho quando um comando precisa deles.</string>
+    <string name="workspace_files_connected_linux_note">O Linux não enxerga as pastas conectadas. O Al-Musaed copia arquivos para o espaço de trabalho quando um comando precisa deles.</string>
     <string name="workspace_files_row_meta">%1$s · %2$s</string>
     <string name="workspace_heat_title">O telefone está muito quente</string>
     <string name="workspace_heat_not_now">Agora não</string>
     <string name="workspace_heat_stop_services">Parar serviços</string>
     <string name="workspace_trash_empty_title">A lixeira está vazia</string>
-    <string name="workspace_trash_empty_body">Os arquivos que o Locus exclui ou sobrescreve ficam aqui para você poder desfazer as alterações dele.</string>
+    <string name="workspace_trash_empty_body">Os arquivos que o Al-Musaed exclui ou sobrescreve ficam aqui para você poder desfazer as alterações dele.</string>
     <string name="workspace_trash_purge_title">Excluir permanentemente?</string>
     <string name="workspace_trash_purge_message">%1$s não poderá ser restaurado depois disso.</string>
     <string name="workspace_trash_reason_overwritten">Versão anterior</string>
@@ -41,7 +41,7 @@
     <string name="workspace_trash_restore">Restaurar %1$s</string>
     <string name="workspace_trash_delete_permanently">Excluir %1$s permanentemente</string>
     <string name="workspace_connected_label">Pastas conectadas</string>
-    <string name="workspace_connected_note">Deixe o Locus ler e editar uma pasta do seu telefone, como um cofre de notas ou uma pasta sincronizada. O Linux não enxerga as pastas conectadas.</string>
+    <string name="workspace_connected_note">Deixe o Al-Musaed ler e editar uma pasta do seu telefone, como um cofre de notas ou uma pasta sincronizada. O Linux não enxerga as pastas conectadas.</string>
     <string name="workspace_connected_add">Conectar uma pasta</string>
     <string name="workspace_connected_status_access_lost">Acesso perdido · reconecte</string>
     <string name="workspace_connected_status_provider_read_only">Somente leitura (app de armazenamento)</string>
@@ -51,18 +51,18 @@
     <string name="workspace_connect_title">Conectar pasta</string>
     <string name="workspace_connect_action">Conectar</string>
     <string name="workspace_connect_name">Nome</string>
-    <string name="workspace_connect_name_hint">O Locus a encontra em folders/%1$s.</string>
+    <string name="workspace_connect_name_hint">O Al-Musaed a encontra em folders/%1$s.</string>
     <string name="workspace_connect_can_edit_summary">Cada alteração pergunta a você antes; excluir sempre pergunta. Pastas ocultas como .obsidian continuam somente leitura.</string>
-    <string name="workspace_connect_linux_banner">O Linux não enxerga as pastas conectadas: o acesso ao armazenamento do Android não é uma pasta que o Linux consiga abrir. O Locus pode copiar arquivos para o espaço de trabalho quando um comando precisa deles.</string>
+    <string name="workspace_connect_linux_banner">O Linux não enxerga as pastas conectadas: o acesso ao armazenamento do Android não é uma pasta que o Linux consiga abrir. O Al-Musaed pode copiar arquivos para o espaço de trabalho quando um comando precisa deles.</string>
     <string name="workspace_folder_not_found">Pasta não encontrada</string>
     <string name="workspace_folder_access_lost">Acesso perdido</string>
-    <string name="workspace_folder_can_edit">O Locus pode editar arquivos</string>
-    <string name="workspace_folder_provider_read_only">O app de armazenamento que guarda esta pasta não permite que outros apps a alterem, então o Locus só pode lê-la.</string>
+    <string name="workspace_folder_can_edit">O Al-Musaed pode editar arquivos</string>
+    <string name="workspace_folder_provider_read_only">O app de armazenamento que guarda esta pasta não permite que outros apps a alterem, então o Al-Musaed só pode lê-la.</string>
     <string name="workspace_folder_disconnect_title">Desconectar %1$s?</string>
-    <string name="workspace_folder_disconnect_message">O Locus perde o acesso a esta pasta e esquece as respostas “Sempre permitir” dela. Os arquivos continuam onde estão, e as cópias na lixeira do Locus também.</string>
+    <string name="workspace_folder_disconnect_message">O Al-Musaed perde o acesso a esta pasta e esquece as respostas “Sempre permitir” dela. Os arquivos continuam onde estão, e as cópias na lixeira do Al-Musaed também.</string>
     <string name="workspace_folder_disconnect">Desconectar</string>
     <string name="workspace_folder_gone_banner">A pasta foi excluída ou movida, ou o cartão SD em que ela estava foi removido. Selecione-a de novo para reconectá-la.</string>
-    <string name="workspace_folder_access_lost_banner">O Android não permite mais que o Locus abra esta pasta (a permissão foi removida ou a pasta foi movida). Selecione-a de novo para reconectá-la.</string>
+    <string name="workspace_folder_access_lost_banner">O Android não permite mais que o Al-Musaed abra esta pasta (a permissão foi removida ou a pasta foi movida). Selecione-a de novo para reconectá-la.</string>
     <string name="workspace_folder_reconnect">Reconectar</string>
     <string name="workspace_folder_can_edit_summary">Cada alteração pergunta a você antes, com “Sempre para esta pasta”. Excluir sempre pergunta.</string>
     <string name="workspace_folder_hidden_title">Editar pastas ocultas</string>
@@ -83,14 +83,14 @@
     <string name="workspace_linux_working_remove">Removendo</string>
     <string name="workspace_linux_working_description">%1$s Linux: %2$s</string>
     <string name="workspace_linux_working_note">Você pode sair desta tela; ele continua com uma notificação.</string>
-    <string name="workspace_linux_intro">Permite que o agente e o terminal executem programas aqui: Python, Git, Node.js e qualquer outra coisa do apk. A instalação baixa o Alpine Linux e as ferramentas que você escolher, de alpinelinux.org. Esses programas não vêm do F-Droid nem da versão deste app, e o F-Droid não os verificou. O Locus confere o checksum da imagem do Alpine antes de descompactá-la.</string>
+    <string name="workspace_linux_intro">Permite que o agente e o terminal executem programas aqui: Python, Git, Node.js e qualquer outra coisa do apk. A instalação baixa o Alpine Linux e as ferramentas que você escolher, de alpinelinux.org. Esses programas não vêm do F-Droid nem da versão deste app, e o F-Droid não os verificou. O Al-Musaed confere o checksum da imagem do Alpine antes de descompactá-la.</string>
     <string name="workspace_linux_tools_to_add">Ferramentas para adicionar</string>
     <plurals name="workspace_linux_install_and_tools">
         <item quantity="one">%1$s e %2$d ferramenta</item>
         <item quantity="many">%1$s e %2$d ferramentas</item>
         <item quantity="other">%1$s e %2$d ferramentas</item>
     </plurals>
-    <string name="workspace_linux_install_note">Continua se você sair desta tela, com uma notificação. O Locus nunca instala o Linux por conta própria.</string>
+    <string name="workspace_linux_install_note">Continua se você sair desta tela, com uma notificação. O Al-Musaed nunca instala o Linux por conta própria.</string>
     <string name="workspace_linux_cancel">Cancelar</string>
     <string name="workspace_linux_version">Versão</string>
     <string name="workspace_linux_alpine_version">Alpine Linux %1$s</string>
@@ -119,11 +119,11 @@
     <string name="workspace_linux_repair">Reparar</string>
     <string name="workspace_linux_repair_summary">Reescreve os arquivos de rede e do sistema do Linux e verifica se ele inicia. Seus pacotes e arquivos continuam.</string>
     <string name="workspace_linux_reinstall">Reinstalar</string>
-    <string name="workspace_linux_reinstall_summary">Baixa o Alpine de novo. As ferramentas que o Locus adicionou voltam; os arquivos do espaço de trabalho continuam.</string>
+    <string name="workspace_linux_reinstall_summary">Baixa o Alpine de novo. As ferramentas que o Al-Musaed adicionou voltam; os arquivos do espaço de trabalho continuam.</string>
     <string name="workspace_linux_remove">Remover</string>
     <string name="workspace_linux_remove_summary">Exclui o Linux e tudo o que foi instalado nele. Os arquivos do espaço de trabalho continuam.</string>
     <string name="workspace_linux_reinstall_title">Reinstalar o Linux?</string>
-    <string name="workspace_linux_reinstall_message">Baixa o Alpine Linux de novo e reinstala as ferramentas que o Locus adicionou. Tudo o mais que você instalou com apk, além de serviços e terminais em execução, é removido. Os arquivos do espaço de trabalho continuam.</string>
+    <string name="workspace_linux_reinstall_message">Baixa o Alpine Linux de novo e reinstala as ferramentas que o Al-Musaed adicionou. Tudo o mais que você instalou com apk, além de serviços e terminais em execução, é removido. Os arquivos do espaço de trabalho continuam.</string>
     <string name="workspace_linux_remove_title">Remover o Linux?</string>
     <string name="workspace_linux_remove_message">Exclui o Linux e tudo o que foi instalado nele, e para seus serviços e terminais. Os arquivos do espaço de trabalho continuam. Você pode instalá-lo de novo depois.</string>
     <string name="workspace_linux_kill_message">O Android parou %1$s (%2$s). %3$s %4$s</string>
@@ -153,7 +153,7 @@
     <string name="workspace_health_clean">Limpar</string>
     <string name="workspace_health_clean_size">Limpar %1$s</string>
     <string name="workspace_health_reinstall_title">Reinstalar o Linux?</string>
-    <string name="workspace_health_reinstall_message">Baixa o Alpine Linux de novo e reinstala as ferramentas que o Locus adicionou. Tudo o mais que você instalou com apk, além de serviços e terminais em execução, é removido. Os arquivos do espaço de trabalho continuam.</string>
+    <string name="workspace_health_reinstall_message">Baixa o Alpine Linux de novo e reinstala as ferramentas que o Al-Musaed adicionou. Tudo o mais que você instalou com apk, além de serviços e terminais em execução, é removido. Os arquivos do espaço de trabalho continuam.</string>
     <string name="workspace_health_reinstall">Reinstalar</string>
     <string name="workspace_health_checks">Verificações</string>
     <string name="workspace_health_storage">Armazenamento</string>
@@ -207,14 +207,14 @@
     <string name="workspace_health_service_description">%1$s: %2$s</string>
     <string name="workspace_health_service_working">Trabalhando em %1$s</string>
     <string name="workspace_health_service_action_description">%1$s %2$s</string>
-    <string name="workspace_health_autostart">Iniciar ao abrir o Locus</string>
-    <string name="workspace_health_autostart_summary">Executa o comando de novo toda vez que você abre o Locus, depois que o app ou o telefone reinicia.</string>
+    <string name="workspace_health_autostart">Iniciar ao abrir o Al-Musaed</string>
+    <string name="workspace_health_autostart_summary">Executa o comando de novo toda vez que você abre o Al-Musaed, depois que o app ou o telefone reinicia.</string>
     <string name="workspace_health_phantom_title">Limite de segundo plano do Android</string>
     <string name="workspace_health_phantom_copied">Copiado</string>
     <string name="workspace_health_phantom_copy">Copiar o comando</string>
     <string name="workspace_health_phantom_off">Neste telefone a restrição está desativada.</string>
     <string name="workspace_health_phantom_on">Neste telefone a restrição está ativada.</string>
-    <string name="workspace_health_phantom_unknown">Este telefone não deixa o Locus ler a configuração, então verifique você mesmo.</string>
+    <string name="workspace_health_phantom_unknown">Este telefone não deixa o Al-Musaed ler a configuração, então verifique você mesmo.</string>
     <string name="workspace_health_phantom_developer_off">%1$s As opções do desenvolvedor estão desativadas; no Android 14 e posterior, desativá-las também reativa a restrição.</string>
     <string name="workspace_health_phantom_developer_options">Opções do desenvolvedor</string>
     <string name="workspace_health_phantom_guide">Ler o guia</string>
@@ -276,7 +276,7 @@
     <string name="workspace_terminal_status_exited">%1$s · encerrou (%2$s)</string>
     <string name="workspace_terminal_new">Novo terminal</string>
     <string name="workspace_terminal_actions">Ações do terminal</string>
-    <string name="workspace_terminal_ask_selection">Perguntar ao Locus sobre a seleção</string>
+    <string name="workspace_terminal_ask_selection">Perguntar ao Al-Musaed sobre a seleção</string>
     <string name="workspace_terminal_paste">Colar</string>
     <string name="workspace_terminal_bigger_text">Texto maior</string>
     <string name="workspace_terminal_smaller_text">Texto menor</string>
@@ -286,15 +286,15 @@
     <string name="workspace_terminal_not_installed_title">O Linux não está instalado</string>
     <string name="workspace_terminal_installing_body">O terminal abre quando a instalação termina: %1$s</string>
     <string name="workspace_terminal_failed_body">A última instalação não foi concluída: %1$s Tente de novo pelo cartão do Linux em Espaço de trabalho.</string>
-    <string name="workspace_terminal_not_installed_body">O terminal executa um shell no Alpine Linux do Locus, com seu espaço de trabalho em /workspace. Antes, instale o Linux pelo cartão do Linux em Espaço de trabalho.</string>
+    <string name="workspace_terminal_not_installed_body">O terminal executa um shell no Alpine Linux do Al-Musaed, com seu espaço de trabalho em /workspace. Antes, instale o Linux pelo cartão do Linux em Espaço de trabalho.</string>
     <string name="workspace_terminal_see_progress">Ver progresso</string>
     <string name="workspace_terminal_set_up">Configurar o Linux</string>
     <string name="workspace_terminal_none_title">Nenhum terminal aberto</string>
-    <string name="workspace_terminal_none_body">Cada terminal é um shell no Alpine Linux do Locus, isolado como os comandos do agente, com seu espaço de trabalho em /workspace. Nada do que você digita aqui é enviado ao modelo.</string>
+    <string name="workspace_terminal_none_body">Cada terminal é um shell no Alpine Linux do Al-Musaed, isolado como os comandos do agente, com seu espaço de trabalho em /workspace. Nada do que você digita aqui é enviado ao modelo.</string>
     <string name="workspace_terminal_open">Abrir um terminal</string>
     <string name="workspace_terminal_tab_exited">%1$s (encerrou)</string>
     <string name="workspace_terminal_tab_close">Fechar %1$s</string>
-    <string name="workspace_terminal_ask_this">Perguntar ao Locus sobre isto</string>
+    <string name="workspace_terminal_ask_this">Perguntar ao Al-Musaed sobre isto</string>
     <string name="workspace_terminal_key_ctrl">Control, para a próxima tecla</string>
     <string name="workspace_terminal_key_alt">Alt, para a próxima tecla</string>
     <string name="workspace_terminal_key_escape">Escape</string>
@@ -315,7 +315,7 @@
     <string name="workspace_preview_no_app_open">Nenhum app aqui consegue abrir %1$s</string>
     <string name="workspace_preview_no_app_share">Nenhum app aqui consegue compartilhar %1$s</string>
     <string name="workspace_preview_size_and_date">%1$s · %2$s</string>
-    <string name="workspace_preview_no_viewer">O Locus não consegue mostrar a prévia deste tipo de arquivo. Abra em outro app, ou compartilhe ou exporte.</string>
+    <string name="workspace_preview_no_viewer">O Al-Musaed não consegue mostrar a prévia deste tipo de arquivo. Abra em outro app, ou compartilhe ou exporte.</string>
     <string name="workspace_preview_kind_apk">Pacote de app Android</string>
     <string name="workspace_preview_kind_archive">Arquivo %1$s</string>
     <string name="workspace_preview_kind_document">Documento</string>
@@ -376,7 +376,7 @@
 
     <!-- Workspace: messages the view models make -->
     <string name="workspace_files_reconnected">Reconectada.</string>
-    <string name="workspace_files_connected_message">%1$s conectada. O Locus a vê como folders/%1$s.</string>
+    <string name="workspace_files_connected_message">%1$s conectada. O Al-Musaed a vê como folders/%1$s.</string>
     <string name="workspace_files_disconnected_message">%1$s desconectada. Os arquivos dela não foram alterados.</string>
     <string name="workspace_files_gone">%1$s não está mais no espaço de trabalho. Pode ter sido movido ou excluído.</string>
     <plurals name="workspace_files_imported">
@@ -387,7 +387,7 @@
     <string name="workspace_files_exported">%1$s exportado.</string>
     <string name="workspace_files_deleted_connected">Excluído da pasta conectada; há uma cópia na lixeira.</string>
     <string name="workspace_files_delete_connected_title">Excluir %1$s?</string>
-    <string name="workspace_files_delete_connected_message">Ele é excluído de %1$s neste telefone e de tudo que sincroniza essa pasta. O Locus guarda uma cópia na Lixeira, para você poder restaurá-lo.</string>
+    <string name="workspace_files_delete_connected_message">Ele é excluído de %1$s neste telefone e de tudo que sincroniza essa pasta. O Al-Musaed guarda uma cópia na Lixeira, para você poder restaurá-lo.</string>
     <string name="workspace_files_moved_to_trash">Movido para a lixeira. Você pode restaurá-lo pela lixeira.</string>
     <string name="workspace_files_restored">%1$s restaurado.</string>
     <string name="workspace_files_folder_unreadable">Não é possível ler esta pasta.</string>
@@ -400,7 +400,7 @@
     <string name="workspace_health_service_gone">O serviço “%1$s” não existe mais.</string>
     <string name="workspace_health_service_started">“%1$s” iniciado.</string>
     <string name="workspace_health_service_exited">“%1$s” foi encerrado logo em seguida. O log dele pode dizer o motivo.</string>
-    <string name="workspace_health_autostart_on">“%1$s” será iniciado sempre que o Locus abrir.</string>
+    <string name="workspace_health_autostart_on">“%1$s” será iniciado sempre que o Al-Musaed abrir.</string>
     <string name="workspace_health_autostart_off">“%1$s” não será iniciado sozinho.</string>
     <string name="workspace_health_service_stopped">“%1$s” parado.</string>
     <string name="workspace_health_service_already_stopped">“%1$s” já tinha parado.</string>
@@ -416,7 +416,7 @@
         <item quantity="other">%1$d instalados por você · %2$d no total</item>
     </plurals>
     <string name="workspace_health_packages_unreadable">Não é possível ler o banco de dados de pacotes do apk</string>
-    <string name="workspace_health_memory_low">%1$s de %2$s disponíveis. O Android pode parar os programas do Linux, principalmente enquanto o Locus está em segundo plano.</string>
+    <string name="workspace_health_memory_low">%1$s de %2$s disponíveis. O Android pode parar os programas do Linux, principalmente enquanto o Al-Musaed está em segundo plano.</string>
     <string name="workspace_health_processes_none">Nenhum em execução</string>
     <plurals name="workspace_health_processes">
         <item quantity="one">%1$d em execução · %2$s</item>

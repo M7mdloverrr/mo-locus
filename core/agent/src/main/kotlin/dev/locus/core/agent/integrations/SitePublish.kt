@@ -95,7 +95,7 @@ class SitePublisher(http: HttpClient, private val secrets: SecretResolver) {
                     .firstOrNull { it.field("id") == published.site } ?: return
                 val tags = (existing["tags"] as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
                 if (CloudflareDeployStatic.TAG !in tags) {
-                    throw ToolException("The Worker ${published.site} wasn't made by Locus any more, so Locus won't delete it. Remove it in the Cloudflare dashboard.")
+                    throw ToolException("The Worker ${published.site} wasn't made by Al-Musaed any more, so Al-Musaed won't delete it. Remove it in the Cloudflare dashboard.")
                 }
                 goneIsFine { cloudflare.call(HttpMethod.Delete, "/accounts/$account/workers/scripts/${published.site}") }
             }

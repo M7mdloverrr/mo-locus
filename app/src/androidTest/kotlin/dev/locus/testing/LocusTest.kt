@@ -172,7 +172,7 @@ abstract class LocusTest {
      */
     fun reopen() {
         device.executeShellCommand("am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n ${context.packageName}/${MainActivity::class.java.name}")
-        waitUntil("Locus to be in the foreground") { appVisible() }
+        waitUntil("Al-Musaed to be in the foreground") { appVisible() }
     }
 
     /**

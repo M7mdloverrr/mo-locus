@@ -71,10 +71,10 @@ class ApprovalLinesResourcesTest {
     @Test
     fun theCardWordsTheLineAndKeepsWhyItAsks() {
         val line = ApprovalLineText(ApprovalPhrase.RUN_COMMAND, "rm -rf build")
-        val summary = "Run: rm -rf build\nThis run read a web page, so Locus asks."
+        val summary = "Run: rm -rf build\nThis run read a web page, so Al-Musaed asks."
         assertEquals(summary, localizedApprovalSummary(english, summary, line))
         val spanish = resources(Locale.forLanguageTag("es"))
-        assertEquals("Ejecutar: rm -rf build\nThis run read a web page, so Locus asks.", localizedApprovalSummary(spanish, summary, line))
+        assertEquals("Ejecutar: rm -rf build\nThis run read a web page, so Al-Musaed asks.", localizedApprovalSummary(spanish, summary, line))
         // Without a line, or when the summary doesn't start with the line's English, it is shown as it came.
         assertEquals(summary, localizedApprovalSummary(spanish, summary, null))
         assertEquals("Run: ls", localizedApprovalSummary(spanish, "Run: ls", line))
@@ -90,12 +90,12 @@ class ApprovalLinesResourcesTest {
                 "This sends or changes something outside the phone.",
             taint.english,
         )
-        val summary = "Run: ls\n${taint.english}\nA reason Locus has no words for."
+        val summary = "Run: ls\n${taint.english}\nA reason Al-Musaed has no words for."
         assertEquals(summary, localizedApprovalSummary(english, summary, line, listOf(taint)))
         val spanish = resources(Locale.forLanguageTag("es"))
         assertEquals(
             "Ejecutar: ls\nEjecución contaminada: ha leído contenido externo (de email_read, fetch_url, web_read y 2 más), que podría estar " +
-                "dirigiéndola. Esto envía o cambia algo fuera del teléfono.\nA reason Locus has no words for.",
+                "dirigiéndola. Esto envía o cambia algo fuera del teléfono.\nA reason Al-Musaed has no words for.",
             localizedApprovalSummary(spanish, summary, line, listOf(taint)),
         )
         // A reason the summary doesn't say (a rule held back replaced it) changes nothing but the line.

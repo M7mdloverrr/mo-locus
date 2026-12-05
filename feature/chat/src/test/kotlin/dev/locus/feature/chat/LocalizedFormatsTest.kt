@@ -90,7 +90,7 @@ class LocalizedFormatsTest {
     @Config(qualifiers = "b+zh+Hans")
     fun `in Chinese`() {
         val md = plain(export())
-        assertTrue(md.startsWith("# Fibonacci\n\n_2026年10月31日 12:00 · 从 Locus 导出_\n"), md)
+        assertTrue(md.startsWith("# Fibonacci\n\n_2026年10月31日 12:00 · 从 Al-Musaed 导出_\n"), md)
         assertTrue("**你：**\n\nWrite fib\n\n附件：`notes.txt`" in md, md)
         assertTrue("- 在页面中输入（未运行）" in md, md)
         assertEquals("对话", export(title = "").lineSequence().first().removePrefix("# "))

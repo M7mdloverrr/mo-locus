@@ -47,7 +47,7 @@ class IdleUnloader(
 /** What an on-device reply stopped for critical heat ends with, so the user (and the model next turn) see why. */
 object HeatStop {
     fun note(droppedCalls: Int = 0): String = buildString {
-        append("\n\n[Stopped early: the phone reached a critical temperature, so Locus stopped the on-device model to let it cool down. ")
+        append("\n\n[Stopped early: the phone reached a critical temperature, so Al-Musaed stopped the on-device model to let it cool down. ")
         append("What it wrote so far is kept.")
         if (droppedCalls > 0) append(if (droppedCalls == 1) " A tool call it had started was not run." else " $droppedCalls tool calls it had started were not run.")
         append(" Send a message to continue once the phone has cooled.]")

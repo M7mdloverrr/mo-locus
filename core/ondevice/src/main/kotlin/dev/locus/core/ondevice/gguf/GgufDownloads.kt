@@ -264,13 +264,13 @@ class GgufDownloads @Inject constructor(
             fail(id, e.message.orEmpty(), retryable = true)
         } catch (e: Throwable) {
             // Anything else, Errors included (a class that failed to initialise): the row says what broke.
-            fail(id, "Locus couldn't finish this download: ${GgufErrorText.scrub(e)}", retryable = true)
+            fail(id, "Al-Musaed couldn't finish this download: ${GgufErrorText.scrub(e)}", retryable = true)
         }
         return false
     }
 
     /** Called by [GgufDownloadWorker] when the job failed outside [run]. */
-    fun failed(id: String, e: Throwable) = fail(id, "Locus couldn't finish this download: ${GgufErrorText.scrub(e)}", retryable = true)
+    fun failed(id: String, e: Throwable) = fail(id, "Al-Musaed couldn't finish this download: ${GgufErrorText.scrub(e)}", retryable = true)
 
     private fun fail(id: String, message: String, retryable: Boolean) {
         val d = download(id) ?: return

@@ -59,7 +59,7 @@ class ResponsesFailureTest {
         assertTrue("response.failed" in raw && "resp_abc123" in raw && "\"sequence_number\":7" in raw, raw)
         // Only the failure: never what the model wrote or the system prompt.
         assertFalse("secret plan" in raw, raw)
-        assertFalse("You are Locus" in raw, raw)
+        assertFalse("You are Al-Musaed" in raw, raw)
     }
 
     @Test

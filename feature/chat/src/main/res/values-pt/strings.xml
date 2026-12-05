@@ -20,13 +20,13 @@
     <string name="chat_error_server_error">%1$s teve um erro de servidor (HTTP %2$s). Costuma ser temporário. Tente de novo.</string>
     <string name="chat_error_status_title">%1$s retornou HTTP %2$s (%3$s).</string>
     <string name="chat_error_status">%1$s retornou HTTP %2$s.</string>
-    <string name="chat_error_billing">%1$s: %2$s\nÉ um limite de cobrança ou de gastos, não de frequência, então o Locus não vai tentar de novo. Adicione créditos ou aumente o limite na sua conta da %1$s e tente de novo.</string>
+    <string name="chat_error_billing">%1$s: %2$s\nÉ um limite de cobrança ou de gastos, não de frequência, então o Al-Musaed não vai tentar de novo. Adicione créditos ou aumente o limite na sua conta da %1$s e tente de novo.</string>
     <string name="chat_error_out_of_credit">sem créditos</string>
     <string name="chat_error_daily_quota">%1$s: %2$s\nÉ uma cota diária, então tentar de novo agora não vai adiantar.</string>
     <string name="chat_error_daily_quota_reached">cota diária atingida</string>
-    <string name="chat_error_chatgpt_limit">Você atingiu seu limite de uso do ChatGPT para o Locus. Revise ou aumente o limite nas configurações do ChatGPT → Uso (%1$s).</string>
+    <string name="chat_error_chatgpt_limit">Você atingiu seu limite de uso do ChatGPT para o Al-Musaed. Revise ou aumente o limite nas configurações do ChatGPT → Uso (%1$s).</string>
     <string name="chat_error_chatgpt_resets">Ele será redefinido às %1$s.</string>
-    <string name="chat_error_chatgpt_not_included">Este plano do ChatGPT não inclui o uso em outros apps como o Locus. Verifique o plano no ChatGPT ou escolha outro modelo.</string>
+    <string name="chat_error_chatgpt_not_included">Este plano do ChatGPT não inclui o uso em outros apps como o Al-Musaed. Verifique o plano no ChatGPT ou escolha outro modelo.</string>
     <string name="chat_error_chatgpt_out_of_credit">ChatGPT: sem créditos para este plano</string>
     <string name="chat_error_chatgpt_usage_unavailable">O ChatGPT não conseguiu verificar o uso do seu plano agora. Tente de novo em instantes.</string>
     <string name="chat_error_chatgpt_not_eligible">Esta conta ou espaço de trabalho do ChatGPT não pode usar o plano em outros apps. Usar o plano do ChatGPT requer Plus ou Pro.</string>
@@ -77,11 +77,11 @@
     <string name="chat_run_refused_detail">O modelo recusou esta solicitação (%1$s).</string>
     <string name="chat_run_budget_go_on">Envie uma mensagem para seguir.</string>
     <string name="chat_run_branch_unfinished">Este ramo parou antes de o agente terminar. Continuar de onde parou?</string>
-    <string name="chat_run_closed_mid_task">Esta tarefa parou quando o Locus foi fechado. Continuar de onde parou?</string>
-    <string name="chat_run_background_helper">Um ajudante terminou enquanto o Locus estava em segundo plano. Continuar com o relatório dele?</string>
-    <string name="chat_run_background_queued">O Locus não conseguiu enviar sua mensagem na fila enquanto estava em segundo plano. Continuar?</string>
+    <string name="chat_run_closed_mid_task">Esta tarefa parou quando o Al-Musaed foi fechado. Continuar de onde parou?</string>
+    <string name="chat_run_background_helper">Um ajudante terminou enquanto o Al-Musaed estava em segundo plano. Continuar com o relatório dele?</string>
+    <string name="chat_run_background_queued">O Al-Musaed não conseguiu enviar sua mensagem na fila enquanto estava em segundo plano. Continuar?</string>
     <string name="chat_run_tool_gone">Não foi possível executar: essa ferramenta não está mais disponível.</string>
-    <string name="chat_run_busy_not_started">O Locus ainda está trabalhando neste chat, então isso não foi enviado. Tente de novo quando terminar.</string>
+    <string name="chat_run_busy_not_started">O Al-Musaed ainda está trabalhando neste chat, então isso não foi enviado. Tente de novo quando terminar.</string>
     <string name="chat_run_no_provider">Primeiro adicione um provedor de modelos em Configurações → Modelos.</string>
     <string name="chat_budget_paused_reached">Pausada: o orçamento de %1$s desta tarefa foi atingido.</string>
     <string name="chat_budget_stopped_reached">Parada: o orçamento de %1$s desta tarefa foi atingido.</string>
@@ -182,9 +182,9 @@
         <item quantity="other">%1$d esgotaram o tempo</item>
     </plurals>
     <plurals name="chat_receipt_completion_items">
-        <item quantity="one">O Locus pediu que ele terminasse %1$d item pendente</item>
-        <item quantity="many">O Locus pediu que ele terminasse %1$d itens pendentes</item>
-        <item quantity="other">O Locus pediu que ele terminasse %1$d itens pendentes</item>
+        <item quantity="one">O Al-Musaed pediu que ele terminasse %1$d item pendente</item>
+        <item quantity="many">O Al-Musaed pediu que ele terminasse %1$d itens pendentes</item>
+        <item quantity="other">O Al-Musaed pediu que ele terminasse %1$d itens pendentes</item>
     </plurals>
     <plurals name="chat_receipt_summary_files">
         <item quantity="one">%1$d arquivo</item>
@@ -218,8 +218,8 @@
     </plurals>
     <string name="chat_changes_lines_removed">%1$s removidas</string>
     <string name="chat_changes_undo_all">Desfazer tudo</string>
-    <string name="chat_changes_blocked_file">O diff ainda mostra todas as linhas que mudaram. Abra-o para restaurar o arquivo manualmente, ou peça ao Locus neste chat que o reverta.</string>
-    <string name="chat_changes_blocked_files">O diff ainda mostra todas as linhas que mudaram. Abra-o para restaurar os arquivos manualmente, ou peça ao Locus neste chat que os reverta.</string>
+    <string name="chat_changes_blocked_file">O diff ainda mostra todas as linhas que mudaram. Abra-o para restaurar o arquivo manualmente, ou peça ao Al-Musaed neste chat que o reverta.</string>
+    <string name="chat_changes_blocked_files">O diff ainda mostra todas as linhas que mudaram. Abra-o para restaurar os arquivos manualmente, ou peça ao Al-Musaed neste chat que os reverta.</string>
     <string name="chat_changes_show_diff">Mostrar diff e histórico</string>
     <string name="chat_changes_last_changed">última alteração: %1$s</string>
     <string name="chat_changes_undone_description">desfeito</string>
@@ -236,7 +236,7 @@
     <string name="chat_changes_skip_too_slow">As alterações de um comando não foram rastreadas: ler o projeto levou mais de %1$s segundos.</string>
     <string name="chat_changes_skip_too_many_changes">Um comando alterou mais de %1$s arquivos, demais para rastrear: as alterações dele não podem ser desfeitas aqui.</string>
     <string name="chat_changes_skip_busy">As alterações de um comando não foram rastreadas: outro comando estava executando neste projeto.</string>
-    <string name="chat_changes_skip_failed">As alterações de um comando não foram rastreadas: o Locus não conseguiu ler a pasta do projeto.</string>
+    <string name="chat_changes_skip_failed">As alterações de um comando não foram rastreadas: o Al-Musaed não conseguiu ler a pasta do projeto.</string>
     <plurals name="chat_changes_skip_times">
         <item quantity="one">%1$d comando</item>
         <item quantity="many">%1$d comandos</item>
@@ -254,7 +254,7 @@
         <item quantity="many">Histórico de edições · editado %1$d vezes</item>
         <item quantity="other">Histórico de edições · editado %1$d vezes</item>
     </plurals>
-    <string name="chat_changes_no_history">Sem histórico por edição para esta alteração: ela foi registrada antes de o Locus guardar um, ou veio de um backup. A alteração líquida acima está completa.</string>
+    <string name="chat_changes_no_history">Sem histórico por edição para esta alteração: ela foi registrada antes de o Al-Musaed guardar um, ou veio de um backup. A alteração líquida acima está completa.</string>
     <string name="chat_changes_hide_edit">Ocultar o diff desta edição</string>
     <string name="chat_changes_show_edit">Mostrar o diff desta edição</string>
     <string name="chat_changes_edit_outside">Sem detalhes por edição: só as ferramentas de arquivos registram seus próprios diffs</string>
@@ -287,7 +287,7 @@
     <string name="chat_budget_set_chat">Definir para este chat</string>
     <string name="chat_budget_set_chat_hint">Limites próprios, seja qual for o padrão.</string>
     <string name="chat_budget_change_default">Altere o padrão em</string>
-    <string name="chat_budget_limit_note">Quando uma tarefa atinge um limite, o Locus pausa entre os passos (nunca no meio de uma ação) e pergunta. Continuar permite mais um do mesmo tipo; Parar encerra a tarefa. Os ajudantes também contam.</string>
+    <string name="chat_budget_limit_note">Quando uma tarefa atinge um limite, o Al-Musaed pausa entre os passos (nunca no meio de uma ação) e pergunta. Continuar permite mais um do mesmo tipo; Parar encerra a tarefa. Os ajudantes também contam.</string>
     <string name="chat_budget_tokens_note">Tokens são o que o modelo lê e escreve; o texto que ele já leu neste chat conta um décimo. Os modelos Claude compatíveis também são informados do orçamento de tokens para dosarem o trabalho.</string>
     <string name="chat_effort_title">Raciocínio</string>
     <string name="chat_effort_subtitle_model">O quanto %1$s raciocina neste chat.</string>
@@ -298,7 +298,7 @@
     <string name="chat_effort_note_keeps_cache">Neste modelo, uma mudança no meio do chat mantém o cache do chat, então não custa nada a mais. Ela vale a partir da sua próxima mensagem. Nos modelos Claude atuais, “Desativado” significa o menor esforço, pois o raciocínio deles não pode ser desligado.</string>
     <string name="chat_effort_hint">O padrão de um provedor é definido ao editá-lo em</string>
     <string name="chat_mode_title">Modo do chat</string>
-    <string name="chat_mode_subtitle">O que o Locus pode alterar neste chat.</string>
+    <string name="chat_mode_subtitle">O que o Al-Musaed pode alterar neste chat.</string>
     <string name="chat_mode_hint">Um modo só restringe: o menu de ferramentas e suas permissões de ferramentas continuam valendo, e passos arriscados continuam perguntando. Os ajudantes seguem o modo do chat. As permissões de ferramentas ficam em</string>
     <string name="chat_controls_selected">Selecionado</string>
     <string name="chat_tools_title">Ferramentas deste chat</string>
@@ -344,7 +344,7 @@
     <string name="chat_screen_add_to_project">Adicionar a um projeto</string>
     <string name="chat_screen_no_project">Sem projeto</string>
     <string name="chat_screen_not_moved">Não movido</string>
-    <string name="chat_screen_stopped">O Locus parou.</string>
+    <string name="chat_screen_stopped">O Al-Musaed parou.</string>
     <plurals name="chat_screen_queued_not_sent">
         <item quantity="one">%1$d mensagem na fila não foi enviada.</item>
         <item quantity="many">%1$d mensagens na fila não foram enviadas.</item>
@@ -357,7 +357,7 @@
     <string name="chat_screen_send">Enviar</string>
     <string name="chat_screen_no_reply">Sem resposta à sua última mensagem.</string>
     <string name="chat_screen_run_again">Executar de novo</string>
-    <string name="chat_screen_browser_title">O Locus precisa de você no navegador</string>
+    <string name="chat_screen_browser_title">O Al-Musaed precisa de você no navegador</string>
     <string name="chat_screen_open">Abrir</string>
     <string name="chat_screen_editing_body">Ao enviar, uma nova ramificação é criada; o original e as respostas dele permanecem. Feche para enviar como mensagem nova.</string>
     <string name="chat_screen_editing_title">Editando uma mensagem</string>
@@ -386,13 +386,13 @@
     <string name="chat_screen_temporary_title">Um chat temporário</string>
     <string name="chat_screen_welcome">No que vamos trabalhar?</string>
     <string name="chat_screen_temporary_body">Sem memória, e é excluído quando você sai. Os arquivos que ele escreve ficam no espaço de trabalho; as aprovações funcionam como sempre.</string>
-    <string name="chat_screen_welcome_body">O Locus pode usar a web, arquivos, um shell Linux e os apps do seu telefone. Ele pergunta antes de qualquer coisa arriscada.</string>
+    <string name="chat_screen_welcome_body">O Al-Musaed pode usar a web, arquivos, um shell Linux e os apps do seu telefone. Ele pergunta antes de qualquer coisa arriscada.</string>
     <string name="chat_screen_mid_task">Avisado durante o trabalho</string>
     <string name="chat_screen_message_actions">Ações da mensagem</string>
     <string name="chat_screen_copy">Copiar</string>
     <string name="chat_screen_edit">Editar</string>
     <string name="chat_screen_fork">Ramificar em novo chat</string>
-    <string name="chat_screen_queued_running">O Locus lê isto após o passo atual</string>
+    <string name="chat_screen_queued_running">O Al-Musaed lê isto após o passo atual</string>
     <string name="chat_screen_queued_idle">Ainda não enviado</string>
     <string name="chat_screen_cancel">Cancelar</string>
     <string name="chat_screen_previous">Versão anterior</string>
@@ -425,7 +425,7 @@
     <string name="chat_tokens_of_window">" de %1$s tokens"</string>
     <string name="chat_tokens_unit">" tokens"</string>
     <string name="chat_tokens_used_description">Contexto usado</string>
-    <string name="chat_tokens_nearly_full">O contexto está quase cheio. O Locus resume as mensagens antigas automaticamente antes que ele acabe.</string>
+    <string name="chat_tokens_nearly_full">O contexto está quase cheio. O Al-Musaed resume as mensagens antigas automaticamente antes que ele acabe.</string>
     <string name="chat_tokens_percent_used">%1$d%% usado. O chat inteiro é enviado a cada solicitação; as partes em cache são mais baratas e rápidas.</string>
     <string name="chat_tokens_unknown_window">A janela de contexto deste modelo não é conhecida. Para ver o quanto está cheia, escolha o modelo na lista ou informe a janela dele em</string>
     <string name="chat_tokens_this_chat">Este chat</string>
@@ -445,19 +445,19 @@
     </plurals>
     <string name="chat_screen_hide">Ocultar</string>
     <string name="chat_screen_show">Mostrar</string>
-    <string name="chat_screen_summary_note">O Locus trabalha agora com este resumo; as mensagens acima são guardadas para você.</string>
+    <string name="chat_screen_summary_note">O Al-Musaed trabalha agora com este resumo; as mensagens acima são guardadas para você.</string>
     <string name="chat_screen_jump">Ir para a mais recente</string>
     <string name="chat_screen_full_screen">Tela cheia</string>
     <string name="chat_screen_open_terminal">Abrir terminal</string>
     <string name="chat_screen_close_panel">Fechar painel</string>
-    <string name="chat_screen_browser_empty">O navegador abre aqui quando o Locus visita uma página.</string>
-    <string name="chat_screen_terminal_empty">Os comandos que o Locus executa no ambiente Linux ou nas suas máquinas SSH aparecem aqui, com a saída deles.</string>
+    <string name="chat_screen_browser_empty">O navegador abre aqui quando o Al-Musaed visita uma página.</string>
+    <string name="chat_screen_terminal_empty">Os comandos que o Al-Musaed executa no ambiente Linux ou nas suas máquinas SSH aparecem aqui, com a saída deles.</string>
     <string name="chat_screen_running">…executando</string>
     <string name="chat_screen_not_run_paren">(não executado)</string>
     <string name="chat_home_search">Pesquisar chats</string>
     <string name="chat_home_settings">Configurações</string>
     <string name="chat_home_connect_title">Conecte um modelo</string>
-    <string name="chat_home_connect_body">O Locus roda no seu telefone e conversa com o modelo que você escolher: sua própria chave de API, um servidor de modelos na sua rede ou um modelo que roda totalmente offline neste telefone.</string>
+    <string name="chat_home_connect_body">O Al-Musaed roda no seu telefone e conversa com o modelo que você escolher: sua própria chave de API, um servidor de modelos na sua rede ou um modelo que roda totalmente offline neste telefone.</string>
     <string name="chat_home_choose_model">Escolher um modelo</string>
     <string name="chat_home_delete_title">Excluir este chat?</string>
     <string name="chat_home_delete_body">“%1$s” e o histórico dele serão removidos. Os arquivos do espaço de trabalho não são afetados.</string>
@@ -480,7 +480,7 @@
     <string name="chat_home_recent">Recentes</string>
     <string name="chat_home_recent_files">Arquivos recentes</string>
     <string name="chat_home_all">Todos</string>
-    <string name="chat_home_no_chats">Nenhum chat ainda. Pergunte o que quiser abaixo; o Locus pode pesquisar na web, trabalhar com arquivos, executar comandos Linux e abrir os apps do seu telefone.</string>
+    <string name="chat_home_no_chats">Nenhum chat ainda. Pergunte o que quiser abaixo; o Al-Musaed pode pesquisar na web, trabalhar com arquivos, executar comandos Linux e abrir os apps do seu telefone.</string>
     <string name="chat_home_remote_on">Controle remoto pelo Telegram ativo até %1$s</string>
     <string name="chat_home_remote_description">O modo remoto pelo Telegram está ativo até %1$s. Abre Configurações, Integrações.</string>
     <string name="chat_home_all_chats">Todos os chats</string>
@@ -544,7 +544,7 @@
     <string name="chat_home_previous_7">Últimos 7 dias</string>
     <string name="chat_home_previous_30">Últimos 30 dias</string>
     <string name="chat_home_ask_temporary">Pergunte em um chat temporário</string>
-    <string name="chat_home_ask">Pergunte qualquer coisa ao Locus</string>
+    <string name="chat_home_ask">Pergunte qualquer coisa ao Al-Musaed</string>
     <string name="chat_home_setup_identity_title">Dê um nome ao seu agente</string>
     <string name="chat_home_setup_identity_body">Dê a ele um nome, um tom e alguns fatos sobre você, para que as respostas combinem com você.</string>
     <string name="chat_home_setup_identity_action">Configurar identidade</string>
@@ -603,7 +603,7 @@
     <string name="chat_heat_title_battery_saver">A economia de bateria está ativada</string>
     <string name="chat_heat_body_hot">Uma resposta do modelo no dispositivo exige muito do processador por um tempo, então o telefone vai esquentar mais e o Android vai deixá-lo mais lento.</string>
     <string name="chat_heat_body_battery_saver">Uma resposta do modelo no dispositivo consome muita bateria.</string>
-    <string name="chat_heat_body_critical">Nesta temperatura, o Locus interrompe as respostas no dispositivo mais cedo para o telefone esfriar; o que foi escrito é mantido.</string>
+    <string name="chat_heat_body_critical">Nesta temperatura, o Al-Musaed interrompe as respostas no dispositivo mais cedo para o telefone esfriar; o que foi escrito é mantido.</string>
     <plurals name="chat_heat_light_cpu">
         <item quantity="one">O modo leve limita as respostas a cerca de %1$d tokens e roda o modelo em %2$d núcleo do processador, então esquenta o telefone mais devagar, mas também responde mais devagar. Ele se desativa sozinho quando o telefone volta ao normal.</item>
         <item quantity="many">O modo leve limita as respostas a cerca de %1$d tokens e roda o modelo em %2$d núcleos do processador, então esquenta o telefone mais devagar, mas também responde mais devagar. Ele se desativa sozinho quando o telefone volta ao normal.</item>
@@ -626,7 +626,7 @@
     <string name="chat_link_full_address">Endereço completo</string>
     <string name="chat_link_copied">Copiado</string>
     <string name="chat_link_copy">Copiar link</string>
-    <string name="chat_link_why_outside">Esta resposta foi escrita depois que o Locus leu conteúdo externo (uma página, um e-mail, a resposta de uma ferramenta), e você não citou este site no chat.</string>
+    <string name="chat_link_why_outside">Esta resposta foi escrita depois que o Al-Musaed leu conteúdo externo (uma página, um e-mail, a resposta de uma ferramenta), e você não citou este site no chat.</string>
     <plurals name="chat_link_why_long">
         <item quantity="one">O endereço tem %1$d caractere depois do “?” ou “#”, que pode conter seus dados.</item>
         <item quantity="many">O endereço tem %1$d caracteres depois do “?” ou “#”, que podem conter seus dados.</item>
@@ -634,11 +634,11 @@
     </plurals>
     <string name="chat_link_why_not_web">Não é um link da web, então pode abrir outro app.</string>
     <string name="chat_link_why_check">Confira para onde ele vai antes de abrir.</string>
-    <string name="chat_composer_placeholder">Mensagem para o Locus</string>
+    <string name="chat_composer_placeholder">Mensagem para o Al-Musaed</string>
     <string name="chat_composer_placeholder_aside">Faça uma pergunta paralela…</string>
     <string name="chat_composer_placeholder_answer">Digite sua resposta…</string>
-    <string name="chat_composer_placeholder_running">Avise o Locus enquanto ele trabalha…</string>
-    <string name="chat_composer_placeholder_plan">Descreva a tarefa; o Locus planeja primeiro</string>
+    <string name="chat_composer_placeholder_running">Avise o Al-Musaed enquanto ele trabalha…</string>
+    <string name="chat_composer_placeholder_plan">Descreva a tarefa; o Al-Musaed planeja primeiro</string>
     <string name="chat_composer_panel_open">Aberto</string>
     <string name="chat_composer_panel_closed">Fechado</string>
     <string name="chat_composer_more">Mais opções</string>
@@ -670,16 +670,16 @@
     <string name="chat_composer_speak">Falar</string>
     <string name="chat_composer_voice_mode">Modo de voz</string>
     <string name="chat_composer_send_aside">Fazer pergunta paralela: respondida à parte, sem entrar no chat</string>
-    <string name="chat_composer_send_tell">Avisar o Locus: lido após o passo atual, sem interromper a tarefa</string>
+    <string name="chat_composer_send_tell">Avisar o Al-Musaed: lido após o passo atual, sem interromper a tarefa</string>
     <string name="chat_composer_send">Enviar</string>
     <string name="chat_composer_options">Opções</string>
-    <string name="chat_composer_voice_mode_hint">Converse com o Locus sem usar as mãos; ele lê as respostas em voz alta. Também: mantenha o microfone pressionado.</string>
+    <string name="chat_composer_voice_mode_hint">Converse com o Al-Musaed sem usar as mãos; ele lê as respostas em voz alta. Também: mantenha o microfone pressionado.</string>
     <string name="chat_composer_photos">Fotos</string>
     <string name="chat_composer_photos_hint">Escolha fotos ou vídeos; só os que você escolher são compartilhados.</string>
     <string name="chat_composer_camera">Câmera</string>
     <string name="chat_composer_camera_hint">Tire uma foto com o app da câmera.</string>
     <string name="chat_composer_files">Arquivos</string>
-    <string name="chat_composer_files_hint">Anexe qualquer arquivo; o Locus o copia para o espaço de trabalho.</string>
+    <string name="chat_composer_files_hint">Anexe qualquer arquivo; o Al-Musaed o copia para o espaço de trabalho.</string>
     <string name="chat_composer_workflow">Executar um fluxo de trabalho</string>
     <string name="chat_composer_workflow_hint">Inicie uma tarefa que você salvou, com novas entradas.</string>
     <string name="chat_composer_plan_hint">Primeiro olha e propõe um plano; nada muda até você aprovar.</string>
@@ -697,13 +697,13 @@
     </plurals>
     <string name="chat_memory_show">Mostrar notas de memória</string>
     <string name="chat_memory_sheet_title">Memória que este turno leu</string>
-    <string name="chat_memory_sheet_subtitle">Esqueça uma nota para excluí-la da memória do Locus</string>
+    <string name="chat_memory_sheet_subtitle">Esqueça uma nota para excluí-la da memória do Al-Musaed</string>
     <string name="chat_memory_label_general">%1$s · memória geral</string>
     <string name="chat_memory_forgotten">Esquecida</string>
     <string name="chat_memory_forget">Esquecer</string>
     <string name="chat_memory_confirm_title">Esquecer “%1$s”?</string>
-    <string name="chat_memory_confirm_general">O Locus exclui esta nota da sua memória geral, então nenhum chat vai saber dela daqui em diante. Este chat já a leu.</string>
-    <string name="chat_memory_confirm_project">O Locus exclui esta nota da memória dele e não vai saber dela nos chats novos. Este chat já a leu.</string>
+    <string name="chat_memory_confirm_general">O Al-Musaed exclui esta nota da sua memória geral, então nenhum chat vai saber dela daqui em diante. Este chat já a leu.</string>
+    <string name="chat_memory_confirm_project">O Al-Musaed exclui esta nota da memória dele e não vai saber dela nos chats novos. Este chat já a leu.</string>
     <string name="chat_modelsheet_title">Modelo</string>
     <string name="chat_modelsheet_subtitle">Só para este chat; os outros mantêm o seu.</string>
     <string name="chat_modelsheet_search">Pesquisar todos os modelos</string>
@@ -733,7 +733,7 @@
     <string name="chat_modelsheet_unfavourite">Remover %1$s dos favoritos</string>
     <string name="chat_modelsheet_favourite">Adicionar %1$s aos favoritos</string>
     <string name="chat_modelsheet_catalog_title">Mostrar tamanhos de contexto e recursos?</string>
-    <string name="chat_modelsheet_catalog_body">O Locus pode baixar o catálogo público do models.dev (cerca de 0,6 MB, no máximo uma vez por dia) para mostrar a janela de contexto de cada modelo e se ele vê imagens, usa ferramentas e raciocina. Nada sobre você nem sobre seus chats é enviado. Você pode desativar de novo em Detalhes do modelo.</string>
+    <string name="chat_modelsheet_catalog_body">O Al-Musaed pode baixar o catálogo público do models.dev (cerca de 0,6 MB, no máximo uma vez por dia) para mostrar a janela de contexto de cada modelo e se ele vê imagens, usa ferramentas e raciocina. Nada sobre você nem sobre seus chats é enviado. Você pode desativar de novo em Detalhes do modelo.</string>
     <string name="chat_modelsheet_turn_on">Ativar</string>
     <string name="chat_modelsheet_default_is">Padrão: %1$s</string>
     <string name="chat_modelsheet_not_set">não definido</string>
@@ -782,7 +782,7 @@
     <string name="chat_projecteditor_snapshots_title">Snapshot antes dos comandos de shell</string>
     <string name="chat_projecteditor_snapshots_on">Os arquivos que um comando altera aparecem abaixo do turno dele e podem ser desfeitos.</string>
     <string name="chat_projecteditor_snapshots_off">Desativado: só as alterações das ferramentas de arquivos podem ser desfeitas.</string>
-    <string name="chat_projecteditor_snapshots_note">Antes de cada comando, o Locus copia os arquivos do projeto para o próprio armazenamento; um arquivo que não mudou é guardado uma vez só. Ele pula o snapshot, e avisa, quando a pasta tem mais de %1$s arquivos ou %2$s, ou quando lê-la leva mais de %3$s segundos. Ficam de fora: links e pastas como .git, node_modules, build, dist, .venv e __pycache__. Os snapshots são mantidos para os últimos %4$s turnos, por até %5$s dias.</string>
+    <string name="chat_projecteditor_snapshots_note">Antes de cada comando, o Al-Musaed copia os arquivos do projeto para o próprio armazenamento; um arquivo que não mudou é guardado uma vez só. Ele pula o snapshot, e avisa, quando a pasta tem mais de %1$s arquivos ou %2$s, ou quando lê-la leva mais de %3$s segundos. Ficam de fora: links e pastas como .git, node_modules, build, dist, .venv e __pycache__. Os snapshots são mantidos para os últimos %4$s turnos, por até %5$s dias.</string>
     <string name="chat_projecteditor_permissions">Permissões</string>
     <string name="chat_projecteditor_permissions_hint">Estas só podem tornar uma ferramenta mais restrita neste projeto; Permitir exige sua confirmação. As alterações valem na hora, inclusive para chats em andamento. Nos demais lugares, as ferramentas seguem</string>
     <plurals name="chat_projecteditor_set">
@@ -923,16 +923,16 @@
     <string name="chat_remote_run_on">Executar em %1$s</string>
     <string name="chat_remote_add_ssh">Adicionar uma máquina SSH</string>
     <string name="chat_remote_add_ssh_hint">Em Configurações → Máquinas SSH; confirme a chave de host dela lá</string>
-    <string name="chat_remote_own_machine">Os builds podem executar em uma máquina sua depois que ela for adicionada e a chave de host dela confirmada. Não há servidor do Locus no meio.</string>
-    <string name="chat_remote_own_machines_hint">Suas próprias máquinas, com chave de host confirmada. Não há servidor do Locus no meio. Adicione ou altere em</string>
+    <string name="chat_remote_own_machine">Os builds podem executar em uma máquina sua depois que ela for adicionada e a chave de host dela confirmada. Não há servidor do Al-Musaed no meio.</string>
+    <string name="chat_remote_own_machines_hint">Suas próprias máquinas, com chave de host confirmada. Não há servidor do Al-Musaed no meio. Adicione ou altere em</string>
     <string name="chat_remote_folder_subtitle">Escolha a pasta para onde este projeto é copiado.</string>
     <string name="chat_remote_preview">Prévia do que é copiado</string>
-    <string name="chat_remote_leave_body">Os arquivos do projeto são copiados para %1$s e os comandos dele executam lá, então saem do telefone. Os segredos nunca: arquivos .env, chaves, credenciais e qualquer arquivo com uma chave de API que você salvou no Locus. As aprovações ficam neste telefone.</string>
+    <string name="chat_remote_leave_body">Os arquivos do projeto são copiados para %1$s e os comandos dele executam lá, então saem do telefone. Os segredos nunca: arquivos .env, chaves, credenciais e qualquer arquivo com uma chave de API que você salvou no Al-Musaed. As aprovações ficam neste telefone.</string>
     <string name="chat_remote_leave_title">Os arquivos saem do telefone</string>
     <string name="chat_remote_folder_fix">Escolha outra pasta, ou torne esta gravável em %1$s.</string>
     <string name="chat_remote_checking">Verificando a pasta</string>
     <string name="chat_remote_folder_label">Pasta em %1$s</string>
-    <string name="chat_remote_folder_help">Absoluta ou sob ~, p. ex. ~/locus/app. O Locus só exclui ali os arquivos que ele copiou.</string>
+    <string name="chat_remote_folder_help">Absoluta ou sob ~, p. ex. ~/locus/app. O Al-Musaed só exclui ali os arquivos que ele copiou.</string>
     <string name="chat_remote_copy_title">Copiar para %1$s?</string>
     <string name="chat_remote_folder_exists">%1$s (existe)</string>
     <string name="chat_remote_folder_new">%1$s (será criada)</string>
@@ -956,7 +956,7 @@
     <string name="chat_remote_files_copied">Arquivos copiados</string>
     <string name="chat_remote_copying_note">Os comandos continuam executando neste telefone até a cópia terminar. Cancelar deixa em %1$s os arquivos já copiados.</string>
     <string name="chat_remote_unlink_title">Executar neste telefone de novo?</string>
-    <string name="chat_remote_unlink_body">Os comandos novos executam no Linux do telefone. A cópia em %1$s fica lá; o Locus não a exclui.</string>
+    <string name="chat_remote_unlink_body">Os comandos novos executam no Linux do telefone. A cópia em %1$s fica lá; o Al-Musaed não a exclui.</string>
     <string name="chat_remote_unlink_confirm">Executar neste telefone</string>
     <plurals name="chat_remote_and_more">
         <item quantity="one">…e mais %1$d</item>
@@ -994,9 +994,9 @@
     <string name="chat_sent_title">O que foi enviado</string>
     <string name="chat_sent_loading">Carregando…</string>
     <plurals name="chat_sent_missing">
-        <item quantity="one">Não foi guardado para esta resposta. O Locus guarda a última solicitação (%1$d) dos chats recentes só na memória, nunca no disco, então respostas antigas e as de antes da última vez que o app iniciou não podem ser mostradas.</item>
-        <item quantity="many">Não foi guardado para esta resposta. O Locus guarda as últimas %1$d solicitações dos chats recentes só na memória, nunca no disco, então respostas antigas e as de antes da última vez que o app iniciou não podem ser mostradas.</item>
-        <item quantity="other">Não foi guardado para esta resposta. O Locus guarda as últimas %1$d solicitações dos chats recentes só na memória, nunca no disco, então respostas antigas e as de antes da última vez que o app iniciou não podem ser mostradas.</item>
+        <item quantity="one">Não foi guardado para esta resposta. O Al-Musaed guarda a última solicitação (%1$d) dos chats recentes só na memória, nunca no disco, então respostas antigas e as de antes da última vez que o app iniciou não podem ser mostradas.</item>
+        <item quantity="many">Não foi guardado para esta resposta. O Al-Musaed guarda as últimas %1$d solicitações dos chats recentes só na memória, nunca no disco, então respostas antigas e as de antes da última vez que o app iniciou não podem ser mostradas.</item>
+        <item quantity="other">Não foi guardado para esta resposta. O Al-Musaed guarda as últimas %1$d solicitações dos chats recentes só na memória, nunca no disco, então respostas antigas e as de antes da última vez que o app iniciou não podem ser mostradas.</item>
     </plurals>
     <string name="chat_sent_copied">Copiado</string>
     <string name="chat_sent_copy_text">Copiar texto</string>
@@ -1071,7 +1071,7 @@
     <string name="chat_helper_continued">Continuou</string>
     <string name="chat_helper_failed">Com falha</string>
     <string name="chat_temporary_no_memory_title">Sem memória</string>
-    <string name="chat_temporary_no_memory_body">Aqui o Locus não lê nem salva memória, não consulta seus outros chats nem aprende habilidades com este.</string>
+    <string name="chat_temporary_no_memory_body">Aqui o Al-Musaed não lê nem salva memória, não consulta seus outros chats nem aprende habilidades com este.</string>
     <string name="chat_temporary_deleted_title">Excluído quando você sai</string>
     <string name="chat_temporary_deleted_body">Não aparece na sua lista de chats nem na pesquisa. Uma tarefa ainda em andamento termina primeiro, por até 24 horas.</string>
     <string name="chat_temporary_files_title">Os arquivos ficam</string>
@@ -1122,19 +1122,19 @@
     <string name="chat_voice_deny">Negar</string>
     <string name="chat_voice_allow">Permitir</string>
     <string name="chat_voice_needs_mic">O modo de voz precisa do microfone</string>
-    <string name="chat_voice_privacy">O Locus só escuta enquanto esta tela mostra “Microfone ativado”, e só enquanto o Locus está aberto. A fala vira texto (no telefone quando possível); nenhum áudio é guardado.</string>
+    <string name="chat_voice_privacy">O Al-Musaed só escuta enquanto esta tela mostra “Microfone ativado”, e só enquanto o Al-Musaed está aberto. A fala vira texto (no telefone quando possível); nenhum áudio é guardado.</string>
     <string name="chat_voice_allow_mic">Permitir microfone</string>
     <string name="chat_voice_not_now">Agora não</string>
     <string name="chat_voice_listening">Ouvindo…</string>
     <string name="chat_voice_allow_or_deny">Permitir ou negar?</string>
     <string name="chat_voice_say_confirm">Diga “confirmar” para permitir</string>
     <string name="chat_voice_speaking">Falando</string>
-    <string name="chat_voice_locus_asks">O Locus pergunta</string>
+    <string name="chat_voice_locus_asks">O Al-Musaed pergunta</string>
     <string name="chat_voice_tap_answer">Toque para responder</string>
     <string name="chat_voice_paused">Pausado</string>
     <string name="chat_voice_stopped">Modo de voz parado</string>
     <string name="chat_voice_ended">Encerrado</string>
-    <string name="chat_voice_working_hint">Toque para dizer algo ao Locus enquanto ele trabalha.</string>
+    <string name="chat_voice_working_hint">Toque para dizer algo ao Al-Musaed enquanto ele trabalha.</string>
     <string name="chat_voice_tap_stop">Parar de falar e ouvir</string>
     <string name="chat_voice_tap_done">Terminei de falar</string>
     <string name="chat_voice_tap_go_on">Continuar</string>
@@ -1408,7 +1408,7 @@
     <string name="chat_rewind_file_changed_since">Alterado desde então: fica como está</string>
     <string name="chat_rewind_file_gone">A versão anterior não está mais na lixeira</string>
     <string name="chat_rewind_trash_note">O que está lá agora vai primeiro para a lixeira do espaço de trabalho, então nada se perde.</string>
-    <string name="chat_rewind_changed_since_title">Alterado fora do Locus desde então</string>
+    <string name="chat_rewind_changed_since_title">Alterado fora do Al-Musaed desde então</string>
     <string name="chat_rewind_gone_title">Não dá para restaurar</string>
     <string name="chat_rewind_effects_title">Fica como está</string>
     <plurals name="chat_rewind_more">
@@ -1416,7 +1416,7 @@
         <item quantity="many">e mais %1$d</item>
         <item quantity="other">e mais %1$d</item>
     </plurals>
-    <string name="chat_rewind_agent_note">O Locus conta ao agente o que mudou antes da próxima resposta dele.</string>
+    <string name="chat_rewind_agent_note">O Al-Musaed conta ao agente o que mudou antes da próxima resposta dele.</string>
     <string name="chat_rewind_action">Voltar</string>
     <string name="chat_later_branch">As mensagens seguintes estão em outro ramo.</string>
     <string name="chat_later_branch_show">Mostrar</string>
@@ -1434,8 +1434,8 @@
     <string name="chat_summary_empty">Um resumo não pode ficar vazio.</string>
     <string name="chat_summary_review">Revisar</string>
     <string name="chat_summary_pending_title">Resumo pronto para revisar</string>
-    <string name="chat_screen_summary_note_partial">O Locus trabalha com este resumo para as mensagens que ele cobre; as anteriores continuam sendo enviadas como eram.</string>
-    <string name="chat_screen_summary_note_kept_after">O Locus trabalha com este resumo para as mensagens anteriores; as mais recentes acima dele, escritas enquanto ele era preparado, continuam sendo enviadas como eram.</string>
+    <string name="chat_screen_summary_note_partial">O Al-Musaed trabalha com este resumo para as mensagens que ele cobre; as anteriores continuam sendo enviadas como eram.</string>
+    <string name="chat_screen_summary_note_kept_after">O Al-Musaed trabalha com este resumo para as mensagens anteriores; as mais recentes acima dele, escritas enquanto ele era preparado, continuam sendo enviadas como eram.</string>
     <string name="chat_screen_summary_edited">Você editou este resumo.</string>
     <string name="chat_screen_summary_edit">Editar resumo</string>
     <string name="chat_run_summarising_from">Resumindo a partir da mensagem escolhida</string>
@@ -1449,9 +1449,9 @@
         <item quantity="other">%1$d arquivos voltam ao que eram</item>
     </plurals>
     <plurals name="chat_rewind_changed_since_body">
-        <item quantity="one">%1$d arquivo mudou depois que o agente o deixou (por você, um comando ou outro app). O Locus o deixa como está.</item>
-        <item quantity="many">%1$d arquivos mudaram depois que o agente os deixou (por você, um comando ou outro app). O Locus os deixa como estão.</item>
-        <item quantity="other">%1$d arquivos mudaram depois que o agente os deixou (por você, um comando ou outro app). O Locus os deixa como estão.</item>
+        <item quantity="one">%1$d arquivo mudou depois que o agente o deixou (por você, um comando ou outro app). O Al-Musaed o deixa como está.</item>
+        <item quantity="many">%1$d arquivos mudaram depois que o agente os deixou (por você, um comando ou outro app). O Al-Musaed os deixa como estão.</item>
+        <item quantity="other">%1$d arquivos mudaram depois que o agente os deixou (por você, um comando ou outro app). O Al-Musaed os deixa como estão.</item>
     </plurals>
     <plurals name="chat_rewind_effects_command">
         <item quantity="one">%1$d comando de shell foi executado depois disto; os efeitos dele continuam.</item>
@@ -1527,7 +1527,7 @@
     <string name="chat_imported_marker">Importado do %1$s</string>
     <string name="chat_imported_title">Arquivo somente leitura</string>
     <string name="chat_imported_body">Importado do %1$s; começou em %2$s. Não pode ser continuado aqui, mas um chat novo pode lê-lo.</string>
-    <string name="chat_imported_continue">Continuar no Locus</string>
+    <string name="chat_imported_continue">Continuar no Al-Musaed</string>
     <string name="chat_imported_continue_draft">Continue a partir do meu chat “%1$s”, importado do %2$s (id %3$s): leia-o primeiro com chat_history_read.</string>
     <plurals name="chat_waiting_title">
         <item quantity="one">%1$d chat está esperando por você</item>
@@ -1576,7 +1576,7 @@
     <string name="chat_needs_you_dismiss">Dispensar</string>
     <string name="chat_needs_you_running">Executando agora</string>
     <string name="chat_needs_you_failed">Aprovada, mas falhou ou foi interrompida</string>
-    <string name="chat_needs_you_interrupted">O Locus fechou durante a execução: confira se aconteceu</string>
+    <string name="chat_needs_you_interrupted">O Al-Musaed fechou durante a execução: confira se aconteceu</string>
     <string name="chat_needs_you_stale">De um backup restaurado: não será executada</string>
     <string name="chat_needs_you_result_new">Resultado novo</string>
     <string name="chat_needs_you_result_done">Concluída</string>
@@ -1590,7 +1590,7 @@
     <string name="chat_needs_you_show_less">Mostrar menos</string>
     <string name="chat_needs_you_ran">Pronto. O chat dela tem o resultado.</string>
     <string name="chat_needs_you_ran_failed">Foi executada, mas falhou. O chat dela tem o erro.</string>
-    <string name="chat_needs_you_blocked">As verificações do Locus a impediram, então ela não foi executada. O chat dela diz por quê.</string>
+    <string name="chat_needs_you_blocked">As verificações do Al-Musaed a impediram, então ela não foi executada. O chat dela diz por quê.</string>
     <string name="chat_needs_you_expired_message">Expirou, então não foi executada.</string>
     <string name="chat_needs_you_gone">Já tinha sido respondida.</string>
     <string name="chat_needs_you_busy">O chat dela está trabalhando. Tente de novo quando terminar.</string>
@@ -1602,13 +1602,13 @@
     <string name="chat_rule_finish_passed">A regra “%1$s” passou antes de terminar</string>
     <string name="chat_rule_after_edit_failed">A regra “%1$s” falhou após uma edição (código de saída %2$d)</string>
     <string name="chat_rule_finish_failed">A regra “%1$s” falhou antes de terminar (código de saída %2$d)</string>
-    <string name="chat_rule_finish_failed_final">A regra “%1$s” ainda falha (código de saída %2$d); o Locus parou de devolver a tarefa ao agente</string>
+    <string name="chat_rule_finish_failed_final">A regra “%1$s” ainda falha (código de saída %2$d); o Al-Musaed parou de devolver a tarefa ao agente</string>
     <string name="chat_rule_passed">Passou</string>
     <string name="chat_rule_failed">Com falha</string>
     <string name="chat_rule_output">Saída</string>
     <string name="chat_rules_title">Regras</string>
     <string name="chat_rules_add">Adicionar uma regra</string>
-    <string name="chat_rules_suspended_title">Regras alteradas fora do Locus</string>
+    <string name="chat_rules_suspended_title">Regras alteradas fora do Al-Musaed</string>
     <string name="chat_rules_suspended_banner">Regras suspensas não fazem nada. Abra cada uma, leia e retome se for sua.</string>
     <string name="chat_rules_no_linux">O Linux não está instalado, então as regras que executam comandos estão inativas. As regras de bloqueio continuam valendo.</string>
     <string name="chat_rules_no_linux_short">O Linux não está instalado: esta regra só será executada depois disso.</string>
@@ -1621,7 +1621,7 @@
     <string name="chat_rules_trigger_after_edit_note">Executa um comando depois que o agente altera arquivos correspondentes. O agente lê a saída.</string>
     <string name="chat_rules_trigger_before_finish_note">Executa um comando quando o agente está prestes a terminar uma tarefa. Se falhar, o agente tem até mais 2 tentativas.</string>
     <string name="chat_rules_trigger_before_command_note">Bloqueia comandos correspondentes antes de rodarem e diz ao agente o motivo.</string>
-    <string name="chat_rules_footer">Só você pode adicionar ou alterar regras, aqui. O agente não pode ver nem editar esta lista. Uma regra alterada fora do Locus fica suspensa até você conferir.</string>
+    <string name="chat_rules_footer">Só você pode adicionar ou alterar regras, aqui. O agente não pode ver nem editar esta lista. Uma regra alterada fora do Al-Musaed fica suspensa até você conferir.</string>
     <string name="chat_rules_switch">Usar a regra “%1$s”</string>
     <string name="chat_rules_any_command">Todos os comandos</string>
     <string name="chat_rules_any_file">Qualquer arquivo</string>
@@ -1634,7 +1634,7 @@
     <string name="chat_rules_edit">Editar regra</string>
     <string name="chat_rules_save">Salvar</string>
     <string name="chat_rules_resume">Retomar</string>
-    <string name="chat_rules_suspended_editor">Esta regra foi alterada fora do Locus. Leia tudo antes de retomá-la; exclua se não foi você que a escreveu.</string>
+    <string name="chat_rules_suspended_editor">Esta regra foi alterada fora do Al-Musaed. Leia tudo antes de retomá-la; exclua se não foi você que a escreveu.</string>
     <string name="chat_rules_name">Nome</string>
     <string name="chat_rules_name_hint">Lint após editar</string>
     <string name="chat_rules_when">Quando</string>
@@ -1705,7 +1705,7 @@
     <string name="chat_compare_confirm_cache">%1$s não viu este chat, então o provedor dele grava todo o prompt no cache: é cobrado como gravação em cache.</string>
     <string name="chat_run_compare_failed">%1$s não conseguiu responder à comparação: %2$s</string>
     <string name="chat_publish_title">Publicar como página da web</string>
-    <string name="chat_publish_subtitle">Uma página estática na sua própria conta de hospedagem. Nada passa por um servidor do Locus.</string>
+    <string name="chat_publish_subtitle">Uma página estática na sua própria conta de hospedagem. Nada passa por um servidor do Al-Musaed.</string>
     <string name="chat_publish_where">Onde</string>
     <string name="chat_publish_selected">Selecionado</string>
     <string name="chat_publish_none_title">Ainda não há onde publicar</string>
@@ -1728,7 +1728,7 @@
     <string name="chat_publish_sandboxed">Isolada · sem rede</string>
     <string name="chat_publish_removed_note">Substituídos por [secret] antes que qualquer coisa saia do celular.</string>
     <string name="chat_publish_blocked_title">Esta página não pode ser publicada</string>
-    <string name="chat_publish_blocked">Depois da limpeza ela ainda contém um valor do seu cofre, então o Locus não vai enviá-la. Remova-o do chat ou da página e tente de novo.</string>
+    <string name="chat_publish_blocked">Depois da limpeza ela ainda contém um valor do seu cofre, então o Al-Musaed não vai enviá-la. Remova-o do chat ou da página e tente de novo.</string>
     <string name="chat_publish_confirm_title">Publicar esta página?</string>
     <string name="chat_publish_public_title">Página pública</string>
     <string name="chat_publish_public">Qualquer pessoa com o link pode vê-la. Ela não aparece em nenhuma lista, mas links são repassados.</string>
@@ -1757,9 +1757,9 @@
     <string name="chat_publish_page_meta">%1$s · %2$s</string>
     <string name="chat_publish_unpublish">Despublicar</string>
     <string name="chat_publish_unpublish_title">Despublicar esta página?</string>
-    <string name="chat_publish_unpublish_netlify">O Locus exclui o site da Netlify que criou para esta página. %1$s deixa de funcionar.</string>
-    <string name="chat_publish_unpublish_cloudflare">O Locus exclui o Worker da Cloudflare que criou para esta página. %1$s deixa de funcionar.</string>
-    <string name="chat_publish_unpublish_vercel">O Locus exclui o projeto da Vercel que criou para esta página. %1$s deixa de funcionar.</string>
+    <string name="chat_publish_unpublish_netlify">O Al-Musaed exclui o site da Netlify que criou para esta página. %1$s deixa de funcionar.</string>
+    <string name="chat_publish_unpublish_cloudflare">O Al-Musaed exclui o Worker da Cloudflare que criou para esta página. %1$s deixa de funcionar.</string>
+    <string name="chat_publish_unpublish_vercel">O Al-Musaed exclui o projeto da Vercel que criou para esta página. %1$s deixa de funcionar.</string>
     <string name="chat_publish_unpublished">Despublicada</string>
     <string name="chat_publish_unpublish_failed">Não foi possível despublicar</string>
     <string name="chat_publish_remove_netlify">Para removê-la você mesmo: na Netlify, abra o site %1$s e depois Site configuration → Delete this site.</string>
@@ -1771,8 +1771,8 @@
     <string name="chat_share_publish_note">Uma página na sua própria conta da Netlify, Cloudflare ou Vercel que qualquer pessoa com o link pode abrir.</string>
     <string name="chat_share_publish">Publicar…</string>
     <string name="chat_publish_page_you">Você</string>
-    <string name="chat_publish_page_subtitle">%1$s · Publicado pelo Locus</string>
-    <string name="chat_publish_page_no_date">Publicado pelo Locus</string>
+    <string name="chat_publish_page_subtitle">%1$s · Publicado pelo Al-Musaed</string>
+    <string name="chat_publish_page_no_date">Publicado pelo Al-Musaed</string>
     <string name="chat_publish_page_summarised">As mensagens anteriores foram resumidas aqui.</string>
     <string name="chat_publish_page_attached">Anexos: %1$s</string>
     <string name="chat_publish_page_sent">Enviou %1$s</string>
@@ -1813,22 +1813,22 @@
     <string name="chat_page_see">Ver a página</string>
     <string name="chat_page_title">A página nesta etapa</string>
     <string name="chat_page_loading">Carregando a página</string>
-    <string name="chat_page_failed">O Locus não conseguiu ler o que guardou desta página.</string>
+    <string name="chat_page_failed">O Al-Musaed não conseguiu ler o que guardou desta página.</string>
     <string name="chat_page_retry">Tentar de novo</string>
     <string name="chat_page_no_picture">Sem imagem: o navegador não estava na tela nesta etapa.</string>
-    <string name="chat_page_text_label">O que o Locus leu na página</string>
+    <string name="chat_page_text_label">O que o Al-Musaed leu na página</string>
     <string name="chat_page_private">Guardado só para você neste telefone e apagado com a conversa. Nunca é enviado de novo ao modelo.</string>
     <string name="chat_page_not_kept_title">Não foi guardada</string>
-    <string name="chat_page_not_kept_message">O Locus não tem uma cópia desta página. Ele guarda as páginas mais recentes de cada conversa, não as de antes deste recurso, de um backup restaurado ou de uma conversa copiada. Os detalhes da etapa ainda mostram o que ele leu.</string>
+    <string name="chat_page_not_kept_message">O Al-Musaed não tem uma cópia desta página. Ele guarda as páginas mais recentes de cada conversa, não as de antes deste recurso, de um backup restaurado ou de uma conversa copiada. Os detalhes da etapa ainda mostram o que ele leu.</string>
     <string name="chat_page_when">Vista %1$s</string>
     <string name="chat_page_picture">A página como estava</string>
-    <string name="chat_clip_request">Solicitação do Locus</string>
+    <string name="chat_clip_request">Solicitação do Al-Musaed</string>
     <string name="chat_clip_code">Código</string>
-    <string name="chat_clip_error">Erro do Locus</string>
+    <string name="chat_clip_error">Erro do Al-Musaed</string>
     <string name="chat_clip_link">Link</string>
     <string name="chat_export_untitled">Chat</string>
-    <string name="chat_export_dated">%1$s · exportado do Locus</string>
-    <string name="chat_export_undated">Exportado do Locus</string>
+    <string name="chat_export_dated">%1$s · exportado do Al-Musaed</string>
+    <string name="chat_export_undated">Exportado do Al-Musaed</string>
     <string name="chat_export_speaker">%1$s:</string>
     <string name="chat_export_summarised">As mensagens anteriores foram resumidas aqui para economizar espaço.</string>
     <string name="chat_export_ran_anyway">Você executou a chamada bloqueada mesmo assim: %1$s</string>
@@ -1845,13 +1845,13 @@
     <string name="chat_export_receipt">Recibo da tarefa: %1$s</string>
     <string name="chat_voice_say_tap_to_talk">Toque para falar</string>
     <string name="chat_voice_say_nothing_heard">Não ouvi nada. Toque para falar</string>
-    <string name="chat_voice_say_note_ack">Entendi. O Locus vai ler isso depois desta etapa.</string>
+    <string name="chat_voice_say_note_ack">Entendi. O Al-Musaed vai ler isso depois desta etapa.</string>
     <string name="chat_voice_say_no_reply">A tarefa terminou sem uma resposta para ler.</string>
     <string name="chat_voice_say_mic_needed">O modo de voz precisa do microfone. Permita e toque para tentar de novo.</string>
-    <string name="chat_voice_say_paused_transient">Pausado enquanto outro app usa o áudio. O Locus continua quando ele terminar.</string>
+    <string name="chat_voice_say_paused_transient">Pausado enquanto outro app usa o áudio. O Al-Musaed continua quando ele terminar.</string>
     <string name="chat_voice_say_paused_focus">Pausado porque outro app está tocando áudio. Toque para continuar.</string>
-    <string name="chat_voice_say_paused_background">Pausado enquanto o Locus estava em segundo plano. Toque para continuar.</string>
-    <string name="chat_voice_say_did_not_start">O Locus não começou isso.</string>
+    <string name="chat_voice_say_paused_background">Pausado enquanto o Al-Musaed estava em segundo plano. Toque para continuar.</string>
+    <string name="chat_voice_say_did_not_start">O Al-Musaed não começou isso.</string>
     <string name="chat_voice_say_needs_screen">%1$s Confira o chat e toque para falar de novo.</string>
     <string name="chat_voice_say_recognizer_busy">Outro app está usando o reconhecimento de fala. Toque para tentar de novo.</string>
     <string name="chat_voice_say_answering">Respondendo</string>
@@ -1864,14 +1864,14 @@
     <string name="chat_voice_say_went_wrong">Algo deu errado. %1$s</string>
     <string name="chat_voice_say_first_status">Trabalhando nisso. %1$s.</string>
     <string name="chat_voice_say_status">%1$s.</string>
-    <string name="chat_voice_say_tap_memory">Isso muda o que o Locus memoriza, e a nota está na tela, então precisa de uma olhada e um toque.</string>
+    <string name="chat_voice_say_tap_memory">Isso muda o que o Al-Musaed memoriza, e a nota está na tela, então precisa de uma olhada e um toque.</string>
     <string name="chat_voice_say_tap_reviewer">O revisor de segurança sinalizou isso, então precisa de um toque.</string>
     <string name="chat_voice_say_tap_unknown">Isso precisa de um toque.</string>
     <string name="chat_voice_say_tap_must_confirm">Parece um pagamento ou outra ação que precisa ser confirmada, então precisa de um toque.</string>
-    <string name="chat_voice_say_tap_tainted">O Locus leu conteúdo externo durante esta tarefa, então isso precisa de um toque.</string>
+    <string name="chat_voice_say_tap_tainted">O Al-Musaed leu conteúdo externo durante esta tarefa, então isso precisa de um toque.</string>
     <string name="chat_voice_say_tap_private_data">Esta tarefa leu seus dados privados e isso abre um endereço novo, então precisa de um toque.</string>
     <string name="chat_voice_say_tap_scope">Isso vai além do que a tarefa deveria fazer, então precisa de um toque.</string>
-    <string name="chat_voice_say_locus_wants">O Locus quer: %1$s</string>
+    <string name="chat_voice_say_locus_wants">O Al-Musaed quer: %1$s</string>
     <string name="chat_voice_say_helper_wants">%1$s quer: %2$s</string>
     <string name="chat_voice_say_ask_prompt">%1$s. Diga permitir ou negar.</string>
     <string name="chat_voice_say_confirm_prompt">Para permitir, diga confirmar. Ou diga não.</string>
@@ -1900,7 +1900,7 @@
     <string name="chat_voice_say_prefer_offline_note">Foi pedido que fique no telefone; se isso acontece depende desse app.</string>
     <string name="chat_voice_say_online_note">Este reconhecimento pode enviar sua voz para o próprio serviço.</string>
     <string name="chat_voice_say_blocked_model">O modelo do chat não aceita essa mensagem.</string>
-    <string name="chat_voice_say_blocked_heat">O telefone está quente ou em economia de bateria, então o Locus pergunta antes de responder no dispositivo.</string>
+    <string name="chat_voice_say_blocked_heat">O telefone está quente ou em economia de bateria, então o Al-Musaed pergunta antes de responder no dispositivo.</string>
     <string name="chat_voice_answer_yes" tools:ignore="Typos">sim pode permitir permito permitido aprovar aprovo aprovado aceito aceitar claro ok</string>
     <string name="chat_voice_answer_confirm" tools:ignore="Typos">confirmar confirmo confirmado</string>
     <string name="chat_voice_answer_no" tools:ignore="Typos">não nao nunca negar nego negado recusar recuso recusado cancelar cancela pare</string>

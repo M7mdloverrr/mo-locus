@@ -199,7 +199,7 @@ class GitHubSkillFetcher(
     private fun HttpRequestBuilder.common(token: String?, raw: Boolean = false) {
         header("Accept", if (raw) "application/vnd.github.raw+json" else "application/vnd.github+json")
         header("X-GitHub-Api-Version", API_VERSION)
-        header("User-Agent", "Locus")
+        header("User-Agent", "Al-Musaed")
         if (token != null) header("Authorization", "Bearer $token")
     }
 

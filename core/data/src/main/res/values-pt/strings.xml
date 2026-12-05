@@ -67,7 +67,7 @@
     <string name="data_storage_browser_title">Dados do navegador</string>
     <string name="data_storage_browser_note">Os cookies, logins e cache de páginas do navegador do agente.</string>
     <string name="data_storage_caches_title">Caches</string>
-    <string name="data_storage_caches_note">Arquivos temporários que o Locus recria quando necessário.</string>
+    <string name="data_storage_caches_note">Arquivos temporários que o Al-Musaed recria quando necessário.</string>
     <string name="data_storage_logs_title">Logs</string>
     <string name="data_storage_logs_note">Registros de diagnóstico neste telefone.</string>
     <string name="data_storage_agent_home_title">Memória, habilidades e configurações</string>
@@ -91,23 +91,23 @@
         <item quantity="other">A chave do Keystore abre, criptografa e descriptografa. %1$d valores salvos são descriptografados.</item>
     </plurals>
     <string name="data_selftest_vault_locked">As chaves salvas abrem depois que você desbloqueia o telefone pela primeira vez desde que ele reiniciou.</string>
-    <string name="data_selftest_vault_needs_reset">O Locus não consegue abrir suas chaves salvas (%1$s). Redefinir cria chaves novas; uma cópia das antigas é guardada caso possam ser recuperadas.</string>
-    <string name="data_selftest_vault_unavailable">O Locus não consegue abrir suas chaves salvas agora. Nada foi alterado; isso pode passar sozinho.</string>
-    <string name="data_selftest_vault_unavailable_reason">O Locus não consegue abrir suas chaves salvas agora (%1$s). Nada foi alterado; isso pode passar sozinho.</string>
+    <string name="data_selftest_vault_needs_reset">O Al-Musaed não consegue abrir suas chaves salvas (%1$s). Redefinir cria chaves novas; uma cópia das antigas é guardada caso possam ser recuperadas.</string>
+    <string name="data_selftest_vault_unavailable">O Al-Musaed não consegue abrir suas chaves salvas agora. Nada foi alterado; isso pode passar sozinho.</string>
+    <string name="data_selftest_vault_unavailable_reason">O Al-Musaed não consegue abrir suas chaves salvas agora (%1$s). Nada foi alterado; isso pode passar sozinho.</string>
     <string name="data_selftest_database_failed">Não foi possível executar a verificação de integridade.</string>
     <string name="data_selftest_database_failed_reason">Não foi possível executar a verificação de integridade (%1$s).</string>
     <string name="data_selftest_database_ok">A verificação de integridade (quick_check) não encontrou problemas.</string>
     <plurals name="data_selftest_database_problems">
-        <item quantity="one">A verificação de integridade encontrou %1$d problema: %2$s. Salve um backup em Configurações → Backup e restauração enquanto o Locus ainda consegue ler seus chats.</item>
-        <item quantity="many">A verificação de integridade encontrou %1$d problemas: %2$s. Salve um backup em Configurações → Backup e restauração enquanto o Locus ainda consegue ler seus chats.</item>
-        <item quantity="other">A verificação de integridade encontrou %1$d problemas: %2$s. Salve um backup em Configurações → Backup e restauração enquanto o Locus ainda consegue ler seus chats.</item>
+        <item quantity="one">A verificação de integridade encontrou %1$d problema: %2$s. Salve um backup em Configurações → Backup e restauração enquanto o Al-Musaed ainda consegue ler seus chats.</item>
+        <item quantity="many">A verificação de integridade encontrou %1$d problemas: %2$s. Salve um backup em Configurações → Backup e restauração enquanto o Al-Musaed ainda consegue ler seus chats.</item>
+        <item quantity="other">A verificação de integridade encontrou %1$d problemas: %2$s. Salve um backup em Configurações → Backup e restauração enquanto o Al-Musaed ainda consegue ler seus chats.</item>
     </plurals>
     <string name="data_selftest_storage_unknown">O Android não informou quanto espaço está livre.</string>
     <string name="data_selftest_storage_ok">%1$s livres de %2$s.</string>
     <string name="data_selftest_storage_full">%1$s livres de %2$s. Salvar chats, arquivos e downloads pode falhar.</string>
     <string name="data_selftest_storage_low">%1$s livres de %2$s. Downloads grandes (um modelo no dispositivo, ferramentas do Linux) podem não caber.</string>
     <string name="data_selftest_notifications_on">Ativadas. Aprovações, perguntas e tarefas concluídas podem chegar até você.</string>
-    <string name="data_selftest_notifications_off">Desativadas. Enquanto o Locus não está na tela, aprovações e perguntas esperam sem você ver, e as tarefas agendadas não conseguem avisar quando terminam.</string>
+    <string name="data_selftest_notifications_off">Desativadas. Enquanto o Al-Musaed não está na tela, aprovações e perguntas esperam sem você ver, e as tarefas agendadas não conseguem avisar quando terminam.</string>
     <string name="data_selftest_linux_not_installed">Não instalado, então não foi verificado.</string>
     <string name="data_selftest_linux_failed">Não foi possível executar a verificação de saúde do Linux.</string>
     <plurals name="data_selftest_linux_passed">
@@ -137,32 +137,32 @@
         <item quantity="other">Sem resposta em %1$d segundos.</item>
     </plurals>
 
-    <string name="data_integrity_tool_permissions">As permissões das suas ferramentas foram alteradas fora do Locus, então voltaram a configurações seguras: ações que mudam algo perguntam primeiro, e o revisor de IA está desativado. As configurações de negar foram mantidas. Confira Configurações → Permissões.</string>
-    <string name="data_integrity_endpoints">Endereços de provedores de modelos, proxies ou máquinas SSH foram alterados fora do Locus. O Locus não vai enviar a chave a um provedor até você conferir o endereço e salvá-lo de novo (Configurações → Modelos); os proxies e certificados importados foram removidos, e a chave de host de cada máquina SSH precisa ser confirmada de novo.</string>
+    <string name="data_integrity_tool_permissions">As permissões das suas ferramentas foram alteradas fora do Al-Musaed, então voltaram a configurações seguras: ações que mudam algo perguntam primeiro, e o revisor de IA está desativado. As configurações de negar foram mantidas. Confira Configurações → Permissões.</string>
+    <string name="data_integrity_endpoints">Endereços de provedores de modelos, proxies ou máquinas SSH foram alterados fora do Al-Musaed. O Al-Musaed não vai enviar a chave a um provedor até você conferir o endereço e salvá-lo de novo (Configurações → Modelos); os proxies e certificados importados foram removidos, e a chave de host de cada máquina SSH precisa ser confirmada de novo.</string>
     <plurals name="data_integrity_connectors">
-        <item quantity="one">Um conector foi adicionado ou alterado fora do Locus (%1$s), então voltou para os rascunhos. Revise-o na Biblioteca antes de aprovar de novo.</item>
-        <item quantity="many">Conectores foram adicionados ou alterados fora do Locus (%1$s), então voltaram para os rascunhos. Revise-os na Biblioteca antes de aprovar de novo.</item>
-        <item quantity="other">Conectores foram adicionados ou alterados fora do Locus (%1$s), então voltaram para os rascunhos. Revise-os na Biblioteca antes de aprovar de novo.</item>
+        <item quantity="one">Um conector foi adicionado ou alterado fora do Al-Musaed (%1$s), então voltou para os rascunhos. Revise-o na Biblioteca antes de aprovar de novo.</item>
+        <item quantity="many">Conectores foram adicionados ou alterados fora do Al-Musaed (%1$s), então voltaram para os rascunhos. Revise-os na Biblioteca antes de aprovar de novo.</item>
+        <item quantity="other">Conectores foram adicionados ou alterados fora do Al-Musaed (%1$s), então voltaram para os rascunhos. Revise-os na Biblioteca antes de aprovar de novo.</item>
     </plurals>
     <plurals name="data_integrity_skills">
-        <item quantity="one">Uma habilidade foi alterada fora do Locus (%1$s). O Locus não está usando a versão alterada: ela espera em Biblioteca → Habilidades como rascunho marcado “Alterado fora do Locus”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
-        <item quantity="many">Habilidades foram alteradas fora do Locus (%1$s). O Locus não está usando as versões alteradas: elas esperam em Biblioteca → Habilidades como rascunhos marcados “Alterado fora do Locus”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
-        <item quantity="other">Habilidades foram alteradas fora do Locus (%1$s). O Locus não está usando as versões alteradas: elas esperam em Biblioteca → Habilidades como rascunhos marcados “Alterado fora do Locus”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
+        <item quantity="one">Uma habilidade foi alterada fora do Al-Musaed (%1$s). O Al-Musaed não está usando a versão alterada: ela espera em Biblioteca → Habilidades como rascunho marcado “Alterado fora do Al-Musaed”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
+        <item quantity="many">Habilidades foram alteradas fora do Al-Musaed (%1$s). O Al-Musaed não está usando as versões alteradas: elas esperam em Biblioteca → Habilidades como rascunhos marcados “Alterado fora do Al-Musaed”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
+        <item quantity="other">Habilidades foram alteradas fora do Al-Musaed (%1$s). O Al-Musaed não está usando as versões alteradas: elas esperam em Biblioteca → Habilidades como rascunhos marcados “Alterado fora do Al-Musaed”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
     </plurals>
     <plurals name="data_integrity_helpers">
-        <item quantity="one">Um ajudante foi alterado fora do Locus (%1$s). O Locus não está usando a versão alterada: ela espera em Biblioteca → Ajudantes como rascunho marcado “Alterado fora do Locus”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
-        <item quantity="many">Ajudantes foram alterados fora do Locus (%1$s). O Locus não está usando as versões alteradas: elas esperam em Biblioteca → Ajudantes como rascunhos marcados “Alterado fora do Locus”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
-        <item quantity="other">Ajudantes foram alterados fora do Locus (%1$s). O Locus não está usando as versões alteradas: elas esperam em Biblioteca → Ajudantes como rascunhos marcados “Alterado fora do Locus”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
+        <item quantity="one">Um ajudante foi alterado fora do Al-Musaed (%1$s). O Al-Musaed não está usando a versão alterada: ela espera em Biblioteca → Ajudantes como rascunho marcado “Alterado fora do Al-Musaed”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
+        <item quantity="many">Ajudantes foram alterados fora do Al-Musaed (%1$s). O Al-Musaed não está usando as versões alteradas: elas esperam em Biblioteca → Ajudantes como rascunhos marcados “Alterado fora do Al-Musaed”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
+        <item quantity="other">Ajudantes foram alterados fora do Al-Musaed (%1$s). O Al-Musaed não está usando as versões alteradas: elas esperam em Biblioteca → Ajudantes como rascunhos marcados “Alterado fora do Al-Musaed”, e a versão que você aprovou voltou onde havia uma cópia. Aprove uma alteração só se foi você que a fez.</item>
     </plurals>
-    <string name="data_integrity_persona">A persona do seu agente (%1$s) foi alterada fora do Locus. O Locus não está usando a alteração: novos chats recebem a versão que você salvou. Leia a alteração em Configurações → Agente → Identidade do agente e depois mantenha ou descarte.</string>
+    <string name="data_integrity_persona">A persona do seu agente (%1$s) foi alterada fora do Al-Musaed. O Al-Musaed não está usando a alteração: novos chats recebem a versão que você salvou. Leia a alteração em Configurações → Agente → Identidade do agente e depois mantenha ou descarte.</string>
 
-    <string name="data_notice_vault_reset">O Locus não conseguiu desbloquear suas chaves salvas (chaves de API, senhas e logins), então elas foram apagadas. Insira-as de novo em Configurações. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
-    <string name="data_notice_settings_reset">O Locus não conseguiu ler o arquivo de configurações, então elas voltaram ao padrão. Uma cópia do arquivo antigo foi mantida. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
-    <string name="data_notice_keys_recovered">O Locus conseguiu abrir as chaves salvas que tinha guardado na última redefinição e as restaurou. As chaves que você inseriu desde então foram mantidas. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
+    <string name="data_notice_vault_reset">O Al-Musaed não conseguiu desbloquear suas chaves salvas (chaves de API, senhas e logins), então elas foram apagadas. Insira-as de novo em Configurações. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
+    <string name="data_notice_settings_reset">O Al-Musaed não conseguiu ler o arquivo de configurações, então elas voltaram ao padrão. Uma cópia do arquivo antigo foi mantida. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
+    <string name="data_notice_keys_recovered">O Al-Musaed conseguiu abrir as chaves salvas que tinha guardado na última redefinição e as restaurou. As chaves que você inseriu desde então foram mantidas. Os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
 
     <string name="data_service_passed">%1$s foi acessado e aceitou a chave (HTTP %2$d).</string>
-    <string name="data_service_redirect">%1$s redireciona para %2$s. O Locus não segue redirecionamentos com uma chave: use o endereço para onde ele redireciona.</string>
-    <string name="data_service_redirect_elsewhere">%1$s redireciona para outro endereço. O Locus não segue redirecionamentos com uma chave: use o endereço para onde ele redireciona.</string>
+    <string name="data_service_redirect">%1$s redireciona para %2$s. O Al-Musaed não segue redirecionamentos com uma chave: use o endereço para onde ele redireciona.</string>
+    <string name="data_service_redirect_elsewhere">%1$s redireciona para outro endereço. O Al-Musaed não segue redirecionamentos com uma chave: use o endereço para onde ele redireciona.</string>
     <string name="data_service_refused">%1$s recusou a chave (HTTP 401). Confira se ela foi copiada inteira e se não expirou.</string>
     <string name="data_service_forbidden">%1$s aceitou a chave, mas ela não tem permissão para isso (HTTP 403). Confira as permissões da chave.</string>
     <string name="data_service_not_found">Nada encontrado nesse endereço (HTTP 404). Confira, incluindo qualquer subcaminho como /miniflux.</string>
@@ -181,18 +181,18 @@
     <string name="data_service_home_assistant_missing">O Home Assistant não está no catálogo.</string>
     <string name="data_service_home_assistant_no_token">Cole um token de acesso de longa duração.</string>
     <string name="data_service_home_assistant_passed">O Home Assistant em %1$s foi acessado e aceitou o token.</string>
-    <!-- Lock Locus and locked chats in notifications (LockedNotifications, docs/design/app-lock.md) -->
+    <!-- Lock Al-Musaed and locked chats in notifications (LockedNotifications, docs/design/app-lock.md) -->
     <string name="data_lock_public_text">Desbloqueie o celular para ver os detalhes</string>
-    <string name="data_lock_chat_waiting">Um chat bloqueado está esperando por você. Abra o Locus para ver.</string>
+    <string name="data_lock_chat_waiting">Um chat bloqueado está esperando por você. Abra o Al-Musaed para ver.</string>
     <string name="data_lock_reminder_text">Lembrete de um chat bloqueado</string>
     <string name="data_reminder_snooze">Adiar 10 min</string>
     <string name="data_reminder_done">Concluído</string>
     <string name="data_reachme_token_missing">Cole o token de aplicativo do Gotify (Apps → Create Application).</string>
     <string name="data_reachme_token_invalid">Isso não parece um token de aplicativo do Gotify: copie-o inteiro, sem espaços.</string>
-    <string name="data_reachme_token_again">O endereço mudou, então cole o token de novo. O Locus só envia um token salvo ao servidor para o qual ele foi salvo.</string>
+    <string name="data_reachme_token_again">O endereço mudou, então cole o token de novo. O Al-Musaed só envia um token salvo ao servidor para o qual ele foi salvo.</string>
     <string name="data_reachme_secret_invalid">Um segredo de assinatura precisa de pelo menos 16 caracteres e nenhum espaço.</string>
-    <string name="data_reachme_secret_again">O endereço mudou, então digite o segredo de assinatura de novo ou desative a assinatura. O Locus só usa um segredo salvo para o endereço para o qual ele foi salvo.</string>
-    <string name="data_reachme_redirect">%1$s redireciona para outro endereço. O Locus não segue redirecionamentos: use o endereço para o qual ele redireciona.</string>
+    <string name="data_reachme_secret_again">O endereço mudou, então digite o segredo de assinatura de novo ou desative a assinatura. O Al-Musaed só usa um segredo salvo para o endereço para o qual ele foi salvo.</string>
+    <string name="data_reachme_redirect">%1$s redireciona para outro endereço. O Al-Musaed não segue redirecionamentos: use o endereço para o qual ele redireciona.</string>
     <string name="data_reachme_gotify_refused">%1$s recusou o token (HTTP %2$d). Use um token de aplicativo (Apps), não um de cliente, e copie-o inteiro.</string>
     <string name="data_reachme_webhook_refused">%1$s recusou a solicitação (HTTP %2$d). Se ele verifica assinaturas, confira se tem o mesmo segredo.</string>
     <string name="data_reachme_not_found">Nada encontrado nesse endereço (HTTP 404). Confira-o, incluindo qualquer subcaminho.</string>
@@ -203,7 +203,7 @@
     <string name="data_reachme_matrix_alias_unknown">O servidor não conhece a sala %1$s. Confira o endereço ou use o ID da sala.</string>
     <string name="data_reachme_matrix_not_joined">%1$s ainda não está nessa sala. Convide-o e aceite o convite pela conta do bot.</string>
     <string name="data_reachme_matrix_not_member">O bot não está nessa sala. Convide-o e aceite o convite pela conta do bot.</string>
-    <string name="data_reachme_matrix_encrypted">Essa sala tem criptografia de ponta a ponta. O Locus não consegue criptografar mensagens, então não vai publicar nela. Use uma sala sem criptografia.</string>
+    <string name="data_reachme_matrix_encrypted">Essa sala tem criptografia de ponta a ponta. O Al-Musaed não consegue criptografar mensagens, então não vai publicar nela. Use uma sala sem criptografia.</string>
     <string name="data_reachme_matrix_forbidden">A sala não deixa o bot publicar mensagens. Permita que ele envie mensagens nas permissões da sala.</string>
     <string name="data_reachme_matrix_rate_limited">%1$s está limitando a frequência de envio do bot. Espere um minuto e tente de novo.</string>
     <string name="data_reachme_matrix_not_matrix">%1$s não respondeu como um servidor Matrix. Use o endereço ao qual seu app de Matrix se conecta, como https://matrix-client.matrix.org.</string>
@@ -213,13 +213,13 @@
         <item quantity="many">%1$d itens precisam de você</item>
         <item quantity="other">%1$d itens precisam de você</item>
     </plurals>
-    <string name="data_needs_you_open">Abra o Locus para ver o que está esperando.</string>
+    <string name="data_needs_you_open">Abra o Al-Musaed para ver o que está esperando.</string>
     <plurals name="data_needs_you_more">
         <item quantity="one">e mais %1$d</item>
         <item quantity="many">e mais %1$d</item>
         <item quantity="other">e mais %1$d</item>
     </plurals>
-    <string name="data_integrity_rules">As regras de projeto foram alteradas fora do Locus. Todas as regras ficam suspensas até você conferi-las em Regras do projeto e retomá-las.</string>
+    <string name="data_integrity_rules">As regras de projeto foram alteradas fora do Al-Musaed. Todas as regras ficam suspensas até você conferi-las em Regras do projeto e retomá-las.</string>
     <string name="data_notif_channel_status">Atividade do agente</string>
     <string name="data_notif_channel_approvals">Pedidos de aprovação</string>
     <string name="data_notif_channel_approvals_description">Pergunta antes de o agente alterar arquivos, executar comandos ou contatar outros serviços.</string>
@@ -228,16 +228,16 @@
     <string name="data_notif_channel_continue">Aguardando para continuar</string>
     <string name="data_notif_channel_continue_description">Quando o Android não deixa uma tarefa continuar em segundo plano, toque para retomá-la.</string>
     <string name="data_notif_channel_finished">Pesquisa concluída</string>
-    <string name="data_notif_channel_finished_description">Quando uma pesquisa que você iniciou termina enquanto o Locus está em segundo plano.</string>
+    <string name="data_notif_channel_finished_description">Quando uma pesquisa que você iniciou termina enquanto o Al-Musaed está em segundo plano.</string>
     <string name="data_notif_channel_tasks">Resultados de tarefas agendadas</string>
     <string name="data_notif_channel_reminders">Lembretes</string>
-    <string name="data_notif_channel_reminders_description">Lembretes que você pediu ao Locus para criar</string>
+    <string name="data_notif_channel_reminders_description">Lembretes que você pediu ao Al-Musaed para criar</string>
     <string name="data_notif_channel_telegram">Modo remoto do Telegram</string>
     <string name="data_notif_channel_telegram_description">Exibida enquanto mensagens para o seu bot do Telegram podem iniciar tarefas.</string>
     <string name="data_notif_channel_updates">Atualizações do app</string>
-    <string name="data_notif_channel_updates_description">Há um Locus mais novo no GitHub (só com a verificação de atualizações ativada)</string>
-    <string name="data_notif_title_working">O Locus está trabalhando</string>
-    <string name="data_notif_title_needs_you">O Locus precisa de você</string>
+    <string name="data_notif_channel_updates_description">Há um Al-Musaed mais novo no GitHub (só com a verificação de atualizações ativada)</string>
+    <string name="data_notif_title_working">O Al-Musaed está trabalhando</string>
+    <string name="data_notif_title_needs_you">O Al-Musaed precisa de você</string>
     <string name="data_notif_status_approval">Aguardando sua aprovação</string>
     <string name="data_notif_status_answer">Aguardando sua resposta</string>
     <string name="data_notif_status_paused">Pausado no orçamento da tarefa</string>
@@ -255,7 +255,7 @@
     <string name="data_notif_approval_label">%1$s?</string>
     <string name="data_notif_approval_origin">%1$s: %2$s</string>
     <string name="data_notif_question_title">%1$s pergunta</string>
-    <string name="data_notif_question_title_locus">O Locus pergunta</string>
+    <string name="data_notif_question_title_locus">O Al-Musaed pergunta</string>
     <string name="data_notif_question_choices">Responda com suas escolhas.</string>
     <string name="data_notif_action_deny">Negar</string>
     <string name="data_notif_action_allow">Permitir</string>
@@ -271,7 +271,7 @@
     <string name="data_notif_research_failed">A pesquisa não terminou</string>
     <string name="data_notif_task_failed">%1$s: com falha</string>
     <string name="data_notif_task_stopped">%1$s: parada</string>
-    <string name="data_notif_reminder_line">Lembrete do Locus · %1$s</string>
+    <string name="data_notif_reminder_line">Lembrete do Al-Musaed · %1$s</string>
     <string name="data_notif_reminder_late">Atrasado: era para %1$s (o telefone estava desligado ou em repouso)</string>
     <string name="data_notif_telegram_title">O modo remoto do Telegram está ativado</string>
     <string name="data_notif_telegram_text">Mensagens para o seu bot iniciam tarefas.</string>
@@ -284,9 +284,9 @@
     <!-- Why a provider can't answer yet (ProviderAccess.problem); the model and the run's state read the English in the code -->
     <string name="data_provider_not_signed_in">%1$s não está conectado. Continue com o ChatGPT em Configurações → Modelos.</string>
     <string name="data_provider_no_key">%1$s não tem chave de API. Adicione-a em Configurações → Modelos.</string>
-    <string name="data_provider_unconfirmed">As configurações de %1$s foram alteradas fora do Locus, então a chave dele não é enviada até você conferir o endereço (%2$s) e salvá-lo em Configurações → Modelos.</string>
-    <string name="data_vault_needs_reset">O Locus não consegue abrir suas chaves salvas. Abra o Locus para redefini-las, ou veja Configurações → Sobre e privacidade → Diagnóstico.</string>
-    <string name="data_vault_unavailable">O Locus não consegue abrir suas chaves salvas agora. Tente de novo em instantes; os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
+    <string name="data_provider_unconfirmed">As configurações de %1$s foram alteradas fora do Al-Musaed, então a chave dele não é enviada até você conferir o endereço (%2$s) e salvá-lo em Configurações → Modelos.</string>
+    <string name="data_vault_needs_reset">O Al-Musaed não consegue abrir suas chaves salvas. Abra o Al-Musaed para redefini-las, ou veja Configurações → Sobre e privacidade → Diagnóstico.</string>
+    <string name="data_vault_unavailable">O Al-Musaed não consegue abrir suas chaves salvas agora. Tente de novo em instantes; os detalhes estão em Configurações → Sobre e privacidade → Diagnóstico.</string>
 
     <!-- A server address the user typed (ServiceAddress.check); the agent reads the English in core/model -->
     <string name="data_address_empty">Digite o endereço do seu servidor.</string>

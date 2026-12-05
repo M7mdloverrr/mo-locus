@@ -174,7 +174,7 @@ internal object GgufErrors {
     fun load(model: GgufModel, e: LlamaNativeException): LlmException {
         val detail = e.message?.lineSequence()?.lastOrNull { it.isNotBlank() }?.trim()?.take(200)
         val message = when (e.kind) {
-            LlamaNativeException.Kind.ARCH -> "Locus's llama.cpp can't run ${model.name} (architecture \"${model.architecture}\")."
+            LlamaNativeException.Kind.ARCH -> "Al-Musaed's llama.cpp can't run ${model.name} (architecture \"${model.architecture}\")."
             LlamaNativeException.Kind.CORRUPT -> "${model.name} looks damaged and couldn't be loaded. Delete it in Settings → Models and import it again."
             LlamaNativeException.Kind.MEMORY ->
                 "Not enough memory to load ${model.name} with a ${model.contextTokens / 1024}K context. Close other apps, or use a smaller quantisation."

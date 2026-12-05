@@ -152,7 +152,7 @@ class CacheSimulatorTest {
     @Test
     fun `Locus compaction summarises the cached prompt and the next request starts from the summary`() {
         val seq = growingChat(window = 50_000)
-        val policy = CachePolicy(label = "Locus", compaction = CompactionKind.LOCUS)
+        val policy = CachePolicy(label = "Al-Musaed", compaction = CompactionKind.LOCUS)
         val run = CacheSimulator.run(seq, policy)
         val summary = run.requests.single { it.kind == SimKind.SUMMARY }
         assertEquals(4, summary.index)

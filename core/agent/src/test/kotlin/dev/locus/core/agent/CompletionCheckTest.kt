@@ -106,7 +106,7 @@ class CompletionCheckTest {
 
         val note = notes(store).single()
         assertEquals(2, CompletionCheck.openItemsIn(note))
-        assertTrue(ModeNote.isAgentNote(note), "hidden from the chat like Locus's other notes")
+        assertTrue(ModeNote.isAgentNote(note), "hidden from the chat like Al-Musaed's other notes")
         assertTrue("Fix the bug" in note.text && "Add a test" in note.text)
         assertTrue("Read the parser" !in note.text)
         assertEquals(3, model.requests.size)

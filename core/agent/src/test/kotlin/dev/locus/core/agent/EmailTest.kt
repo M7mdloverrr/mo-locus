@@ -33,7 +33,7 @@ import kotlin.test.assertTrue
 class EmailConfigTest {
     @Test
     fun `parses the one-line form with name`() {
-        val a = EmailConfig.parse("smtps://agent@gmail.com:abcdefghijklmnop@smtp.gmail.com:465 imaps://imap.gmail.com:993 Locus Agent")
+        val a = EmailConfig.parse("smtps://agent@gmail.com:abcdefghijklmnop@smtp.gmail.com:465 imaps://imap.gmail.com:993 Al-Musaed Agent")
         assertEquals("smtp.gmail.com", a.smtp.host)
         assertEquals(465, a.smtp.port)
         assertEquals(MailSecurity.SSL, a.smtp.security)
@@ -42,7 +42,7 @@ class EmailConfigTest {
         assertEquals("agent@gmail.com", a.username)
         assertEquals("abcdefghijklmnop", a.password)
         assertEquals("agent@gmail.com", a.address)
-        assertEquals("Locus Agent", a.fromName)
+        assertEquals("Al-Musaed Agent", a.fromName)
     }
 
     @Test
@@ -68,9 +68,9 @@ class EmailConfigTest {
 
     @Test
     fun `explicit from address when the username is not an address`() {
-        val a = EmailConfig.parse("smtps://agent01:pw@mail.example.net imaps://mail.example.net Locus Bot <bot@example.net>")
+        val a = EmailConfig.parse("smtps://agent01:pw@mail.example.net imaps://mail.example.net Al-Musaed Bot <bot@example.net>")
         assertEquals("bot@example.net", a.address)
-        assertEquals("Locus Bot", a.fromName)
+        assertEquals("Al-Musaed Bot", a.fromName)
         assertFailsWith<EmailConfigException> { EmailConfig.parse("smtps://agent01:pw@mail.example.net") }
     }
 
@@ -192,7 +192,7 @@ class EmailToolsTest {
     fun stop() = green.stop()
 
     private fun config(password: String = "s3cret%20pw") =
-        "smtp+insecure://agent@locus.test:$password@127.0.0.1:${green.smtp.port} imap+insecure://127.0.0.1:${green.imap.port} Locus Agent"
+        "smtp+insecure://agent@locus.test:$password@127.0.0.1:${green.smtp.port} imap+insecure://127.0.0.1:${green.imap.port} Al-Musaed Agent"
 
     private fun registry(value: String? = config()) = ToolRegistry(emailTools(SecretResolver { if (it == "integration-email") value else null }))
 
@@ -255,7 +255,7 @@ class EmailToolsTest {
         val got = green.receivedMessages
         assertEquals(2, got.size)
         val m = got.first()
-        assertEquals("Locus Agent <agent@locus.test>", (m.from.single() as InternetAddress).toUnicodeString())
+        assertEquals("Al-Musaed Agent <agent@locus.test>", (m.from.single() as InternetAddress).toUnicodeString())
         assertEquals("Report", m.subject)
         assertTrue((m.content as String).contains("All done."))
         assertFalse("s3cret" in r.content)

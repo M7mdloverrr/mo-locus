@@ -541,7 +541,7 @@ class SubagentEngine(
             ?: return ToolResult.error("${record.label}'s helper type “${record.type}” no longer exists. Start a new helper with agent_spawn.")
         if (record.fork && live == null) {
             return ToolResult.error(
-                "${record.label} was forked from this chat, and its copy of the chat is no longer in memory (Locus restarted, or it finished a while ago), so it can't be continued. " +
+                "${record.label} was forked from this chat, and its copy of the chat is no longer in memory (Al-Musaed restarted, or it finished a while ago), so it can't be continued. " +
                     "Start a new helper with agent_spawn, giving it what you know so far.",
             )
         }
@@ -1069,9 +1069,9 @@ object SubagentReport {
     /** The result for a parent's `agent_spawn` (or `agent_send`) call whose helper was cut off when Locus closed. */
     fun interruptedResult(agentId: String?, label: String?): String =
         if (agentId == null) {
-            "Not run: Locus was closed before the helper started."
+            "Not run: Al-Musaed was closed before the helper started."
         } else {
-            "Interrupted: Locus was closed while ${label ?: "the helper"} (agentId \"$agentId\") was working. Its partial transcript is kept in " +
+            "Interrupted: Al-Musaed was closed while ${label ?: "the helper"} (agentId \"$agentId\") was working. Its partial transcript is kept in " +
                 "the chat. If you still need this, continue it with agent_send (not possible for a forked helper) or start a new helper, " +
                 "giving it what you know so far."
         }

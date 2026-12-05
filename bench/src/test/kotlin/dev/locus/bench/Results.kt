@@ -186,12 +186,12 @@ object MarkdownReport {
             appendLine("> to show the harness and graders work. They say nothing about any real model.")
             appendLine()
         }
-        appendLine("# Locus benchmark: ${report.label}")
+        appendLine("# Al-Musaed benchmark: ${report.label}")
         appendLine()
         appendLine("- Model: `${report.model}` via ${report.provider} (${report.modelKind})")
         appendLine("- Task tier: ${report.tier}" + if (report.categories.any { it.category.startsWith(TaskLoader.HELD_OUT) }) " (with the private held-out set: `heldout-*` rows)" else "")
         appendLine("- Trials per task (k): ${report.k}; started ${report.startedAt}; took ${fmt(report.wallSeconds / 60, 1)} min")
-        report.locusCommit?.let { appendLine("- Locus commit: `$it`") }
+        report.locusCommit?.let { appendLine("- Al-Musaed commit: `$it`") }
         appendLine("- Host: ${report.host}")
         appendLine()
         appendLine("| Suite | Tasks | Trials | pass@1 | pass^${report.k} | pass@${report.k} | Mean steps | Mean time | Cost / trial | Cost / pass | Total cost | Cache read | Cache written |")

@@ -148,7 +148,7 @@ class TelegramTest {
     fun `find my chat checks the token and lists chats that messaged the bot`() = runTest {
         val http = client { req ->
             when (req.url.encodedPath.substringAfterLast('/')) {
-                "getMe" -> respond("""{"ok":true,"result":{"id":123456789,"is_bot":true,"first_name":"Locus","username":"my_locus_bot"}}""")
+                "getMe" -> respond("""{"ok":true,"result":{"id":123456789,"is_bot":true,"first_name":"Al-Musaed","username":"my_locus_bot"}}""")
                 "getUpdates" -> respond(
                     """{"ok":true,"result":[
                     {"update_id":1,"message":{"message_id":1,"date":0,"chat":{"id":42,"type":"private","first_name":"Old"},"text":"x"}},

@@ -136,7 +136,7 @@ class AuthorizeAndRunTest {
         val asked = gate.asked.single()
         assertEquals(
             "run_command\nYou chose to always allow “npm test …”, but the folder it runs in isn't plainly inside the workspace: " +
-                "app is a link to /elsewhere. So Locus asks.",
+                "app is a link to /elsewhere. So Al-Musaed asks.",
             asked.summary,
         )
         assertNull(asked.remember)

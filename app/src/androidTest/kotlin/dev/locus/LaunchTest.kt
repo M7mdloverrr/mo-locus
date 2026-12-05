@@ -42,7 +42,7 @@ class LaunchTest : LocusTest() {
             compose.waitForIdle()
         }
         // Home again.
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Locus")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Al-Musaed")).fetchSemanticsNodes().isNotEmpty() }
     }
 
     /** No provider and setup not done, as on a first run. */

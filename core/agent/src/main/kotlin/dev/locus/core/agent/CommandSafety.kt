@@ -268,7 +268,7 @@ object CommandSafety {
                 word.drop(2).takeIf { word.length > 2 && word[0] == '-' && word[1] != '-' },
             )
             values.any { v -> v.split('/').any { it.lowercase() in PROTECTED_SEGMENTS } }
-        }?.let { "“$it” is in git's or Locus's own folder (.git, .locus), where writing can run code" }
+        }?.let { "“$it” is in git's or Al-Musaed's own folder (.git, .locus), where writing can run code" }
     }
 
     /**

@@ -38,13 +38,13 @@ class LifecycleTest : LocusTest() {
         assertTrue("AgentService should run while the task does", agentServiceInForeground())
 
         device.pressHome()
-        waitUntil("Locus to go to the background") { !appVisible() }
+        waitUntil("Al-Musaed to go to the background") { !appVisible() }
         assertTrue("AgentService should stay in the foreground in the background", agentServiceInForeground())
         assertTrue("The status notification should show", activeNotifications().any { it.id == STATUS_NOTIFICATION })
 
         halfway.open()
         awaitRunEnd(chat)
-        assertFalse("Locus should still be in the background", appVisible())
+        assertFalse("Al-Musaed should still be in the background", appVisible())
         assertNull(state(chat).error)
         assertEquals(total, runBlocking { conversations.history(chat) }.sumOf { it.toolResults.size })
         // The service stops itself once nothing runs.

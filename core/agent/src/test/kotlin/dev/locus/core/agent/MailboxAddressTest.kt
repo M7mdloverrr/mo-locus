@@ -46,7 +46,7 @@ class MailboxAddressTest {
 
     private fun config(imap: Boolean = true) =
         "smtp+insecure://agent@locus.test:s3cret%20pw@127.0.0.1:${green.smtp.port}" +
-            (if (imap) " imap+insecure://127.0.0.1:${green.imap.port}" else "") + " Locus Agent"
+            (if (imap) " imap+insecure://127.0.0.1:${green.imap.port}" else "") + " Al-Musaed Agent"
 
     private fun tools(value: String = config()) = emailTools(SecretResolver { if (it == "integration-email") value else null })
 

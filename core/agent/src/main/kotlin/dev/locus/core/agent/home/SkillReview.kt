@@ -116,7 +116,7 @@ data class SkillReview(
                 if (!m.declared) add(UNDECLARED)
                 if ("linux" in m.capabilities && m.network.isNotEmpty()) add("Linux commands aren't limited to the hosts listed: only fetches and the browser are.")
                 m.dependencies.unpinned().takeIf { it.isNotEmpty() }?.let { add("Not pinned to an exact version: ${it.joinToString { d -> d.substringAfter(':') }}. Each install may get a newer release.") }
-                m.allowedTools?.let { add("It lists allowed-tools ($it). Locus doesn't pre-approve tools from a skill; your permissions still apply.") }
+                m.allowedTools?.let { add("It lists allowed-tools ($it). Al-Musaed doesn't pre-approve tools from a skill; your permissions still apply.") }
                 if (m.version == null) add("It has no version number, so a changed copy can't be told apart from an update.")
                 hiddenNotes(bundle.hiddenRemoved, bundle.hiddenInFiles).forEach(::add)
             }

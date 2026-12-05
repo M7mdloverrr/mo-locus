@@ -113,7 +113,7 @@ class ProviderDraftToolTest {
         }
         assertTrue(store.saved.isEmpty())
         // Ordinary values pass.
-        tool.execute(args(models = listOf("llama-3.3-70b-versatile", "meta-llama/Llama-3.3-70B-Instruct-Turbo"), headers = mapOf("HTTP-Referer" to "https://example.org", "X-Title" to "Locus")))
+        tool.execute(args(models = listOf("llama-3.3-70b-versatile", "meta-llama/Llama-3.3-70B-Instruct-Turbo"), headers = mapOf("HTTP-Referer" to "https://example.org", "X-Title" to "Al-Musaed")))
         assertEquals(1, store.saved.size)
     }
 
