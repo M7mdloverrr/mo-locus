@@ -125,11 +125,11 @@ fun inAppOnlyReason(flags: Set<ApprovalFlag>?, reviewerNote: String?): String? =
  * ran without asking anyone (set to Allow) and for calls that didn't run, whose results already say why.
  */
 fun approvalLine(decision: ApprovalDecision?): String? = when (decision) {
-    ApprovalDecision.USER_APPROVED -> "[Locus: the user approved this call.]"
+    ApprovalDecision.USER_APPROVED -> "[Al-Musaed: the user approved this call.]"
     ApprovalDecision.REVIEWER_ALLOWED ->
-        "[Locus: approved by the safety reviewer, not by the user; the user wasn't asked. Don't say the user approved it.]"
+        "[Al-Musaed: approved by the safety reviewer, not by the user; the user wasn't asked. Don't say the user approved it.]"
     ApprovalDecision.REMEMBERED_ALLOWED ->
-        "[Locus: allowed by a rule the user saved earlier (\"Always\", \"This chat\" or \"Allow site\"); the user wasn't asked this time.]"
+        "[Al-Musaed: allowed by a rule the user saved earlier (\"Always\", \"This chat\" or \"Allow site\"); the user wasn't asked this time.]"
     else -> null
 }
 

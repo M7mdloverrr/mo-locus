@@ -111,12 +111,12 @@ class CostControlsTest {
         val messages = listOf(Message("u", "c", Role.USER, listOf(Part.Text("hi")), 0))
         fun view(request: ChatRequest, usage: TokenUsage?) =
             SentView.fromBody(config.format, config.name, config.model, config.baseUrl, model.wireBody(request)!!, SecretScrubber(emptyList()), reportedUsage = usage)
-        val main = view(ChatRequest("You are Locus.", messages, emptyList(), longCache = true), TokenUsage(20_000, 10, cacheRead = 18_000, cacheWrite = 2_000, cacheWrite1h = 2_000))
+        val main = view(ChatRequest("You are Al-Musaed.", messages, emptyList(), longCache = true), TokenUsage(20_000, 10, cacheRead = 18_000, cacheWrite = 2_000, cacheWrite1h = 2_000))
         assertEquals("1h", main.cacheLifetime)
         assertEquals(20_000, main.reportedInputTokens)
         assertEquals("warm · 90% read · 2K written (1h)", main.cache)
-        assertEquals("1h + 5m", view(ChatRequest("You are Locus.", messages, emptyList()), null).cacheLifetime)
-        assertNull(view(ChatRequest("You are Locus.", messages, emptyList()), null).cache)
-        assertNull(view(ChatRequest("You are Locus.", messages, emptyList(), cache = false), null).cacheLifetime)
+        assertEquals("1h + 5m", view(ChatRequest("You are Al-Musaed.", messages, emptyList()), null).cacheLifetime)
+        assertNull(view(ChatRequest("You are Al-Musaed.", messages, emptyList()), null).cache)
+        assertNull(view(ChatRequest("You are Al-Musaed.", messages, emptyList(), cache = false), null).cacheLifetime)
     }
 }

@@ -71,7 +71,7 @@ internal fun RowsPreview() = PreviewSurface {
         GroupDivider(Insets.iconRow)
         SwitchRow("Sync memory", checked = true, onCheckedChange = {}, icon = LocusIcons.Library, busy = true)
         GroupDivider(Insets.iconRow)
-        SwitchRow("Notifications", checked = false, onCheckedChange = {}, icon = LocusIcons.Note, error = "Android blocked notifications for Locus.")
+        SwitchRow("Notifications", checked = false, onCheckedChange = {}, icon = LocusIcons.Note, error = "Android blocked notifications for Al-Musaed.")
         GroupDivider(Insets.iconRow)
         ListRow("A disabled row", subtitle = "Can't be opened right now", leading = { IconTile(LocusIcons.Folder) }, onClick = {}, enabled = false)
         GroupDivider(Insets.iconRow)

@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
 class ChatGptPlanTest {
     private val config = ProviderConfig("p", "ChatGPT", ApiFormat.CHATGPT, "https://api.openai.com/v1", "gpt-6.1-sol", effort = "high", requiresKey = false)
     private val tools = listOf("read_file", "list_files").map { ToolSpec(it, "Does $it", JsonObject(mapOf("type" to JsonPrimitive("object")))) }
-    private val request = ChatRequest("You are Locus.", listOf(Message("m", "c", Role.USER, listOf(Part.Text("hi")), 0)), tools)
+    private val request = ChatRequest("You are Al-Musaed.", listOf(Message("m", "c", Role.USER, listOf(Part.Text("hi")), 0)), tools)
     private val done = sse(null to """{"type":"response.completed","response":{"status":"completed","output":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Hello"}]}]}}""")
 
     private fun model(engine: RecordingEngine, token: () -> String = { "at-1" }) =
@@ -41,7 +41,7 @@ class ChatGptPlanTest {
         val body = model(RecordingEngine(body = done)).buildBody(request)
         assertEquals(false, body["store"]?.jsonPrimitive?.content?.toBoolean())
         assertEquals(true, body["stream"]?.jsonPrimitive?.content?.toBoolean())
-        assertEquals("You are Locus.", body["instructions"]?.jsonPrimitive?.content)
+        assertEquals("You are Al-Musaed.", body["instructions"]?.jsonPrimitive?.content)
         val forbidden = listOf(
             "max_output_tokens", "temperature", "top_p", "metadata", "user", "truncation", "prompt_cache_retention",
             "previous_response_id", "background", "conversation", "max_tool_calls", "safety_identifier", "prompt", "top_logprobs",

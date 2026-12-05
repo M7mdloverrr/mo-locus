@@ -206,7 +206,7 @@ class ConnectedFiles internal constructor(
     /** Why the agent may not change [t], or null. */
     fun writeProblem(t: Target): String? {
         if (t.folder.readOnly) {
-            return "${ConnectedFolders.pathOf(t.folder)} is read-only for Locus. The user can let Al-Musaed change it in Workspace → Connected folders."
+            return "${ConnectedFolders.pathOf(t.folder)} is read-only for Al-Musaed. The user can let Al-Musaed change it in Workspace → Connected folders."
         }
         val hidden = t.segments.firstOrNull { it.startsWith(".") }
         if (hidden != null && !t.folder.hiddenWritable) {

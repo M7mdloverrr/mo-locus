@@ -417,11 +417,11 @@ class TelegramRemoteTest {
         val http = HttpClient(MockEngine { req -> seen += req; respond("""{"ok":true,"result":{"message_id":9}}""") })
         val channel = TelegramRemote.Channel(http, FakeHost(), pause = pause)
         channel.offer(target, request())
-        channel.withdraw(target, "call1", "Answered in Locus.")
+        channel.withdraw(target, "call1", "Answered in Al-Musaed.")
         assertEquals("editMessageText", seen.last().method())
         assertTrue(channel.offered().isEmpty())
         // Twice is harmless.
-        channel.withdraw(target, "call1", "Answered in Locus.")
+        channel.withdraw(target, "call1", "Answered in Al-Musaed.")
         assertEquals(2, seen.size)
     }
 
@@ -433,7 +433,7 @@ class TelegramRemoteTest {
             MockEngine { req ->
                 seen += req
                 // Answered in Locus while sendMessage is still on its way: no message id to edit yet.
-                if (req.method() == "sendMessage") channel.withdraw(target, "call1", "Answered in Locus.")
+                if (req.method() == "sendMessage") channel.withdraw(target, "call1", "Answered in Al-Musaed.")
                 respond("""{"ok":true,"result":{"message_id":31}}""")
             },
         )
@@ -443,7 +443,7 @@ class TelegramRemoteTest {
         val edit = seen.last().json()
         assertEquals(31L, edit["message_id"]!!.jsonPrimitive.long)
         assertNull(edit["reply_markup"])
-        assertTrue("Answered in Locus." in edit["text"]!!.jsonPrimitive.content)
+        assertTrue("Answered in Al-Musaed." in edit["text"]!!.jsonPrimitive.content)
         assertTrue(channel.offered().isEmpty())
         assertFalse(channel.needsPolling())
     }

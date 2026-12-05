@@ -22,7 +22,7 @@ import kotlin.test.assertTrue
 class AnthropicChatModelTest {
     private val config = ProviderConfig("p", "Anthropic", ApiFormat.ANTHROPIC_MESSAGES, "https://api.anthropic.com", "claude-opus-5-5", effort = "high")
     private val tool = ToolSpec("read_file", "Read a file", JsonObject(mapOf("type" to kotlinx.serialization.json.JsonPrimitive("object"))))
-    private val request = ChatRequest("You are Locus.", listOf(Message("m1", "c", Role.USER, listOf(Part.Text("hi")), 0)), listOf(tool))
+    private val request = ChatRequest("You are Al-Musaed.", listOf(Message("m1", "c", Role.USER, listOf(Part.Text("hi")), 0)), listOf(tool))
 
     private val toolStream = sse(
         "message_start" to """{"type":"message_start","message":{"id":"msg_1","role":"assistant","content":[]}}""",
@@ -199,7 +199,7 @@ class AnthropicChatModelTest {
     fun `cache breakpoints end the system prompt and the last message`() {
         val body = model.buildBody(request.copy(messages = transcript(2)))
         val system = body["system"]!!.jsonArray.single().jsonObject
-        assertEquals("You are Locus.", system["text"]!!.jsonPrimitive.content)
+        assertEquals("You are Al-Musaed.", system["text"]!!.jsonPrimitive.content)
         assertTrue(system.cached())
         // The system breakpoint already covers the tools before it.
         assertFalse(body["tools"]!!.jsonArray.any { it.jsonObject.cached() })
@@ -315,7 +315,7 @@ class AnthropicChatModelTest {
     @Test
     fun `one-off requests are not cached`() {
         val body = model.buildBody(request.copy(cache = false))
-        assertEquals("You are Locus.", body["system"]!!.jsonPrimitive.content)
+        assertEquals("You are Al-Musaed.", body["system"]!!.jsonPrimitive.content)
         assertEquals(0, breakpoints(body))
     }
 }

@@ -237,7 +237,7 @@ class SentRequestTest {
         Message("a1", "c", Role.ASSISTANT, listOf(Part.Text("Looking."), Part.ToolCall("call_1", "look", """{"q":"x"}""")), 1),
         Message("t1", "c", Role.TOOL, listOf(Part.ToolResult("call_1", "look", "result with ghp_ConnectorToken0123456789abcdefABCD")), 2),
     )
-    private val request = ChatRequest("You are Locus.", history, listOf(tool.spec))
+    private val request = ChatRequest("You are Al-Musaed.", history, listOf(tool.spec))
     private val http = HttpClient(MockEngine { respond("") })
 
     private fun viewFor(format: ApiFormat, model: ChatModel, base: String): SentView =
@@ -256,7 +256,7 @@ class SentRequestTest {
             viewFor(ApiFormat.CHATGPT, OpenAiResponsesModel(http, plan, null, bearer = { "t" }), plan.baseUrl),
         )
         for (v in views) {
-            assertEquals("You are Locus.", v.system, v.format.name)
+            assertEquals("You are Al-Musaed.", v.system, v.format.name)
             assertTrue(v.tools.single().name.endsWith("look"), v.format.name)
             assertTrue(v.tools.single().schema.contains("\"type\""), v.format.name)
             val blocks = v.messages.flatMap { it.blocks }
@@ -285,7 +285,7 @@ class SentRequestTest {
         val model = OpenAiResponsesModel(http, responses, "k")
         assertEquals("developer", (model.wireBody(request)!!["input"] as kotlinx.serialization.json.JsonArray).first().let { (it as JsonObject)["role"].toString().trim('"') })
         val v = viewFor(ApiFormat.OPENAI_RESPONSES, model, responses.baseUrl)
-        assertEquals("You are Locus.", v.system)
+        assertEquals("You are Al-Musaed.", v.system)
         assertTrue(v.messages.none { it.role == "developer" }, "${v.messages}")
         assertEquals("user", v.messages.first().role)
         assertTrue(v.estimate.system > 0 && v.estimate.messages > 0)

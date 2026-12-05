@@ -31,7 +31,7 @@ import kotlin.test.assertTrue
 class ResponsesFailureTest {
     private val plan = ProviderConfig("p", "ChatGPT", ApiFormat.CHATGPT, "https://chatgpt.com/backend-api/codex", "gpt-6.1-sol", requiresKey = false)
     private val platform = ProviderConfig("o", "OpenAI", ApiFormat.OPENAI_RESPONSES, "https://api.openai.com/v1", "gpt-6.1-sol")
-    private val request = ChatRequest("You are Locus.", listOf(Message("m", "c", Role.USER, listOf(Part.Text("hi")), 0)), emptyList())
+    private val request = ChatRequest("You are Al-Musaed.", listOf(Message("m", "c", Role.USER, listOf(Part.Text("hi")), 0)), emptyList())
 
     private fun engine(body: String, status: HttpStatusCode = HttpStatusCode.OK, vararg headers: Pair<String, String>) = HttpClient(MockEngine {
         val all = (listOf(HttpHeaders.ContentType to "text/event-stream") + headers).groupBy({ it.first }, { it.second })
@@ -43,11 +43,11 @@ class ResponsesFailureTest {
         return assertFailsWith<LlmException> { runTest { model.stream(request).toList() } }
     }
 
-    private val created = """{"type":"response.created","response":{"id":"resp_abc123","status":"in_progress","instructions":"You are Locus.","output":[]}}"""
+    private val created = """{"type":"response.created","response":{"id":"resp_abc123","status":"in_progress","instructions":"You are Al-Musaed.","output":[]}}"""
 
     @Test
     fun `a response failed with no code and no message says so, with the request id, and is retried`() {
-        val failed = """{"type":"response.failed","sequence_number":7,"response":{"id":"resp_abc123","status":"failed","error":null,"instructions":"You are Locus.","output":[{"type":"message","content":[{"type":"output_text","text":"secret plan of the user"}]}]}}"""
+        val failed = """{"type":"response.failed","sequence_number":7,"response":{"id":"resp_abc123","status":"failed","error":null,"instructions":"You are Al-Musaed.","output":[{"type":"message","content":[{"type":"output_text","text":"secret plan of the user"}]}]}}"""
         val e = fails(plan, sse(null to created, null to failed), HttpStatusCode.OK, "x-request-id" to "req_42")
         assertEquals("ChatGPT ended the response with an error and gave no reason (request id req_42).", e.message)
         assertTrue(e.retryable)

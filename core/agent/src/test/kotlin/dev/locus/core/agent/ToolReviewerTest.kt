@@ -136,13 +136,13 @@ class ToolReviewerTest {
         val sent = byReviewer.sentResult()
         assertTrue(sent.startsWith("ok"), "The tool's own result comes first")
         assertTrue("approved by the safety reviewer, not by the user" in sent)
-        assertFalse("[Locus: the user approved" in sent)
+        assertFalse("[Al-Musaed: the user approved" in sent)
         // The audit keeps the tool's own result.
         assertEquals("ok", ReviewAudit.split(byReviewer.audit.single().resultPreview).second)
 
         val (byUser, _) = run(FakeTool(ToolRisk.WRITE), ToolPolicy.ASK, FakeReviewer { ReviewVerdict(Verdict.ASK, "unsure", model = "m") })
         assertEquals(ApprovalDecision.USER_APPROVED, byUser.audit.single().decision)
-        assertTrue(byUser.sentResult().endsWith("[Locus: the user approved this call.]"))
+        assertTrue(byUser.sentResult().endsWith("[Al-Musaed: the user approved this call.]"))
 
         // Nothing is added to a call that ran without asking anyone.
         val (auto, _) = run(FakeTool(ToolRisk.WRITE), ToolPolicy.ALLOW, allow())

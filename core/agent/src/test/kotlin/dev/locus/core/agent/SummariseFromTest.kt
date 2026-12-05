@@ -63,7 +63,7 @@ class SummariseFromTest {
 
     /** The request's items as JSON, without Anthropic's moving cache breakpoint (it marks each request's last block). */
     private fun items(model: ChatModel, key: String, messages: List<Message>): List<String> =
-        (model.wireBody(ChatRequest("You are Locus.", messages, emptyList(), "chat-c"))!![key] as JsonArray).map { strip(it).toString() }
+        (model.wireBody(ChatRequest("You are Al-Musaed.", messages, emptyList(), "chat-c"))!![key] as JsonArray).map { strip(it).toString() }
 
     private fun strip(e: JsonElement): JsonElement = when (e) {
         is JsonObject -> JsonObject(e.filterKeys { it != "cache_control" }.mapValues { strip(it.value) })
@@ -104,7 +104,7 @@ class SummariseFromTest {
             assertEquals(kept, b.take(kept.size), "${model.format}: the kept part as sent after the summary")
             assertTrue(b.drop(kept.size).joinToString().contains("Found and fixed the retry off-by-one."), "${model.format}: the view follows")
         }
-        val anthropic = adapters.first().first.wireBody(ChatRequest("You are Locus.", after, emptyList(), "chat-c")).toString()
+        val anthropic = adapters.first().first.wireBody(ChatRequest("You are Al-Musaed.", after, emptyList(), "chat-c")).toString()
         // The kept turn's thinking is replayed with the exact prefix it was made with; the summarised turns' never are.
         assertTrue("sig-head" in anthropic)
         assertFalse("sig-tail-1" in anthropic || "sig-tail-2" in anthropic)
@@ -127,7 +127,7 @@ class SummariseFromTest {
         val context = Compaction.modelContext(path)
         val prompt = Compaction.fromPrompt("Write a summary.", context, 2, "keep the API decisions, drop the debugging")
         val ask = Message("ask", "c", Role.USER, emptyList(), 7_000)
-        val request = Compaction.request("You are Locus.", context, emptyList(), "chat-c", null, prompt, ask)
+        val request = Compaction.request("You are Al-Musaed.", context, emptyList(), "chat-c", null, prompt, ask)
         assertEquals(context, request.messages.dropLast(1))
         val question = request.messages.last().text
         assertTrue(question.startsWith("Write a summary."), question)

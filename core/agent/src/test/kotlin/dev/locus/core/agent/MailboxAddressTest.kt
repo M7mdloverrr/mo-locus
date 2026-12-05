@@ -79,7 +79,7 @@ class MailboxAddressTest {
         val model = Recording(listOf(turn("email_list"), done))
         val store = Store()
         var n = 0
-        val system = "You are Locus."
+        val system = "You are Al-Musaed."
         AgentLoop(model, ToolRegistry(tools()), { it.defaultPolicy }, { true }, store, AgentConfig(), ids = { "id${n++}" })
             .run(Conversation("c", "t", "p", system, 0, 0), listOf(Message("u", "c", Role.USER, listOf(Part.Text("Sign up for the newsletter with the integrated email")), 0)))
             .toList()
