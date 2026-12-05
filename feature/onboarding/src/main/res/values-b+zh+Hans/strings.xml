@@ -25,16 +25,16 @@
     <string name="onboarding_action_quick_start">快速开始</string>
     <string name="onboarding_action_continue_full_setup">继续完整设置</string>
     <string name="onboarding_intro_title">你的智能体，就在手机上</string>
-    <string name="onboarding_intro_body">Locus 是为你工作的 AI 智能体：它会阅读、写作、浏览网页并运行代码来完成任务。</string>
+    <string name="onboarding_intro_body">Al-Musaed 是为你工作的 AI 智能体：它会阅读、写作、浏览网页并运行代码来完成任务。</string>
     <string name="onboarding_intro_local_title">本地运行</string>
     <string name="onboarding_intro_local_body">智能体、它的工具、你的文件和它的记忆，都保存在这部手机上。</string>
     <string name="onboarding_intro_keys_title">你的密钥</string>
-    <string name="onboarding_intro_keys_body">使用你选择的 AI 提供商的密钥，或直接在手机上运行模型。无需 Locus 账号。</string>
+    <string name="onboarding_intro_keys_body">使用你选择的 AI 提供商的密钥，或直接在手机上运行模型。无需 Al-Musaed 账号。</string>
     <string name="onboarding_intro_control_title">由你决定</string>
     <string name="onboarding_intro_control_body">每个操作都要经过你的批准规则，它做的一切都会记录下来。</string>
     <string name="onboarding_intro_footer">设置只需几分钟。模型步骤之后的内容都是可选的，之后也可以在“设置”中更改。</string>
     <string name="onboarding_privacy_title">哪些数据会离开手机</string>
-    <string name="onboarding_privacy_body">Locus 没有服务器。以下是你的数据的确切去向。</string>
+    <string name="onboarding_privacy_body">Al-Musaed 没有服务器。以下是你的数据的确切去向。</string>
     <string name="onboarding_privacy_provider_title">直接发送给你的提供商</string>
     <string name="onboarding_privacy_provider_body">你的消息和智能体读取的文件会直接发送给你选择的 AI 提供商，并遵循该提供商的条款。使用设备端模型时，任何内容都不会离开手机。</string>
     <string name="onboarding_privacy_keys_title">密钥始终加密</string>
@@ -52,7 +52,7 @@
     <string name="onboarding_privacy_deny_body">从不运行。</string>
     <string name="onboarding_privacy_profile_label">初始设置</string>
     <string name="onboarding_privacy_profile_note">之后可在“设置 → 权限”中单独更改任何工具。</string>
-    <string name="onboarding_privacy_consent">我了解：我让 Locus 处理的内容会发送给我选择的 AI 提供商，且智能体会在上述批准规则范围内行动。</string>
+    <string name="onboarding_privacy_consent">我了解：我让 Al-Musaed 处理的内容会发送给我选择的 AI 提供商，且智能体会在上述批准规则范围内行动。</string>
     <string name="onboarding_profile_careful_title">谨慎</string>
     <string name="onboarding_profile_careful_summary">在写入、运行命令或联网之前都会询问。只有读取工作区和记忆会自动进行。</string>
     <string name="onboarding_profile_balanced_title">均衡</string>
@@ -60,11 +60,11 @@
     <string name="onboarding_profile_autonomous_title">自主</string>
     <string name="onboarding_profile_autonomous_summary">几乎所有操作都直接运行。付款、登录、敏感点击和远程主机（SSH）仍会询问，删除的文件会进入回收站。</string>
     <string name="onboarding_provider_title">选择模型</string>
-    <string name="onboarding_provider_body">Locus 使用你自己的密钥与你选择的 AI 模型对话。也可以在这部手机上离线运行 Gemma。</string>
+    <string name="onboarding_provider_body">Al-Musaed 使用你自己的密钥与你选择的 AI 模型对话。也可以在这部手机上离线运行 Gemma。</string>
     <string name="onboarding_provider_your_models">你的模型</string>
     <string name="onboarding_provider_no_model">未选择模型</string>
     <string name="onboarding_provider_default">默认</string>
-    <string name="onboarding_provider_quick_start_note">Locus 只需要这些。“快速开始”会立即打开首页；为智能体命名、Linux、SSH 主机和连接器会作为卡片留在首页，你可以稍后完成或忽略。“继续完整设置”则会现在逐项完成。</string>
+    <string name="onboarding_provider_quick_start_note">Al-Musaed 只需要这些。“快速开始”会立即打开首页；为智能体命名、Linux、SSH 主机和连接器会作为卡片留在首页，你可以稍后完成或忽略。“继续完整设置”则会现在逐项完成。</string>
     <string name="onboarding_provider_where_to_run">在哪里运行？</string>
     <string name="onboarding_provider_add_another">添加更多</string>
     <string name="onboarding_provider_change">更改</string>
@@ -82,7 +82,7 @@
     <string name="onboarding_provider_chatgpt_note">使用你的 ChatGPT Plus 或 Pro 套餐，无需 API 密钥。用量计入套餐的额度。</string>
     <string name="onboarding_provider_chatgpt_finish_sign_in">请在浏览器中完成登录…</string>
     <string name="onboarding_provider_chatgpt_welcome_title">你正在使用 ChatGPT 套餐</string>
-    <string name="onboarding_provider_chatgpt_welcome_body">Locus 对此模型的请求现在会使用你的 ChatGPT 套餐。你可以在 ChatGPT 设置中查看和管理用量。</string>
+    <string name="onboarding_provider_chatgpt_welcome_body">Al-Musaed 对此模型的请求现在会使用你的 ChatGPT 套餐。你可以在 ChatGPT 设置中查看和管理用量。</string>
     <string name="onboarding_provider_chatgpt_welcome_action">知道了</string>
     <string name="onboarding_provider_device_note">完全在这部手机上运行：无需联网、无需密钥，任何内容都不会离开设备。比云端模型小，适合日常任务。下载期间你可以继续设置。</string>
     <string name="onboarding_provider_device_model_size">%1$s · %2$.1f GB</string>
@@ -95,7 +95,7 @@
     <string name="onboarding_provider_device_verifying">正在校验下载内容</string>
     <string name="onboarding_provider_device_retry">重试</string>
     <string name="onboarding_identity_title">个性化设置</string>
-    <string name="onboarding_identity_body">回答几个简单的问题。Locus 会把你的回答整理成简短的笔记，智能体在每次对话开始时都会读取。</string>
+    <string name="onboarding_identity_body">回答几个简单的问题。Al-Musaed 会把你的回答整理成简短的笔记，智能体在每次对话开始时都会读取。</string>
     <string name="onboarding_identity_agent_label">你的智能体</string>
     <string name="onboarding_identity_agent_name">它的名字</string>
     <string name="onboarding_identity_style_question">它该怎么说话？</string>
@@ -145,11 +145,11 @@
     <string name="onboarding_identity_polish">用我的模型润色</string>
     <string name="onboarding_identity_polish_running">正在询问你的模型…</string>
     <string name="onboarding_identity_files_hint">以纯文本文件保存在这部手机上，并在每次新对话时发送给你的模型。请勿在其中放入机密信息。</string>
-    <string name="onboarding_identity_changed_title">%1$s 在 Locus 之外被修改</string>
-    <string name="onboarding_identity_changed_body">%1$s 被 Locus 以外的程序修改过，例如 Linux 中的某个程序。Locus 没有采用该更改：新对话使用你保存的版本。</string>
+    <string name="onboarding_identity_changed_title">%1$s 在 Al-Musaed 之外被修改</string>
+    <string name="onboarding_identity_changed_body">%1$s 被 Al-Musaed 以外的程序修改过，例如 Linux 中的某个程序。Al-Musaed 没有采用该更改：新对话使用你保存的版本。</string>
     <string name="onboarding_identity_changed_review">查看</string>
     <string name="onboarding_identity_review_title">对 %1$s 的更改</string>
-    <string name="onboarding_identity_review_body">此更改是在 Locus 之外做出的。只有确认是你自己所做时才保留：智能体在每次对话开始时都会读取此文件。</string>
+    <string name="onboarding_identity_review_body">此更改是在 Al-Musaed 之外做出的。只有确认是你自己所做时才保留：智能体在每次对话开始时都会读取此文件。</string>
     <string name="onboarding_identity_review_keep">保留此版本</string>
     <string name="onboarding_identity_review_empty">（空：文件已被清空）</string>
     <string name="onboarding_identity_review_discard">放弃更改</string>
@@ -174,8 +174,8 @@
     <string name="onboarding_linux_package_installed">已安装</string>
     <string name="onboarding_linux_package_waiting">等待中</string>
     <string name="onboarding_linux_downloads_title">将下载第三方程序</string>
-    <string name="onboarding_linux_downloads_body">安装会从 alpinelinux.org 下载 Alpine Linux（约 4 MB）以及你勾选的工具。这些程序不来自 F-Droid 或本应用的发行版，F-Droid 也没有审核过它们。Locus 会在解压前校验 Alpine 镜像的校验和。</string>
-    <string name="onboarding_linux_later_hint">暂时不装？可以不安装 Linux 继续。Locus 绝不会自行安装；之后你可以在以下位置的 Linux 卡片上通过 %1$s 安装：</string>
+    <string name="onboarding_linux_downloads_body">安装会从 alpinelinux.org 下载 Alpine Linux（约 4 MB）以及你勾选的工具。这些程序不来自 F-Droid 或本应用的发行版，F-Droid 也没有审核过它们。Al-Musaed 会在解压前校验 Alpine 镜像的校验和。</string>
+    <string name="onboarding_linux_later_hint">暂时不装？可以不安装 Linux 继续。Al-Musaed 绝不会自行安装；之后你可以在以下位置的 Linux 卡片上通过 %1$s 安装：</string>
     <string name="onboarding_linux_workspace_link">工作区</string>
     <string name="onboarding_linux_install_busy">正在安装…</string>
     <plurals name="onboarding_linux_install_with_tools">
@@ -200,7 +200,7 @@
     <string name="onboarding_ssh_check_host_key">检查主机密钥</string>
     <string name="onboarding_ssh_connecting">正在连接…</string>
     <string name="onboarding_ssh_fingerprint_label">主机密钥指纹</string>
-    <string name="onboarding_ssh_fingerprint_note">请核对它与服务器一致，例如在服务器上运行 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub。Locus 会拒绝任何其他密钥。</string>
+    <string name="onboarding_ssh_fingerprint_note">请核对它与服务器一致，例如在服务器上运行 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub。Al-Musaed 会拒绝任何其他密钥。</string>
     <string name="onboarding_ssh_trust_add">信任并添加</string>
     <string name="onboarding_connectors_title">连接器</string>
     <string name="onboarding_connectors_body">用你自己的密钥为智能体提供网页搜索和其他服务，或连接 MCP 服务器。全部可选。</string>
@@ -211,7 +211,7 @@
     <string name="onboarding_connectors_mcp_name">名称</string>
     <string name="onboarding_connectors_mcp_url">服务器 URL</string>
     <string name="onboarding_connectors_mcp_token">令牌（可选）</string>
-    <string name="onboarding_connectors_mcp_token_note">对于需要登录的服务器请留空；必要时 Locus 会打开登录页面。</string>
+    <string name="onboarding_connectors_mcp_token_note">对于需要登录的服务器请留空；必要时 Al-Musaed 会打开登录页面。</string>
     <string name="onboarding_connectors_mcp_connecting">正在连接…</string>
     <string name="onboarding_connectors_mcp_add">添加服务器</string>
     <string name="onboarding_connectors_mcp_sign_in">正在连接。如果打开了登录页面，请在页面中完成登录。</string>
@@ -275,5 +275,5 @@
     <string name="onboarding_test_linux_timed_out">已超时</string>
     <string name="onboarding_test_linux_exited">退出代码 %1$s</string>
     <string name="onboarding_connectors_ntfy_problem">这不是主题 URL，例如 https://ntfy.sh/your-topic（后面可以跟一个 tk_ 令牌）。</string>
-    <string name="onboarding_connectors_email_problem">这不是 Locus 能读取的邮件服务器设置。</string>
+    <string name="onboarding_connectors_email_problem">这不是 Al-Musaed 能读取的邮件服务器设置。</string>
 </resources>

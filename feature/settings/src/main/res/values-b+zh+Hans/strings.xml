@@ -12,7 +12,7 @@
     <string name="settings_hub_pill_no_key">无密钥</string>
     <string name="settings_hub_extras_title">辅助模型与附加功能</string>
     <string name="settings_hub_network_title">网络</string>
-    <string name="settings_hub_section_how_it_works">Locus 的工作方式</string>
+    <string name="settings_hub_section_how_it_works">Al-Musaed 的工作方式</string>
     <string name="settings_hub_agent_title">智能体</string>
     <string name="settings_hub_permissions_title">权限</string>
     <string name="settings_hub_battery_title">电池与发热</string>
@@ -20,7 +20,7 @@
     <string name="settings_hub_voice_title">语音</string>
     <string name="settings_hub_voice_summary">朗读速度与语音模式</string>
     <string name="settings_hub_automation_title">自动化</string>
-    <string name="settings_hub_automation_summary">其他应用，以及将 Locus 用作助手</string>
+    <string name="settings_hub_automation_summary">其他应用，以及将 Al-Musaed 用作助手</string>
     <string name="settings_hub_phone_title">手机</string>
     <string name="settings_hub_phone_summary">日历修改与提醒</string>
     <string name="settings_hub_section_connections">连接</string>
@@ -29,7 +29,7 @@
     <string name="settings_hub_remote_on_description">Telegram 远程模式已开启</string>
     <string name="settings_hub_ssh_title">SSH 主机</string>
     <string name="settings_hub_logins_title">已保存的登录</string>
-    <string name="settings_hub_logins_summary">Locus 可代你登录的网站</string>
+    <string name="settings_hub_logins_summary">Al-Musaed 可代你登录的网站</string>
     <string name="settings_hub_section_data">数据</string>
     <string name="settings_hub_backup_title">备份与恢复</string>
     <string name="settings_hub_backup_summary">加密备份；导入 ChatGPT 和 Claude 对话</string>
@@ -88,7 +88,7 @@
     <string name="settings_permissions_remembered_empty_title">没有已记住的项</string>
     <string name="settings_permissions_remembered_empty_subtitle">所有设为“询问”的操作都会询问你。</string>
     <string name="settings_permissions_revoke">撤销</string>
-    <string name="settings_permissions_revoked">已撤销。Locus 会再次询问。</string>
+    <string name="settings_permissions_revoked">已撤销。Al-Musaed 会再次询问。</string>
     <string name="settings_permissions_reviewer_off">关闭</string>
     <string name="settings_permissions_reviewer_asks">询问类操作</string>
     <string name="settings_permissions_reviewer_all">所有更改</string>
@@ -132,14 +132,14 @@
     <string name="settings_agent_identity_title">智能体身份</string>
     <string name="settings_agent_identity_subtitle">名称与个性，来自初始设置</string>
     <string name="settings_agent_instructions_section">自定义指令</string>
-    <string name="settings_agent_instructions_note">会添加到每个新对话中。请保持简短；Locus 也会从记忆和技能中学习。</string>
+    <string name="settings_agent_instructions_note">会添加到每个新对话中。请保持简短；Al-Musaed 也会从记忆和技能中学习。</string>
     <string name="settings_agent_budget_section">任务预算</string>
-    <string name="settings_agent_budget_note">每个任务及其启动的助手的默认上限。达到上限时，Locus 会在步骤之间暂停，并询问是否继续。缓存的输入按十分之一计算，等待你操作的时间不计入。对话可在输入框的选项中单独设置。</string>
+    <string name="settings_agent_budget_note">每个任务及其启动的助手的默认上限。达到上限时，Al-Musaed 会在步骤之间暂停，并询问是否继续。缓存的输入按十分之一计算，等待你操作的时间不计入。对话可在输入框的选项中单独设置。</string>
     <string name="settings_agent_memory_section">记忆</string>
     <string name="settings_agent_memory_ask_title">保存到记忆前询问</string>
     <string name="settings_agent_memory_ask_outside">读取外部内容后</string>
     <string name="settings_agent_memory_ask_always">始终</string>
-    <string name="settings_agent_memory_note_outside">只有当对话读取过外部内容（网页、邮件、命令输出）后，Locus 才会在保存或忘记笔记前询问，因为这些内容可能会植入笔记。其他笔记会自动保存；可在“资料库 → 记忆”中查看。</string>
+    <string name="settings_agent_memory_note_outside">只有当对话读取过外部内容（网页、邮件、命令输出）后，Al-Musaed 才会在保存或忘记笔记前询问，因为这些内容可能会植入笔记。其他笔记会自动保存；可在“资料库 → 记忆”中查看。</string>
     <string name="settings_agent_memory_note_always">每次保存或忘记记忆前都会先询问，卡片上显示完整笔记，项目中也是如此。此时“任务后总结经验”不会保存任何内容，因为没有人可以批准。对话的工具和提示保持不变。</string>
     <string name="settings_agent_long_chats_section">长对话</string>
     <string name="settings_agent_cold_clearing_title">长时间暂停后清除旧的工具结果</string>
@@ -147,7 +147,7 @@
     <string name="settings_agent_cold_clearing_note">一天之后，提供商的提示缓存反正已经过期，因此这不会损失任何缓存命中；智能体需要某个结果时可以再次运行工具。Anthropic 模型和 OpenAI Responses API（包括“使用 ChatGPT 登录”）暂不使用此功能。更改从下一次请求开始生效，该请求可能会有一次未命中缓存。</string>
     <string name="settings_agent_helpers_section">助手</string>
     <string name="settings_agent_helper_reports_title">助手回报后继续</string>
-    <string name="settings_agent_helper_reports_subtitle">后台助手在回复之后才完成时，Locus 会带着其报告继续该对话</string>
+    <string name="settings_agent_helper_reports_subtitle">后台助手在回复之后才完成时，Al-Musaed 会带着其报告继续该对话</string>
     <string name="settings_agent_time_limit_section">助手时间上限</string>
     <string name="settings_agent_time_limit_note">单个助手可工作的时长，包括等待你批准的时间。时间用完或你停止助手时，它会交回已有成果：最后一条回复、工具结果和修改过的文件，并标记为部分结果。智能体可以从这里继续。仅适用于此后启动的助手。</string>
     <string name="settings_agent_instructions_placeholder">例如：回复简短些。笔记保存在 notes/ 中。我的时区是 UTC+5:45。</string>
@@ -163,11 +163,11 @@
     <string name="settings_about_privacy_web_title">网页、集成与主机</string>
     <string name="settings_about_privacy_web_body">仅在任务用到时才会发送，且只发送给对应的服务或主机。</string>
     <string name="settings_about_privacy_files_title">文件、记忆与对话</string>
-    <string name="settings_about_privacy_files_body">保留在这部手机上。Locus 没有账号，也没有自己的服务器。</string>
+    <string name="settings_about_privacy_files_body">保留在这部手机上。Al-Musaed 没有账号，也没有自己的服务器。</string>
     <string name="settings_about_privacy_updates_title">检查更新</string>
     <string name="settings_about_privacy_updates_body">默认关闭。开启后约每天向 GitHub 发送一次请求以获取最新版本，不包含任何与你有关的信息。“立即检查”只会请求一次。</string>
     <string name="settings_about_activity_name">活动</string>
-    <string name="settings_about_activity_hint">Locus 执行的每个操作都记录在</string>
+    <string name="settings_about_activity_hint">Al-Musaed 执行的每个操作都记录在</string>
     <string name="settings_about_reliability_section">可靠性</string>
     <string name="settings_about_diagnostics_title">诊断</string>
     <string name="settings_about_diagnostics_subtitle">自检、存储空间，以及近期的崩溃和退出</string>
@@ -186,7 +186,7 @@
     <string name="settings_helper_prompt_length">%1$d / %2$d</string>
     <string name="settings_helper_prompt_reset">恢复默认</string>
     <string name="settings_helper_prompt_placeholders">占位符</string>
-    <string name="settings_helper_prompt_placeholders_none">无：对话内容紧接在此提示词之前。Locus 始终会在消息开头加一行，说明这是自动请求，模型不得调用工具。</string>
+    <string name="settings_helper_prompt_placeholders_none">无：对话内容紧接在此提示词之前。Al-Musaed 始终会在消息开头加一行，说明这是自动请求，模型不得调用工具。</string>
     <string name="settings_helper_prompt_required">"%1$s  ·  必填"</string>
     <string name="settings_helper_prompt_placeholders_note">发送提示词时会被替换。保存时必须包含所有必填占位符。</string>
     <string name="settings_helper_prompt_reset_note">恢复默认会把内置提示词放回编辑器；点击“保存”后生效。</string>
@@ -203,11 +203,11 @@
     <string name="settings_extras_suggest_title">建议后续内容</string>
     <string name="settings_extras_suggest_subtitle">在每条回复下方显示几条你接下来可能会说的话</string>
     <string name="settings_extras_reflect_title">任务后总结经验</string>
-    <string name="settings_extras_reflect_subtitle">完成较长的任务后，Locus 可能会把一条简短的经验存入记忆</string>
+    <string name="settings_extras_reflect_subtitle">完成较长的任务后，Al-Musaed 可能会把一条简短的经验存入记忆</string>
     <string name="settings_extras_prompts_section">提示词</string>
     <string name="settings_extras_prompt_edited">已编辑</string>
     <string name="settings_extras_prompt_default">默认</string>
-    <string name="settings_extras_prompts_note">Locus 用于生成标题、建议和长对话摘要的提示词。安全审查器的提示词无法编辑：它决定哪些操作无需询问你即可运行，修改后可能会悄悄削弱批准机制。</string>
+    <string name="settings_extras_prompts_note">Al-Musaed 用于生成标题、建议和长对话摘要的提示词。安全审查器的提示词无法编辑：它决定哪些操作无需询问你即可运行，修改后可能会悄悄削弱批准机制。</string>
     <string name="settings_extras_sheet_title">辅助模型</string>
     <string name="settings_extras_sheet_subtitle">生成对话标题和后续建议。研究员和探索员助手也使用它；在此选择模型后，安全审查器也会使用。</string>
     <string name="settings_extras_sheet_save">保存</string>
@@ -231,7 +231,7 @@
     <string name="settings_battery_pause_subtitle">标题、建议、经验总结和模型目录会等待；定时任务在过热期间也会等待。对话中会显示“仍然运行”</string>
     <string name="settings_battery_ask_title">设备端回复前先询问</string>
     <string name="settings_battery_ask_subtitle">提供轻量模式（回复更短、使用更少处理器核心），或等手机降温后再运行</string>
-    <string name="settings_battery_hot_note">“过热”是指 Android 已开始为手机降频。温度继续升高时，Locus 会提前结束设备端回复，并保留已写出的内容。设备过热或内存紧张时，闲置的设备端模型会更早被卸载。你正在查看的任务绝不会被暂停。</string>
+    <string name="settings_battery_hot_note">“过热”是指 Android 已开始为手机降频。温度继续升高时，Al-Musaed 会提前结束设备端回复，并保留已写出的内容。设备过热或内存紧张时，闲置的设备端模型会更早被卸载。你正在查看的任务绝不会被暂停。</string>
     <string name="settings_battery_tasks_section">新的定时任务仅在以下情况运行</string>
     <string name="settings_battery_not_low_title">电量不低时</string>
     <string name="settings_battery_not_low_subtitle">跳过 Android 显示低电量警告的时段。</string>
@@ -259,70 +259,70 @@
     <string name="settings_voice_status_title">语音播报进度</string>
     <string name="settings_voice_status_subtitle">工具运行时用语音简短播报状态，例如“正在处理。正在运行命令。”</string>
     <string name="settings_voice_interrupt_title">说话即可打断</string>
-    <string name="settings_voice_interrupt_subtitle">直接说话即可打断 Locus 并让它听到你。若它总是听到自己从扬声器发出的声音，请关闭此项；点按始终有效。</string>
-    <string name="settings_voice_note_on_device">语音识别：在这部手机上完成（Android 设备端识别器）。不保存任何音频，只有在语音模式显示“麦克风已开启”时麦克风才会工作。只有设为“询问”的操作才能用语音批准；付款、Locus 读取外部内容之后的任何操作，以及安全审查器标记的操作，都需要点按确认。</string>
-    <string name="settings_voice_note_service">语音识别：使用手机自带的语音识别器，并要求其保持离线；无法离线时，它可能会使用自己的服务。不保存任何音频，只有在语音模式显示“麦克风已开启”时麦克风才会工作。只有设为“询问”的操作才能用语音批准；付款、Locus 读取外部内容之后的任何操作，以及安全审查器标记的操作，都需要点按确认。</string>
-    <string name="settings_voice_note_none">不保存任何音频，只有在语音模式显示“麦克风已开启”时麦克风才会工作。只有设为“询问”的操作才能用语音批准；付款、Locus 读取外部内容之后的任何操作，以及安全审查器标记的操作，都需要点按确认。</string>
+    <string name="settings_voice_interrupt_subtitle">直接说话即可打断 Al-Musaed 并让它听到你。若它总是听到自己从扬声器发出的声音，请关闭此项；点按始终有效。</string>
+    <string name="settings_voice_note_on_device">语音识别：在这部手机上完成（Android 设备端识别器）。不保存任何音频，只有在语音模式显示“麦克风已开启”时麦克风才会工作。只有设为“询问”的操作才能用语音批准；付款、Al-Musaed 读取外部内容之后的任何操作，以及安全审查器标记的操作，都需要点按确认。</string>
+    <string name="settings_voice_note_service">语音识别：使用手机自带的语音识别器，并要求其保持离线；无法离线时，它可能会使用自己的服务。不保存任何音频，只有在语音模式显示“麦克风已开启”时麦克风才会工作。只有设为“询问”的操作才能用语音批准；付款、Al-Musaed 读取外部内容之后的任何操作，以及安全审查器标记的操作，都需要点按确认。</string>
+    <string name="settings_voice_note_none">不保存任何音频，只有在语音模式显示“麦克风已开启”时麦克风才会工作。只有设为“询问”的操作才能用语音批准；付款、Al-Musaed 读取外部内容之后的任何操作，以及安全审查器标记的操作，都需要点按确认。</string>
 
     <!-- Settings → Automation -->
     <string name="settings_automation_title">自动化</string>
     <string name="settings_automation_enable_title">允许其他应用启动任务</string>
-    <string name="settings_automation_enable_subtitle">Tasker、Automate 等应用可以请求 Locus 立即开始对话、运行工作流或运行定时任务。</string>
-    <string name="settings_automation_enable_note">每个请求都会先向你展示，除非 Android 能识别该应用且你选择了“始终允许”，或已在“应用信息 → 权限”中授予它“启动 Locus 任务”。应用发来的内容会被视为不可信：任何会向手机外发送或更改内容的操作都会询问你，与普通对话中一样。</string>
+    <string name="settings_automation_enable_subtitle">Tasker、Automate 等应用可以请求 Al-Musaed 立即开始对话、运行工作流或运行定时任务。</string>
+    <string name="settings_automation_enable_note">每个请求都会先向你展示，除非 Android 能识别该应用且你选择了“始终允许”，或已在“应用信息 → 权限”中授予它“启动 Al-Musaed 任务”。应用发来的内容会被视为不可信：任何会向手机外发送或更改内容的操作都会询问你，与普通对话中一样。</string>
     <string name="settings_automation_assistant_section">助手</string>
     <string name="settings_automation_assistant_title">默认数字助理</string>
-    <string name="settings_automation_assistant_is_locus">Locus。唤出助理的手势会打开提问栏。</string>
-    <string name="settings_automation_assistant_pick_default_apps">在 Android 的“默认应用”中选择 Locus，即可用唤出助理的手势打开提问栏。</string>
-    <string name="settings_automation_assistant_pick_settings">在 Android 设置中选择 Locus，即可用唤出助理的手势打开提问栏。</string>
-    <string name="settings_automation_assistant_note">之后，Android 的助理手势（长按主屏幕键、从底部角落滑动，或在已设为助理的设备上长按电源键）会打开 Locus 的提问栏。Locus 看不到你之前所在的屏幕内容。</string>
+    <string name="settings_automation_assistant_is_locus">Al-Musaed。唤出助理的手势会打开提问栏。</string>
+    <string name="settings_automation_assistant_pick_default_apps">在 Android 的“默认应用”中选择 Al-Musaed，即可用唤出助理的手势打开提问栏。</string>
+    <string name="settings_automation_assistant_pick_settings">在 Android 设置中选择 Al-Musaed，即可用唤出助理的手势打开提问栏。</string>
+    <string name="settings_automation_assistant_note">之后，Android 的助理手势（长按主屏幕键、从底部角落滑动，或在已设为助理的设备上长按电源键）会打开 Al-Musaed 的提问栏。Al-Musaed 看不到你之前所在的屏幕内容。</string>
     <string name="settings_automation_apps_section">你已答复过的应用</string>
     <string name="settings_automation_app_allowed">始终允许</string>
     <string name="settings_automation_app_denied">始终拒绝</string>
     <string name="settings_automation_forget">忘记</string>
-    <string name="settings_automation_forgotten">已忘记对 %1$s 的选择：下次 Locus 会再询问。</string>
+    <string name="settings_automation_forgotten">已忘记对 %1$s 的选择：下次 Al-Musaed 会再询问。</string>
     <string name="settings_automation_developers_section">面向应用开发者</string>
     <string name="settings_automation_developers_permission">权限</string>
     <string name="settings_automation_developers_intents">Intent</string>
 
     <!-- Settings → Phone -->
-    <string name="settings_phone_rationale_title">允许 Locus 修改你的日历？</string>
-    <string name="settings_phone_rationale_text">Locus 需要日历权限，才能在你要求时添加、修改或删除日程。它只会写入你在此处选择的那一个日历，且每次更改前都会先向你展示该日程。日程会同步到该日历所属的账号。</string>
+    <string name="settings_phone_rationale_title">允许 Al-Musaed 修改你的日历？</string>
+    <string name="settings_phone_rationale_text">Al-Musaed 需要日历权限，才能在你要求时添加、修改或删除日程。它只会写入你在此处选择的那一个日历，且每次更改前都会先向你展示该日程。日程会同步到该日历所属的账号。</string>
     <string name="settings_phone_rationale_continue">继续</string>
     <string name="settings_phone_not_now">暂不</string>
     <string name="settings_phone_blocked_title">已在 Android 中关闭</string>
     <string name="settings_phone_blocked_open">打开应用信息</string>
     <string name="settings_phone_title">手机</string>
-    <string name="settings_phone_calendar_section">Locus 可修改的日历</string>
+    <string name="settings_phone_calendar_section">Al-Musaed 可修改的日历</string>
     <string name="settings_phone_checking">正在检查日历权限…</string>
     <string name="settings_phone_allow_title">允许访问日历</string>
-    <string name="settings_phone_allow_subtitle">然后选择 Locus 添加日程的日历。</string>
+    <string name="settings_phone_allow_subtitle">然后选择 Al-Musaed 添加日程的日历。</string>
     <string name="settings_phone_off_title">日历权限已关闭</string>
     <string name="settings_phone_off_subtitle">Android 不会再次询问。请打开“应用信息 → 权限 → 日历”来允许。</string>
     <string name="settings_phone_none_title">没有可修改的日历</string>
     <string name="settings_phone_none_subtitle">这部手机上的所有日历都是只读的或未同步。请先在日历应用中添加账号，然后再回来。</string>
     <string name="settings_phone_calendar_default">默认</string>
-    <string name="settings_phone_gone_note">“%1$s”已无法修改。请另选一个，否则 Locus 不会写入日历。</string>
+    <string name="settings_phone_gone_note">“%1$s”已无法修改。请另选一个，否则 Al-Musaed 不会写入日历。</string>
     <string name="settings_phone_gone_name">你选择的日历</string>
-    <string name="settings_phone_calendar_note">Locus 只会在这个日历中添加和修改日程；其他日历对它来说是只读的。添加或修改日程前会先询问你（你可以为此日历选择“不再询问”）。删除日程或邀请他人参加则始终会询问，因为日历服务器会给受邀者发送邮件。</string>
+    <string name="settings_phone_calendar_note">Al-Musaed 只会在这个日历中添加和修改日程；其他日历对它来说是只读的。添加或修改日程前会先询问你（你可以为此日历选择“不再询问”）。删除日程或邀请他人参加则始终会询问，因为日历服务器会给受邀者发送邮件。</string>
     <string name="settings_phone_reminders_section">提醒</string>
     <string name="settings_phone_exact_title">准点提醒</string>
     <string name="settings_phone_exact_on">已开启：提醒会准点显示。</string>
-    <string name="settings_phone_exact_off">已关闭：提醒最多可能延迟 10 分钟。请为 Locus 开启“闹钟和提醒”权限。</string>
+    <string name="settings_phone_exact_off">已关闭：提醒最多可能延迟 10 分钟。请为 Al-Musaed 开启“闹钟和提醒”权限。</string>
     <string name="settings_phone_notifications_title">通知</string>
     <string name="settings_phone_notifications_on">已开启：提醒会带有“稍后提醒”和“完成”按钮。</string>
-    <string name="settings_phone_notifications_off">已关闭：在你允许 Locus 发送通知之前，不会显示提醒。</string>
-    <string name="settings_phone_reminders_note">提醒只是 Locus 发出的一条通知：显示时不会运行任何内容。准点提醒依赖 Android 的“闹钟和提醒”权限；没有该权限时，Android 为省电可能会将提醒延后最多 10 分钟。</string>
+    <string name="settings_phone_notifications_off">已关闭：在你允许 Al-Musaed 发送通知之前，不会显示提醒。</string>
+    <string name="settings_phone_reminders_note">提醒只是 Al-Musaed 发出的一条通知：显示时不会运行任何内容。准点提醒依赖 Android 的“闹钟和提醒”权限；没有该权限时，Android 为省电可能会将提醒延后最多 10 分钟。</string>
     <plurals name="settings_phone_reminders_note_upcoming">
-        <item quantity="other">还有 %1$d 个提醒待触发；可在“定时任务”中查看和取消。提醒只是 Locus 发出的一条通知：显示时不会运行任何内容。准点提醒依赖 Android 的“闹钟和提醒”权限；没有该权限时，Android 为省电可能会将提醒延后最多 10 分钟。</item>
+        <item quantity="other">还有 %1$d 个提醒待触发；可在“定时任务”中查看和取消。提醒只是 Al-Musaed 发出的一条通知：显示时不会运行任何内容。准点提醒依赖 Android 的“闹钟和提醒”权限；没有该权限时，Android 为省电可能会将提醒延后最多 10 分钟。</item>
     </plurals>
 
     <!-- Settings → Saved logins -->
     <string name="settings_logins_title">已保存的登录</string>
     <string name="settings_logins_section">登录</string>
     <string name="settings_logins_add">添加登录</string>
-    <string name="settings_logins_note">Locus 只会在已保存登录对应的确切网站上填写，并且只在你批准后（或你对该网站选择了“始终”）才会填写。AI 永远看不到密码和一次性验证码，登录时仍会询问你。登录信息在这部手机上加密保存；仅当你选择包含已保存的密钥时，备份才会包含它们。</string>
+    <string name="settings_logins_note">Al-Musaed 只会在已保存登录对应的确切网站上填写，并且只在你批准后（或你对该网站选择了“始终”）才会填写。AI 永远看不到密码和一次性验证码，登录时仍会询问你。登录信息在这部手机上加密保存；仅当你选择包含已保存的密钥时，备份才会包含它们。</string>
     <string name="settings_logins_codes">验证码</string>
-    <string name="settings_logins_editor_subtitle">Locus 只会在这个确切的网站上填写，绝不会在其子域名或相似网站上填写。</string>
+    <string name="settings_logins_editor_subtitle">Al-Musaed 只会在这个确切的网站上填写，绝不会在其子域名或相似网站上填写。</string>
     <string name="settings_logins_saving">正在保存…</string>
     <string name="settings_logins_save">保存</string>
     <string name="settings_logins_site">网站地址</string>
@@ -332,10 +332,10 @@
     <string name="settings_logins_keep_saved">已保存。留空则保持不变。</string>
     <string name="settings_logins_totp">验证器密钥（可选）</string>
     <string name="settings_logins_totp_removed">保存时将被移除。</string>
-    <string name="settings_logins_totp_hint">适用于要求输入验证器应用验证码的网站。之后 Locus 会自行生成验证码，因此登录的两个步骤都保存在这部手机上。</string>
+    <string name="settings_logins_totp_hint">适用于要求输入验证器应用验证码的网站。之后 Al-Musaed 会自行生成验证码，因此登录的两个步骤都保存在这部手机上。</string>
     <string name="settings_logins_totp_remove">移除验证器密钥</string>
     <string name="settings_logins_name">名称（可选）</string>
-    <string name="settings_logins_delete_message">删除 %1$s 的登录信息？Locus 将无法再代你登录该网站。</string>
+    <string name="settings_logins_delete_message">删除 %1$s 的登录信息？Al-Musaed 将无法再代你登录该网站。</string>
     <string name="settings_logins_delete_title">删除登录</string>
     <string name="settings_logins_delete_cancel">取消</string>
     <string name="settings_logins_delete_confirm">删除</string>
@@ -344,16 +344,16 @@
     <string name="settings_ssh_title">SSH 主机</string>
     <string name="settings_ssh_section">主机</string>
     <string name="settings_ssh_add">添加主机</string>
-    <string name="settings_ssh_note">Locus 在主机上运行的每条命令都会先询问你。可在“权限”中更改在主机上运行命令的设置。</string>
+    <string name="settings_ssh_note">Al-Musaed 在主机上运行的每条命令都会先询问你。可在“权限”中更改在主机上运行命令的设置。</string>
     <string name="settings_ssh_editor_title">添加 SSH 主机</string>
-    <string name="settings_ssh_editor_subtitle">Locus 会校验一次主机的主机密钥，之后拒绝任何其他密钥。</string>
+    <string name="settings_ssh_editor_subtitle">Al-Musaed 会校验一次主机的主机密钥，之后拒绝任何其他密钥。</string>
     <string name="settings_ssh_trust_and_save">信任并保存</string>
     <string name="settings_ssh_name">名称，例如 home-server</string>
     <string name="settings_ssh_host">主机名或 IP</string>
     <string name="settings_ssh_port">端口</string>
     <string name="settings_ssh_user">用户</string>
     <string name="settings_ssh_host_key">主机密钥</string>
-    <string name="settings_ssh_host_key_hint">请核对它与服务器一致（ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub）。Locus 会拒绝任何其他密钥。</string>
+    <string name="settings_ssh_host_key_hint">请核对它与服务器一致（ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub）。Al-Musaed 会拒绝任何其他密钥。</string>
     <string name="settings_ssh_checking">正在检查…</string>
     <string name="settings_ssh_check">检查主机密钥</string>
     <string name="settings_ssh_remove">移除主机</string>
@@ -362,7 +362,7 @@
 
     <!-- Settings → ChatGPT sign-in -->
     <string name="settings_chatgpt_signin_failed">登录未完成。请再次点击“使用 ChatGPT 继续”。</string>
-    <string name="settings_chatgpt_signout_unconfirmed">已在这部手机上退出登录，但 OpenAI 未确认。你也可以在 ChatGPT 设置中断开 Locus 的连接。</string>
+    <string name="settings_chatgpt_signout_unconfirmed">已在这部手机上退出登录，但 OpenAI 未确认。你也可以在 ChatGPT 设置中断开 Al-Musaed 的连接。</string>
     <string name="settings_chatgpt_account">ChatGPT 账号</string>
     <string name="settings_chatgpt_using_plan">正在使用你的 ChatGPT 套餐</string>
     <string name="settings_chatgpt_signed_in">已登录</string>
@@ -375,39 +375,39 @@
     <string name="settings_chatgpt_failed_title">无法登录</string>
     <string name="settings_chatgpt_unconfirmed_title">退出登录未确认</string>
     <string name="settings_chatgpt_confirm_title">退出 ChatGPT 登录？</string>
-    <string name="settings_chatgpt_confirm_message">Locus 会从这部手机删除登录信息，并请求 OpenAI 撤销它。在你重新登录之前，此提供商将无法使用。</string>
+    <string name="settings_chatgpt_confirm_message">Al-Musaed 会从这部手机删除登录信息，并请求 OpenAI 撤销它。在你重新登录之前，此提供商将无法使用。</string>
     <string name="settings_chatgpt_welcome_title">你正在使用 ChatGPT 套餐</string>
     <string name="settings_chatgpt_welcome_body">对此提供商的请求现在使用你的 ChatGPT 套餐。你可以在 ChatGPT 设置中查看和管理用量。</string>
     <string name="settings_chatgpt_got_it">知道了</string>
 
     <!-- Settings → Diagnostics -->
-    <string name="settings_diagnostics_share_subject">Locus 诊断信息</string>
+    <string name="settings_diagnostics_share_subject">Al-Musaed 诊断信息</string>
     <string name="settings_diagnostics_share_title">分享诊断信息</string>
     <string name="settings_diagnostics_title">诊断</string>
     <string name="settings_diagnostics_tools_section">工具</string>
     <string name="settings_diagnostics_self_test_title">自检</string>
     <string name="settings_diagnostics_self_test_subtitle">检查密钥、数据库、存储、通知和 Linux</string>
     <string name="settings_diagnostics_storage_title">存储空间</string>
-    <string name="settings_diagnostics_storage_subtitle">Locus 各部分的占用情况与清理</string>
+    <string name="settings_diagnostics_storage_subtitle">Al-Musaed 各部分的占用情况与清理</string>
     <string name="settings_diagnostics_problems_section">近期问题</string>
-    <string name="settings_diagnostics_problems_note">崩溃、Android 关闭 Locus 的情况以及存储问题，仅保存在这部手机上。除非你主动分享，否则不会发送任何内容。显示或分享之前，会先移除密钥和密码。</string>
+    <string name="settings_diagnostics_problems_note">崩溃、Android 关闭 Al-Musaed 的情况以及存储问题，仅保存在这部手机上。除非你主动分享，否则不会发送任何内容。显示或分享之前，会先移除密钥和密码。</string>
     <string name="settings_diagnostics_empty_title">没有问题记录</string>
-    <string name="settings_diagnostics_empty_body">崩溃以及 Android 关闭 Locus 的情况会显示在这里。</string>
+    <string name="settings_diagnostics_empty_body">崩溃以及 Android 关闭 Al-Musaed 的情况会显示在这里。</string>
     <string name="settings_diagnostics_share_row_title">分享报告</string>
     <string name="settings_diagnostics_share_row_subtitle">打开分享面板并附上这些条目</string>
     <string name="settings_diagnostics_clear">清除</string>
     <string name="settings_diagnostics_clear_subtitle">删除此页面上的所有条目</string>
     <string name="settings_diagnostics_clear_title">清除诊断信息？</string>
     <string name="settings_diagnostics_clear_message">将删除此页面上的所有条目。</string>
-    <string name="settings_diagnostics_kind_crash">Locus 因错误停止运行</string>
-    <string name="settings_diagnostics_kind_exit">Android 关闭了 Locus</string>
+    <string name="settings_diagnostics_kind_crash">Al-Musaed 因错误停止运行</string>
+    <string name="settings_diagnostics_kind_exit">Android 关闭了 Al-Musaed</string>
     <string name="settings_diagnostics_kind_error">请求或任务失败</string>
     <string name="settings_diagnostics_kind_storage">存储空间</string>
 
     <!-- Settings → Self-test -->
-    <string name="settings_selftest_settings_failed">无法打开 Android 设置。请在“设置 → 应用 → Locus”中开启通知。</string>
+    <string name="settings_selftest_settings_failed">无法打开 Android 设置。请在“设置 → 应用 → Al-Musaed”中开启通知。</string>
     <string name="settings_selftest_reset_title">重置已保存的密钥？</string>
-    <string name="settings_selftest_reset_message">Locus 会生成新的密钥并从空的保管库开始，因此你需要重新输入 API 密钥和密码。旧密钥的副本会保留，如果它们重新可读，会自动恢复。</string>
+    <string name="settings_selftest_reset_message">Al-Musaed 会生成新的密钥并从空的保管库开始，因此你需要重新输入 API 密钥和密码。旧密钥的副本会保留，如果它们重新可读，会自动恢复。</string>
     <string name="settings_selftest_reset_confirm">重置</string>
     <string name="settings_selftest_title">自检</string>
     <string name="settings_selftest_error_title">无法开始自检</string>
@@ -459,7 +459,7 @@
     <string name="settings_integrations_add_key">添加密钥</string>
     <string name="settings_integrations_connectors_section">连接器</string>
     <string name="settings_integrations_connectors_title">连接器与 MCP 服务器</string>
-    <string name="settings_integrations_connectors_subtitle">添加 MCP 服务器，并审核 Locus 起草的连接器</string>
+    <string name="settings_integrations_connectors_subtitle">添加 MCP 服务器，并审核 Al-Musaed 起草的连接器</string>
     <string name="settings_integrations_home_title">家庭与自托管服务</string>
     <string name="settings_integrations_home_subtitle">Home Assistant、Miniflux、Paperless、Immich、Mastodon、Todoist 等</string>
     <string name="settings_integrations_use_builtin">改用内置工具</string>
@@ -529,7 +529,7 @@
     <string name="settings_pnet_header_add">添加标头</string>
     <string name="settings_pnet_headers_note">例如 OpenRouter 的 HTTP-Referer 和 X-Title，或 Cloudflare AI Gateway 的 cf-aig-authorization。值与密钥一样加密保存，之后不会再显示。设置了标头时不会跟随重定向，以免标头被发送到其他服务器。</string>
     <string name="settings_pnet_override_title">替换密钥标头？</string>
-    <string name="settings_pnet_override_text">名为 Authorization 或 x-api-key 的标头会替换 Locus 为此提供商发送的密钥。仅当网关会自行为请求签名时才开启；否则你的密钥和此值都会发到同一台服务器。</string>
+    <string name="settings_pnet_override_text">名为 Authorization 或 x-api-key 的标头会替换 Al-Musaed 为此提供商发送的密钥。仅当网关会自行为请求签名时才开启；否则你的密钥和此值都会发到同一台服务器。</string>
     <string name="settings_pnet_override_switch">用此标头替换密钥</string>
     <string name="settings_pnet_proxy_section">代理</string>
     <string name="settings_pnet_proxy_default">默认</string>
@@ -565,21 +565,21 @@
     <string name="settings_storage_nothing_to_clear">没有可清除的缓存（正在使用的文件已保留）。</string>
     <string name="settings_storage_failed">无法完成：%1$s</string>
     <string name="settings_storage_clear_title">清除缓存？</string>
-    <string name="settings_storage_clear_message">删除临时文件：等待分享的已导出对话、已下载的模型详情等。Locus 会在需要时重新生成。最近 10 分钟内改动过的文件会保留，以防正在使用。你的对话、文件、记忆和密钥不受影响。</string>
+    <string name="settings_storage_clear_message">删除临时文件：等待分享的已导出对话、已下载的模型详情等。Al-Musaed 会在需要时重新生成。最近 10 分钟内改动过的文件会保留，以防正在使用。你的对话、文件、记忆和密钥不受影响。</string>
     <string name="settings_storage_clear">清除</string>
     <string name="settings_storage_trash_title">清空回收站？</string>
     <string name="settings_storage_trash_message">将永久删除工作区回收站中的所有文件。之后无法恢复，且旧版本保存在回收站中的文件改动将无法再撤销。</string>
     <string name="settings_storage_trash_confirm">清空回收站</string>
     <string name="settings_storage_snapshots_title">清除命令快照？</string>
-    <string name="settings_storage_snapshots_message">删除 Locus 在运行 shell 命令前保存的项目文件副本。这些命令所做的更改仍会显示在对话中，但“撤销”和“回退到这里”将无法再恢复它们。你的文件、对话和工作区回收站不受影响。已开启快照的项目仍会继续创建新快照。</string>
+    <string name="settings_storage_snapshots_message">删除 Al-Musaed 在运行 shell 命令前保存的项目文件副本。这些命令所做的更改仍会显示在对话中，但“撤销”和“回退到这里”将无法再恢复它们。你的文件、对话和工作区回收站不受影响。已开启快照的项目仍会继续创建新快照。</string>
     <string name="settings_storage_snapshots_confirm">清除快照</string>
     <string name="settings_storage_snapshots_cleared">已清除 %1$s 的命令快照。</string>
     <string name="settings_storage_title">存储空间</string>
     <string name="settings_storage_error_title">无法测量存储空间</string>
-    <string name="settings_storage_measuring">正在测量 Locus 的各个部分…</string>
+    <string name="settings_storage_measuring">正在测量 Al-Musaed 的各个部分…</string>
     <string name="settings_storage_uses_section">空间占用</string>
     <string name="settings_storage_note">大小在这部手机上测量，不会跟随链接，因此工作区或 Linux 内的链接既不会被计入，也不会指向外部内容。日志可在“诊断”页面清除。</string>
-    <string name="settings_storage_locus_uses">Locus 占用 %1$s</string>
+    <string name="settings_storage_locus_uses">Al-Musaed 占用 %1$s</string>
     <string name="settings_storage_phone_full">手机已用 %1$d%%：共 %3$s，剩余 %2$s</string>
     <string name="settings_storage_phone_description">手机存储空间，已用 %1$s</string>
     <string name="settings_storage_measuring_again">正在重新测量…</string>
@@ -593,7 +593,7 @@
     <string name="settings_storage_action_manage">管理</string>
     <string name="settings_storage_working">%1$s：处理中</string>
     <string name="settings_storage_action_description">%1$s：%2$s</string>
-    <string name="settings_storage_error_message">Locus 无法读取其某个文件夹的大小。请重试；若仍然失败，请重启 Locus。\n\n详情：%1$s</string>
+    <string name="settings_storage_error_message">Al-Musaed 无法读取其某个文件夹的大小。请重试；若仍然失败，请重启 Al-Musaed。\n\n详情：%1$s</string>
     <plurals name="settings_storage_trash_emptied">
         <item quantity="other">已清空回收站：删除了 %1$d 项。</item>
     </plurals>
@@ -606,7 +606,7 @@
     <string name="settings_updates_beta_subtitle">同时提供 GitHub 上的预发布版本，可提前体验改动，但可能有缺陷。绝不会提供更旧的版本。</string>
     <string name="settings_updates_check_now">立即检查</string>
     <string name="settings_updates_checking_description">正在检查更新</string>
-    <string name="settings_updates_skipped_note">你已跳过 %1$s。Locus 不会再提示它；有更新的版本时才会显示。</string>
+    <string name="settings_updates_skipped_note">你已跳过 %1$s。Al-Musaed 不会再提示它；有更新的版本时才会显示。</string>
     <string name="settings_updates_show_again">再次显示 %1$s</string>
     <string name="settings_updates_beta_available">有测试版可用：%1$s</string>
     <string name="settings_updates_beta_pill">测试版</string>
@@ -616,9 +616,9 @@
     <string name="settings_updates_progress_description">下载进度</string>
     <string name="settings_updates_cancel">取消</string>
     <string name="settings_updates_verifying">正在校验下载文件的 SHA-256 和签名…</string>
-    <string name="settings_updates_verified">已验证：校验和与发布版本一致，且使用与当前 Locus 相同的密钥签名。Android 会请你确认。</string>
+    <string name="settings_updates_verified">已验证：校验和与发布版本一致，且使用与当前 Al-Musaed 相同的密钥签名。Android 会请你确认。</string>
     <string name="settings_updates_install">安装更新</string>
-    <string name="settings_updates_installing">正在等待 Android 安装程序。更新安装完成后 Locus 会重启。</string>
+    <string name="settings_updates_installing">正在等待 Android 安装程序。更新安装完成后 Al-Musaed 会重启。</string>
     <string name="settings_updates_debug_note">调试版本：更新来自你自己的构建，因此这里没有可安装的内容。</string>
     <string name="settings_updates_download">下载并验证</string>
     <string name="settings_updates_skip">跳过此版本</string>
@@ -631,7 +631,7 @@
     <string name="settings_updates_by_app_store">由你的应用商店更新</string>
     <string name="settings_updates_problem_signature">签名密钥不同</string>
     <string name="settings_updates_problem_checksum">校验和不匹配</string>
-    <string name="settings_updates_problem_not_allowed">允许 Locus 安装应用</string>
+    <string name="settings_updates_problem_not_allowed">允许 Al-Musaed 安装应用</string>
     <string name="settings_updates_problem_network">无网络连接</string>
     <string name="settings_updates_problem_cancelled">更新已取消</string>
     <string name="settings_updates_problem_update">无法更新到 %1$s</string>
@@ -659,11 +659,11 @@
     <string name="settings_backup_dismiss">忽略</string>
     <string name="settings_backup_try_again">重试</string>
     <string name="settings_backup_ok">确定</string>
-    <string name="settings_backup_note">文件使用你的密码加密（AES-256）。Locus 没有服务器，没有密码就无法打开备份，也无法找回忘记的密码。浏览器的登录状态（Cookie）不会备份；若包含了密钥和密码，则会备份你已保存的登录，以便智能体重新为你登录。</string>
+    <string name="settings_backup_note">文件使用你的密码加密（AES-256）。Al-Musaed 没有服务器，没有密码就无法打开备份，也无法找回忘记的密码。浏览器的登录状态（Cookie）不会备份；若包含了密钥和密码，则会备份你已保存的登录，以便智能体重新为你登录。</string>
     <string name="settings_backup_restore_section">恢复</string>
     <string name="settings_backup_restore_title">从备份恢复</string>
     <string name="settings_backup_restore_subtitle">将替换这部手机上的对话、设置、记忆和技能</string>
-    <string name="settings_backup_restore_note">在任何内容被更改之前，你会先看到备份中的内容。完成后 Locus 会重启。</string>
+    <string name="settings_backup_restore_note">在任何内容被更改之前，你会先看到备份中的内容。完成后 Al-Musaed 会重启。</string>
     <string name="settings_backup_progress_amount">%1$s / %2$s</string>
     <string name="settings_backup_progress_working">处理中…</string>
     <string name="settings_backup_progress_label_amount">%1$s · %2$s</string>
@@ -699,11 +699,11 @@
     <string name="settings_backup_run_active_text">请先停止它，再恢复。</string>
     <string name="settings_backup_restore_confirm">恢复并重启</string>
     <string name="settings_backup_restoring_title">正在恢复</string>
-    <string name="settings_backup_restoring_subtitle">Locus 即将重启。</string>
+    <string name="settings_backup_restoring_subtitle">Al-Musaed 即将重启。</string>
     <string name="settings_backup_no_space_title">空间不足</string>
-    <string name="settings_backup_no_space_hint">查看 Locus 的占用并清理，位置：</string>
+    <string name="settings_backup_no_space_hint">查看 Al-Musaed 的占用并清理，位置：</string>
     <string name="settings_backup_made">创建于 %1$s</string>
-    <string name="settings_backup_made_version">Locus %1$s</string>
+    <string name="settings_backup_made_version">Al-Musaed %1$s</string>
     <string name="settings_backup_section_database">对话与活动</string>
     <string name="settings_backup_section_settings">设置</string>
     <string name="settings_backup_section_agent_home">记忆、技能、工作流、助手和个性设定</string>
@@ -721,7 +721,7 @@
     <string name="settings_draft_subtitle">由智能体在“%1$s”中起草。在你批准之前不会生效。</string>
     <string name="settings_draft_a_chat">某个对话</string>
     <string name="settings_draft_approve">批准</string>
-    <string name="settings_draft_unfamiliar_text">%1$s 不是 Locus 已知的提供商，你也没有在对话中提到过它。批准后会把你的密钥和对话发送到那里。只有确认是你想要的地址时才继续。</string>
+    <string name="settings_draft_unfamiliar_text">%1$s 不是 Al-Musaed 已知的提供商，你也没有在对话中提到过它。批准后会把你的密钥和对话发送到那里。只有确认是你想要的地址时才继续。</string>
     <string name="settings_draft_unfamiliar_title">请核对地址</string>
     <string name="settings_draft_tainted_text">智能体是在读取 %1$s 之后起草的，而该内容可能会指示它添加什么。请确认地址和名称正是你要求的。</string>
     <string name="settings_draft_tainted_title">读取外部内容后起草</string>
@@ -783,11 +783,11 @@
     <string name="settings_models_providers_note">请求直接从这部手机发送给提供商。密钥和登录凭据使用保存在 Android 安全硬件中的密钥加密。打开某个提供商即可将其设为默认。</string>
     <string name="settings_models_providers_note_drafts">请求直接从这部手机发送给提供商。密钥和登录凭据使用保存在 Android 安全硬件中的密钥加密。打开某个提供商即可将其设为默认。智能体起草的提供商在你审核并批准之前绝不会被使用。</string>
     <string name="settings_models_backup_section">备用模型</string>
-    <string name="settings_models_backup_note">当某个对话的模型额度用尽、密钥被拒绝，或多次重试后仍然繁忙时，Locus 会在该轮剩余部分改为询问这里的下一个模型。一条回复绝不会混用两个模型，并会注明由哪个模型作答。切换到另一个提供商会让其提示词缓存从零开始，因此第一条回复费用更高。</string>
+    <string name="settings_models_backup_note">当某个对话的模型额度用尽、密钥被拒绝，或多次重试后仍然繁忙时，Al-Musaed 会在该轮剩余部分改为询问这里的下一个模型。一条回复绝不会混用两个模型，并会注明由哪个模型作答。切换到另一个提供商会让其提示词缓存从零开始，因此第一条回复费用更高。</string>
     <string name="settings_models_details_section">模型详情</string>
     <string name="settings_models_catalog_title">上下文长度与能力</string>
     <string name="settings_models_catalog_subtitle">来自公开的 models.dev 目录，显示在模型选择器中。</string>
-    <string name="settings_models_catalog_note">开启后，Locus 最多每天从 models.dev 下载一次目录，并在手机上保留一份副本，因此选择器可离线使用。下载内容不包含密钥、对话或标识符。</string>
+    <string name="settings_models_catalog_note">开启后，Al-Musaed 最多每天从 models.dev 下载一次目录，并在手机上保留一份副本，因此选择器可离线使用。下载内容不包含密钥、对话或标识符。</string>
     <string name="settings_models_phone_section">在这部手机上</string>
     <string name="settings_models_on_device_title">设备端模型</string>
     <string name="settings_models_none_installed">未安装</string>
@@ -810,7 +810,7 @@
     <string name="settings_models_save">保存</string>
     <string name="settings_models_name">名称</string>
     <string name="settings_models_base_url">基础 URL</string>
-    <string name="settings_models_address_changed">此地址在 Locus 之外被更改过。请核对：保存之前 Locus 不会发送你的密钥。</string>
+    <string name="settings_models_address_changed">此地址在 Al-Musaed 之外被更改过。请核对：保存之前 Al-Musaed 不会发送你的密钥。</string>
     <string name="settings_models_api_key_saved">API 密钥（已保存，输入以替换）</string>
     <string name="settings_models_api_key">API 密钥</string>
     <string name="settings_models_backup_keys_saved">备用密钥（已保存，输入以替换）</string>
@@ -830,13 +830,13 @@
     <string name="settings_models_effort_note">“默认”表示让模型使用自己的强度。强度越高，思考越久，费用也越高。</string>
     <string name="settings_models_effort_offer_title">仍保存为“高”，即以前的默认值</string>
     <string name="settings_models_effort_offer_title_named">%1$s 仍为“高”</string>
-    <string name="settings_models_effort_offer_text">在 Locus 0.1.7 之前，所有提供方的默认强度都是“高”。此模型自己的强度是%1$s：回复开始得更快，思考用的 token 更少，因此费用更低，但难题的回答可能不够周全。已有的对话继续使用“高”，这样它们缓存的提示仍然有效；新对话使用模型的默认值。你可以随时在此提供方的“强度”中更改。</string>
+    <string name="settings_models_effort_offer_text">在 Al-Musaed 0.1.7 之前，所有提供方的默认强度都是“高”。此模型自己的强度是%1$s：回复开始得更快，思考用的 token 更少，因此费用更低，但难题的回答可能不够周全。已有的对话继续使用“高”，这样它们缓存的提示仍然有效；新对话使用模型的默认值。你可以随时在此提供方的“强度”中更改。</string>
     <string name="settings_models_effort_offer_keep">保持“高”</string>
     <string name="settings_models_effort_offer_use">使用模型默认值</string>
     <string name="settings_models_make_default">设为默认</string>
     <string name="settings_models_remove_provider">移除提供商</string>
     <string name="settings_models_remove_title">移除 %1$s？</string>
-    <string name="settings_models_remove_message_chatgpt">Locus 会在这部手机上退出 ChatGPT 登录。使用过它的对话将改用你的默认提供商。</string>
+    <string name="settings_models_remove_message_chatgpt">Al-Musaed 会在这部手机上退出 ChatGPT 登录。使用过它的对话将改用你的默认提供商。</string>
     <string name="settings_models_remove_message_key">其已保存的 API 密钥会从这部手机中删除。使用过它的对话将改用你的默认提供商。</string>
     <string name="settings_models_remove_confirm">移除</string>
     <string name="settings_models_load_failed">无法加载模型：%1$s</string>
@@ -903,8 +903,8 @@
     <string name="settings_ondevice_offer_failed">无法下载此文件</string>
     <string name="settings_ondevice_download">下载</string>
     <string name="settings_ondevice_download_anyway">仍然下载</string>
-    <string name="settings_ondevice_offer_unverified_text">此文件不来自 Hugging Face，因此 Locus 无法确认它就是作者发布的文件，只能确认它是 GGUF 模型。请只从你信任的来源下载。</string>
-    <string name="settings_ondevice_offer_cant_run">Locus 无法运行此文件</string>
+    <string name="settings_ondevice_offer_unverified_text">此文件不来自 Hugging Face，因此 Al-Musaed 无法确认它就是作者发布的文件，只能确认它是 GGUF 模型。请只从你信任的来源下载。</string>
+    <string name="settings_ondevice_offer_cant_run">Al-Musaed 无法运行此文件</string>
     <string name="settings_ondevice_offer_download">下载</string>
     <string name="settings_ondevice_offer_size_unknown">未提供大小</string>
     <string name="settings_ondevice_offer_memory">内存</string>
@@ -932,9 +932,9 @@
     <string name="settings_ondevice_learn_engines_title">两种引擎</string>
     <string name="settings_ondevice_learn_engines_body">LiteRT 运行 Google 的 Gemma 模型，并可使用 GPU。llama.cpp 在 CPU 上运行来自 Hugging Face 的 GGUF 文件；选择采用 Q4_K_M 量化的小型 instruct 模型是个不错的起点。</string>
     <string name="settings_ondevice_learn_tools_title">工具</string>
-    <string name="settings_ondevice_learn_tools_body">标有“工具”的模型可以读取文件、搜索和执行操作。“仅对话”的模型只能回复：它们的聊天模板不含工具，或参数量不足 10 亿，无法可靠地使用工具。使用它们的新对话默认不带工具，在交给它们需要工具的任务之前，Locus 会先提醒你。</string>
+    <string name="settings_ondevice_learn_tools_body">标有“工具”的模型可以读取文件、搜索和执行操作。“仅对话”的模型只能回复：它们的聊天模板不含工具，或参数量不足 10 亿，无法可靠地使用工具。使用它们的新对话默认不带工具，在交给它们需要工具的任务之前，Al-Musaed 会先提醒你。</string>
     <string name="settings_ondevice_learn_sources_title">文件来源</string>
-    <string name="settings_ondevice_learn_sources_body">推荐的模型和 Hugging Face 链接在使用前，会与 Hugging Face 列出的确切文件进行核对。搜索和下载只会联系 huggingface.co 及其指引 Locus 使用的下载服务器，不涉及账号、密钥或任何与你有关的信息。下载默认等待 Wi-Fi，除非你在“设置 → 电池与发热”中允许使用移动数据。</string>
+    <string name="settings_ondevice_learn_sources_body">推荐的模型和 Hugging Face 链接在使用前，会与 Hugging Face 列出的确切文件进行核对。搜索和下载只会联系 huggingface.co 及其指引 Al-Musaed 使用的下载服务器，不涉及账号、密钥或任何与你有关的信息。下载默认等待 Wi-Fi，除非你在“设置 → 电池与发热”中允许使用移动数据。</string>
 
     <!-- Settings → Models → On-device models -->
     <string name="settings_ondevice_library_open">打开</string>
@@ -971,7 +971,7 @@
     <!-- Settings → Models → On-device models → Search -->
     <string name="settings_ondevice_search_title">在 Hugging Face 搜索</string>
     <string name="settings_ondevice_search_placeholder">模型名称，例如 qwen 2b</string>
-    <string name="settings_ondevice_search_note">只列出带有 Locus 可运行文件的模型。打开其中一个可选择大小。搜索时只会把你输入的词发送到 huggingface.co。</string>
+    <string name="settings_ondevice_search_note">只列出带有 Al-Musaed 可运行文件的模型。打开其中一个可选择大小。搜索时只会把你输入的词发送到 huggingface.co。</string>
     <string name="settings_ondevice_search_searching">正在搜索“%1$s”</string>
     <string name="settings_ondevice_search_spinner">搜索中</string>
     <string name="settings_ondevice_search_failed">搜索失败</string>
@@ -986,15 +986,15 @@
     <!-- Settings → Models → On-device models → Model -->
     <string name="settings_ondevice_fit_fits_figures">适合这部手机：需要约 %1$s GB，手机共有 %2$s GB。</string>
     <string name="settings_ondevice_fit_fits">适合这部手机。</string>
-    <string name="settings_ondevice_fit_tight_figures">比较吃紧：需要约 %1$s GB，这部手机共有 %2$s GB。可能运行缓慢，或被 Android 为释放内存而终止 Locus。</string>
-    <string name="settings_ondevice_fit_tight">比较吃紧。可能运行缓慢，或被 Android 为释放内存而终止 Locus。</string>
+    <string name="settings_ondevice_fit_tight_figures">比较吃紧：需要约 %1$s GB，这部手机共有 %2$s GB。可能运行缓慢，或被 Android 为释放内存而终止 Al-Musaed。</string>
+    <string name="settings_ondevice_fit_tight">比较吃紧。可能运行缓慢，或被 Android 为释放内存而终止 Al-Musaed。</string>
     <string name="settings_ondevice_fit_too_large_figures">对这部手机来说太大：需要约 %1$s GB，而手机只有 %2$s GB。请选择更小的文件。</string>
     <string name="settings_ondevice_fit_too_large">对这部手机来说太大。请选择更小的文件。</string>
-    <string name="settings_ondevice_fit_unknown">Locus 无法读取这部手机的内存，因此无法判断是否适配。</string>
+    <string name="settings_ondevice_fit_unknown">Al-Musaed 无法读取这部手机的内存，因此无法判断是否适配。</string>
     <string name="settings_ondevice_detail_model">模型</string>
     <string name="settings_ondevice_detail_this_model">此模型</string>
     <string name="settings_ondevice_detail_gated_title">需要登录 Hugging Face</string>
-    <string name="settings_ondevice_detail_gated_message">只有接受了其许可证的 Hugging Face 账号才能下载，而 Locus 不使用账号。通常其他发布者会提供任何人都能下载的副本。</string>
+    <string name="settings_ondevice_detail_gated_message">只有接受了其许可证的 Hugging Face 账号才能下载，而 Al-Musaed 不使用账号。通常其他发布者会提供任何人都能下载的副本。</string>
     <string name="settings_ondevice_detail_gated_search">搜索 %1$s</string>
     <string name="settings_ondevice_detail_error">无法打开此模型</string>
     <string name="settings_ondevice_detail_on_phone">在这部手机上</string>
@@ -1012,12 +1012,12 @@
     <string name="settings_ondevice_detail_listing">正在列出其他量化版本</string>
     <string name="settings_ondevice_detail_loading">加载中</string>
     <string name="settings_ondevice_detail_listing_failed">无法列出其他量化版本</string>
-    <string name="settings_ondevice_detail_no_file">这里没有 Locus 可运行的文件</string>
+    <string name="settings_ondevice_detail_no_file">这里没有 Al-Musaed 可运行的文件</string>
     <string name="settings_ondevice_detail_pick_file">选择文件</string>
     <string name="settings_ondevice_detail_download_size">下载 %1$s</string>
     <string name="settings_ondevice_detail_note_too_large">对这部手机来说太大。请选择更小的文件。</string>
-    <string name="settings_ondevice_detail_note_checked">使用前，Locus 会确认该文件与发布者发布的文件完全一致。</string>
-    <string name="settings_ondevice_detail_crashed_text">上次加载此模型时，Android 终止了 Locus，很可能是因为内存不足。请关闭其他应用后重试，或选择更小的量化版本。</string>
+    <string name="settings_ondevice_detail_note_checked">使用前，Al-Musaed 会确认该文件与发布者发布的文件完全一致。</string>
+    <string name="settings_ondevice_detail_crashed_text">上次加载此模型时，Android 终止了 Al-Musaed，很可能是因为内存不足。请关闭其他应用后重试，或选择更小的量化版本。</string>
     <string name="settings_ondevice_detail_crashed_title">上次加载未完成</string>
     <string name="settings_ondevice_detail_new_chat">在新对话中使用</string>
     <string name="settings_ondevice_detail_is_default">新对话的默认模型</string>
@@ -1051,7 +1051,7 @@
     <string name="settings_ondevice_detail_source">来源</string>
     <string name="settings_ondevice_detail_model_card">模型卡片</string>
     <plurals name="settings_ondevice_detail_hidden_files">
-        <item quantity="other">另有 %1$d 个文件未列出：视觉投影器或拆分的分片文件，Locus 无法单独运行它们。</item>
+        <item quantity="other">另有 %1$d 个文件未列出：视觉投影器或拆分的分片文件，Al-Musaed 无法单独运行它们。</item>
     </plurals>
 
     <!-- Settings → Models → On-device models → Model (messages) -->
@@ -1129,19 +1129,19 @@
     <string name="settings_backup_saved">备份已保存：压缩前 %1$s。</string>
     <string name="settings_backup_saved_with_keys">备份已保存：压缩前 %1$s，包含密钥。</string>
     <string name="settings_backup_cancelled">备份已取消。请删除不完整的文件。</string>
-    <string name="settings_backup_error_not_a_backup">这不是 Locus 备份文件。</string>
+    <string name="settings_backup_error_not_a_backup">这不是 Al-Musaed 备份文件。</string>
     <string name="settings_backup_error_wrong_password">该密码无法打开此备份。</string>
-    <string name="settings_backup_error_damaged">此文件已损坏或在创建后被更改，因此 Locus 不会恢复它。</string>
-    <string name="settings_backup_error_database_damaged">此备份中的数据库（对话、任务和项目）已损坏，因此 Locus 不会恢复它。此手机上的内容没有任何改变。请尝试更早的备份。</string>
-    <string name="settings_backup_error_newer_format">此备份由更新版本的 Locus 创建。请更新 Locus 后重试。</string>
-    <string name="settings_backup_error_newer_schema">此备份中的数据来自更新版本的 Locus。请更新 Locus 后重试。</string>
-    <string name="settings_backup_error_newer_content">此备份中的设置和文件来自更新版本的 Locus，当前版本会丢失其中一部分。请更新 Locus 后重试。</string>
+    <string name="settings_backup_error_damaged">此文件已损坏或在创建后被更改，因此 Al-Musaed 不会恢复它。</string>
+    <string name="settings_backup_error_database_damaged">此备份中的数据库（对话、任务和项目）已损坏，因此 Al-Musaed 不会恢复它。此手机上的内容没有任何改变。请尝试更早的备份。</string>
+    <string name="settings_backup_error_newer_format">此备份由更新版本的 Al-Musaed 创建。请更新 Al-Musaed 后重试。</string>
+    <string name="settings_backup_error_newer_schema">此备份中的数据来自更新版本的 Al-Musaed。请更新 Al-Musaed 后重试。</string>
+    <string name="settings_backup_error_newer_content">此备份中的设置和文件来自更新版本的 Al-Musaed，当前版本会丢失其中一部分。请更新 Al-Musaed 后重试。</string>
     <string name="settings_backup_error_run_active">有任务正在运行。请先停止它，再进行恢复。</string>
     <string name="settings_backup_error_no_space">此手机上没有足够的可用空间来恢复此备份。请释放一些空间后重试。</string>
     <string name="settings_backup_error_read">无法读取文件：%1$s</string>
     <string name="settings_backup_error_unknown">未知错误</string>
-    <string name="settings_backup_failed_no_space">备份失败：手机空间不足。请释放一些空间后再备份；“设置 → 关于与隐私 → 诊断 → 存储空间”会显示 Locus 占用的空间。请到保存位置删除不完整的文件。</string>
-    <string name="settings_backup_failed_write">备份失败：Locus 无法写入文件。请重试，或保存到其他文件夹。请到保存位置删除不完整的文件。</string>
+    <string name="settings_backup_failed_no_space">备份失败：手机空间不足。请释放一些空间后再备份；“设置 → 关于与隐私 → 诊断 → 存储空间”会显示 Al-Musaed 占用的空间。请到保存位置删除不完整的文件。</string>
+    <string name="settings_backup_failed_write">备份失败：Al-Musaed 无法写入文件。请重试，或保存到其他文件夹。请到保存位置删除不完整的文件。</string>
     <string name="settings_backup_no_space_text">可用空间不足，无法恢复此备份。它需要约 %1$s，而可用空间为 %2$s：请至少释放 %3$s 后重试。</string>
     <plurals name="settings_backup_section_entries">
         <item quantity="other">%1$d 个条目</item>
@@ -1155,7 +1155,7 @@
     <string name="settings_backup_restore_warning_workspace_kept">你的工作区文件保持不变。</string>
     <string name="settings_backup_restore_warning_keys">已保存的密钥会被替换为备份中的密钥。</string>
     <string name="settings_backup_restore_warning_keys_kept">此手机上已保存的密钥会保留；请补充缺少的密钥。</string>
-    <string name="settings_backup_restore_warning_restarts">随后 Locus 会重新启动。</string>
+    <string name="settings_backup_restore_warning_restarts">随后 Al-Musaed 会重新启动。</string>
 
     <!-- Settings → About & privacy → Updates: status lines and problems -->
     <string name="settings_updates_status_checked">%1$s检查过</string>
@@ -1169,20 +1169,20 @@
     <string name="settings_updates_status_updating">正在更新到 %1$s</string>
     <string name="settings_updates_status_not_checked">尚未检查</string>
     <string name="settings_updates_status_waiting_wifi">等待 Wi-Fi 后检查</string>
-    <string name="settings_updates_note_disabled">此版本不检查更新。更新来自你安装 Locus 的渠道（F-Droid 或 IzzyOnDroid）。</string>
+    <string name="settings_updates_note_disabled">此版本不检查更新。更新来自你安装 Al-Musaed 的渠道（F-Droid 或 IzzyOnDroid）。</string>
     <string name="settings_updates_note_debug">调试版本：更新来自你自己的构建。“立即检查”仍会显示最新版本。</string>
-    <string name="settings_updates_note_store">从 %1$s 安装，它会让 Locus 保持最新。</string>
+    <string name="settings_updates_note_store">从 %1$s 安装，它会让 Al-Musaed 保持最新。</string>
     <string name="settings_updates_problem_no_network">无法连接 GitHub。请检查网络连接后重试。</string>
     <string name="settings_updates_problem_rate_limited">GitHub 限制未登录时一个网络的请求频率，而此网络请求过于频繁。请在 %1$s 之后重试。</string>
     <string name="settings_updates_problem_unreadable">无法读取 GitHub 的响应。请稍后重试。</string>
     <string name="settings_updates_problem_server">GitHub 返回了错误（HTTP %1$d）。请稍后重试。</string>
     <string name="settings_updates_problem_no_apk">此版本没有适用于此手机的 APK（%1$s）。请查看发布页面。</string>
     <string name="settings_updates_problem_unknown_abi">未知 ABI</string>
-    <string name="settings_updates_problem_no_checksum">此版本未发布可供 Locus 校验 APK 的 SHA-256 校验和，因此 Locus 不会安装它。你可以自行从发布页面下载。</string>
-    <string name="settings_updates_problem_checksum_mismatch">下载内容与此版本的 SHA-256 校验和不匹配，因此 Locus 已将其删除。请重试；如果再次发生，请在 GitHub 上报告。</string>
-    <string name="settings_updates_problem_signature_mismatch">此 APK 的签名密钥与此手机上的 Locus 不同，因此 Android 不会将其作为更新安装。如需切换，请在“设置 → 备份与恢复”中创建备份，卸载 Locus，安装新的 APK，然后恢复备份。</string>
-    <string name="settings_updates_problem_bad_apk">下载的不是更新版本的 Locus，因此 Locus 已将其删除。</string>
-    <string name="settings_updates_problem_install_not_allowed">Android 需要你允许 Locus 安装应用。请为 Locus 开启“允许来自此来源的应用”，然后返回这里。</string>
+    <string name="settings_updates_problem_no_checksum">此版本未发布可供 Al-Musaed 校验 APK 的 SHA-256 校验和，因此 Al-Musaed 不会安装它。你可以自行从发布页面下载。</string>
+    <string name="settings_updates_problem_checksum_mismatch">下载内容与此版本的 SHA-256 校验和不匹配，因此 Al-Musaed 已将其删除。请重试；如果再次发生，请在 GitHub 上报告。</string>
+    <string name="settings_updates_problem_signature_mismatch">此 APK 的签名密钥与此手机上的 Al-Musaed 不同，因此 Android 不会将其作为更新安装。如需切换，请在“设置 → 备份与恢复”中创建备份，卸载 Al-Musaed，安装新的 APK，然后恢复备份。</string>
+    <string name="settings_updates_problem_bad_apk">下载的不是更新版本的 Al-Musaed，因此 Al-Musaed 已将其删除。</string>
+    <string name="settings_updates_problem_install_not_allowed">Android 需要你允许 Al-Musaed 安装应用。请为 Al-Musaed 开启“允许来自此来源的应用”，然后返回这里。</string>
     <string name="settings_updates_problem_install_cancelled">更新已在 Android 安装程序中取消。已验证的下载内容会保留。</string>
     <string name="settings_updates_problem_storage">可用空间不足，无法更新。请释放一些空间后重试。</string>
     <string name="settings_updates_problem_install_failed">Android 无法安装此更新。</string>
@@ -1229,7 +1229,7 @@
     <string name="settings_ondevice_problem_offline">离线</string>
     <string name="settings_ondevice_problem_rate_limited">请求过多</string>
     <string name="settings_ondevice_problem_gated">需要登录 Hugging Face</string>
-    <string name="settings_ondevice_problem_gated_advice">Locus 无需账号即可下载。请搜索其他发布者提供的同一模型（unsloth、bartowski、ggml-org 通常有不受限的副本），或在电脑上下载文件后导入。</string>
+    <string name="settings_ondevice_problem_gated_advice">Al-Musaed 无需账号即可下载。请搜索其他发布者提供的同一模型（unsloth、bartowski、ggml-org 通常有不受限的副本），或在电脑上下载文件后导入。</string>
     <string name="settings_ondevice_problem_other">出了点问题：%1$s</string>
     <string name="settings_ondevice_url_warning_http">仅支持 https:// 地址：普通 http 下载可能在传输途中被篡改。</string>
     <string name="settings_ondevice_url_warning_full">请粘贴以 https:// 开头的完整地址。</string>
@@ -1250,19 +1250,19 @@
     <string name="settings_ondevice_kind_projector">视觉投影器</string>
     <string name="settings_ondevice_kind_draft">草稿头</string>
     <string name="settings_ondevice_kind_other">不是模型</string>
-    <!-- Lock Locus (AppLockSettings.kt, docs/design/app-lock.md). -->
+    <!-- Lock Al-Musaed (AppLockSettings.kt, docs/design/app-lock.md). -->
     <string name="settings_lock_section">锁定</string>
-    <string name="settings_lock_title">锁定 Locus</string>
+    <string name="settings_lock_title">锁定 Al-Musaed</string>
     <string name="settings_lock_subtitle">显示任何内容前，先要求指纹、面孔或屏幕锁定</string>
     <string name="settings_lock_subtitle_no_screen_lock">需要在此手机上设置屏幕锁定</string>
     <string name="settings_lock_after_title">锁定时间</string>
-    <string name="settings_lock_after_subtitle">Locus 在后台停留多久后会再次要求验证</string>
+    <string name="settings_lock_after_subtitle">Al-Musaed 在后台停留多久后会再次要求验证</string>
     <string name="settings_lock_after_now">立即</string>
     <string name="settings_lock_after_minutes">%1$d 分钟</string>
-    <string name="settings_lock_needs_screen_lock">请为此手机设置 PIN 码、图案或密码，才能锁定 Locus 或对话。Locus 使用手机自身的锁，不另存 PIN 码。</string>
-    <string name="settings_lock_suspended">此手机目前没有屏幕锁定，因此 Locus 及其已锁定的对话会直接打开。请设置 PIN 码、图案或密码以重新锁定。</string>
+    <string name="settings_lock_needs_screen_lock">请为此手机设置 PIN 码、图案或密码，才能锁定 Al-Musaed 或对话。Al-Musaed 使用手机自身的锁，不另存 PIN 码。</string>
+    <string name="settings_lock_suspended">此手机目前没有屏幕锁定，因此 Al-Musaed 及其已锁定的对话会直接打开。请设置 PIN 码、图案或密码以重新锁定。</string>
     <string name="settings_lock_open_security">打开安全设置</string>
-    <string name="settings_lock_note">锁定会隐藏 Locus 在此手机上显示的内容：对话、文件、设置，以及锁屏上通知的详情。锁定期间，你设置的任务、定时运行和自动化会继续运行。若要在 Locus 打开时也隐藏某个对话，请在它的菜单中使用“锁定此对话”。</string>
+    <string name="settings_lock_note">锁定会隐藏 Al-Musaed 在此手机上显示的内容：对话、文件、设置，以及锁屏上通知的详情。锁定期间，你设置的任务、定时运行和自动化会继续运行。若要在 Al-Musaed 打开时也隐藏某个对话，请在它的菜单中使用“锁定此对话”。</string>
     <plurals name="settings_lock_locked_chats">
         <item quantity="other">已锁定 %1$d 个对话。可在对话菜单中解锁。</item>
     </plurals>
@@ -1290,7 +1290,7 @@
     <string name="settings_import_preview_title">导入对话</string>
     <string name="settings_import_truncated">文件提前结束或部分损坏。该位置之前的对话仍可导入。</string>
     <string name="settings_import_none_found">此导出文件中没有含文字的对话</string>
-    <string name="settings_import_skipped_subtitle">不是 Locus 能读取的对话</string>
+    <string name="settings_import_skipped_subtitle">不是 Al-Musaed 能读取的对话</string>
     <string name="settings_import_already_subtitle">之前已导入且之后没有变化：将跳过</string>
     <string name="settings_import_files_left_subtitle">只导入文字；它们的名称会保留在对话中</string>
     <string name="settings_import_which">选择对话</string>
@@ -1334,7 +1334,7 @@
         <item quantity="other">已略过 %1$s 个空对话</item>
     </plurals>
     <plurals name="settings_import_already">
-        <item quantity="other">%1$s 个已在 Locus 中</item>
+        <item quantity="other">%1$s 个已在 Al-Musaed 中</item>
     </plurals>
     <plurals name="settings_import_files_left">
         <item quantity="other">%1$s 个文件和图片未导入</item>

@@ -20,13 +20,13 @@
     <string name="chat_error_server_error">%1$s 出现服务器错误（HTTP %2$s）。这通常是暂时的。请重试。</string>
     <string name="chat_error_status_title">%1$s 返回 HTTP %2$s（%3$s）。</string>
     <string name="chat_error_status">%1$s 返回 HTTP %2$s。</string>
-    <string name="chat_error_billing">%1$s：%2$s\n这是账单或消费上限，不是频率限制，所以 Locus 不会重试。请在你的 %1$s 账户中充值或提高上限，然后重试。</string>
+    <string name="chat_error_billing">%1$s：%2$s\n这是账单或消费上限，不是频率限制，所以 Al-Musaed 不会重试。请在你的 %1$s 账户中充值或提高上限，然后重试。</string>
     <string name="chat_error_out_of_credit">余额不足</string>
     <string name="chat_error_daily_quota">%1$s：%2$s\n这是每日配额，现在重试也无济于事。</string>
     <string name="chat_error_daily_quota_reached">已达到每日配额</string>
-    <string name="chat_error_chatgpt_limit">你已达到 Locus 的 ChatGPT 使用上限。请在 ChatGPT 设置 → 使用情况（%1$s）中查看或提高上限。</string>
+    <string name="chat_error_chatgpt_limit">你已达到 Al-Musaed 的 ChatGPT 使用上限。请在 ChatGPT 设置 → 使用情况（%1$s）中查看或提高上限。</string>
     <string name="chat_error_chatgpt_resets">将于 %1$s 重置。</string>
-    <string name="chat_error_chatgpt_not_included">此 ChatGPT 套餐不包含在 Locus 等其他应用中使用。请在 ChatGPT 中查看套餐，或选择其他模型。</string>
+    <string name="chat_error_chatgpt_not_included">此 ChatGPT 套餐不包含在 Al-Musaed 等其他应用中使用。请在 ChatGPT 中查看套餐，或选择其他模型。</string>
     <string name="chat_error_chatgpt_out_of_credit">ChatGPT：此套餐余额不足</string>
     <string name="chat_error_chatgpt_usage_unavailable">ChatGPT 暂时无法查看你的套餐用量。请稍后重试。</string>
     <string name="chat_error_chatgpt_not_eligible">此 ChatGPT 账户或工作区无法在其他应用中使用其套餐。使用 ChatGPT 套餐需要 Plus 或 Pro。</string>
@@ -77,11 +77,11 @@
     <string name="chat_run_refused_detail">模型拒绝了此请求（%1$s）。</string>
     <string name="chat_run_budget_go_on">发送消息即可继续。</string>
     <string name="chat_run_branch_unfinished">此分支在智能体完成前停止了。要从中断处继续吗？</string>
-    <string name="chat_run_closed_mid_task">此任务在 Locus 关闭时停止了。要从中断处继续吗？</string>
-    <string name="chat_run_background_helper">Locus 在后台时有一个助手完成了任务。要根据它的报告继续吗？</string>
-    <string name="chat_run_background_queued">Locus 在后台时无法发送你排队的消息。要继续吗？</string>
+    <string name="chat_run_closed_mid_task">此任务在 Al-Musaed 关闭时停止了。要从中断处继续吗？</string>
+    <string name="chat_run_background_helper">Al-Musaed 在后台时有一个助手完成了任务。要根据它的报告继续吗？</string>
+    <string name="chat_run_background_queued">Al-Musaed 在后台时无法发送你排队的消息。要继续吗？</string>
     <string name="chat_run_tool_gone">无法运行：该工具已不可用。</string>
-    <string name="chat_run_busy_not_started">Locus 仍在处理此对话，因此未发送。请在完成后重试。</string>
+    <string name="chat_run_busy_not_started">Al-Musaed 仍在处理此对话，因此未发送。请在完成后重试。</string>
     <string name="chat_run_no_provider">请先在“设置 → 模型”中添加模型提供商。</string>
     <string name="chat_budget_paused_reached">已暂停：已达到此任务 %1$s 的预算。</string>
     <string name="chat_budget_stopped_reached">已停止：已达到此任务 %1$s 的预算。</string>
@@ -164,7 +164,7 @@
         <item quantity="other">%1$d 项超时</item>
     </plurals>
     <plurals name="chat_receipt_completion_items">
-        <item quantity="other">Locus 要求它完成 %1$d 个未完成项</item>
+        <item quantity="other">Al-Musaed 要求它完成 %1$d 个未完成项</item>
     </plurals>
     <plurals name="chat_receipt_summary_files">
         <item quantity="other">%1$d 个文件</item>
@@ -188,8 +188,8 @@
     </plurals>
     <string name="chat_changes_lines_removed">移除 %1$s 行</string>
     <string name="chat_changes_undo_all">全部撤销</string>
-    <string name="chat_changes_blocked_file">差异仍会显示所有更改的行。你可以打开它手动还原该文件，或在此对话中让 Locus 改回去。</string>
-    <string name="chat_changes_blocked_files">差异仍会显示所有更改的行。你可以打开它手动还原这些文件，或在此对话中让 Locus 改回去。</string>
+    <string name="chat_changes_blocked_file">差异仍会显示所有更改的行。你可以打开它手动还原该文件，或在此对话中让 Al-Musaed 改回去。</string>
+    <string name="chat_changes_blocked_files">差异仍会显示所有更改的行。你可以打开它手动还原这些文件，或在此对话中让 Al-Musaed 改回去。</string>
     <string name="chat_changes_show_diff">显示差异和历史</string>
     <string name="chat_changes_last_changed">上次更改：%1$s</string>
     <string name="chat_changes_undone_description">已撤销</string>
@@ -206,7 +206,7 @@
     <string name="chat_changes_skip_too_slow">未跟踪一条命令的更改：读取项目用时超过 %1$s 秒。</string>
     <string name="chat_changes_skip_too_many_changes">一条命令更改了超过 %1$s 个文件，数量太多无法跟踪：这里无法撤销它的更改。</string>
     <string name="chat_changes_skip_busy">未跟踪一条命令的更改：此项目中正有另一条命令在运行。</string>
-    <string name="chat_changes_skip_failed">未跟踪一条命令的更改：Locus 无法读取项目文件夹。</string>
+    <string name="chat_changes_skip_failed">未跟踪一条命令的更改：Al-Musaed 无法读取项目文件夹。</string>
     <plurals name="chat_changes_skip_times">
         <item quantity="other">%1$d 条命令</item>
     </plurals>
@@ -220,7 +220,7 @@
     <plurals name="chat_changes_history_times">
         <item quantity="other">编辑历史 · 已编辑 %1$d 次</item>
     </plurals>
-    <string name="chat_changes_no_history">此更改没有逐次编辑历史：它是在 Locus 开始保留历史之前记录的，或来自备份。上方的净更改是完整的。</string>
+    <string name="chat_changes_no_history">此更改没有逐次编辑历史：它是在 Al-Musaed 开始保留历史之前记录的，或来自备份。上方的净更改是完整的。</string>
     <string name="chat_changes_hide_edit">隐藏此次编辑的差异</string>
     <string name="chat_changes_show_edit">显示此次编辑的差异</string>
     <string name="chat_changes_edit_outside">没有逐次编辑详情：只有文件工具会记录自己的差异</string>
@@ -251,7 +251,7 @@
     <string name="chat_budget_set_chat">为此对话设置</string>
     <string name="chat_budget_set_chat_hint">使用自己的限制，不受默认值影响。</string>
     <string name="chat_budget_change_default">要更改默认值，请前往</string>
-    <string name="chat_budget_limit_note">任务达到限制时，Locus 会在步骤之间暂停（绝不会在操作中途暂停）并询问你。“继续”会再允许一次同类限制；“停止”会结束任务。助手也计入其中。</string>
+    <string name="chat_budget_limit_note">任务达到限制时，Al-Musaed 会在步骤之间暂停（绝不会在操作中途暂停）并询问你。“继续”会再允许一次同类限制；“停止”会结束任务。助手也计入其中。</string>
     <string name="chat_budget_tokens_note">令牌是模型读取和写入的内容；它在此对话中已读过的文本按十分之一计算。受支持的 Claude 模型还会被告知令牌预算，以便自行掌握节奏。</string>
     <string name="chat_effort_title">思考</string>
     <string name="chat_effort_subtitle_model">%1$s 在此对话中的思考强度。</string>
@@ -262,7 +262,7 @@
     <string name="chat_effort_note_keeps_cache">在此模型上，对话中途更改此项会保留对话的缓存，不会产生额外费用。更改从你的下一条消息开始生效。对于当前的 Claude 模型，“关闭”表示最低强度，因为它们的思考无法关闭。</string>
     <string name="chat_effort_hint">提供商的默认值在编辑提供商时设置，位置：</string>
     <string name="chat_mode_title">对话模式</string>
-    <string name="chat_mode_subtitle">Locus 在此对话中可以更改的内容。</string>
+    <string name="chat_mode_subtitle">Al-Musaed 在此对话中可以更改的内容。</string>
     <string name="chat_mode_hint">模式只会收紧限制：工具菜单和你的工具权限仍然有效，有风险的步骤仍会询问。助手遵循对话的模式。工具权限位于</string>
     <string name="chat_controls_selected">已选择</string>
     <string name="chat_tools_title">此对话的工具</string>
@@ -308,7 +308,7 @@
     <string name="chat_screen_add_to_project">添加到项目</string>
     <string name="chat_screen_no_project">无项目</string>
     <string name="chat_screen_not_moved">未移动</string>
-    <string name="chat_screen_stopped">Locus 已停止。</string>
+    <string name="chat_screen_stopped">Al-Musaed 已停止。</string>
     <plurals name="chat_screen_queued_not_sent">
         <item quantity="other">有 %1$d 条排队的消息未发送。</item>
     </plurals>
@@ -319,7 +319,7 @@
     <string name="chat_screen_send">发送</string>
     <string name="chat_screen_no_reply">你的上一条消息没有回复。</string>
     <string name="chat_screen_run_again">重新运行</string>
-    <string name="chat_screen_browser_title">Locus 需要你在浏览器中操作</string>
+    <string name="chat_screen_browser_title">Al-Musaed 需要你在浏览器中操作</string>
     <string name="chat_screen_open">打开</string>
     <string name="chat_screen_editing_body">发送会创建新分支；原消息及其回复会保留。关闭则改为作为新消息发送。</string>
     <string name="chat_screen_editing_title">正在编辑消息</string>
@@ -344,13 +344,13 @@
     <string name="chat_screen_temporary_title">临时对话</string>
     <string name="chat_screen_welcome">我们做点什么？</string>
     <string name="chat_screen_temporary_body">没有记忆，离开时会被删除。它写入的文件会留在工作区；批准照常进行。</string>
-    <string name="chat_screen_welcome_body">Locus 可以使用网络、文件、Linux 命令行和手机上的应用。执行有风险的操作前会先询问你。</string>
+    <string name="chat_screen_welcome_body">Al-Musaed 可以使用网络、文件、Linux 命令行和手机上的应用。执行有风险的操作前会先询问你。</string>
     <string name="chat_screen_mid_task">工作期间告知</string>
     <string name="chat_screen_message_actions">消息操作</string>
     <string name="chat_screen_copy">复制</string>
     <string name="chat_screen_edit">编辑</string>
     <string name="chat_screen_fork">分叉为新对话</string>
-    <string name="chat_screen_queued_running">Locus 会在当前步骤之后读取</string>
+    <string name="chat_screen_queued_running">Al-Musaed 会在当前步骤之后读取</string>
     <string name="chat_screen_queued_idle">尚未发送</string>
     <string name="chat_screen_cancel">取消</string>
     <string name="chat_screen_previous">上一个版本</string>
@@ -383,7 +383,7 @@
     <string name="chat_tokens_of_window">" / %1$s 个令牌"</string>
     <string name="chat_tokens_unit">" 个令牌"</string>
     <string name="chat_tokens_used_description">已用上下文</string>
-    <string name="chat_tokens_nearly_full">上下文快满了。在用尽之前，Locus 会自动总结较早的消息。</string>
+    <string name="chat_tokens_nearly_full">上下文快满了。在用尽之前，Al-Musaed 会自动总结较早的消息。</string>
     <string name="chat_tokens_percent_used">已用 %1$d%%。每次请求都会发送整个对话；缓存的部分更便宜、更快。</string>
     <string name="chat_tokens_unknown_window">不知道此模型的上下文窗口。要查看已用比例，请从列表中选择该模型，或在以下位置输入它的窗口大小：</string>
     <string name="chat_tokens_this_chat">此对话</string>
@@ -401,19 +401,19 @@
     </plurals>
     <string name="chat_screen_hide">隐藏</string>
     <string name="chat_screen_show">显示</string>
-    <string name="chat_screen_summary_note">Locus 现在依据这份摘要工作；上方的消息仍为你保留。</string>
+    <string name="chat_screen_summary_note">Al-Musaed 现在依据这份摘要工作；上方的消息仍为你保留。</string>
     <string name="chat_screen_jump">跳到最新</string>
     <string name="chat_screen_full_screen">全屏</string>
     <string name="chat_screen_open_terminal">打开终端</string>
     <string name="chat_screen_close_panel">关闭面板</string>
-    <string name="chat_screen_browser_empty">Locus 访问页面时，浏览器会在此处打开。</string>
-    <string name="chat_screen_terminal_empty">Locus 在其 Linux 环境或你的 SSH 机器上运行的命令及其输出会显示在这里。</string>
+    <string name="chat_screen_browser_empty">Al-Musaed 访问页面时，浏览器会在此处打开。</string>
+    <string name="chat_screen_terminal_empty">Al-Musaed 在其 Linux 环境或你的 SSH 机器上运行的命令及其输出会显示在这里。</string>
     <string name="chat_screen_running">…运行中</string>
     <string name="chat_screen_not_run_paren">（未运行）</string>
     <string name="chat_home_search">搜索对话</string>
     <string name="chat_home_settings">设置</string>
     <string name="chat_home_connect_title">连接模型</string>
-    <string name="chat_home_connect_body">Locus 在你的手机上运行，并与你选择的模型通信：你自己的 API 密钥、你网络中的模型服务器，或完全离线运行在这部手机上的模型。</string>
+    <string name="chat_home_connect_body">Al-Musaed 在你的手机上运行，并与你选择的模型通信：你自己的 API 密钥、你网络中的模型服务器，或完全离线运行在这部手机上的模型。</string>
     <string name="chat_home_choose_model">选择模型</string>
     <string name="chat_home_delete_title">删除此对话？</string>
     <string name="chat_home_delete_body">“%1$s”及其历史记录将被移除。工作区中的文件不受影响。</string>
@@ -432,7 +432,7 @@
     <string name="chat_home_recent">最近</string>
     <string name="chat_home_recent_files">最近的文件</string>
     <string name="chat_home_all">全部</string>
-    <string name="chat_home_no_chats">还没有对话。在下方随便问点什么吧；Locus 可以搜索网络、处理文件、运行 Linux 命令，并打开你手机上的应用。</string>
+    <string name="chat_home_no_chats">还没有对话。在下方随便问点什么吧；Al-Musaed 可以搜索网络、处理文件、运行 Linux 命令，并打开你手机上的应用。</string>
     <string name="chat_home_remote_on">Telegram 远程控制已开启，直到 %1$s</string>
     <string name="chat_home_remote_description">Telegram 远程模式已开启，直到 %1$s。打开“设置”中的“集成”。</string>
     <string name="chat_home_all_chats">所有对话</string>
@@ -488,7 +488,7 @@
     <string name="chat_home_previous_7">过去 7 天</string>
     <string name="chat_home_previous_30">过去 30 天</string>
     <string name="chat_home_ask_temporary">在临时对话中提问</string>
-    <string name="chat_home_ask">向 Locus 提问</string>
+    <string name="chat_home_ask">向 Al-Musaed 提问</string>
     <string name="chat_home_setup_identity_title">给你的智能体起个名字</string>
     <string name="chat_home_setup_identity_body">为它设定名字、语气，再告诉它一些关于你的信息，让回复更贴合你。</string>
     <string name="chat_home_setup_identity_action">设置身份</string>
@@ -539,7 +539,7 @@
     <string name="chat_heat_title_battery_saver">省电模式已开启</string>
     <string name="chat_heat_body_hot">设备端模型生成回复时会让处理器持续高负荷运转，手机会变得更烫，Android 也会降低其速度。</string>
     <string name="chat_heat_body_battery_saver">设备端模型生成回复会消耗大量电量。</string>
-    <string name="chat_heat_body_critical">在这个温度下，Locus 会提前停止设备端回复，让手机降温；已写出的内容会保留。</string>
+    <string name="chat_heat_body_critical">在这个温度下，Al-Musaed 会提前停止设备端回复，让手机降温；已写出的内容会保留。</string>
     <plurals name="chat_heat_light_cpu">
         <item quantity="other">轻量模式会把回复限制在约 %1$d 个令牌，并让模型只用 %2$d 个处理器核心运行，因此手机升温更慢，但回答也更慢。手机恢复正常后，它会自动关闭。</item>
     </plurals>
@@ -558,17 +558,17 @@
     <string name="chat_link_full_address">完整地址</string>
     <string name="chat_link_copied">已复制</string>
     <string name="chat_link_copy">复制链接</string>
-    <string name="chat_link_why_outside">此回复是在 Locus 读取外部内容（网页、邮件或工具的回复）之后写出的，而且你在对话中没有提到过这个网站。</string>
+    <string name="chat_link_why_outside">此回复是在 Al-Musaed 读取外部内容（网页、邮件或工具的回复）之后写出的，而且你在对话中没有提到过这个网站。</string>
     <plurals name="chat_link_why_long">
         <item quantity="other">地址的“?”或“#”之后带有 %1$d 个字符，其中可能包含你的数据。</item>
     </plurals>
     <string name="chat_link_why_not_web">这不是网页链接，因此可能会打开其他应用。</string>
     <string name="chat_link_why_check">打开前请先确认它指向哪里。</string>
-    <string name="chat_composer_placeholder">给 Locus 发消息</string>
+    <string name="chat_composer_placeholder">给 Al-Musaed 发消息</string>
     <string name="chat_composer_placeholder_aside">插问一个问题…</string>
     <string name="chat_composer_placeholder_answer">输入你的回答…</string>
-    <string name="chat_composer_placeholder_running">在 Locus 工作时告诉它…</string>
-    <string name="chat_composer_placeholder_plan">描述任务；Locus 会先制定计划</string>
+    <string name="chat_composer_placeholder_running">在 Al-Musaed 工作时告诉它…</string>
+    <string name="chat_composer_placeholder_plan">描述任务；Al-Musaed 会先制定计划</string>
     <string name="chat_composer_panel_open">已打开</string>
     <string name="chat_composer_panel_closed">已关闭</string>
     <string name="chat_composer_more">更多选项</string>
@@ -598,16 +598,16 @@
     <string name="chat_composer_speak">说话</string>
     <string name="chat_composer_voice_mode">语音模式</string>
     <string name="chat_composer_send_aside">插问：单独回答，不加入对话</string>
-    <string name="chat_composer_send_tell">告诉 Locus：在当前步骤之后读取，不中断任务</string>
+    <string name="chat_composer_send_tell">告诉 Al-Musaed：在当前步骤之后读取，不中断任务</string>
     <string name="chat_composer_send">发送</string>
     <string name="chat_composer_options">选项</string>
-    <string name="chat_composer_voice_mode_hint">与 Locus 免提交谈，它会朗读回复。也可以：按住麦克风。</string>
+    <string name="chat_composer_voice_mode_hint">与 Al-Musaed 免提交谈，它会朗读回复。也可以：按住麦克风。</string>
     <string name="chat_composer_photos">照片</string>
     <string name="chat_composer_photos_hint">选择照片或视频；只会分享你选择的内容。</string>
     <string name="chat_composer_camera">相机</string>
     <string name="chat_composer_camera_hint">用你的相机应用拍照。</string>
     <string name="chat_composer_files">文件</string>
-    <string name="chat_composer_files_hint">附加任意文件；Locus 会把它复制到工作区。</string>
+    <string name="chat_composer_files_hint">附加任意文件；Al-Musaed 会把它复制到工作区。</string>
     <string name="chat_composer_workflow">运行工作流</string>
     <string name="chat_composer_workflow_hint">用新的输入启动你保存的任务。</string>
     <string name="chat_composer_plan_hint">先查看并提出计划；在你批准之前不会有任何更改。</string>
@@ -623,13 +623,13 @@
     </plurals>
     <string name="chat_memory_show">显示记忆笔记</string>
     <string name="chat_memory_sheet_title">本轮读取的记忆</string>
-    <string name="chat_memory_sheet_subtitle">忘记笔记即可将其从 Locus 的记忆中删除</string>
+    <string name="chat_memory_sheet_subtitle">忘记笔记即可将其从 Al-Musaed 的记忆中删除</string>
     <string name="chat_memory_label_general">%1$s · 通用记忆</string>
     <string name="chat_memory_forgotten">已忘记</string>
     <string name="chat_memory_forget">忘记</string>
     <string name="chat_memory_confirm_title">忘记“%1$s”？</string>
-    <string name="chat_memory_confirm_general">Locus 会把这条笔记从你的通用记忆中删除，今后任何对话都不会再知道它。此对话已经读取过它。</string>
-    <string name="chat_memory_confirm_project">Locus 会把这条笔记从记忆中删除，新对话中不会再知道它。此对话已经读取过它。</string>
+    <string name="chat_memory_confirm_general">Al-Musaed 会把这条笔记从你的通用记忆中删除，今后任何对话都不会再知道它。此对话已经读取过它。</string>
+    <string name="chat_memory_confirm_project">Al-Musaed 会把这条笔记从记忆中删除，新对话中不会再知道它。此对话已经读取过它。</string>
     <string name="chat_modelsheet_title">模型</string>
     <string name="chat_modelsheet_subtitle">仅用于此对话；其他对话保留各自的模型。</string>
     <string name="chat_modelsheet_search">搜索所有模型</string>
@@ -657,7 +657,7 @@
     <string name="chat_modelsheet_unfavourite">将 %1$s 从收藏中移除</string>
     <string name="chat_modelsheet_favourite">将 %1$s 加入收藏</string>
     <string name="chat_modelsheet_catalog_title">显示上下文大小和能力？</string>
-    <string name="chat_modelsheet_catalog_body">Locus 可以下载公开的 models.dev 目录（约 0.6 MB，每天最多一次），以显示每个模型的上下文窗口，以及它是否能看图、调用工具和推理。不会发送任何关于你或你的对话的信息。你可以随时在“模型详情”中再次关闭。</string>
+    <string name="chat_modelsheet_catalog_body">Al-Musaed 可以下载公开的 models.dev 目录（约 0.6 MB，每天最多一次），以显示每个模型的上下文窗口，以及它是否能看图、调用工具和推理。不会发送任何关于你或你的对话的信息。你可以随时在“模型详情”中再次关闭。</string>
     <string name="chat_modelsheet_turn_on">开启</string>
     <string name="chat_modelsheet_default_is">默认：%1$s</string>
     <string name="chat_modelsheet_not_set">未设置</string>
@@ -702,7 +702,7 @@
     <string name="chat_projecteditor_snapshots_title">运行 shell 命令前创建快照</string>
     <string name="chat_projecteditor_snapshots_on">命令更改的文件会显示在该轮对话下方，并且可以撤销。</string>
     <string name="chat_projecteditor_snapshots_off">已关闭：只能撤销文件工具所做的更改。</string>
-    <string name="chat_projecteditor_snapshots_note">每条命令运行前，Locus 会把项目文件复制到它自己的存储中；没有变化的文件只保存一份。当文件夹中的文件超过 %1$s 个、大小超过 %2$s，或读取用时超过 %3$s 秒时，会跳过快照并加以说明。不包括：链接，以及 .git、node_modules、build、dist、.venv 和 __pycache__ 等文件夹。快照保留最近 %4$s 轮，最长 %5$s 天。</string>
+    <string name="chat_projecteditor_snapshots_note">每条命令运行前，Al-Musaed 会把项目文件复制到它自己的存储中；没有变化的文件只保存一份。当文件夹中的文件超过 %1$s 个、大小超过 %2$s，或读取用时超过 %3$s 秒时，会跳过快照并加以说明。不包括：链接，以及 .git、node_modules、build、dist、.venv 和 __pycache__ 等文件夹。快照保留最近 %4$s 轮，最长 %5$s 天。</string>
     <string name="chat_projecteditor_permissions">权限</string>
     <string name="chat_projecteditor_permissions_hint">这些设置在此项目中只能让工具更严格；“允许”需要你确认。更改立即生效，正在进行的对话也一样。其他地方的工具遵循</string>
     <plurals name="chat_projecteditor_set">
@@ -827,16 +827,16 @@
     <string name="chat_remote_run_on">在 %1$s 上运行</string>
     <string name="chat_remote_add_ssh">添加 SSH 机器</string>
     <string name="chat_remote_add_ssh_hint">在“设置 → SSH 机器”中添加；请在那里确认其主机密钥</string>
-    <string name="chat_remote_own_machine">添加你自己的机器并确认其主机密钥后，构建就可以在它上面运行。中间没有 Locus 服务器。</string>
-    <string name="chat_remote_own_machines_hint">你自己的机器，主机密钥已确认。中间没有 Locus 服务器。添加或更改请前往</string>
+    <string name="chat_remote_own_machine">添加你自己的机器并确认其主机密钥后，构建就可以在它上面运行。中间没有 Al-Musaed 服务器。</string>
+    <string name="chat_remote_own_machines_hint">你自己的机器，主机密钥已确认。中间没有 Al-Musaed 服务器。添加或更改请前往</string>
     <string name="chat_remote_folder_subtitle">选择此项目要复制到的文件夹。</string>
     <string name="chat_remote_preview">预览将复制的内容</string>
-    <string name="chat_remote_leave_body">项目文件会复制到 %1$s，其命令也在那里运行，因此这些文件会离开手机。机密信息绝不会：.env 文件、密钥、凭据，以及任何包含你在 Locus 中保存的 API 密钥的文件。批准仍在这部手机上进行。</string>
+    <string name="chat_remote_leave_body">项目文件会复制到 %1$s，其命令也在那里运行，因此这些文件会离开手机。机密信息绝不会：.env 文件、密钥、凭据，以及任何包含你在 Al-Musaed 中保存的 API 密钥的文件。批准仍在这部手机上进行。</string>
     <string name="chat_remote_leave_title">文件将离开手机</string>
     <string name="chat_remote_folder_fix">请选择其他文件夹，或让此文件夹在 %1$s 上可写。</string>
     <string name="chat_remote_checking">正在检查文件夹</string>
     <string name="chat_remote_folder_label">%1$s 上的文件夹</string>
-    <string name="chat_remote_folder_help">绝对路径或 ~ 下的路径，例如 ~/locus/app。Locus 只会删除那里它自己复制过去的文件。</string>
+    <string name="chat_remote_folder_help">绝对路径或 ~ 下的路径，例如 ~/locus/app。Al-Musaed 只会删除那里它自己复制过去的文件。</string>
     <string name="chat_remote_copy_title">复制到 %1$s？</string>
     <string name="chat_remote_folder_exists">%1$s（已存在）</string>
     <string name="chat_remote_folder_new">%1$s（将新建）</string>
@@ -858,7 +858,7 @@
     <string name="chat_remote_files_copied">文件已复制</string>
     <string name="chat_remote_copying_note">复制完成前，命令会继续在这部手机上运行。取消会把已复制的文件留在 %1$s 上。</string>
     <string name="chat_remote_unlink_title">改回在这部手机上运行？</string>
-    <string name="chat_remote_unlink_body">新命令将在手机上的 Linux 中运行。%1$s 上的副本会保留在那里；Locus 不会删除它。</string>
+    <string name="chat_remote_unlink_body">新命令将在手机上的 Linux 中运行。%1$s 上的副本会保留在那里；Al-Musaed 不会删除它。</string>
     <string name="chat_remote_unlink_confirm">在这部手机上运行</string>
     <plurals name="chat_remote_and_more">
         <item quantity="other">…还有 %1$d 个</item>
@@ -892,7 +892,7 @@
     <string name="chat_sent_title">已发送的内容</string>
     <string name="chat_sent_loading">正在加载…</string>
     <plurals name="chat_sent_missing">
-        <item quantity="other">此回复没有保留。Locus 只在内存中保留最近对话的最后 %1$d 次请求，绝不写入磁盘，因此更早的回复，以及应用上次启动之前的回复都无法显示。</item>
+        <item quantity="other">此回复没有保留。Al-Musaed 只在内存中保留最近对话的最后 %1$d 次请求，绝不写入磁盘，因此更早的回复，以及应用上次启动之前的回复都无法显示。</item>
     </plurals>
     <string name="chat_sent_copied">已复制</string>
     <string name="chat_sent_copy_text">复制文本</string>
@@ -963,7 +963,7 @@
     <string name="chat_helper_continued">已继续</string>
     <string name="chat_helper_failed">失败</string>
     <string name="chat_temporary_no_memory_title">没有记忆</string>
-    <string name="chat_temporary_no_memory_body">在这里，Locus 不会读取或保存记忆，不会查看你的其他对话，也不会从中学习技能。</string>
+    <string name="chat_temporary_no_memory_body">在这里，Al-Musaed 不会读取或保存记忆，不会查看你的其他对话，也不会从中学习技能。</string>
     <string name="chat_temporary_deleted_title">离开时删除</string>
     <string name="chat_temporary_deleted_body">它不会出现在你的对话列表或搜索中。仍在运行的任务会先完成，最长 24 小时。</string>
     <string name="chat_temporary_files_title">文件会保留</string>
@@ -1010,19 +1010,19 @@
     <string name="chat_voice_deny">拒绝</string>
     <string name="chat_voice_allow">允许</string>
     <string name="chat_voice_needs_mic">语音模式需要使用麦克风</string>
-    <string name="chat_voice_privacy">只有此屏幕显示“麦克风已开启”且 Locus 处于打开状态时，Locus 才会收听。语音会转换为文字（尽可能在手机上完成）；不会保留任何音频。</string>
+    <string name="chat_voice_privacy">只有此屏幕显示“麦克风已开启”且 Al-Musaed 处于打开状态时，Al-Musaed 才会收听。语音会转换为文字（尽可能在手机上完成）；不会保留任何音频。</string>
     <string name="chat_voice_allow_mic">允许使用麦克风</string>
     <string name="chat_voice_not_now">暂不</string>
     <string name="chat_voice_listening">正在聆听…</string>
     <string name="chat_voice_allow_or_deny">允许还是拒绝？</string>
     <string name="chat_voice_say_confirm">说“确认”以允许</string>
     <string name="chat_voice_speaking">正在说话</string>
-    <string name="chat_voice_locus_asks">Locus 询问</string>
+    <string name="chat_voice_locus_asks">Al-Musaed 询问</string>
     <string name="chat_voice_tap_answer">点按以回答</string>
     <string name="chat_voice_paused">已暂停</string>
     <string name="chat_voice_stopped">语音模式已停止</string>
     <string name="chat_voice_ended">已结束</string>
-    <string name="chat_voice_working_hint">点按即可在 Locus 工作时告诉它一些事。</string>
+    <string name="chat_voice_working_hint">点按即可在 Al-Musaed 工作时告诉它一些事。</string>
     <string name="chat_voice_tap_stop">停止说话并聆听</string>
     <string name="chat_voice_tap_done">说完了</string>
     <string name="chat_voice_tap_go_on">继续</string>
@@ -1266,13 +1266,13 @@
     <string name="chat_rewind_file_changed_since">之后又有改动：保持现状</string>
     <string name="chat_rewind_file_gone">回收站中已没有之前的版本</string>
     <string name="chat_rewind_trash_note">当前的内容会先移到工作区回收站，不会丢失任何东西。</string>
-    <string name="chat_rewind_changed_since_title">之后在 Locus 之外被修改过</string>
+    <string name="chat_rewind_changed_since_title">之后在 Al-Musaed 之外被修改过</string>
     <string name="chat_rewind_gone_title">无法恢复</string>
     <string name="chat_rewind_effects_title">保持不变</string>
     <plurals name="chat_rewind_more">
         <item quantity="other">还有 %1$d 项</item>
     </plurals>
-    <string name="chat_rewind_agent_note">Locus 会在智能体下次回复前告诉它发生了哪些变化。</string>
+    <string name="chat_rewind_agent_note">Al-Musaed 会在智能体下次回复前告诉它发生了哪些变化。</string>
     <string name="chat_rewind_action">回退</string>
     <string name="chat_later_branch">之后的消息在另一个分支上。</string>
     <string name="chat_later_branch_show">显示</string>
@@ -1290,8 +1290,8 @@
     <string name="chat_summary_empty">摘要不能为空。</string>
     <string name="chat_summary_review">查看</string>
     <string name="chat_summary_pending_title">摘要已就绪，待查看</string>
-    <string name="chat_screen_summary_note_partial">对于这份摘要涵盖的消息，Locus 依据摘要工作；更早的消息仍按原样发送。</string>
-    <string name="chat_screen_summary_note_kept_after">对于更早的消息，Locus 依据这份摘要工作；摘要准备期间写下的、位于其上方的最新消息仍按原样发送。</string>
+    <string name="chat_screen_summary_note_partial">对于这份摘要涵盖的消息，Al-Musaed 依据摘要工作；更早的消息仍按原样发送。</string>
+    <string name="chat_screen_summary_note_kept_after">对于更早的消息，Al-Musaed 依据这份摘要工作；摘要准备期间写下的、位于其上方的最新消息仍按原样发送。</string>
     <string name="chat_screen_summary_edited">你编辑过这份摘要。</string>
     <string name="chat_screen_summary_edit">编辑摘要</string>
     <string name="chat_run_summarising_from">正在从所选消息开始总结</string>
@@ -1303,7 +1303,7 @@
         <item quantity="other">%1$d 个文件会恢复</item>
     </plurals>
     <plurals name="chat_rewind_changed_since_body">
-        <item quantity="other">%1$d 个文件在智能体改完后又被改动过（你、某条命令或其他应用）。Locus 会保持它们现状。</item>
+        <item quantity="other">%1$d 个文件在智能体改完后又被改动过（你、某条命令或其他应用）。Al-Musaed 会保持它们现状。</item>
     </plurals>
     <plurals name="chat_rewind_effects_command">
         <item quantity="other">此后运行了 %1$d 条 shell 命令；其影响会保留。</item>
@@ -1357,7 +1357,7 @@
     <string name="chat_imported_marker">从 %1$s 导入</string>
     <string name="chat_imported_title">只读存档</string>
     <string name="chat_imported_body">从 %1$s 导入，开始于 %2$s。无法在这里继续，但新对话可以读取它。</string>
-    <string name="chat_imported_continue">在 Locus 中继续</string>
+    <string name="chat_imported_continue">在 Al-Musaed 中继续</string>
     <string name="chat_imported_continue_draft">接着我从 %2$s 导入的对话“%1$s”（id %3$s）继续：先用 chat_history_read 读取它。</string>
     <plurals name="chat_waiting_title">
         <item quantity="other">有 %1$d 个对话在等你</item>
@@ -1398,7 +1398,7 @@
     <string name="chat_needs_you_dismiss">移除</string>
     <string name="chat_needs_you_running">正在执行</string>
     <string name="chat_needs_you_failed">已批准，但失败或被停止</string>
-    <string name="chat_needs_you_interrupted">执行时 Locus 已关闭：请确认是否已完成</string>
+    <string name="chat_needs_you_interrupted">执行时 Al-Musaed 已关闭：请确认是否已完成</string>
     <string name="chat_needs_you_stale">来自恢复的备份：不会执行</string>
     <string name="chat_needs_you_result_new">新结果</string>
     <string name="chat_needs_you_result_done">已完成</string>
@@ -1410,7 +1410,7 @@
     <string name="chat_needs_you_show_less">收起</string>
     <string name="chat_needs_you_ran">已完成。结果在它的聊天中。</string>
     <string name="chat_needs_you_ran_failed">已执行但失败了。错误在它的聊天中。</string>
-    <string name="chat_needs_you_blocked">Locus 的检查阻止了它，所以没有执行。原因在它的聊天中。</string>
+    <string name="chat_needs_you_blocked">Al-Musaed 的检查阻止了它，所以没有执行。原因在它的聊天中。</string>
     <string name="chat_needs_you_expired_message">它已过期，所以没有执行。</string>
     <string name="chat_needs_you_gone">它已经被处理过了。</string>
     <string name="chat_needs_you_busy">它的聊天正在工作。完成后再试一次。</string>
@@ -1422,13 +1422,13 @@
     <string name="chat_rule_finish_passed">规则“%1$s”在完成前通过</string>
     <string name="chat_rule_after_edit_failed">规则“%1$s”在编辑后失败（退出码 %2$d）</string>
     <string name="chat_rule_finish_failed">规则“%1$s”在完成前失败（退出码 %2$d）</string>
-    <string name="chat_rule_finish_failed_final">规则“%1$s”仍然失败（退出码 %2$d）；Locus 不再让智能体继续</string>
+    <string name="chat_rule_finish_failed_final">规则“%1$s”仍然失败（退出码 %2$d）；Al-Musaed 不再让智能体继续</string>
     <string name="chat_rule_passed">已通过</string>
     <string name="chat_rule_failed">失败</string>
     <string name="chat_rule_output">输出</string>
     <string name="chat_rules_title">规则</string>
     <string name="chat_rules_add">添加规则</string>
-    <string name="chat_rules_suspended_title">规则在 Locus 之外被更改</string>
+    <string name="chat_rules_suspended_title">规则在 Al-Musaed 之外被更改</string>
     <string name="chat_rules_suspended_banner">已暂停的规则不会生效。请逐条打开查看，确认是你设置的再恢复。</string>
     <string name="chat_rules_no_linux">未安装 Linux，运行命令的规则处于停用状态。阻止类规则仍然有效。</string>
     <string name="chat_rules_no_linux_short">未安装 Linux：安装之前此规则不会运行。</string>
@@ -1441,7 +1441,7 @@
     <string name="chat_rules_trigger_after_edit_note">智能体修改匹配的文件后运行命令。智能体会读取其输出。</string>
     <string name="chat_rules_trigger_before_finish_note">智能体即将完成任务时运行命令。如果失败，智能体最多还有 2 次机会。</string>
     <string name="chat_rules_trigger_before_command_note">在匹配的命令运行前阻止它，并告诉智能体原因。</string>
-    <string name="chat_rules_footer">只有你能在这里添加或更改规则。智能体看不到也不能编辑此列表。在 Locus 之外被更改的规则会暂停，直到你检查。</string>
+    <string name="chat_rules_footer">只有你能在这里添加或更改规则。智能体看不到也不能编辑此列表。在 Al-Musaed 之外被更改的规则会暂停，直到你检查。</string>
     <string name="chat_rules_switch">启用规则“%1$s”</string>
     <string name="chat_rules_any_command">所有命令</string>
     <string name="chat_rules_any_file">任意文件</string>
@@ -1454,7 +1454,7 @@
     <string name="chat_rules_edit">编辑规则</string>
     <string name="chat_rules_save">保存</string>
     <string name="chat_rules_resume">恢复</string>
-    <string name="chat_rules_suspended_editor">此规则在 Locus 之外被更改。恢复前请完整阅读；如果不是你写的，请删除。</string>
+    <string name="chat_rules_suspended_editor">此规则在 Al-Musaed 之外被更改。恢复前请完整阅读；如果不是你写的，请删除。</string>
     <string name="chat_rules_name">名称</string>
     <string name="chat_rules_name_hint">编辑后检查</string>
     <string name="chat_rules_when">何时</string>
@@ -1521,7 +1521,7 @@
     <string name="chat_compare_confirm_cache">%1$s 没有见过此对话，因此其提供商会把整个提示词写入缓存：按缓存写入计费。</string>
     <string name="chat_run_compare_failed">%1$s 未能回复对比：%2$s</string>
     <string name="chat_publish_title">发布为网页</string>
-    <string name="chat_publish_subtitle">一个放在你自己托管账号上的静态网页。不经过任何 Locus 服务器。</string>
+    <string name="chat_publish_subtitle">一个放在你自己托管账号上的静态网页。不经过任何 Al-Musaed 服务器。</string>
     <string name="chat_publish_where">发布到</string>
     <string name="chat_publish_selected">已选择</string>
     <string name="chat_publish_none_title">还没有可发布的位置</string>
@@ -1544,7 +1544,7 @@
     <string name="chat_publish_sandboxed">沙盒 · 无网络</string>
     <string name="chat_publish_removed_note">在任何内容离开手机之前，已替换为 [secret]。</string>
     <string name="chat_publish_blocked_title">无法发布此网页</string>
-    <string name="chat_publish_blocked">清理后仍包含你保管库中的值，因此 Locus 不会上传。请从聊天或网页中移除它后重试。</string>
+    <string name="chat_publish_blocked">清理后仍包含你保管库中的值，因此 Al-Musaed 不会上传。请从聊天或网页中移除它后重试。</string>
     <string name="chat_publish_confirm_title">发布此网页？</string>
     <string name="chat_publish_public_title">公开网页</string>
     <string name="chat_publish_public">任何拥有链接的人都能看到。它不会出现在任何列表中，但链接可能会被转发。</string>
@@ -1573,9 +1573,9 @@
     <string name="chat_publish_page_meta">%1$s · %2$s</string>
     <string name="chat_publish_unpublish">取消发布</string>
     <string name="chat_publish_unpublish_title">取消发布此网页？</string>
-    <string name="chat_publish_unpublish_netlify">Locus 会删除为此网页创建的 Netlify 站点。%1$s 将无法访问。</string>
-    <string name="chat_publish_unpublish_cloudflare">Locus 会删除为此网页创建的 Cloudflare Worker。%1$s 将无法访问。</string>
-    <string name="chat_publish_unpublish_vercel">Locus 会删除为此网页创建的 Vercel 项目。%1$s 将无法访问。</string>
+    <string name="chat_publish_unpublish_netlify">Al-Musaed 会删除为此网页创建的 Netlify 站点。%1$s 将无法访问。</string>
+    <string name="chat_publish_unpublish_cloudflare">Al-Musaed 会删除为此网页创建的 Cloudflare Worker。%1$s 将无法访问。</string>
+    <string name="chat_publish_unpublish_vercel">Al-Musaed 会删除为此网页创建的 Vercel 项目。%1$s 将无法访问。</string>
     <string name="chat_publish_unpublished">已取消发布</string>
     <string name="chat_publish_unpublish_failed">取消发布失败</string>
     <string name="chat_publish_remove_netlify">自行删除：在 Netlify 中打开站点 %1$s，然后选择 Site configuration → Delete this site。</string>
@@ -1587,8 +1587,8 @@
     <string name="chat_share_publish_note">放在你自己的 Netlify、Cloudflare 或 Vercel 账号上的网页，任何拥有链接的人都能打开。</string>
     <string name="chat_share_publish">发布…</string>
     <string name="chat_publish_page_you">你</string>
-    <string name="chat_publish_page_subtitle">%1$s · 由 Locus 发布</string>
-    <string name="chat_publish_page_no_date">由 Locus 发布</string>
+    <string name="chat_publish_page_subtitle">%1$s · 由 Al-Musaed 发布</string>
+    <string name="chat_publish_page_no_date">由 Al-Musaed 发布</string>
     <string name="chat_publish_page_summarised">之前的消息已在此处总结。</string>
     <string name="chat_publish_page_attached">附件：%1$s</string>
     <string name="chat_publish_page_sent">已发送 %1$s</string>
@@ -1627,22 +1627,22 @@
     <string name="chat_page_see">查看页面</string>
     <string name="chat_page_title">此步骤时的页面</string>
     <string name="chat_page_loading">正在加载页面</string>
-    <string name="chat_page_failed">Locus 无法读取它为此页面保存的内容。</string>
+    <string name="chat_page_failed">Al-Musaed 无法读取它为此页面保存的内容。</string>
     <string name="chat_page_retry">重试</string>
     <string name="chat_page_no_picture">没有截图：此步骤时浏览器不在屏幕上。</string>
-    <string name="chat_page_text_label">Locus 在页面上读到的内容</string>
+    <string name="chat_page_text_label">Al-Musaed 在页面上读到的内容</string>
     <string name="chat_page_private">仅为你保存在这台手机上，并随对话一起删除。不会再次发送给模型。</string>
     <string name="chat_page_not_kept_title">未保存</string>
-    <string name="chat_page_not_kept_message">Locus 没有这个页面的副本。它会保存每个对话最近的页面，但不包括此功能推出之前的、从备份恢复的或复制的对话中的页面。此步骤的详情中仍可看到它读取的内容。</string>
+    <string name="chat_page_not_kept_message">Al-Musaed 没有这个页面的副本。它会保存每个对话最近的页面，但不包括此功能推出之前的、从备份恢复的或复制的对话中的页面。此步骤的详情中仍可看到它读取的内容。</string>
     <string name="chat_page_when">查看于%1$s</string>
     <string name="chat_page_picture">当时的页面</string>
-    <string name="chat_clip_request">Locus 请求</string>
+    <string name="chat_clip_request">Al-Musaed 请求</string>
     <string name="chat_clip_code">代码</string>
-    <string name="chat_clip_error">Locus 错误</string>
+    <string name="chat_clip_error">Al-Musaed 错误</string>
     <string name="chat_clip_link">链接</string>
     <string name="chat_export_untitled">对话</string>
-    <string name="chat_export_dated">%1$s · 从 Locus 导出</string>
-    <string name="chat_export_undated">从 Locus 导出</string>
+    <string name="chat_export_dated">%1$s · 从 Al-Musaed 导出</string>
+    <string name="chat_export_undated">从 Al-Musaed 导出</string>
     <string name="chat_export_speaker">%1$s：</string>
     <string name="chat_export_summarised">之前的消息已在此处总结，以节省空间。</string>
     <string name="chat_export_ran_anyway">你仍然运行了被拦截的调用：%1$s</string>
@@ -1659,13 +1659,13 @@
     <string name="chat_export_receipt">任务回执：%1$s</string>
     <string name="chat_voice_say_tap_to_talk">点按即可说话</string>
     <string name="chat_voice_say_nothing_heard">没有听到声音。点按即可说话</string>
-    <string name="chat_voice_say_note_ack">收到。Locus 会在这一步之后读取。</string>
+    <string name="chat_voice_say_note_ack">收到。Al-Musaed 会在这一步之后读取。</string>
     <string name="chat_voice_say_no_reply">任务已结束，没有可朗读的回复。</string>
     <string name="chat_voice_say_mic_needed">语音模式需要使用麦克风。请允许后点按重试。</string>
-    <string name="chat_voice_say_paused_transient">其他应用正在使用音频，已暂停。结束后 Locus 会继续。</string>
+    <string name="chat_voice_say_paused_transient">其他应用正在使用音频，已暂停。结束后 Al-Musaed 会继续。</string>
     <string name="chat_voice_say_paused_focus">其他应用正在播放音频，已暂停。点按即可继续。</string>
-    <string name="chat_voice_say_paused_background">Locus 在后台时已暂停。点按即可继续。</string>
-    <string name="chat_voice_say_did_not_start">Locus 没有开始处理这条消息。</string>
+    <string name="chat_voice_say_paused_background">Al-Musaed 在后台时已暂停。点按即可继续。</string>
+    <string name="chat_voice_say_did_not_start">Al-Musaed 没有开始处理这条消息。</string>
     <string name="chat_voice_say_needs_screen">%1$s 请查看对话，然后点按再次说话。</string>
     <string name="chat_voice_say_recognizer_busy">其他应用正在使用语音识别。点按重试。</string>
     <string name="chat_voice_say_answering">正在回答</string>
@@ -1678,14 +1678,14 @@
     <string name="chat_voice_say_went_wrong">出了点问题。%1$s</string>
     <string name="chat_voice_say_first_status">正在处理。%1$s。</string>
     <string name="chat_voice_say_status">%1$s。</string>
-    <string name="chat_voice_say_tap_memory">这会更改 Locus 记住的内容，笔记显示在屏幕上，需要你看一下并点按。</string>
+    <string name="chat_voice_say_tap_memory">这会更改 Al-Musaed 记住的内容，笔记显示在屏幕上，需要你看一下并点按。</string>
     <string name="chat_voice_say_tap_reviewer">安全审查器标记了此操作，需要你点按。</string>
     <string name="chat_voice_say_tap_unknown">这需要你点按。</string>
     <string name="chat_voice_say_tap_must_confirm">这看起来像付款或其他必须确认的操作，需要你点按。</string>
-    <string name="chat_voice_say_tap_tainted">Locus 在此任务中读取了外部内容，需要你点按。</string>
+    <string name="chat_voice_say_tap_tainted">Al-Musaed 在此任务中读取了外部内容，需要你点按。</string>
     <string name="chat_voice_say_tap_private_data">此任务读取了你的私人数据，而这会打开一个新地址，需要你点按。</string>
     <string name="chat_voice_say_tap_scope">这超出了任务设定的范围，需要你点按。</string>
-    <string name="chat_voice_say_locus_wants">Locus 想要：%1$s</string>
+    <string name="chat_voice_say_locus_wants">Al-Musaed 想要：%1$s</string>
     <string name="chat_voice_say_helper_wants">%1$s 想要：%2$s</string>
     <string name="chat_voice_say_ask_prompt">%1$s。请说允许或拒绝。</string>
     <string name="chat_voice_say_confirm_prompt">要允许，请说确认。或者说不。</string>
@@ -1714,7 +1714,7 @@
     <string name="chat_voice_say_prefer_offline_note">已要求它只在手机上处理；是否做到取决于该应用。</string>
     <string name="chat_voice_say_online_note">此识别服务可能会把你的语音发送到它自己的服务器。</string>
     <string name="chat_voice_say_blocked_model">此对话的模型无法接收这条消息。</string>
-    <string name="chat_voice_say_blocked_heat">手机过热或处于省电模式，因此 Locus 会在设备端回复前先询问。</string>
+    <string name="chat_voice_say_blocked_heat">手机过热或处于省电模式，因此 Al-Musaed 会在设备端回复前先询问。</string>
     <string name="chat_voice_answer_yes" tools:ignore="Typos">允许 同意 批准 可以 好 好的 是 是的 行 对</string>
     <string name="chat_voice_answer_confirm" tools:ignore="Typos">确认 确定</string>
     <string name="chat_voice_answer_no" tools:ignore="Typos">不 别 拒绝 取消 否 停</string>

@@ -18,9 +18,9 @@
     </plurals>
     <string name="linux_health_two_sentences">%1$s%2$s</string>
     <string name="linux_health_runtime_title">缺少 Linux 运行环境</string>
-    <string name="linux_health_runtime_missing_proot">此 Locus 副本无法运行其 Linux 运行环境（缺少 proot）。请从同一来源重新安装 Locus。</string>
-    <string name="linux_health_runtime_missing_loader">此 Locus 副本无法运行其 Linux 运行环境（缺少 proot 的加载器）。请从同一来源重新安装 Locus。</string>
-    <string name="linux_health_runtime_not_executable">此 Locus 副本无法运行其 Linux 运行环境（proot 无法执行）。请从同一来源重新安装 Locus。</string>
+    <string name="linux_health_runtime_missing_proot">此 Al-Musaed 副本无法运行其 Linux 运行环境（缺少 proot）。请从同一来源重新安装 Al-Musaed。</string>
+    <string name="linux_health_runtime_missing_loader">此 Al-Musaed 副本无法运行其 Linux 运行环境（缺少 proot 的加载器）。请从同一来源重新安装 Al-Musaed。</string>
+    <string name="linux_health_runtime_not_executable">此 Al-Musaed 副本无法运行其 Linux 运行环境（proot 无法执行）。请从同一来源重新安装 Al-Musaed。</string>
     <string name="linux_health_roundtrip_timeout_title">Linux 没有响应</string>
     <string name="linux_health_roundtrip_timeout_detail">测试命令在 %1$d 秒内没有完成。修复会重写 Linux 的设置，不会改动你的软件包。</string>
     <string name="linux_health_roundtrip_failed_title">Linux 无法运行命令</string>
@@ -50,22 +50,22 @@
     <string name="linux_health_storage_ok_title">存储空间充足</string>
     <string name="linux_health_storage_ok_detail">Linux 占用 %1$s；手机剩余 %2$s。</string>
     <string name="linux_health_memory_low_title">手机内存不足</string>
-    <string name="linux_health_memory_low_detail">可用 %1$s。Android 可能会停止 Linux 程序，尤其是在 Locus 处于后台时。</string>
+    <string name="linux_health_memory_low_detail">可用 %1$s。Android 可能会停止 Linux 程序，尤其是在 Al-Musaed 处于后台时。</string>
     <string name="linux_health_memory_ok_title">内存充足</string>
     <string name="linux_health_memory_ok_detail">可用 %1$s（共 %2$s）；Linux 程序占用 %3$s。</string>
     <string name="linux_health_phantom_off_title">后台限制已关闭</string>
     <string name="linux_health_phantom_off_detail">子进程限制已关闭，因此 Android 不会因此停止 Linux。</string>
     <string name="linux_health_phantom_warning_title">Android 可能会在后台停止 Linux</string>
     <plurals name="linux_health_phantom_warning_detail">
-        <item quantity="other">Android 12 及以上版本会停止应用的额外进程（Locus 现在有 %1$d 个在运行）。你可以关闭此限制。</item>
+        <item quantity="other">Android 12 及以上版本会停止应用的额外进程（Al-Musaed 现在有 %1$d 个在运行）。你可以关闭此限制。</item>
     </plurals>
-    <string name="linux_health_phantom_killed_command">Locus 在后台时，Android 停止了一个命令。</string>
-    <string name="linux_health_phantom_killed_service">Locus 在后台时，Android 停止了服务 %1$s。</string>
-    <string name="linux_health_phantom_killed_terminal">Locus 在后台时，Android 停止了一个终端。</string>
-    <string name="linux_health_phantom_killed_other">Locus 在后台时，Android 停止了 %1$s。</string>
+    <string name="linux_health_phantom_killed_command">Al-Musaed 在后台时，Android 停止了一个命令。</string>
+    <string name="linux_health_phantom_killed_service">Al-Musaed 在后台时，Android 停止了服务 %1$s。</string>
+    <string name="linux_health_phantom_killed_terminal">Al-Musaed 在后台时，Android 停止了一个终端。</string>
+    <string name="linux_health_phantom_killed_other">Al-Musaed 在后台时，Android 停止了 %1$s。</string>
     <string name="linux_health_phantom_on_title">后台限制已开启</string>
-    <string name="linux_health_phantom_on_detail">Locus 处于后台时，Android 12 及以上版本可能会停止 Linux 程序。</string>
-    <string name="linux_health_phantom_on_detail_unknown">Locus 处于后台时，Android 12 及以上版本可能会停止 Linux 程序（此手机不允许 Locus 查看该设置）。</string>
+    <string name="linux_health_phantom_on_detail">Al-Musaed 处于后台时，Android 12 及以上版本可能会停止 Linux 程序。</string>
+    <string name="linux_health_phantom_on_detail_unknown">Al-Musaed 处于后台时，Android 12 及以上版本可能会停止 Linux 程序（此手机不允许 Al-Musaed 查看该设置）。</string>
     <string name="linux_health_dns_config_title">未设置 DNS 服务器</string>
     <string name="linux_health_dns_config_detail">Linux 的 /etc/resolv.conf 没有指定域名服务器，因此无法连接互联网。</string>
     <string name="linux_health_network_dns_title">Linux 无法解析域名</string>
@@ -83,9 +83,9 @@
     <string name="linux_health_service_crashed_title">“%1$s”已崩溃</string>
     <string name="linux_health_service_crashed_detail">它以%1$s退出。日志中可能有原因；可以让智能体查看。</string>
     <string name="linux_health_service_killed_title">Android 停止了“%1$s”</string>
-    <string name="linux_health_service_killed_detail">它在 Locus 处于后台时被终止（幽灵进程限制）。</string>
+    <string name="linux_health_service_killed_detail">它在 Al-Musaed 处于后台时被终止（幽灵进程限制）。</string>
     <string name="linux_health_service_not_running_title">“%1$s”未在运行</string>
-    <string name="linux_health_service_not_running_detail">它设置为在 Locus 打开时启动，但没有在运行。请启动它，或在“服务”下关闭“Locus 打开时启动”。</string>
+    <string name="linux_health_service_not_running_detail">它设置为在 Al-Musaed 打开时启动，但没有在运行。请启动它，或在“服务”下关闭“Al-Musaed 打开时启动”。</string>
 
     <string name="linux_exit_error">错误</string>
     <string name="linux_exit_signal">信号 %1$d</string>
@@ -104,7 +104,7 @@
     <string name="linux_kill_what_terminal">一个终端</string>
 
     <!-- Errors Linux throws that screens show (EngineTextError); the exception keeps the English for the model and logs -->
-    <string name="linux_error_not_installed">Locus 的 Linux 系统尚未安装。请在 首页 → 文件 → Linux 中安装。</string>
+    <string name="linux_error_not_installed">Al-Musaed 的 Linux 系统尚未安装。请在 首页 → 文件 → Linux 中安装。</string>
     <string name="linux_error_not_installed_short">Linux 尚未安装。</string>
     <string name="linux_error_still_installing">Linux 仍在安装中。</string>
     <string name="linux_error_unsupported_cpu">不支持的处理器：%1$s</string>

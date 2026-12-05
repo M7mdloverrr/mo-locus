@@ -548,12 +548,12 @@
     <string name="designsystem_suggestion_spoken">建议：%1$s</string>
     <string name="designsystem_setup_card_dismiss">忽略：%1$s</string>
     <string name="designsystem_network_gate_title">允许访问本地网络？</string>
-    <string name="designsystem_network_gate_message">%1$s 位于你的本地网络。在应用连接到运行 Ollama 的电脑、SSH 主机或家用服务器等设备之前，Android 会先询问，并将其列为“附近的设备”。Locus 仅用它访问你添加的地址。</string>
+    <string name="designsystem_network_gate_message">%1$s 位于你的本地网络。在应用连接到运行 Ollama 的电脑、SSH 主机或家用服务器等设备之前，Android 会先询问，并将其列为“附近的设备”。Al-Musaed 仅用它访问你添加的地址。</string>
     <string name="designsystem_network_gate_this_address">此地址</string>
-    <string name="designsystem_network_gate_settings_path">Android 设置 → 应用 → Locus → 权限</string>
+    <string name="designsystem_network_gate_settings_path">Android 设置 → 应用 → Al-Musaed → 权限</string>
     <string name="designsystem_network_gate_hint">如果 Android 没有询问，请在以下位置允许：</string>
     <string name="designsystem_network_gate_continue">继续</string>
-    <string name="designsystem_network_note">它位于你的本地网络。Locus 需要 Android 的“附近的设备”权限才能访问。</string>
+    <string name="designsystem_network_note">它位于你的本地网络。Al-Musaed 需要 Android 的“附近的设备”权限才能访问。</string>
     <string name="designsystem_network_note_allow">允许访问</string>
     <string name="designsystem_switch_updating">%1$s，正在更新</string>
     <plurals name="designsystem_meter_percent">
@@ -731,7 +731,7 @@
     <string name="designsystem_approval_reason_connector_write">此操作会更改 %1$s 中的数据。</string>
     <string name="designsystem_approval_reason_connected_move_out">此操作会把 %1$s 移出已连接的文件夹 %2$s，也就是从那里删除它。从已连接的文件夹中删除时总会先询问。</string>
     <string name="designsystem_approval_reason_connected_replace">此操作可能会替换已连接文件夹中的 %1$s。从已连接的文件夹中删除时总会先询问。</string>
-    <string name="designsystem_approval_reason_connected_delete">此操作会从已连接的文件夹 %2$s 中删除 %1$s（Locus 的回收站中会保留一份副本）。从已连接的文件夹中删除时总会先询问。</string>
+    <string name="designsystem_approval_reason_connected_delete">此操作会从已连接的文件夹 %2$s 中删除 %1$s（Al-Musaed 的回收站中会保留一份副本）。从已连接的文件夹中删除时总会先询问。</string>
     <string name="designsystem_approval_reason_email_send">从智能体的邮箱向 %1$s 发送一封真实的邮件。</string>
     <string name="designsystem_approval_reason_cloudflare_publish">此操作会把文件夹发布到公开的 workers.dev 地址，并替换该网站之前的任何版本。</string>
     <string name="designsystem_approval_reason_netlify_production">此操作会替换 Netlify 上的线上网站。</string>

@@ -182,7 +182,7 @@ class EmailFormTest {
 
     @Test
     fun `one-line values with URL-encoded passwords survive the form`() {
-        val a = roundTrip("smtps://me@x.org:p%40ss%3Aw%2Frd%25%20x@smtp.x.org:465 imaps://imap.x.org:993 Al-Musaed Agent")
+        val a = roundTrip("smtps://me@x.org:p%40ss%3Aw%2Frd%25%20x@smtp.x.org:465 imaps://imap.x.org:993 Locus Agent")
         assertEquals("p@ss:w/rd% x", a.password)
         // Unencoded @ and : also parse (the host starts after the last @).
         assertEquals("p@ss:w+rd x%", roundTrip("smtps://me@x.org:p@ss:w+rd%20x%25@smtp.x.org:465").password)
@@ -226,10 +226,10 @@ class EmailFormTest {
 
     @Test
     fun `the form never holds a saved password, and the name and address come back`() {
-        val a = EmailConfig.parse("smtps://agent@gmail.com:abcdefghijklmnop@smtp.gmail.com:465 imaps://imap.gmail.com:993 Al-Musaed Agent")
+        val a = EmailConfig.parse("smtps://agent@gmail.com:abcdefghijklmnop@smtp.gmail.com:465 imaps://imap.gmail.com:993 Locus Agent")
         val f = EmailForm.of(a)
         assertEquals("", f.password)
-        assertEquals("Al-Musaed Agent", f.name)
+        assertEquals("Locus Agent", f.name)
         assertEquals("agent@gmail.com", f.address)
         assertTrue(f.usesPreset)
         assertFalse("abcdefghijklmnop" in f.toString())
