@@ -52,7 +52,7 @@ class McpFirstTest {
     fun `a registry without them keeps the rest in order`() {
         val registry = ToolRegistry(tools)
         val trimmed = registry.without(McpFirst.leftOut(setOf("github")))
-        assertEquals(registry.specs.filterNot { it.name.startsWith("github_") }, trimmed.specs)
+        assertEquals(registry.specs.filterNot { it.name.startsWith("github_") && it.name !in McpFirst.alwaysKept }, trimmed.specs)
         assertTrue(registry.without(emptySet()) === registry)
         assertTrue(registry.without(setOf("not_a_tool")) === registry)
         assertEquals(null, trimmed["github_repos"])

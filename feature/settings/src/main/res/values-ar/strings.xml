@@ -1549,7 +1549,7 @@
     <string name="settings_storage_budget_title">ميزانية تخزين النماذج: %1$d جيجابايت</string>
     <string name="settings_storage_budget_note">أقصى مساحة يمكن أن تشغلها النماذج المحمّلة والمستوردة على الجهاز. يُرفض أي تنزيل يتجاوزها. اضبطها من 1 إلى 40 جيجابايت.</string>
     <string name="settings_storage_budget_used">تستخدم النماذج %1$s من %2$d جيجابايت</string>
-    <string name="settings_storage_budget_description">تستخدم النماذج %1$d%% من الميزانية</string>
+    <string name="settings_storage_budget_description">تستخدم النماذج %1$s من الميزانية</string>
     <string name="settings_theme_title">السمة</string>
     <string name="settings_theme_mode_section">فاتح أو داكن</string>
     <string name="settings_theme_palette_section">اللون الرئيسي</string>
