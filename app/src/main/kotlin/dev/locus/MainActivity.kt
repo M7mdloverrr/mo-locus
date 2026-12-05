@@ -92,6 +92,31 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) intent?.let { shareIntents.tryEmit(it) }
     }
 
+    override fun onResume() {
+        super.onResume()
+        askToRunInBackground()
+    }
+
+    /**
+     * Background work (long tasks, publishing) must survive the screen turning off: ask once for the
+     * system's "always allow in background" exemption, which stops Doze and the OEM battery manager from
+     * pausing or killing the foreground agent service. The system dialog is shown once; the choice stands.
+     */
+    @android.annotation.SuppressLint("BatteryLife")
+    private fun askToRunInBackground() {
+        val prefs = getSharedPreferences("zoor_background", MODE_PRIVATE)
+        if (prefs.getBoolean("asked", false)) return
+        val power = getSystemService(android.os.PowerManager::class.java) ?: return
+        if (power.isIgnoringBatteryOptimizations(packageName)) { prefs.edit().putBoolean("asked", true).apply(); return }
+        prefs.edit().putBoolean("asked", true).apply()
+        runCatching {
+            startActivity(
+                Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                    .setData(android.net.Uri.parse("package:$packageName")),
+            )
+        }
+    }
+
     /** Shares and notification taps that arrive while Locus is already open come through here. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

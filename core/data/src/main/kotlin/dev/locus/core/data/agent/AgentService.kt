@@ -52,6 +52,25 @@ class AgentService : LifecycleService() {
     /** The lock's settings as last read; the defaults (off, nothing locked) until they load. */
     private val lock: AppLockSettings get() = appLock.status.value?.settings ?: AppLockSettings()
 
+    /** Held while a task runs so the CPU keeps going with the screen off; released when the last task ends. */
+    private var wakeLock: android.os.PowerManager.WakeLock? = null
+
+    private fun holdWake() {
+        val lock = wakeLock ?: getSystemService(android.os.PowerManager::class.java)
+            ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "zoor:agent")?.also { it.setReferenceCounted(false); wakeLock = it }
+        // Time-boxed (2 h) as a safety net; refreshed on every state change while a task is active.
+        runCatching { lock?.acquire(2 * 60 * 60 * 1000L) }
+    }
+
+    private fun releaseWake() {
+        runCatching { wakeLock?.takeIf { it.isHeld }?.release() }
+    }
+
+    override fun onDestroy() {
+        releaseWake()
+        super.onDestroy()
+    }
+
     override fun onCreate() {
         super.onCreate()
         ensureChannels(this)
@@ -95,12 +114,14 @@ class AgentService : LifecycleService() {
     /** While the app is on screen the approval and question cards are shown there, so no notification is posted. */
     private fun refreshNotifications(appVisible: Boolean) {
         if (runner.activeCount == 0) {
+            releaseWake()
             NotificationManagerCompat.from(this).cancel(APPROVAL_NOTIFICATION_ID)
             NotificationManagerCompat.from(this).cancel(QUESTION_NOTIFICATION_ID)
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
             return
         }
+        holdWake()
         val manager = NotificationManagerCompat.from(this)
         if (!manager.areNotificationsEnabled()) return
         @Suppress("MissingPermission")

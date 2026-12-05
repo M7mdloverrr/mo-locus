@@ -64,7 +64,7 @@ class LocalizedFormatsTest {
     @Config(qualifiers = "es")
     fun `in Spanish`() {
         val md = plain(export())
-        assertTrue(md.startsWith("# Fibonacci\n\n_31 de octubre de 2026, 12:00 · exportado desde Zoor-AI_\n"), md)
+        assertTrue(md.startsWith("# Fibonacci\n\n_31 de octubre de 2026, 12:00 · exportado desde Zoor AI_\n"), md)
         assertTrue("**Tú:**\n\nWrite fib\n\nAdjuntos: `notes.txt`" in md, md)
         assertTrue("**Zoor AI:**\n\n- ${ran()}\n- Escribir en la página (no se ejecutó)\n\nHere it is." in md, md)
         assertFalse("Ran " in md || "You:" in md || "Attached" in md, md)
@@ -79,7 +79,7 @@ class LocalizedFormatsTest {
     @Config(qualifiers = "pt")
     fun `in Portuguese`() {
         val md = plain(export())
-        assertTrue(md.startsWith("# Fibonacci\n\n_31 de outubro de 2026 às 12:00 · exportado do Zoor-AI_\n"), md)
+        assertTrue(md.startsWith("# Fibonacci\n\n_31 de outubro de 2026 às 12:00 · exportado do Zoor AI_\n"), md)
         assertTrue("**Você:**\n\nWrite fib\n\nAnexos: `notes.txt`" in md, md)
         assertTrue("- Digitar na página (não executado)" in md, md)
         assertEquals("US$ 2,06", plain(estimateLabel(context.resources, 2.06)))
