@@ -64,7 +64,7 @@ enum class ToolCapability {
             classify(LOCAL, "write_file", "edit_file", "multi_edit", "move_path", "copy_path", "delete_path", "make_directory")
             // Web and open data. fetch_url with another method than GET is a network write.
             classify(READ, "web_search", "web_read", "weather", "wikipedia")
-            classify(OUTWARD, "fetch_url", "generate_image")
+            classify(OUTWARD, "fetch_url")
             // Browser: looking and navigating vs acting on a page (clicks and typing can submit forms).
             classify(READ, "browser_open", "browser_snapshot", "browser_read", "browser_scroll", "browser_back", "browser_wait", "browser_tabs", "browser_logs", "browser_ask_user")
             classify(LOCAL, "browser_save")
