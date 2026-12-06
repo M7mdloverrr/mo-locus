@@ -74,7 +74,7 @@ object SkillScope {
         listOf("list_files", "read_file", "search_files", "find_files", "code_outline", "project_info", "git_inspect", "send_file", "view_image", "knowledge_search").forEach { put(it, "files.read") }
         listOf("write_file", "edit_file", "multi_edit", "move_path", "copy_path", "delete_path", "make_directory", "git_commit", "knowledge_add").forEach { put(it, "files.write") }
         listOf("run_command").forEach { put(it, "linux") }
-        listOf("web_search", "web_read", "fetch_url", "wikipedia", "weather").forEach { put(it, "web") }
+        listOf("web_search", "web_read", "fetch_url", "wikipedia", "weather", "generate_image").forEach { put(it, "web") }
         listOf("mcp_call", "mcp_list_tools").forEach { put(it, "mcp") }
         put("connector_call", "connectors")
         listOf("skill_create", "connector_create", SubagentTools.CREATE, dev.locus.core.model.ProviderDrafts.TOOL).forEach { put(it, "library") }
