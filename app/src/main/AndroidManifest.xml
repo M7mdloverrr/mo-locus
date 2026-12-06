@@ -20,6 +20,7 @@
         android:protectionLevel="dangerous" />
 
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:name=".LocusApplication"
         android:allowBackup="false"
