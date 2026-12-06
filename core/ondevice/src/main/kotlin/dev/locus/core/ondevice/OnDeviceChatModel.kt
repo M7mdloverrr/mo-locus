@@ -260,7 +260,7 @@ class OnDeviceEngines @Inject constructor(
         refuseGpuIfForcedOff(accelerator)
         // Zoor AI: CPU is the default. GPU closed the app on the S26 Ultra test, so it only runs when a
         // file named gpu-allowed is in the app's files directory (never created by the app).
-        if (accelerator == Accelerator.GPU && !java.io.File(context.filesDir, "gpu-allowed").exists()) {
+        if (accelerator == Accelerator.GPU && !GPU_DEFAULT_ON && !java.io.File(context.filesDir, "gpu-allowed").exists()) {
             throw IllegalStateException("GPU is off by default in Zoor AI")
         }
         if (accelerator == Accelerator.GPU && gpuBlockedFile().exists()) {
@@ -434,6 +434,8 @@ class OnDeviceEngines @Inject constructor(
         const val TAG = "LocusOnDevice"
         const val MAX_TOKENS = ON_DEVICE_CONTEXT_TOKENS
         const val FORCE_CPU_FILE = "force-cpu"
+        /** Zoor AI GPU test build: GPU is tried first; the crash guard turns it off after one native crash. */
+        const val GPU_DEFAULT_ON = true
         /** llama.cpp's prompt batch: its default, a fair trade between prefill speed and compute-buffer memory. */
         const val LLAMA_BATCH = 512
         const val BENCH_PREFILL = 256
