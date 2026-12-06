@@ -472,7 +472,6 @@
     <string name="ui_workflow_tool_make_folders">Ordner anlegen</string>
     <string name="ui_workflow_tool_search_files">Dateien durchsuchen</string>
     <string name="ui_workflow_tool_send_files">dir Dateien senden</string>
-    <string name="ui_workflow_tool_generate_images">Bilder erstellen</string>
     <string name="ui_workflow_tool_run_commands">Befehle ausführen</string>
     <string name="ui_workflow_tool_search_web">im Web suchen</string>
     <string name="ui_workflow_tool_read_web">Webseiten lesen</string>

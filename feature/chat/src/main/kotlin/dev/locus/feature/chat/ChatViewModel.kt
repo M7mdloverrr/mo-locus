@@ -1542,13 +1542,6 @@ internal fun turnItems(turn: List<Message>, results: Map<String, Part.ToolResult
                         if (parsed != null && result != null && !result.isError) sent += ChatItem.SentFile(key, parsed.first, parsed.second)
                         else add(ChatItem.ToolCall(key, call.name, call.argumentsJson, result))
                     }
-                    dev.locus.core.agent.tools.GenerateImage.NAME -> {
-                        val result = results[call.id]
-                        val path = dev.locus.core.agent.tools.GenerateImage.parsePath(call.argumentsJson)
-                        // The step stays in the steps card; the picture joins the end of the turn as a file card.
-                        add(ChatItem.ToolCall(key, call.name, call.argumentsJson, result))
-                        if (path != null && result != null && !result.isError) sent += ChatItem.SentFile("$key:image", path, null)
-                    }
                     else -> {
                         val item = ChatItem.ToolCall(key, call.name, call.argumentsJson, results[call.id])
                         add(verificationOf(item) ?: item)

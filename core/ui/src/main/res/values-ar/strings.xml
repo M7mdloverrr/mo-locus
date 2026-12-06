@@ -472,7 +472,6 @@
     <string name="ui_workflow_tool_make_folders">إنشاء مجلدات</string>
     <string name="ui_workflow_tool_search_files">البحث في الملفات</string>
     <string name="ui_workflow_tool_send_files">إرسال الملفات إليك</string>
-    <string name="ui_workflow_tool_generate_images">إنشاء الصور</string>
     <string name="ui_workflow_tool_run_commands">تشغيل الأوامر</string>
     <string name="ui_workflow_tool_search_web">البحث في الويب</string>
     <string name="ui_workflow_tool_read_web">قراءة صفحات الويب</string>
