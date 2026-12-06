@@ -210,6 +210,7 @@ fun ChatRoute(
     // Read only inside the live bubble (through the lambda), so deltas don't recompose this screen.
     val streaming = viewModel.streamingText.collectAsStateWithLifecycle()
     val streamingText = remember(streaming) { { streaming.value } }
+    dev.locus.core.ui.StreamHaptics(streamingText)
     val reasoning = viewModel.reasoningText.collectAsStateWithLifecycle()
     val reasoningText = remember(reasoning) { { reasoning.value } }
     val sent by viewModel.sent.collectAsStateWithLifecycle()

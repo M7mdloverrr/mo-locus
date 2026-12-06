@@ -1352,4 +1352,6 @@
     <string name="settings_theme_palette_violet">Violett</string>
     <string name="settings_theme_palette_amber">Bernstein</string>
     <string name="settings_theme_selected">Ausgewählt</string>
+    <string name="settings_extras_haptics_title">Tipp-Vibration</string>
+    <string name="settings_extras_haptics_subtitle">Ein sehr leichtes Ticken, während eine Antwort erscheint. Hier ausschalten.</string>
 </resources>

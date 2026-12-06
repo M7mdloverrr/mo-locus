@@ -1375,4 +1375,6 @@
     <string name="settings_theme_palette_violet">紫罗兰</string>
     <string name="settings_theme_palette_amber">琥珀</string>
     <string name="settings_theme_selected">已选择</string>
+    <string name="settings_extras_haptics_title">输入震动</string>
+    <string name="settings_extras_haptics_subtitle">回复逐字出现时轻微震动。不需要可关闭。</string>
 </resources>

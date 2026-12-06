@@ -1481,4 +1481,6 @@
     <string name="settings_theme_palette_violet">Violeta</string>
     <string name="settings_theme_palette_amber">Âmbar</string>
     <string name="settings_theme_selected">Selecionado</string>
+    <string name="settings_extras_haptics_title">Vibração ao digitar</string>
+    <string name="settings_extras_haptics_subtitle">Um toque bem leve enquanto a resposta é escrita. Desative se não quiser.</string>
 </resources>

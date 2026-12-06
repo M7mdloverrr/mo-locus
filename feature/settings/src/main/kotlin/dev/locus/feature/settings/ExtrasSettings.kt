@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import dev.locus.core.designsystem.CardGroup
 import dev.locus.core.designsystem.GroupDivider
@@ -26,6 +27,7 @@ import dev.locus.core.model.ProviderConfig
 import dev.locus.core.designsystem.Insets
 import dev.locus.core.designsystem.RowChevron
 import dev.locus.core.designsystem.SwitchRow
+import dev.locus.core.ui.HapticPrefs
 import dev.locus.core.ui.providerName
 
 /** The helper model and the small chat extras: titles, follow-ups, lessons after tasks, and their prompts. */
@@ -42,6 +44,8 @@ internal fun ExtrasSettings(
 ) {
     var editingHelper by remember { mutableStateOf(false) }
     var editingPrompt by remember { mutableStateOf<HelperPrompt?>(null) }
+    val context = LocalContext.current
+    var haptics by remember { mutableStateOf(HapticPrefs.enabled(context)) }
     val helper = state.providers.firstOrNull { it.config.id == state.helperProviderId }?.config
 
     SettingsPageScaffold(stringResource(R.string.settings_extras_title), onBack) {
@@ -95,6 +99,14 @@ internal fun ExtrasSettings(
                     onCheckedChange = onSetReflect,
                     subtitle = stringResource(R.string.settings_extras_reflect_subtitle),
                     icon = LocusIcons.Note,
+                )
+                GroupDivider(inset = Insets.iconRow)
+                SwitchRow(
+                    title = stringResource(R.string.settings_extras_haptics_title),
+                    checked = haptics,
+                    onCheckedChange = { haptics = it; HapticPrefs.set(context, it) },
+                    subtitle = stringResource(R.string.settings_extras_haptics_subtitle),
+                    icon = LocusIcons.Sparkle,
                 )
             }
         }

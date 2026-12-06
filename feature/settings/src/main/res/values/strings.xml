@@ -1448,4 +1448,6 @@
     <string name="settings_theme_palette_violet">Violet</string>
     <string name="settings_theme_palette_amber">Amber</string>
     <string name="settings_theme_selected">Selected</string>
+    <string name="settings_extras_haptics_title">Typing vibration</string>
+    <string name="settings_extras_haptics_subtitle">A very light tick while a reply types in. Turn it off if you don\'t want it.</string>
 </resources>

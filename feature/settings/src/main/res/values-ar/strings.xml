@@ -1563,4 +1563,6 @@
     <string name="settings_theme_palette_violet">بنفسجي</string>
     <string name="settings_theme_palette_amber">كهرماني</string>
     <string name="settings_theme_selected">محدد</string>
+    <string name="settings_extras_haptics_title">اهتزاز الكتابة</string>
+    <string name="settings_extras_haptics_subtitle">اهتزاز خفيف جداً وقت ما يكتب الرد. طفّيه إذا ما بدك ياه.</string>
 </resources>
