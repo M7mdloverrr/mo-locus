@@ -39,7 +39,7 @@ mcp = "0.16.0"
 sshlib = "0.6.6"
 # Apache MINA SSHD (Apache-2.0), test-only: the benchmark's fixture SSH server. 2.20.1 is the newest stable release (2026-10-15); 3.0.0-M7 is a milestone.
 sshd = "2.20.1"
-litertlm = "0.16.0"
+litertlm = "0.19.1"
 javascriptengine = "1.1.1"
 concurrentFutures = "1.3.0"
 # Jetpack Glance for the home-screen widget: 1.2.0 is the newest stable on Google Maven (2026-08-26);
