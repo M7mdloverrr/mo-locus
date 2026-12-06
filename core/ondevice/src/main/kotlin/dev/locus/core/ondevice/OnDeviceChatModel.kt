@@ -264,7 +264,7 @@ class OnDeviceEngines @Inject constructor(
             throw IllegalStateException("GPU is off by default in Zoor AI")
         }
         if (accelerator == Accelerator.GPU && gpuBlockedFile().exists()) {
-            throw IllegalStateException("GPU skipped: it closed the app the last time it was used")
+            throw IllegalStateException("GPU skipped, it closed the app last time: " + runCatching { gpuBlockedFile().readText() }.getOrDefault("unknown"))
         }
         writeMarker("load", accelerator, path)
         try {
@@ -414,7 +414,7 @@ class OnDeviceEngines @Inject constructor(
         val exit = lastExitDescription()
         android.util.Log.w(TAG, "last on-device session ended the app: '$stale' (Android: $exit)")
         if (stale.contains(" GPU ")) {
-            runCatching { gpuBlockedFile().writeText(stale) }
+            runCatching { gpuBlockedFile().writeText("$stale (Android: $exit)") }
             return
         }
         throw LlmException(
