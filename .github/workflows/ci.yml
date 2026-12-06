@@ -151,26 +151,7 @@ jobs:
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
           restore-keys: robolectric-
 
-      # Zoor AI: sign release builds with one stable key kept in repo secrets, so each build installs
-      # over the last one. Without the secrets the build falls back to the runner's debug key.
-      - name: Release signing key
-        if: matrix.name == 'release-r8'
-        env:
-          KS_B64: ${{ secrets.ZOOR_KEYSTORE_B64 }}
-          KS_PASS: ${{ secrets.ZOOR_KEYSTORE_PASSWORD }}
-        run: |
-          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zoor.p12"
-            echo "LOCUS_KEYSTORE_FILE=$RUNNER_TEMP/zoor.p12" >> "$GITHUB_ENV"
-            echo "LOCUS_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
-            echo "LOCUS_KEY_ALIAS=zoor" >> "$GITHUB_ENV"
-          else
-            echo "::warning::No signing secrets, using the debug key."
-          fi
-
       - name: Gradle
-        env:
-          ZOOR_BUILD_NUMBER: ${{ github.run_number }}
         run: ./gradlew ${{ matrix.tasks }}
 
       - if: matrix.artifact

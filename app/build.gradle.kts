@@ -13,6 +13,8 @@ plugins {
 // 32-bit device. Digits 1 and 2 are kept for armeabi-v7a and x86 should they ever ship.
 val abiDigits = mapOf("arm64-v8a" to 3, "x86_64" to 4)
 val ciVersionOffset = 100
+val epoch2025Ms = 1_735_689_600_000L
+val msPerMinute = 60_000L
 
 android {
     namespace = "dev.locus"
@@ -162,9 +164,10 @@ tasks.withType<Test>().configureEach {
 // `10 * %c + 3` and `10 * %c + 4` (docs/FDROID.md); the release workflow names the APKs by ABI.
 androidComponents {
     onVariants { variant ->
-        // CI sets ZOOR_BUILD_NUMBER (the run number), so every build outranks the one before it.
-        val ciBuild = System.getenv("ZOOR_BUILD_NUMBER")?.toIntOrNull()
-        val base = if (ciBuild != null) ciVersionOffset + ciBuild else checkNotNull(android.defaultConfig.versionCode)
+        // Zoor AI: CI builds count up on their own. Minutes since 2025-01-01 UTC, plus an offset above the
+        // old fixed code, so every build outranks the one before it (a local build keeps the fixed code).
+        val minutesSince2025 = ((System.currentTimeMillis() - epoch2025Ms) / msPerMinute).toInt()
+        val base = if (System.getenv("CI") == "true") ciVersionOffset + minutesSince2025 else checkNotNull(android.defaultConfig.versionCode)
         variant.outputs.forEach { output ->
             val abi = output.filters.find { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier
             val digit = checkNotNull(abiDigits[abi]) { "No version code digit for ABI $abi" }
