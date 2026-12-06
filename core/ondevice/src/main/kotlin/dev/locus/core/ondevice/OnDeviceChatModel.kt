@@ -258,6 +258,11 @@ class OnDeviceEngines @Inject constructor(
     /** A fully initialised engine on [accelerator], or an exception with nothing left allocated. */
     private fun createEngine(path: String, accelerator: Accelerator, threads: Int?): Engine {
         refuseGpuIfForcedOff(accelerator)
+        // Zoor AI: CPU is the default. GPU closed the app on the S26 Ultra test, so it only runs when a
+        // file named gpu-allowed is in the app's files directory (never created by the app).
+        if (accelerator == Accelerator.GPU && !java.io.File(context.filesDir, "gpu-allowed").exists()) {
+            throw IllegalStateException("GPU is off by default in Zoor AI")
+        }
         if (accelerator == Accelerator.GPU && gpuBlockedFile().exists()) {
             throw IllegalStateException("GPU skipped: it closed the app the last time it was used")
         }
@@ -413,8 +418,8 @@ class OnDeviceEngines @Inject constructor(
             return
         }
         throw LlmException(
-            "Zoor AI was closed while running $modelName on the CPU (Android: $exit). " +
-                "This model is probably too big for this phone's free memory. Close other apps, or pick a smaller model in Settings → Models, then try again.",
+            "Zoor AI was closed while running $modelName on the CPU (Android: $exit; last step: $stale). " +
+                "This model is probably too big for this phone's free memory. Close other apps, or pick the smaller Gemma 4 E2B in Settings → Models, then try again.",
         )
     }
 
