@@ -1,5 +1,6 @@
 package dev.locus.core.ui
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Build
 import android.os.SystemClock
@@ -45,6 +46,7 @@ private fun tickEffect(): VibrationEffect =
  * taps, and nothing happens once the text stops. Reads [text] only inside a snapshot flow, so it never
  * recomposes the screen. Without a vibrator it falls back to Compose's own haptic.
  */
+@SuppressLint("MissingPermission") // VIBRATE is declared in the app's manifest.
 @Composable
 fun StreamHaptics(text: () -> String) {
     val context = LocalContext.current
