@@ -211,9 +211,13 @@ class OnDeviceEngines @Inject constructor(
         // A CPU engine is created with its thread count, so a change of light mode means loading it again.
         val current = loaded?.takeIf { it.modelId == modelId && (it.backend == Accelerator.GPU || it.threads == threads) } ?: load(modelId, threads)
         tracker.busy(true)
+        // Crash guard: if the process dies in native code during this turn, this marker survives and the
+        // next load knows the backend (and the model) it died on.
+        writeMarker("run", current.backend, modelId)
         try {
             block(current.engine, current.backend)
         } finally {
+            clearMarker()
             tracker.busy(false)
         }
     }
@@ -224,6 +228,7 @@ class OnDeviceEngines @Inject constructor(
         val model = models.model(modelId) ?: throw LlmException("Unknown on-device model $modelId.")
         if (!models.isReady(modelId)) throw LlmException("${model.name} isn't downloaded yet. Download it in Settings → Models.")
         closeLoaded()
+        handleStaleMarker(model.name)
         val ramWarning = models.ramCheck(modelId)?.let { MemoryGate.warning(model.name, it) }
         if (ramWarning != null) android.util.Log.w(TAG, "loading $modelId: $ramWarning")
         tracker.loading(modelId)
@@ -253,6 +258,18 @@ class OnDeviceEngines @Inject constructor(
     /** A fully initialised engine on [accelerator], or an exception with nothing left allocated. */
     private fun createEngine(path: String, accelerator: Accelerator, threads: Int?): Engine {
         refuseGpuIfForcedOff(accelerator)
+        if (accelerator == Accelerator.GPU && gpuBlockedFile().exists()) {
+            throw IllegalStateException("GPU skipped: it closed the app the last time it was used")
+        }
+        writeMarker("load", accelerator, path)
+        try {
+            return createEngineGuarded(path, accelerator, threads)
+        } finally {
+            clearMarker()
+        }
+    }
+
+    private fun createEngineGuarded(path: String, accelerator: Accelerator, threads: Int?): Engine {
         // The vision encoder is loaded on demand, so declaring it costs nothing until a photo is sent.
         val config = EngineConfig(
             modelPath = path,
@@ -352,6 +369,53 @@ class OnDeviceEngines @Inject constructor(
         if (debuggable && java.io.File(context.filesDir, FORCE_CPU_FILE).exists()) {
             throw IllegalStateException("GPU turned off for testing ($FORCE_CPU_FILE)")
         }
+    }
+
+    private fun markerFile() = java.io.File(context.filesDir, "ondevice-active")
+    private fun gpuBlockedFile() = java.io.File(context.filesDir, "gpu-blocked")
+
+    private fun writeMarker(kind: String, accelerator: Accelerator, what: String) {
+        runCatching { markerFile().writeText("$kind ${accelerator.name} $what") }
+    }
+
+    private fun clearMarker() {
+        runCatching { markerFile().delete() }
+    }
+
+    /** Why Android last ended this app's process, from the system's own record (API 30+). */
+    private fun lastExitDescription(): String = runCatching {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return@runCatching "unknown"
+        val am = context.getSystemService(android.app.ActivityManager::class.java)
+        val info = am.getHistoricalProcessExitReasons(context.packageName, 0, 1).firstOrNull() ?: return@runCatching "unknown"
+        val reason = when (info.reason) {
+            android.app.ApplicationExitInfo.REASON_CRASH_NATIVE -> "native crash"
+            android.app.ApplicationExitInfo.REASON_CRASH -> "crash"
+            android.app.ApplicationExitInfo.REASON_LOW_MEMORY -> "low memory"
+            android.app.ApplicationExitInfo.REASON_SIGNALED -> "killed by signal"
+            android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE -> "too many resources"
+            else -> "reason ${info.reason}"
+        }
+        "$reason${info.description?.let { ": $it" } ?: ""}"
+    }.getOrDefault("unknown")
+
+    /**
+     * A marker still on disk means the process died inside the engine last time. If it was on the GPU, GPU is
+     * switched off from now on (the CPU engine loads instead). If it was already on the CPU, the model
+     * most likely doesn't fit this phone's memory: the user gets that as an error in the chat, once.
+     */
+    private fun handleStaleMarker(modelName: String) {
+        val stale = runCatching { markerFile().takeIf { it.exists() }?.readText() }.getOrNull() ?: return
+        clearMarker()
+        val exit = lastExitDescription()
+        android.util.Log.w(TAG, "last on-device session ended the app: '$stale' (Android: $exit)")
+        if (stale.contains(" GPU ")) {
+            runCatching { gpuBlockedFile().writeText(stale) }
+            return
+        }
+        throw LlmException(
+            "Zoor AI was closed while running $modelName on the CPU (Android: $exit). " +
+                "This model is probably too big for this phone's free memory. Close other apps, or pick a smaller model in Settings → Models, then try again.",
+        )
     }
 
     /** This process's proportional memory, including graphics memory Android attributes to it. */

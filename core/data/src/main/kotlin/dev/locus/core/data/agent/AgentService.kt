@@ -56,10 +56,13 @@ class AgentService : LifecycleService() {
     private var wakeLock: android.os.PowerManager.WakeLock? = null
 
     private fun holdWake() {
-        val lock = wakeLock ?: getSystemService(android.os.PowerManager::class.java)
-            ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "zoor:agent")?.also { it.setReferenceCounted(false); wakeLock = it }
-        // Time-boxed (2 h) as a safety net; refreshed on every state change while a task is active.
-        runCatching { lock?.acquire(WAKE_LOCK_TIMEOUT_MS) }
+        // Never allowed to take the service down: a refused wake lock only means the CPU may sleep.
+        runCatching {
+            val held = wakeLock ?: getSystemService(android.os.PowerManager::class.java)
+                ?.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "zoor:agent")?.also { it.setReferenceCounted(false); wakeLock = it }
+            // Time-boxed (2 h) as a safety net; refreshed on every state change while a task is active.
+            held?.acquire(WAKE_LOCK_TIMEOUT_MS)
+        }
     }
 
     private fun releaseWake() {
