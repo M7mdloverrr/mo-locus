@@ -310,7 +310,13 @@ class OnDeviceEngines @Inject constructor(
     private fun closeLoaded() {
         live?.conversation?.closeQuietly()
         live = null
-        loaded?.engine?.let { runCatching { it.close() } }
+        loaded?.let { l ->
+            // Closing a GPU engine is native code too: a death here would leave no marker, so mark it.
+            writeMarker("close", l.backend, l.modelId)
+            runCatching { l.engine.close() }
+            clearMarker()
+            DiagLog.log("closed ${l.modelId} on ${l.backend}")
+        }
         loaded = null
         llama?.let { LlamaNative.nativeFree(it.handle) }
         llama = null
