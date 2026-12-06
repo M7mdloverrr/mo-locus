@@ -537,6 +537,7 @@
     <string name="ui_workflow_tool_make_folders">make folders</string>
     <string name="ui_workflow_tool_search_files">search files</string>
     <string name="ui_workflow_tool_send_files">send you files</string>
+    <string name="ui_workflow_tool_generate_images">make images</string>
     <string name="ui_workflow_tool_run_commands">run commands</string>
     <string name="ui_workflow_tool_search_web">search the web</string>
     <string name="ui_workflow_tool_read_web">read web pages</string>
