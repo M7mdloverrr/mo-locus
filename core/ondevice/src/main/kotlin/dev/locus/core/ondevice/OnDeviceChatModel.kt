@@ -179,6 +179,7 @@ class OnDeviceEngines @Inject constructor(
     }
 
     private fun loadLlama(model: GgufModel): LoadedLlama {
+        if (GPU_ONLY_BUILD) throw LlmException("This is the GPU-only build: ${model.name} runs on llama.cpp (CPU) and is disabled here. Pick a LiteRT model.")
         if (!gguf.isReady(model.id)) throw LlmException("${model.name}'s file is missing. Delete it in Settings → Models and import it again.")
         // A model bigger than the phone's memory would only get Locus killed mid-load.
         if (gguf.tooLarge(model)) throw LlmException(gguf.ramWarning(model) ?: "${model.name} is too large for this phone.")
@@ -248,7 +249,8 @@ class OnDeviceEngines @Inject constructor(
         // GPU is much faster where the driver supports it; fall back to CPU otherwise. The backend
         // reported is the one the engine was created with, never assumed.
         val result = try {
-            BackendLoader.load { accelerator -> createEngine(path, accelerator, threads) }
+            // GPU-only build: no CPU fallback. A GPU failure is shown as it is.
+            LoadedBackend(createEngine(path, Accelerator.GPU, threads), Accelerator.GPU, gpuFailure = null)
         } catch (e: Throwable) {
             tracker.loadFailed(modelId, BackendLoader.reason(e, 200))
             DiagLog.log("LOAD FAILED $modelId: ${BackendLoader.reason(e, 300)}")
@@ -270,14 +272,6 @@ class OnDeviceEngines @Inject constructor(
     /** A fully initialised engine on [accelerator], or an exception with nothing left allocated. */
     private fun createEngine(path: String, accelerator: Accelerator, threads: Int?): Engine {
         refuseGpuIfForcedOff(accelerator)
-        // Zoor AI: CPU is the default. GPU closed the app on the S26 Ultra test, so it only runs when a
-        // file named gpu-allowed is in the app's files directory (never created by the app).
-        if (accelerator == Accelerator.GPU && !GPU_DEFAULT_ON && !java.io.File(context.filesDir, "gpu-allowed").exists()) {
-            throw IllegalStateException("GPU is off by default in Zoor AI")
-        }
-        if (accelerator == Accelerator.GPU && gpuBlockedFile().exists()) {
-            throw IllegalStateException("GPU skipped: it closed the app the last time it was used")
-        }
         writeMarker("load", accelerator, path)
         try {
             return createEngineGuarded(path, accelerator, threads)
@@ -352,13 +346,14 @@ class OnDeviceEngines @Inject constructor(
             closeLoaded()
             tracker.unloaded()
             val path = models.file(model).path
-            val run = BackendLoader.load { accelerator ->
-                refuseGpuIfForcedOff(accelerator)
+            val run = LoadedBackend(
                 benchmark(
-                    path, backendFor(accelerator), null, null, BENCH_PREFILL, BENCH_DECODE,
+                    path, backendFor(Accelerator.GPU), null, null, BENCH_PREFILL, BENCH_DECODE,
                     context.cacheDir.path, Contents.of(BENCH_PROMPT), null, null, MAX_TOKENS,
-                )
-            }
+                ),
+                Accelerator.GPU,
+                gpuFailure = null,
+            )
             val info = run.engine
             BenchmarkResult(
                 modelId = modelId,
@@ -395,7 +390,6 @@ class OnDeviceEngines @Inject constructor(
     }
 
     private fun markerFile() = java.io.File(context.filesDir, "ondevice-active")
-    private fun gpuBlockedFile() = java.io.File(context.filesDir, "gpu-blocked")
 
     private fun writeMarker(kind: String, accelerator: Accelerator, what: String) {
         DiagLog.log("marker $kind ${accelerator.name} ${what.substringAfterLast('/')}")
@@ -434,8 +428,11 @@ class OnDeviceEngines @Inject constructor(
         android.util.Log.w(TAG, "last on-device session ended the app: '$stale' (Android: $exit)")
         DiagLog.log("STALE MARKER: the app died during '${stale.substringBefore('/')}' (Android: $exit)")
         if (stale.contains(" GPU ")) {
-            runCatching { gpuBlockedFile().writeText(stale) }
-            return
+            // GPU-only build: no switch to CPU. Say what happened; the next try runs on the GPU again.
+            throw LlmException(
+                "Zoor AI was closed while running $modelName on the GPU (Android: $exit; last step: $stale). " +
+                    "There is no CPU fallback in this build. The details are in Settings, Models, Diagnostics. Send that log, then try again.",
+            )
         }
         throw LlmException(
             "Zoor AI was closed while running $modelName on the CPU (Android: $exit; last step: $stale). " +
@@ -454,8 +451,8 @@ class OnDeviceEngines @Inject constructor(
         const val TAG = "LocusOnDevice"
         const val MAX_TOKENS = ON_DEVICE_CONTEXT_TOKENS
         const val FORCE_CPU_FILE = "force-cpu"
-        /** Zoor AI GPU test build: GPU is tried first; the crash guard turns it off after one native crash. */
-        const val GPU_DEFAULT_ON = true
+        /** Zoor AI GPU-only test build: no CPU engine anywhere. */
+        const val GPU_ONLY_BUILD = true
         /** llama.cpp's prompt batch: its default, a fair trade between prefill speed and compute-buffer memory. */
         const val LLAMA_BATCH = 512
         const val BENCH_PREFILL = 256
