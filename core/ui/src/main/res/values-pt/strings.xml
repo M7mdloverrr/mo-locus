@@ -474,6 +474,7 @@
     <string name="ui_workflow_tool_make_folders">criar pastas</string>
     <string name="ui_workflow_tool_search_files">pesquisar arquivos</string>
     <string name="ui_workflow_tool_send_files">enviar arquivos para você</string>
+    <string name="ui_workflow_tool_generate_images">criar imagens</string>
     <string name="ui_workflow_tool_run_commands">executar comandos</string>
     <string name="ui_workflow_tool_search_web">pesquisar na web</string>
     <string name="ui_workflow_tool_read_web">ler páginas da web</string>

@@ -35,6 +35,7 @@ internal fun workflowToolNameRes(name: String): Int? = when (name) {
     "make_directory" -> R.string.ui_workflow_tool_make_folders
     "search_files", "find_files" -> R.string.ui_workflow_tool_search_files
     "send_file" -> R.string.ui_workflow_tool_send_files
+    "generate_image" -> R.string.ui_workflow_tool_generate_images
     "run_command" -> R.string.ui_workflow_tool_run_commands
     "web_search" -> R.string.ui_workflow_tool_search_web
     "web_read", "fetch_url" -> R.string.ui_workflow_tool_read_web
