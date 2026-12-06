@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -31,10 +33,11 @@ private const val MIN_GAP_MS = 140L
 fun StreamHaptics(text: () -> String) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
+    val current by rememberUpdatedState(text)
     LaunchedEffect(Unit) {
         var last = 0L
         var length = 0
-        snapshotFlow { text().length }.collect { n ->
+        snapshotFlow { current().length }.collect { n ->
             val now = SystemClock.elapsedRealtime()
             if (n > length && now - last >= MIN_GAP_MS && HapticPrefs.enabled(context)) {
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
