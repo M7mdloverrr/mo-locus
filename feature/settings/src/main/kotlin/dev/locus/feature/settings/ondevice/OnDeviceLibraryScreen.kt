@@ -147,6 +147,7 @@ internal fun OnDeviceLibrary(state: LibraryUiState, nav: OnDeviceNavigation, act
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Spacing.xxl),
         ) {
+            item { DiagnosticsCard() }
             if (state.import !is GgufImport.Idle) {
                 item { SectionLabel(stringResource(R.string.settings_ondevice_library_importing)) }
                 item { ImportProgress(state.import, actions) }

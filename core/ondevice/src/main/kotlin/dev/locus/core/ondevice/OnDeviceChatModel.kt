@@ -87,6 +87,11 @@ class OnDeviceEngines @Inject constructor(
     val conditions: DeviceConditions,
     private val gguf: GgufModels,
 ) {
+    init {
+        DiagLog.init(context)
+        DiagLog.logExits(context)
+    }
+
     private val lock = Mutex()
     private var loaded: LoadedEngine? = null
 
@@ -216,7 +221,11 @@ class OnDeviceEngines @Inject constructor(
         writeMarker("run", current.backend, modelId)
         try {
             block(current.engine, current.backend)
+        } catch (e: Throwable) {
+            DiagLog.log("TURN ERROR on ${current.backend}: ${BackendLoader.reason(e, 300)}")
+            throw e
         } finally {
+            DiagLog.log("turn ended")
             clearMarker()
             tracker.busy(false)
         }
@@ -232,6 +241,7 @@ class OnDeviceEngines @Inject constructor(
         val ramWarning = models.ramCheck(modelId)?.let { MemoryGate.warning(model.name, it) }
         if (ramWarning != null) android.util.Log.w(TAG, "loading $modelId: $ramWarning")
         tracker.loading(modelId)
+        DiagLog.log("load $modelId threads=$threads ${DiagLog.memory(context)}")
         val path = models.file(model).path
         val memoryBefore = processMemoryBytes()
         val started = System.nanoTime()
@@ -241,6 +251,7 @@ class OnDeviceEngines @Inject constructor(
             BackendLoader.load { accelerator -> createEngine(path, accelerator, threads) }
         } catch (e: Throwable) {
             tracker.loadFailed(modelId, BackendLoader.reason(e, 200))
+            DiagLog.log("LOAD FAILED $modelId: ${BackendLoader.reason(e, 300)}")
             if (e !is Exception) throw e
             throw LlmException("Couldn't load ${model.name}: ${e.message}" + (ramWarning?.let { " $it" } ?: ""), cause = e)
         }
@@ -251,6 +262,7 @@ class OnDeviceEngines @Inject constructor(
             "loaded $modelId on ${result.backend} in $millis ms, ≈${memory?.div(1_000_000)} MB" +
                 (result.gpuFailure?.let { " (GPU failed: $it)" } ?: "") + " (thread ${Thread.currentThread().name})",
         )
+        DiagLog.log("loaded $modelId on ${result.backend} in $millis ms" + (result.gpuFailure?.let { " (GPU failed: $it)" } ?: ""))
         tracker.loaded(modelId, result, millis, memory)
         return LoadedEngine(modelId, result.engine, result.backend, threads).also { loaded = it }
     }
@@ -380,6 +392,7 @@ class OnDeviceEngines @Inject constructor(
     private fun gpuBlockedFile() = java.io.File(context.filesDir, "gpu-blocked")
 
     private fun writeMarker(kind: String, accelerator: Accelerator, what: String) {
+        DiagLog.log("marker $kind ${accelerator.name} ${what.substringAfterLast('/')}")
         runCatching { markerFile().writeText("$kind ${accelerator.name} $what") }
     }
 
@@ -413,6 +426,7 @@ class OnDeviceEngines @Inject constructor(
         clearMarker()
         val exit = lastExitDescription()
         android.util.Log.w(TAG, "last on-device session ended the app: '$stale' (Android: $exit)")
+        DiagLog.log("STALE MARKER: the app died during '${stale.substringBefore('/')}' (Android: $exit)")
         if (stale.contains(" GPU ")) {
             runCatching { gpuBlockedFile().writeText("$stale (Android: $exit)") }
             return
