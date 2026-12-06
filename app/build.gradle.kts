@@ -12,6 +12,7 @@ plugins {
 // Only 64-bit: proot and LiteRT-LM ship arm64-v8a and x86_64 libraries only, so Locus can't run on a
 // 32-bit device. Digits 1 and 2 are kept for armeabi-v7a and x86 should they ever ship.
 val abiDigits = mapOf("arm64-v8a" to 3, "x86_64" to 4)
+val ciVersionOffset = 100
 
 android {
     namespace = "dev.locus"
@@ -161,7 +162,9 @@ tasks.withType<Test>().configureEach {
 // `10 * %c + 3` and `10 * %c + 4` (docs/FDROID.md); the release workflow names the APKs by ABI.
 androidComponents {
     onVariants { variant ->
-        val base = checkNotNull(android.defaultConfig.versionCode)
+        // CI sets ZOOR_BUILD_NUMBER (the run number), so every build outranks the one before it.
+        val ciBuild = System.getenv("ZOOR_BUILD_NUMBER")?.toIntOrNull()
+        val base = if (ciBuild != null) ciVersionOffset + ciBuild else checkNotNull(android.defaultConfig.versionCode)
         variant.outputs.forEach { output ->
             val abi = output.filters.find { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier
             val digit = checkNotNull(abiDigits[abi]) { "No version code digit for ABI $abi" }
