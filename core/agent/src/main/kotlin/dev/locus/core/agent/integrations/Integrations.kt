@@ -318,14 +318,13 @@ private class WebSearch(private val http: HttpClient, private val secrets: Secre
             Integrations.exa -> exa(key, query, limit, read, time)
             else -> firecrawl(key, query, limit, read, time, country)
         }
-        if (hits.isEmpty()) return ToolResult("No results.")
         val text = hits.mapIndexed { i, h ->
             buildString {
                 append("${i + 1}. ${h.title}\n   ${h.url}\n   ${h.snippet.replace(Regex("\\s+"), " ").take(400)}")
                 h.content?.takeIf { it.isNotBlank() }?.let { append("\n\n").append(it.take(6_000)).append("\n") }
             }
         }.joinToString("\n\n")
-        return ToolResult(untrusted("Results from ${service.name}:\n\n$text"))
+        return ToolResult(if (hits.isEmpty()) "No results." else untrusted("Results from ${service.name}:\n\n$text"))
     }
 
     /** No key added: search through [KeylessSearch]. Only the query text is sent. */
