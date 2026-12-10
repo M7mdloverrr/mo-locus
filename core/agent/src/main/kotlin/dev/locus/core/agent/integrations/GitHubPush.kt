@@ -50,8 +50,24 @@ internal class GitHubPushFolder(private val api: GitHubApi, private val workspac
     }
 
     /** Pushing and creating a repository always ask, even when the tool is set to Allow. A dry run sends nothing. */
-    override suspend fun mustConfirm(args: JsonObject): String? =
-        if (args.bool("dry_run") == true) null else "This publishes the files to GitHub, where anyone with access to the repository can read them."
+    override suspend fun mustConfirm(args: JsonObject): String? {
+        if (args.bool("dry_run") == true) return null
+        return "This publishes the files to GitHub, where anyone with access to the repository can read them." + destinationNote(args)
+    }
+
+    /** The exact repository (owner included) and whether it exists and is public or private, read from GitHub before the user decides. */
+    private suspend fun destinationNote(args: JsonObject): String = runCatching {
+        val requested = args.str("repo")?.trim().orEmpty()
+        val me = api.send(HttpMethod.Get, "/user").second.asObj()?.field("login") ?: return@runCatching ""
+        val full = if ('/' in requested) requested else "$me/$requested"
+        val repo = api.send(HttpMethod.Get, "/repos/$full").second.asObj()
+        val state = when {
+            repo != null -> "exists, ${if (repo.flag("private") == true) "private" else "public"}"
+            args.bool("create_repo") == true -> "doesn't exist, will be created ${if (args.bool("private") == true) "private" else "public"}"
+            else -> "doesn't exist, and won't be created"
+        }
+        "\nDestination: github.com/$full ($state)."
+    }.getOrDefault("")
 
     override suspend fun execute(args: JsonObject): ToolResult {
         val requested = args.str("repo")?.trim().orEmpty()
