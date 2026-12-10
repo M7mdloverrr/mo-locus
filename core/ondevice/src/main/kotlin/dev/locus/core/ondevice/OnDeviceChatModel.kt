@@ -490,6 +490,7 @@ internal class OnDeviceChatModel(private val engines: OnDeviceEngines, private v
             }
         }
 
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     private fun streamFitted(fullRequest: ChatRequest, shrinkPercent: Int): Flow<ChatEvent> = flow {
         engines.withEngine(modelId) { engine, backend ->
             val tools = OnDeviceText.tools(fullRequest)

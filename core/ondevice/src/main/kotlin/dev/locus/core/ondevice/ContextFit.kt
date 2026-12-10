@@ -11,6 +11,7 @@ import dev.locus.core.model.Role
  * stops fitting, the window moves forward well past the limit to leave room for many more steps.
  * What was cut is replaced by one short note carrying the user's latest request from before the cut.
  */
+@Suppress("MagicNumber", "CyclomaticComplexMethod", "ReturnCount")
 internal object ContextFit {
     /** Tokens kept free for the reply and the tool call the model writes. */
     private const val REPLY_RESERVE = 3_000
@@ -32,6 +33,7 @@ internal object ContextFit {
     fun tokensOfChars(chars: Int): Int = chars * 10 / CHARS_PER_TOKEN_X10 + 1
 
     /** [fixedChars] is the system prompt and tool declarations; [shrinkPercent] below 100 is a retry after the engine refused the size. */
+
     fun fit(messages: List<Message>, fixedChars: Int, shrinkPercent: Int, previousStart: Int): Fitted {
         if (messages.isEmpty()) return Fitted(messages, 0)
         val capped = messages.map(::capResults)
