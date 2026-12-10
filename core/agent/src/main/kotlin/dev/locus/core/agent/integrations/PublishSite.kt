@@ -124,7 +124,7 @@ internal class PublishSite(private val github: GitHubApi, private val vercel: Ve
             val projectId = target.projectId ?: vercel.createPublishProject(target.name)
             vercelDeployFolder(vercel, target.name, production, null, folder, null, projectId)
         } catch (e: ToolException) {
-            throw ToolException("The GitHub push succeeded to https://github.com/$repo. Vercel failed: ${e.message}")
+            throw ToolException("The GitHub push succeeded to https://github.com/$repo. Vercel failed: ${e.message}").apply { initCause(e) }
         }
         val url = created.field("url")?.let { "https://$it" }
         return ToolResult(
