@@ -91,10 +91,11 @@ internal class GitHubPushFolder(private val api: GitHubApi, private val workspac
 
         var created = false
         var repo = api.send(HttpMethod.Get, "/repos/$full").second.asObj()
-        if (requirePrivate && (!owner.equals(me, ignoreCase = true) ||
-                (repo != null && (repo.flag("private") != true || repo.longField("id") != approvedRepoId)) ||
-                (repo == null && approvedRepoId != null))
-        ) throw ToolException("The approved private GitHub destination changed. No files were sent.")
+        if (requirePrivate) {
+            val sameOwner = owner.equals(me, ignoreCase = true)
+            val sameRepo = if (repo == null) approvedRepoId == null else repo.flag("private") == true && repo.longField("id") == approvedRepoId
+            if (!sameOwner || !sameRepo) throw ToolException("The approved private GitHub destination changed. No files were sent.")
+        }
         if (repo == null) {
             if (args.bool("dry_run") == true) {
                 return ToolResult(dryRun(full, folder, "doesn't exist yet", if (args.bool("create_repo") == true) "would be created (${if (args.bool("private") == true) "private" else "public"})" else "will NOT be created: pass create_repo=true after the user agrees"))

@@ -66,6 +66,7 @@ internal class PublishSite(private val github: GitHubApi, private val vercel: Ve
         return (synchronized(pending) { pending[key] } ?: return "No verified publishing destination. Try again.").error
     }
 
+    @Suppress("SwallowedException") // Do not include unexpected transport exception details in chat.
     private suspend fun prepare(args: JsonObject): Prepared = try {
         Prepared(plan(args), null)
     } catch (e: CancellationException) {
@@ -98,9 +99,8 @@ internal class PublishSite(private val github: GitHubApi, private val vercel: Ve
         val approved = synchronized(pending) { pending.remove(key) }?.plan
             ?: throw ToolException("No approved publishing destination was found. Start again to approve the destination.")
         val current = plan(args)
-        if (current.target != approved.target || current.folder.path != approved.folder.path ||
-            current.manifest != approved.manifest || current.production != approved.production
-        ) throw ToolException("The files or publishing destination changed after approval. Nothing was sent. Start again to approve the new plan.")
+        val sameFiles = current.folder.path == approved.folder.path && current.manifest == approved.manifest
+        if (!sameFiles || current.target != approved.target || current.production != approved.production) throw ToolException("The files or publishing destination changed after approval. Nothing was sent. Start again to approve the new plan.")
         val target = approved.target
         val repo = "${target.owner}/${target.name}"
         val folder = current.folder.snapshot()
@@ -153,8 +153,9 @@ internal class PublishSite(private val github: GitHubApi, private val vercel: Ve
             if (repo != null && (repo.flag("private") != true || repo.field("description") != CREATED_BY)) continue
             val repoId = repo?.let { it.longField("id") ?: throw ToolException("Couldn't verify the GitHub repository ID.") }
             val projectId = vercel.publishProjectId(candidate)
-            if (repoId == null && projectId != null) continue
-            return Plan(Destination(me, candidate, repoId, vercelScope, projectId), folder, production)
+            if (repoId != null || projectId == null) {
+                return Plan(Destination(me, candidate, repoId, vercelScope, projectId), folder, production)
+            }
         }
         throw ToolException("Couldn't find a safe private repository and Vercel project name for '$base'. Try a different project title.")
     }
