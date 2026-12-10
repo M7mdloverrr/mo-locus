@@ -80,6 +80,7 @@ object SkillScope {
         listOf("skill_create", "connector_create", SubagentTools.CREATE, dev.locus.core.model.ProviderDrafts.TOOL).forEach { put(it, "library") }
         listOf(SubagentTools.SPAWN, SubagentTools.SEND).forEach { put(it, "helpers") }
         put("notify_me", "notify")
+        put("publish_site", "github")
         dev.locus.core.model.DeviceIntegrations.ALL.forEach { put(it, "device") }
     }
 
