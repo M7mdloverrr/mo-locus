@@ -17,13 +17,22 @@ import java.io.File
 import java.security.MessageDigest
 
 /** One file of a folder being deployed: its path inside the site (forward slashes, no leading slash). */
-internal class SiteFile(val path: String, val file: File, val size: Long, val sha1: String) {
-    fun bytes(): ByteArray = file.readBytes()
+internal class SiteFile(val path: String, val file: File, val size: Long, val sha1: String, private val approvedBytes: ByteArray? = null) {
+    fun bytes(): ByteArray = approvedBytes ?: file.readBytes()
+
+    fun snapshot(): SiteFile {
+        val data = file.inputStream().use { it.readNBytes(size.toInt() + 1) }
+        val digest = MessageDigest.getInstance("SHA-1").digest(data).joinToString("") { "%02x".format(it) }
+        if (data.size.toLong() != size || digest != sha1) throw ToolException("'$path' changed after approval. Nothing was sent.")
+        return SiteFile(path, file, size, sha1, data)
+    }
 }
 
 /** A workspace folder ready to deploy. */
 internal class SiteFolder(val path: String, val files: List<SiteFile>) {
     val totalBytes get() = files.sumOf { it.size }
+
+    fun snapshot(): SiteFolder = SiteFolder(path, files.map { it.snapshot() }).also { refuseSecrets(it.files) }
 }
 
 /**

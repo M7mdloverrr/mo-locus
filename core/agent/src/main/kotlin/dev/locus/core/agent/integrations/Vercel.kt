@@ -75,6 +75,27 @@ internal class VercelApi(private val http: HttpClient, private val secrets: Secr
         return parts[0] to parts.getOrNull(1)?.takeIf { TEAM.matches(it) }
     }
 
+    suspend fun publishScope(): String {
+        val (_, team) = credentials()
+        if (team != null) {
+            val result = call(HttpMethod.Get, "/v2/teams/$team").asObj()
+            return result?.field("slug")?.let { "$it ($team)" } ?: throw ToolException("Couldn't verify the Vercel team.")
+        }
+        val user = call(HttpMethod.Get, "/v2/user").asObj()?.get("user").asObj()
+        return user?.field("id")?.let { id -> "${user.field("username") ?: "Vercel account"} ($id)" }
+            ?: throw ToolException("Couldn't verify the Vercel account.")
+    }
+
+    suspend fun publishProjectId(name: String): String? {
+        val reply = send(HttpMethod.Get, "/v9/projects/$name")
+        if (reply.status == 404) return null
+        return check(reply).asObj()?.field("id") ?: throw ToolException("Couldn't verify the Vercel project ID.")
+    }
+
+    suspend fun createPublishProject(name: String): String =
+        call(HttpMethod.Post, "/v11/projects", json = buildJsonObject { put("name", name) }).asObj()?.field("id")
+            ?: throw ToolException("Vercel didn't return the ID of the new project.")
+
     suspend fun send(
         method: HttpMethod,
         path: String,
@@ -301,9 +322,11 @@ internal suspend fun vercelDeployFolder(
     redeploy: String?,
     folder: SiteFolder?,
     framework: String?,
+    projectId: String? = null,
 ): Pair<JsonObject, Int> {
     fun body() = buildJsonObject {
         put("name", project)
+        projectId?.let { put("project", it) }
         if (production) put("target", "production")
         redeploy?.let { put("deploymentId", it) }
         folder?.let { f ->

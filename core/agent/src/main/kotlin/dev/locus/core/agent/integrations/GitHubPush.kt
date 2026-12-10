@@ -69,13 +69,20 @@ internal class GitHubPushFolder(private val api: GitHubApi, private val workspac
         "\nDestination: github.com/$full ($state)."
     }.getOrDefault("")
 
-    override suspend fun execute(args: JsonObject): ToolResult {
+    override suspend fun execute(args: JsonObject): ToolResult = push(args)
+
+    internal suspend fun push(
+        args: JsonObject,
+        requirePrivate: Boolean = false,
+        approvedRepoId: Long? = null,
+        approvedFolder: SiteFolder? = null,
+    ): ToolResult {
         val requested = args.str("repo")?.trim().orEmpty()
         val name = requested.substringAfter('/')
         if (!Regex("^[A-Za-z0-9._-]{1,100}$").matches(name) || name == "." || name == "..") {
             throw ToolException("repo must be a name like my-site or owner/my-site (letters, digits, . _ -).")
         }
-        val folder = collectSiteFiles(workspace, args.str("path") ?: throw ToolException("Give path (a workspace folder)."), maxFiles = 300, maxBytes = 25L * 1024 * 1024)
+        val folder = approvedFolder ?: collectSiteFiles(workspace, args.str("path") ?: throw ToolException("Give path (a workspace folder)."), maxFiles = 300, maxBytes = 25L * 1024 * 1024)
 
         val me = api.send(HttpMethod.Get, "/user").second.asObj()?.field("login") ?: throw ToolException("Couldn't tell which GitHub account the token belongs to.")
         val owner = if ('/' in requested) requested.substringBefore('/') else me
@@ -84,6 +91,10 @@ internal class GitHubPushFolder(private val api: GitHubApi, private val workspac
 
         var created = false
         var repo = api.send(HttpMethod.Get, "/repos/$full").second.asObj()
+        if (requirePrivate && (!owner.equals(me, ignoreCase = true) ||
+                (repo != null && (repo.flag("private") != true || repo.longField("id") != approvedRepoId)) ||
+                (repo == null && approvedRepoId != null))
+        ) throw ToolException("The approved private GitHub destination changed. No files were sent.")
         if (repo == null) {
             if (args.bool("dry_run") == true) {
                 return ToolResult(dryRun(full, folder, "doesn't exist yet", if (args.bool("create_repo") == true) "would be created (${if (args.bool("private") == true) "private" else "public"})" else "will NOT be created: pass create_repo=true after the user agrees"))
@@ -105,6 +116,7 @@ internal class GitHubPushFolder(private val api: GitHubApi, private val workspac
         if (args.bool("dry_run") == true) {
             return ToolResult(dryRun(full, folder, "exists (${if (repo.flag("private") == true) "private" else "public"})", "no change"))
         }
+        if (requirePrivate && repo.flag("private") != true) throw ToolException("The GitHub destination isn't private. No files were sent.")
         val branch = repo.field("default_branch") ?: "main"
 
         // A repository that was just created can take a moment before its first commit is readable.
