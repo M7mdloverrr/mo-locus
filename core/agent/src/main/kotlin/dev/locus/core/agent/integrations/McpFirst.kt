@@ -31,7 +31,7 @@ object McpFirst {
     )
 
     /** Tools that always stay, whatever is chosen. */
-    val alwaysKept: Set<String> = setOf("cloudflare_deploy_static", "netlify_deploy", "supabase_function_deploy", "vercel_deploy", "github_push_folder", "web_search", "web_read")
+    val alwaysKept: Set<String> = setOf("cloudflare_deploy_static", "netlify_deploy", "supabase_function_deploy", "vercel_deploy", "github_push_folder", "publish_site", "web_search", "web_read")
 
     /** Whether integration [id] can hand its tools over to an MCP server at all. */
     fun canHandOver(id: String): Boolean = id in leftOut

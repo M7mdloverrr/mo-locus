@@ -35,15 +35,10 @@ object OnDeviceText {
     internal const val STYLE_NOTE = "\n\nStyle: be brief. Do the work with tools and don't narrate each step. Give the result and the key facts " +
         "(a link, a file name, an error) in a few short lines. Explain steps only when the user asks or something fails. " +
         "Reply in the user's language.\n" +
-        "Publishing a site: act, don't ask. The owner comes from the saved GitHub token, so never ask for a username, a repository name or " +
-        "a folder you can work out. Do these in order without stopping to ask: " +
-        "1) Pick a repository name yourself from the project (lowercase, digits and dashes, e.g. german-test-b1-c2). " +
-        "2) Find the folder with the site files (index.html). github_push_folder refuses the whole workspace root, so if the files are at the root, " +
-        "make_directory site and copy_path the site files into it, then use that folder. " +
-        "3) github_push_folder with dry_run true. 4) github_push_folder with create_repo true and private true. " +
-        "5) vercel_deploy with the same folder and a project name (the repository name), preview (production false). " +
-        "Then give the links in one short line. Ask the user only if a tool says a token is missing: say in one short line, in the user's language, " +
-        "that the GitHub or Vercel token must be added in Settings → Integrations, then stop. " +
+        "Putting a web project online (only when the user asks): call publish_site. It needs no names: the repository name comes from the page title " +
+        "and the owner from the saved GitHub token, and it pushes to a private repository and deploys a Vercel preview. Pass path only if the site is in a " +
+        "subfolder. Don't ask the user for a username, repository name or folder first. If a tool says a GitHub or Vercel token is missing, say in one " +
+        "short line, in the user's language, that it must be added in Settings → Integrations, then stop. " +
         "NEVER run git push, git remote or git clone to GitHub in the shell: it has no login and the command is refused. " +
         "NEVER ask for a token or password in the chat. git in the shell already has a name, email and main as the first branch."
 
@@ -52,7 +47,7 @@ object OnDeviceText {
      * and a small model doesn't reliably search for them, so they are declared here even when the chat deferred them.
      * They run by their own name either way.
      */
-    private val PUBLISH_TOOLS = setOf("github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects")
+    private val PUBLISH_TOOLS = setOf("publish_site", "github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects")
 
     fun tools(request: ChatRequest): List<ToolSpec> =
         request.tools.filter { it.name in ON_DEVICE_TOOLS } +

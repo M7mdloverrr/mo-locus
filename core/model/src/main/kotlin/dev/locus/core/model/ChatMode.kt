@@ -84,7 +84,7 @@ enum class ToolCapability {
             // Integrations.
             classify(READ, "github_repos", "github_issues", "github_read", "knowledge_search")
             classify(LOCAL, "knowledge_add")
-            classify(OUTWARD, "github_create_issue", "github_comment", "github_push_folder")
+            classify(OUTWARD, "github_create_issue", "github_comment", "github_push_folder", "publish_site")
             classify(READ, "netlify_sites", "netlify_deploys", "netlify_env")
             classify(OUTWARD, "netlify_deploy", "netlify_env_set")
             classify(READ, "vercel_projects", "vercel_deployments", "vercel_env")

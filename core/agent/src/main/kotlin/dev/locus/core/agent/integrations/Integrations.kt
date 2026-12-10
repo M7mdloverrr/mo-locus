@@ -240,7 +240,7 @@ object Integrations {
 
 /** [workspace] enables the deploy tools that upload workspace folders (Vercel, Netlify, Cloudflare, Supabase Edge Functions). */
 fun integrationTools(http: HttpClient, secrets: SecretResolver, workspace: Workspace? = null): List<Tool> =
-    listOf(WebSearch(http, secrets), FirecrawlScrape(http, secrets), NotifyMe(http, secrets)) + gitHubTools(http, secrets, workspace) +
+    listOf(WebSearch(http, secrets), FirecrawlScrape(http, secrets), NotifyMe(http, secrets)) + gitHubTools(http, secrets, workspace) + publishSiteTools(http, secrets, workspace) +
         vercelTools(http, secrets, workspace) + netlifyTools(http, secrets, workspace) + cloudflareTools(http, secrets, workspace) +
         supabaseTools(http, secrets, workspace) + renderTools(http, secrets) +
         dev.locus.core.agent.tools.knowledgeTools(workspace)

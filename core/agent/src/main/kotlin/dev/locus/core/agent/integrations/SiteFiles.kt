@@ -45,7 +45,7 @@ internal fun filePartHeaders(filename: String, contentType: String): Headers {
 }
 
 /** Folders that never belong in an upload (tool state, VCS, dependencies the host installs itself). */
-private val SKIPPED_DIRS = setOf(".git", "node_modules", ".vercel", ".netlify", ".wrangler", ".DS_Store")
+private val SKIPPED_DIRS = setOf(".git", ".locus", "node_modules", ".vercel", ".netlify", ".wrangler", ".DS_Store")
 
 /**
  * Collects every file under a workspace folder for a deploy. Paths are resolved through [Workspace]
@@ -56,7 +56,14 @@ internal fun collectSiteFiles(workspace: Workspace, path: String, maxFiles: Int 
     val cleaned = path.trim().removePrefix("/workspace/").let { if (it == "/workspace") "." else it }
     val root = workspace.existing(cleaned)
     if (!root.isDirectory) throw ToolException("'$path' is not a folder. Deploy the folder that holds the site (e.g. dist or public).")
-    if (workspace.relative(root) == ".") throw ToolException("Won't upload the whole workspace. Give the folder that holds the site (e.g. site, dist or public). If the site files are at the workspace root, make_directory site, copy_path the site files into it, then use path=site.")
+    if (workspace.relative(root) == "." && !File(root, "index.html").isFile) {
+        // The workspace root is only a site when it holds the site itself (index.html next to its other files).
+        val sub = siteSubfolders(root)
+        throw ToolException(
+            "Won't upload the whole workspace. " + if (sub.isNotEmpty()) "Use path=${sub.first()} (it holds index.html)." else
+                "Give the folder that holds the site (index.html), e.g. site, dist or public. Put the site files in one folder first (make_directory, copy_path).",
+        )
+    }
     val files = mutableListOf<SiteFile>()
     var total = 0L
     root.walkTopDown()
@@ -75,6 +82,16 @@ internal fun collectSiteFiles(workspace: Workspace, path: String, maxFiles: Int 
     if (files.isEmpty()) throw ToolException("'$path' has no files to deploy.")
     refuseSecrets(files)
     return SiteFolder(workspace.relative(root), files.sortedBy { it.path })
+}
+
+/** Folders one or two levels down that hold an index.html, the likeliest ones first (build output before source). */
+private fun siteSubfolders(root: File): List<String> {
+    val preferred = listOf("dist", "build", "public", "out", "site", "docs")
+    val found = root.listFiles { f -> f.isDirectory && f.name !in SKIPPED_DIRS && !f.name.startsWith(".") }.orEmpty()
+        .flatMap { d -> listOf(d) + d.listFiles { f -> f.isDirectory && f.name !in SKIPPED_DIRS && !f.name.startsWith(".") }.orEmpty() }
+        .filter { File(it, "index.html").isFile }
+        .map { it.relativeTo(root).invariantSeparatorsPath }
+    return found.sortedBy { p -> preferred.indexOf(p.substringAfterLast('/')).let { if (it < 0) preferred.size else it } }
 }
 
 private val SECRET_NAMES = Regex(
