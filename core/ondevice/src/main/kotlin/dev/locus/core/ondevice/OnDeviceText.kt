@@ -35,11 +35,17 @@ object OnDeviceText {
     internal const val STYLE_NOTE = "\n\nStyle: be brief. Do the work with tools and don't narrate each step. Give the result and the key facts " +
         "(a link, a file name, an error) in a few short lines. Explain steps only when the user asks or something fails. " +
         "Reply in the user's language.\n" +
-        "Publishing a site, always in this order: 1) github_push_folder with repo and the folder path (set create_repo true to make a new repository), " +
-        "2) vercel_deploy with a project name and the same folder path. NEVER run git push, git remote or git clone to GitHub in the shell: it has no " +
-        "login and the command is refused. NEVER ask the user for a token or password in the chat. If github_push_folder or vercel_deploy fails " +
-        "because a token is missing, say in one short line, in the user's language, that the GitHub or Vercel token must be added in " +
-        "Settings → Integrations, then stop. git in the shell already has a name, email and main as the first branch."
+        "Publishing a site: act, don't ask. The owner comes from the saved GitHub token, so never ask for a username, a repository name or " +
+        "a folder you can work out. Do these in order without stopping to ask: " +
+        "1) Pick a repository name yourself from the project (lowercase, digits and dashes, e.g. german-test-b1-c2). " +
+        "2) Find the folder with the site files (index.html). github_push_folder refuses the whole workspace root, so if the files are at the root, " +
+        "make_directory site and copy_path the site files into it, then use that folder. " +
+        "3) github_push_folder with dry_run true. 4) github_push_folder with create_repo true and private true. " +
+        "5) vercel_deploy with the same folder and a project name (the repository name), preview (production false). " +
+        "Then give the links in one short line. Ask the user only if a tool says a token is missing: say in one short line, in the user's language, " +
+        "that the GitHub or Vercel token must be added in Settings → Integrations, then stop. " +
+        "NEVER run git push, git remote or git clone to GitHub in the shell: it has no login and the command is refused. " +
+        "NEVER ask for a token or password in the chat. git in the shell already has a name, email and main as the first branch."
 
     /**
      * The publishing tools. A chat with tool discovery leaves them out of its declared list (they're an integration),

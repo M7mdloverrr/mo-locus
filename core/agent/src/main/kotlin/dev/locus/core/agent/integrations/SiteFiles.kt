@@ -56,7 +56,7 @@ internal fun collectSiteFiles(workspace: Workspace, path: String, maxFiles: Int 
     val cleaned = path.trim().removePrefix("/workspace/").let { if (it == "/workspace") "." else it }
     val root = workspace.existing(cleaned)
     if (!root.isDirectory) throw ToolException("'$path' is not a folder. Deploy the folder that holds the site (e.g. dist or public).")
-    if (workspace.relative(root) == ".") throw ToolException("Won't upload the whole workspace. Give the folder that holds the site (e.g. site, dist or public).")
+    if (workspace.relative(root) == ".") throw ToolException("Won't upload the whole workspace. Give the folder that holds the site (e.g. site, dist or public). If the site files are at the workspace root, make_directory site, copy_path the site files into it, then use path=site.")
     val files = mutableListOf<SiteFile>()
     var total = 0L
     root.walkTopDown()
