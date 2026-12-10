@@ -435,7 +435,6 @@ class OnDeviceEngines @Inject constructor(
     private companion object {
         const val TAG = "LocusOnDevice"
         const val MAX_TOKENS = ON_DEVICE_CONTEXT_TOKENS
-        const val RETRY_SHRINK_PERCENT = 55
         const val FORCE_CPU_FILE = "force-cpu"
         /** llama.cpp's prompt batch: its default, a fair trade between prefill speed and compute-buffer memory. */
         const val LLAMA_BATCH = 512
@@ -739,3 +738,6 @@ internal class OnDeviceChatModel(private val engines: OnDeviceEngines, private v
         is JsonArray -> e.map(::plain)
     }
 }
+
+/** How much of the window the retry after an "input too long" refusal may use, in percent. */
+private const val RETRY_SHRINK_PERCENT = 55
