@@ -51,6 +51,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
@@ -433,6 +435,7 @@ class OnDeviceEngines @Inject constructor(
     private companion object {
         const val TAG = "LocusOnDevice"
         const val MAX_TOKENS = ON_DEVICE_CONTEXT_TOKENS
+        const val RETRY_SHRINK_PERCENT = 55
         const val FORCE_CPU_FILE = "force-cpu"
         /** llama.cpp's prompt batch: its default, a fair trade between prefill speed and compute-buffer memory. */
         const val LLAMA_BATCH = 512
@@ -457,7 +460,7 @@ const val LIGHT_MAX_OUTPUT_TOKENS = 512
 const val ON_DEVICE_CONTEXT_TOKENS = 16_384
 
 /** A LiteRT-LM conversation that has seen exactly [consumed] under the system prompt and tools in [key]. */
-internal class LiveConversation(val conversation: Conversation, val key: String, val consumed: List<TurnKey>)
+internal class LiveConversation(val conversation: Conversation, val key: String, val consumed: List<TurnKey>, val start: Int = 0)
 
 internal fun Conversation.closeQuietly() {
     if (isAlive) runCatching { close() }
@@ -474,20 +477,38 @@ internal class OnDeviceChatModel(private val engines: OnDeviceEngines, private v
 
     override val format = ApiFormat.ON_DEVICE
 
-    override fun stream(request: ChatRequest): Flow<ChatEvent> = flow {
+    /**
+     * The chat is cut to fit the window before it is sent (see [ContextFit]). If the engine still refuses
+     * the size, the one retry cuts deeper, so a long session carries on instead of stopping on the error.
+     */
+    override fun stream(request: ChatRequest): Flow<ChatEvent> =
+        streamFitted(request, shrinkPercent = 100).catch { e ->
+            if (e is LlmException && e.message.orEmpty().contains("too long", ignoreCase = true)) {
+                android.util.Log.w(TAG, "prompt over the window, retrying with a deeper cut")
+                emitAll(streamFitted(request, shrinkPercent = RETRY_SHRINK_PERCENT))
+            } else {
+                throw e
+            }
+        }
+
+    private fun streamFitted(fullRequest: ChatRequest, shrinkPercent: Int): Flow<ChatEvent> = flow {
         engines.withEngine(modelId) { engine, backend ->
-            // Photos go to the model only with the newest user message; older ones are referenced by path.
-            val lastUser = request.messages.indexOfLast { it.role == Role.USER }
-            val tools = OnDeviceText.tools(request)
+            val tools = OnDeviceText.tools(fullRequest)
             val light = engines.lightMode.value
-            val key = configKey(request.system, tools) + if (light) "\u0000light" else ""
-            val turns = request.messages.map(TurnKey::of)
+            val system = fullRequest.system + OnDeviceText.STYLE_NOTE
+            val key = configKey(system, tools) + if (light) "\u0000light" else ""
 
             // Reuse the conversation from the previous step when it has seen exactly this transcript
             // except the newest message: only that message is prefilled, the rest is already in its
             // KV cache. Anything else (an edit, a retry, another chat, other tools) rebuilds it.
             val cached = engines.live
             engines.live = null
+            val fixedChars = system.length + tools.sumOf { it.name.length + it.description.length + it.inputSchema.toString().length }
+            val fitted = ContextFit.fit(fullRequest.messages, fixedChars, shrinkPercent, cached?.takeIf { it.key == key }?.start ?: 0)
+            val request = fullRequest.copy(system = system, messages = fitted.messages)
+            // Photos go to the model only with the newest user message; older ones are referenced by path.
+            val lastUser = request.messages.indexOfLast { it.role == Role.USER }
+            val turns = request.messages.map(TurnKey::of)
             val reuse = cached?.takeIf { it.key == key && it.conversation.isAlive && TranscriptPrefix.continues(it.consumed, turns) }
             if (cached != null && reuse == null) cached.conversation.closeQuietly()
 
@@ -621,7 +642,7 @@ internal class OnDeviceChatModel(private val engines: OnDeviceEngines, private v
                 // After a repaired call LiteRT's own state is unreliable; start fresh next step.
                 // After a stop for heat LiteRT's state is unreliable too (a cancel isn't rolled back).
                 if (repaired.isEmpty() && !stoppedHot.get()) {
-                    engines.live = LiveConversation(conversation, key, turns + TurnKey.assistant(reply, calls))
+                    engines.live = LiveConversation(conversation, key, turns + TurnKey.assistant(reply, calls), fitted.start)
                     keep = true
                 }
                 emit(

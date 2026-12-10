@@ -762,6 +762,19 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         "TERM" to "dumb",
         "TMPDIR" to "/tmp",
         "TZ" to posixTimeZone(),
+        // Git works on first use: a default identity (commits otherwise fail), main as the first branch,
+        // a first push that sets its own upstream, and no "dubious ownership" stop in the shared workspace.
+        "GIT_AUTHOR_NAME" to GIT_NAME,
+        "GIT_AUTHOR_EMAIL" to GIT_EMAIL,
+        "GIT_COMMITTER_NAME" to GIT_NAME,
+        "GIT_COMMITTER_EMAIL" to GIT_EMAIL,
+        "GIT_CONFIG_COUNT" to "3",
+        "GIT_CONFIG_KEY_0" to "init.defaultBranch",
+        "GIT_CONFIG_VALUE_0" to "main",
+        "GIT_CONFIG_KEY_1" to "push.autoSetupRemote",
+        "GIT_CONFIG_VALUE_1" to "true",
+        "GIT_CONFIG_KEY_2" to "safe.directory",
+        "GIT_CONFIG_VALUE_2" to "*",
     ).filterKeys { it != "PROOT_LOADER_32" || File(nativeDir, "libproot-loader32.so").exists() }
 
     /**
@@ -987,6 +1000,9 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         /** The most of one command's output [run] saves to a file. */
         const val MAX_SAVED_BYTES = 8L * 1024 * 1024
         private const val ALPINE_VERSION = "3.24.3"
+        private const val GIT_NAME = "Zoor AI"
+        private const val GIT_EMAIL = "zoor-ai@users.noreply.github.com"
         private val FAKE_PROC = listOf("stat", "loadavg", "uptime", "vmstat")
     }
+
 }

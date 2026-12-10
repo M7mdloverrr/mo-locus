@@ -20,11 +20,26 @@ object OnDeviceText {
         "list_files", "read_file", "write_file", "edit_file", "search_files",
         "run_command", "fetch_url", "browser_open", "browser_read",
         "memory_save", "memory_read", "memory_search", "device_calendar_event", "device_alarm",
+        "github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects", "git_commit", "git_inspect",
         "weather", "wikipedia", "web_search", "chat_history_search", "chat_history_read",
         // A chat with tool discovery reaches the tools above that it doesn't load (the phone's apps,
         // weather, Wikipedia) through these two (docs/design/tool-discovery.md).
         dev.locus.core.model.DiscoveryTools.FIND_TOOLS, dev.locus.core.model.DiscoveryTools.CALL_TOOL,
     )
+
+    /**
+     * Added to the system prompt of every on-device request (so chats started before it get it too): short
+     * replies, and the working way to publish a site. The shell has no GitHub login, so `git push` can't
+     * work there; the GitHub and Vercel tools use the token the user saved in Settings → Integrations.
+     */
+    internal const val STYLE_NOTE = "\n\nStyle: be brief. Do the work with tools and don't narrate each step. Give the result and the key facts " +
+        "(a link, a file name, an error) in a few short lines. Explain steps only when the user asks or something fails. " +
+        "Reply in the user's language.\n" +
+        "Publishing a site: use github_push_folder (it creates the repository if needed, then pushes the folder) and then vercel_deploy " +
+        "with the same folder. Don't use git push or git remote for that: the shell has no GitHub login. If a GitHub or Vercel tool is missing " +
+        "or says it needs a token, tell the user once to add it in Settings → Integrations (GitHub, Vercel); never ask for it in the chat. " +
+        "git in the shell already has a user name, email and main as the first branch, so don't set them. To point a repo at a remote use " +
+        "git remote add origin URL (set-url only when origin exists)."
 
     fun tools(request: ChatRequest): List<ToolSpec> = request.tools.filter { it.name in ON_DEVICE_TOOLS }
 
