@@ -20,7 +20,7 @@ object OnDeviceText {
         "list_files", "read_file", "write_file", "edit_file", "search_files",
         "run_command", "fetch_url", "browser_open", "browser_read",
         "memory_save", "memory_read", "memory_search", "device_calendar_event", "device_alarm",
-        "github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects", "git_commit", "git_inspect",
+        "git_commit", "git_inspect",
         "weather", "wikipedia", "web_search", "chat_history_search", "chat_history_read",
         // A chat with tool discovery reaches the tools above that it doesn't load (the phone's apps,
         // weather, Wikipedia) through these two (docs/design/tool-discovery.md).
@@ -35,13 +35,22 @@ object OnDeviceText {
     internal const val STYLE_NOTE = "\n\nStyle: be brief. Do the work with tools and don't narrate each step. Give the result and the key facts " +
         "(a link, a file name, an error) in a few short lines. Explain steps only when the user asks or something fails. " +
         "Reply in the user's language.\n" +
-        "Publishing a site: use github_push_folder (it creates the repository if needed, then pushes the folder) and then vercel_deploy " +
-        "with the same folder. Don't use git push or git remote for that: the shell has no GitHub login. If a GitHub or Vercel tool is missing " +
-        "or says it needs a token, tell the user once to add it in Settings → Integrations (GitHub, Vercel); never ask for it in the chat. " +
-        "git in the shell already has a user name, email and main as the first branch, so don't set them. To point a repo at a remote use " +
-        "git remote add origin URL (set-url only when origin exists)."
+        "Publishing a site, always in this order: 1) github_push_folder with repo and the folder path (set create_repo true to make a new repository), " +
+        "2) vercel_deploy with a project name and the same folder path. NEVER run git push, git remote or git clone to GitHub in the shell: it has no " +
+        "login and the command is refused. NEVER ask the user for a token or password in the chat. If github_push_folder or vercel_deploy fails " +
+        "because a token is missing, say in one short line, in the user's language, that the GitHub or Vercel token must be added in " +
+        "Settings → Integrations, then stop. git in the shell already has a name, email and main as the first branch."
 
-    fun tools(request: ChatRequest): List<ToolSpec> = request.tools.filter { it.name in ON_DEVICE_TOOLS }
+    /**
+     * The publishing tools. A chat with tool discovery leaves them out of its declared list (they're an integration),
+     * and a small model doesn't reliably search for them, so they are declared here even when the chat deferred them.
+     * They run by their own name either way.
+     */
+    private val PUBLISH_TOOLS = setOf("github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects")
+
+    fun tools(request: ChatRequest): List<ToolSpec> =
+        request.tools.filter { it.name in ON_DEVICE_TOOLS } +
+            (request.tools + request.deferredTools).filter { it.name in PUBLISH_TOOLS }.distinctBy { it.name }
 
     /**
      * The tools [model] really declared for [request], for "What was sent": none for a GGUF model whose

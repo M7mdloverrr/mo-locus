@@ -764,6 +764,7 @@ class LinuxEnvironment @Inject constructor(@param:ApplicationContext private val
         "TZ" to posixTimeZone(),
         // Git works on first use: a default identity (commits otherwise fail), main as the first branch,
         // a first push that sets its own upstream, and no "dubious ownership" stop in the shared workspace.
+        "GIT_TERMINAL_PROMPT" to "0",
         "GIT_AUTHOR_NAME" to GIT_NAME,
         "GIT_AUTHOR_EMAIL" to GIT_EMAIL,
         "GIT_COMMITTER_NAME" to GIT_NAME,

@@ -64,6 +64,14 @@ internal fun linuxNotReadyMessage(status: LinuxStatus): String? = when (status) 
             "then try again once they say it's installed. Don't retry this tool before that."
 }
 
+/** `git push` (also `git -C dir push`) in the phone's shell: it has no GitHub login, so it can only fail or wait for a password. */
+private val GIT_PUSH = Regex("""(^|[;&|(\s])git(\s+-\S+(\s+\S+)?)*\s+push(\s|$)""")
+
+private const val GIT_PUSH_REFUSED = "git push was not run: the shell has no GitHub login, so it can't work here, and it must not ask the user for a token. " +
+    "To publish files use github_push_folder (repo, path of the folder), then vercel_deploy with the same path. " +
+    "If those tools are missing or say a token is needed, tell the user in one short line to add the GitHub / Vercel token in Settings → Integrations. " +
+    "Do not ask for a token in the chat and do not retry git push."
+
 private class RunCommand(
     private val linux: LinuxEnvironment,
     private val ws: Workspace,
@@ -113,6 +121,7 @@ private class RunCommand(
         // The project's folder is snapshotted around the command when its setting is on; the result is the same either way.
         if (target != null) return tracked { executeRemote(remote, target, args) }
         linuxNotReadyMessage(linux.status.value)?.let { return ToolResult.error(it) }
+        if (GIT_PUSH.containsMatchIn(args.str("command").orEmpty())) return ToolResult.error(GIT_PUSH_REFUSED)
         return tracked { executeLocal(args) }
     }
 
