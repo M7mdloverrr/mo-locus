@@ -25,13 +25,16 @@ class PublishSiteTest {
         val temp = createTempDirectory().toFile()
         val workspace = Workspace(File(temp, "workspace"), File(temp, "trash"))
         val index = File(workspace.root, "index.html").apply { writeText("<title>Example</title>") }
+        var projectExists = false
         val http = HttpClient(MockEngine { request ->
             check(request.method == HttpMethod.Get) { "No writes should be made" }
             when (request.url.encodedPath) {
                 "/user" -> respond("""{"login":"tester"}""")
                 "/v2/user" -> respond("""{"user":{"username":"vercel-tester","id":"test-id"}}""")
                 "/repos/tester/example" -> respond("""{"private":false,"id":42,"description":"Created with Zoor AI"}""")
-                "/repos/tester/example-2", "/v9/projects/example-2" -> respond("{}", HttpStatusCode.NotFound)
+                "/repos/tester/example-2" -> respond("{}", HttpStatusCode.NotFound)
+                "/v9/projects/example-2" -> if (projectExists) respond("""{"id":"prj_changed"}""") else respond("{}", HttpStatusCode.NotFound)
+                "/repos/tester/example-3", "/v9/projects/example-3" -> respond("{}", HttpStatusCode.NotFound)
                 else -> error("Unexpected endpoint")
             }
         })
@@ -43,6 +46,10 @@ class PublishSiteTest {
                 assertContains(approval, "github.com/tester/example-2 (new repository, private)")
                 assertContains(approval, "Vercel: vercel-tester (test-id)/example-2 (new project), preview deployment")
                 assertNull(tool.precheck(args))
+                projectExists = true
+                assertContains(assertFailsWith<ToolException> { tool.execute(args) }.message.orEmpty(), "changed after approval")
+                projectExists = false
+                tool.mustConfirm(args)
                 index.appendText("changed")
                 assertContains(assertFailsWith<ToolException> { tool.execute(args) }.message.orEmpty(), "changed after approval")
             }

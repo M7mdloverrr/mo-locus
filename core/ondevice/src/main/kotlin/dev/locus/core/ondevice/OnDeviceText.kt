@@ -34,7 +34,8 @@ object OnDeviceText {
      */
     internal const val STYLE_NOTE = "\n\nStyle: be brief. Do the work with tools and don't narrate each step. Give the result and the key facts " +
         "(a link, a file name, an error) in a few short lines. Explain steps only when the user asks or something fails. " +
-        "Reply in the user's language.\n" +
+        "Reply in the user's language. When asked to create an image, call generate_image and return the saved file with send_file. " +
+        "If the free service is unavailable, say so instead of claiming an image was made.\n" +
         "Putting a web project online (only when the user asks): call publish_site. It needs no names: the repository name comes from the page title " +
         "and the owner from the saved GitHub token, and it pushes to a private repository and deploys a Vercel preview. Pass path only if the site is in a " +
         "subfolder. Don't ask the user for a username, repository name or folder first. If a tool says a GitHub or Vercel token is missing, say in one " +
@@ -43,15 +44,18 @@ object OnDeviceText {
         "NEVER ask for a token or password in the chat. git in the shell already has a name, email and main as the first branch."
 
     /**
-     * The publishing tools. A chat with tool discovery leaves them out of its declared list (they're an integration),
+     * The direct publishing and image tools. A chat with tool discovery can leave them out of its declared list,
      * and a small model doesn't reliably search for them, so they are declared here even when the chat deferred them.
      * They run by their own name either way.
      */
-    private val PUBLISH_TOOLS = setOf("publish_site", "github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects")
+    private val DIRECT_TOOLS = setOf(
+        "publish_site", "github_push_folder", "github_repos", "vercel_deploy", "vercel_deployments", "vercel_projects",
+        "generate_image", "send_file",
+    )
 
     fun tools(request: ChatRequest): List<ToolSpec> =
         request.tools.filter { it.name in ON_DEVICE_TOOLS } +
-            (request.tools + request.deferredTools).filter { it.name in PUBLISH_TOOLS }.distinctBy { it.name }
+            (request.tools + request.deferredTools).filter { it.name in DIRECT_TOOLS }.distinctBy { it.name }
 
     /**
      * The tools [model] really declared for [request], for "What was sent": none for a GGUF model whose
